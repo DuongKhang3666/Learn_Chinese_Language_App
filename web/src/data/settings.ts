@@ -19,6 +19,10 @@ export interface AppSettings {
   retention: number
   onboarded: boolean
   installHintDismissed: boolean
+  /** Lần sao lưu gần nhất (ms), 0 = chưa sao lưu lần nào. */
+  lastBackupAt: number
+  /** Bấm "Để sau" ở lời nhắc sao lưu: ẩn đến thời điểm này. */
+  backupSnoozeUntil: number
 }
 
 const DEFAULTS: AppSettings = {
@@ -32,6 +36,8 @@ const DEFAULTS: AppSettings = {
   retention: 0.9,
   onboarded: false,
   installHintDismissed: false,
+  lastBackupAt: 0,
+  backupSnoozeUntil: 0,
 }
 
 const KEY = 'hoctiengtrung-settings'

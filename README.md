@@ -63,7 +63,9 @@ Thư mục [`web/`](web) là bản web (PWA) có đủ tính năng như app Andr
 Lưu ý:
 - Phát âm dùng giọng đọc của iOS. Nên tải giọng **Tingting** (Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung).
 - Bản web không có thông báo nhắc ôn hằng ngày.
-- Tiến độ lưu trong trình duyệt. Hãy **sao lưu** thường xuyên trong Cài đặt. File sao lưu dùng chung định dạng với app Android, nên có thể chuyển tiến độ qua lại giữa hai máy.
+- Tiến độ lưu trong trình duyệt: xoá dữ liệu Safari hoặc xoá app khỏi màn hình chính là mất. Hãy **sao lưu** thường xuyên trong Cài đặt và lưu file vào app Tệp / iCloud Drive. Trang chủ sẽ hiện **lời nhắc sao lưu** khi chưa sao lưu lần nào hoặc đã quá 7 ngày.
+- App ở màn hình chính và tab Safari dùng hai kho dữ liệu riêng, nên cài lên màn hình chính trước rồi mới học.
+- File sao lưu dùng chung định dạng với app Android, nên có thể chuyển tiến độ qua lại giữa hai máy.
 
 ## Build
 

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'preact/hooks'
 import { ChartLine, Bookmark, ListChecks, PenLine, Mic, Settings as SettingsIcon } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
-import { importJson, saveBackup } from '../data/backup'
+import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
 import { settings, updateSettings } from '../data/settings'
 import { speak, ttsStatus, ttsVoiceName } from '../data/tts'
 import { persistent } from '../data/user'
@@ -62,6 +62,15 @@ export function Settings() {
         <p class="small muted">
           Tiến độ được lưu trong trình duyệt của máy này. Hãy sao lưu thường xuyên — file sao lưu dùng chung được với app Android,
           nên có thể chuyển tiến độ qua lại giữa hai máy.
+        </p>
+        <p class="small">
+          {(() => {
+            const d = daysSinceBackup()
+            if (d === null) return <b>Chưa sao lưu lần nào.</b>
+            const when = new Date(s.lastBackupAt).toLocaleDateString('vi-VN')
+            return <>Lần sao lưu gần nhất: <b>{when}</b> ({d === 0 ? 'hôm nay' : `${d} ngày trước`}).</>
+          })()}
+          {' '}App sẽ nhắc trên Trang chủ nếu quá 7 ngày chưa sao lưu.
         </p>
         {!persistent.value && <p class="small error-text">Trình duyệt đang không cho lưu dữ liệu — tiến độ sẽ mất khi đóng trang.</p>}
         <div class="row gap mt8">

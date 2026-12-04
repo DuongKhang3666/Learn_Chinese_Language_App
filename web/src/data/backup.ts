@@ -1,4 +1,5 @@
 import { dayString } from './repo'
+import { settings, updateSettings } from './settings'
 import * as U from './user'
 
 /**
@@ -57,6 +58,7 @@ export async function saveBackup(): Promise<'shared' | 'downloaded' | 'cancelled
   if (touch && nav.canShare?.({ files: [file] })) {
     try {
       await nav.share({ files: [file], title: name })
+      markBackedUp()
       return 'shared'
     } catch (e) {
       if ((e as Error).name === 'AbortError') return 'cancelled'
@@ -70,5 +72,36 @@ export async function saveBackup(): Promise<'shared' | 'downloaded' | 'cancelled
   a.click()
   a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 5000)
+  markBackedUp()
   return 'downloaded'
+}
+
+// ---------------------------------------------------------------- nhắc sao lưu
+
+const DAY = 86_400_000
+/** Chưa sao lưu lần nào: nhắc sau ngày học đầu tiên. Đã sao lưu: nhắc lại sau 7 ngày. */
+const FIRST_AFTER = 1 * DAY
+const AGAIN_AFTER = 7 * DAY
+const SNOOZE = 3 * DAY
+
+function markBackedUp() {
+  updateSettings({ lastBackupAt: Date.now(), backupSnoozeUntil: 0 })
+}
+
+export const snoozeBackupReminder = () => updateSettings({ backupSnoozeUntil: Date.now() + SNOOZE })
+
+/** Số ngày kể từ lần sao lưu gần nhất (null = chưa sao lưu lần nào). */
+export function daysSinceBackup(): number | null {
+  const last = settings.value.lastBackupAt
+  return last ? Math.floor((Date.now() - last) / DAY) : null
+}
+
+/** Có nên hiện lời nhắc sao lưu không: đã có tiến độ và lâu chưa sao lưu. */
+export function shouldRemindBackup(now = Date.now()): boolean {
+  const s = settings.value
+  if (now < s.backupSnoozeUntil) return false
+  if (U.cards.size === 0 && U.customs.size === 0) return false
+  if (s.lastBackupAt) return now - s.lastBackupAt >= AGAIN_AFTER
+  const first = U.logs.reduce((m, l) => Math.min(m, l.reviewedAt), Infinity)
+  return Number.isFinite(first) && now - first >= FIRST_AFTER
 }

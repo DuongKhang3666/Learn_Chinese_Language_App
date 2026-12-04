@@ -1,10 +1,11 @@
 import { useState } from 'preact/hooks'
 import { BookOpen, Bookmark, Flame, ListChecks, Network, PenLine, Plus, Share, Mic, X } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
+import { daysSinceBackup, saveBackup, shouldRemindBackup, snoozeBackupReminder } from '../data/backup'
 import * as R from '../data/repo'
 import { settings, updateSettings } from '../data/settings'
 import { flags, persistent, userVersion } from '../data/user'
-import { Card, Progress, Slider, TtsWarning } from '../ui/components'
+import { Card, Progress, Slider, toast, TtsWarning } from '../ui/components'
 import { nav } from '../ui/router'
 
 export const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1)
@@ -34,6 +35,28 @@ function InstallHint() {
           </p>
         </div>
         <button type="button" class="icon-btn" aria-label="Ẩn gợi ý" onClick={() => updateSettings({ installHintDismissed: true })}><X size={20} /></button>
+      </div>
+    </Card>
+  )
+}
+
+/** Nhắc sao lưu: tiến độ chỉ nằm trong trình duyệt, xoá dữ liệu Safari là mất. */
+function BackupReminder() {
+  if (!shouldRemindBackup()) return null
+  const days = daysSinceBackup()
+  return (
+    <Card tone="tertiary">
+      <div class="title-s">{days === null ? 'Bạn chưa sao lưu tiến độ lần nào' : `Đã ${days} ngày chưa sao lưu`}</div>
+      <p class="small">
+        Tiến độ chỉ lưu trong trình duyệt của máy này — xoá dữ liệu Safari hay xoá app khỏi màn hình chính là mất hết.
+        Lưu file sao lưu vào app Tệp hoặc iCloud Drive để giữ an toàn.
+      </p>
+      <div class="row gap mt8">
+        <button type="button" class="btn filled" onClick={async () => {
+          const r = await saveBackup()
+          if (r !== 'cancelled') toast(r === 'shared' ? 'Đã tạo file sao lưu' : 'Đã tải file sao lưu')
+        }}>Sao lưu ngay</button>
+        <button type="button" class="btn text" onClick={snoozeBackupReminder}>Để sau</button>
       </div>
     </Card>
   )
@@ -77,6 +100,7 @@ export function Home() {
         </Card>
       )}
       <InstallHint />
+      <BackupReminder />
       <TtsWarning />
 
       <Card tone="primary">
