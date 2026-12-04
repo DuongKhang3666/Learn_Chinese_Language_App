@@ -35,6 +35,12 @@ Nguồn: complete-hsk-vocabulary (MIT), CVDICT (CC BY-SA 4.0), Wiktionary/kaikki
 Unihan, Tatoeba (CC BY 2.0 FR), Make Me a Hanzi (Arphic PL). Âm Hán Việt tự động chưa hoàn hảo —
 sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 
+## Bản web (PWA cho iPhone) — `web/`
+- Vite + Preact + TypeScript, đọc thẳng `content.db` bằng sql.js; tiến độ lưu IndexedDB, cài đặt ở localStorage.
+- Logic port 1:1 từ Android (`web/src/data/fsrs.ts`, `repo.ts`); sửa thuật toán/luồng học ở Android thì sửa cả bên web.
+- File sao lưu JSON cùng định dạng với Android (`web/src/data/backup.ts`).
+- `npm run build` trong `web/`; deploy GitHub Pages qua `.github/workflows/deploy-web.yml` (base `/Learn_Chinese_Language_App/`).
+
 ## Thuật toán ôn tập
 `srs/Fsrs.kt` — FSRS-5, tham số mặc định; bước học 1 phút/10 phút, học lại 10 phút; thẻ ở trạng thái ôn tập
 được làm tròn về 4 giờ sáng của ngày đến hạn (giống Anki). Bài kiểm tra cuối bài học = lần ôn đầu tiên.

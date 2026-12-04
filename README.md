@@ -1,6 +1,6 @@
 # 学中文 · Học Tiếng Trung
 
-App Android học tiếng Trung cho người Việt. Lộ trình đi từ con số 0 theo chuẩn **HSK 3.0 (2021)**, từ cấp 1 đến cấp 7–9. App chạy **hoàn toàn offline** và toàn bộ giao diện bằng tiếng Việt.
+App Android (và bản web cho iPhone) học tiếng Trung cho người Việt. Lộ trình đi từ con số 0 theo chuẩn **HSK 3.0 (2021)**, từ cấp 1 đến cấp 7–9. App chạy **hoàn toàn offline** và toàn bộ giao diện bằng tiếng Việt.
 
 Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng.
 
@@ -34,11 +34,28 @@ Phát âm dùng engine **Google Text-to-Speech** của máy, giọng tiếng Tru
 
 ## Cài đặt
 
+### Android
+
 Yêu cầu: Android 8.0 (API 26) trở lên.
 
-Tự build APK (xem bên dưới) rồi cài lên máy. File APK được ký bằng debug key nên cần cho phép "Cài ứng dụng không rõ nguồn gốc".
+Tải file APK ở mục [Releases](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases) (hoặc tự build, xem bên dưới) rồi cài lên máy. File APK được ký bằng debug key nên cần cho phép "Cài ứng dụng không rõ nguồn gốc".
+
+### iPhone / iPad (bản web)
+
+Thư mục [`web/`](web) là bản web (PWA) có đủ tính năng như app Android, dùng chung đúng file dữ liệu `content.db`.
+
+1. Mở **https://duongkhang3666.github.io/Learn_Chinese_Language_App/** bằng **Safari**.
+2. Bấm nút **Chia sẻ** → **Thêm vào MH chính**.
+3. Mở app từ màn hình chính. Lần đầu app tải khoảng 14 MB dữ liệu, sau đó dùng được khi không có mạng.
+
+Lưu ý:
+- Phát âm dùng giọng đọc của iOS. Nên tải giọng **Tingting** (Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung).
+- Bản web không có thông báo nhắc ôn hằng ngày.
+- Tiến độ lưu trong trình duyệt. Hãy **sao lưu** thường xuyên trong Cài đặt. File sao lưu dùng chung định dạng với app Android, nên có thể chuyển tiến độ qua lại giữa hai máy.
 
 ## Build
+
+### Android
 
 Cần: Android SDK (compileSdk 37) và **JDK 21**. JDK quá mới (ví dụ 25) không chạy được với Gradle của dự án.
 
@@ -48,6 +65,19 @@ export JAVA_HOME="/đường/dẫn/tới/jdk-21"
 ```
 
 APK nằm ở `app/build/outputs/apk/release/app-release.apk`.
+
+### Web
+
+Cần Node.js 20 trở lên. Vite + Preact + TypeScript; dữ liệu đọc bằng sql.js (SQLite chạy bằng WebAssembly).
+
+```sh
+cd web
+npm install
+npm run dev        # chạy thử tại http://localhost:5173
+npm run build      # bản build ở web/dist
+```
+
+Khi build, `web/vite.config.ts` tự nén `app/src/main/assets/content.db` vào `web/public/data/`. Mỗi lần push lên `main` có thay đổi trong `web/` hoặc `content.db`, workflow `.github/workflows/deploy-web.yml` sẽ build và đăng lên GitHub Pages.
 
 ## Công nghệ
 

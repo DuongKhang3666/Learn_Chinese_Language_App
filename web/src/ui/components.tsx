@@ -1,0 +1,221 @@
+import { signal } from '@preact/signals'
+import type { ComponentChildren, InputHTMLAttributes, TextareaHTMLAttributes } from 'preact'
+import { useEffect, useState } from 'preact/hooks'
+import { ArrowLeft, Volume2 } from 'lucide-preact'
+import { content, type Example } from '../data/content'
+import type { StudyItem } from '../data/repo'
+import { settings } from '../data/settings'
+import { speak, ttsStatus } from '../data/tts'
+import { pinyinParts } from './pinyin'
+import { nav } from './router'
+
+// ---------------------------------------------------------------- chữ & pinyin
+
+export function PinyinText({ pinyin, class: cls = '', colored = true }: { pinyin: string; class?: string; colored?: boolean }) {
+  if (!colored) return <span class={`pinyin ${cls}`}>{pinyin}</span>
+  return (
+    <span class={`pinyin ${cls}`}>
+      {pinyinParts(pinyin).map(([t, tone], i) => (tone ? <span key={i} class={`t${tone}`}>{t}</span> : t))}
+    </span>
+  )
+}
+
+export function Hanzi({ text, size = 'xl' }: { text: string; size?: 'xl' | 'lg' }) {
+  return <div class={`hanzi-face ${size} ${text.length > 3 ? 'long' : ''}`} lang="zh-CN">{text}</div>
+}
+
+export function SpeakButton({ text, small = false, slow = false, label = 'Phát âm' }: { text: string; small?: boolean; slow?: boolean; label?: string }) {
+  return (
+    <button
+      type="button"
+      class={`icon-btn tonal ${small ? 'sm' : ''}`}
+      aria-label={label}
+      onClick={(e) => { e.stopPropagation(); speak(text, slow) }}
+    >
+      <Volume2 size={small ? 18 : 22} />
+    </button>
+  )
+}
+
+// ---------------------------------------------------------------- khung
+
+export function TopBar({ title, onBack = () => nav.back(), right }: { title: string; onBack?: () => void; right?: ComponentChildren }) {
+  return (
+    <header class="topbar">
+      <button type="button" class="icon-btn" aria-label="Quay lại" onClick={onBack}><ArrowLeft size={22} /></button>
+      <h1 class="topbar-title">{title}</h1>
+      {right}
+    </header>
+  )
+}
+
+export function Page({ title, children, right, footer, onBack }: { title?: string; children: ComponentChildren; right?: ComponentChildren; footer?: ComponentChildren; onBack?: () => void }) {
+  return (
+    <div class="page">
+      {title !== undefined && <TopBar title={title} right={right} onBack={onBack} />}
+      <main class="page-body">{children}</main>
+      {footer && <div class="page-footer">{footer}</div>}
+    </div>
+  )
+}
+
+type CardProps = { children: ComponentChildren; class?: string; onClick?: () => void; tone?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'muted' }
+
+export function Card({ children, class: cls = '', onClick, tone }: CardProps) {
+  const c = `card ${tone ? 'card-' + tone : ''} ${onClick ? 'clickable' : ''} ${cls}`
+  if (onClick) {
+    return <button type="button" class={c} onClick={onClick}>{children}</button>
+  }
+  return <section class={c}>{children}</section>
+}
+
+export function Progress({ value }: { value: number }) {
+  return (
+    <div class="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)}>
+      <div style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }} />
+    </div>
+  )
+}
+
+export function LevelBadge({ level }: { level: number | null | undefined }) {
+  if (!level || level <= 0) return null
+  return <span class="badge">{level >= 7 ? 'HSK 7–9' : `HSK ${level}`}</span>
+}
+
+export function EmptyState({ title, body }: { title: string; body: string }) {
+  return (
+    <div class="empty">
+      <div class="title-m">{title}</div>
+      <p class="muted">{body}</p>
+    </div>
+  )
+}
+
+export function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+  return (
+    <label class="toggle-row">
+      <span>{label}</span>
+      <input type="checkbox" role="switch" class="switch" checked={checked} onChange={(e) => onChange((e.target as HTMLInputElement).checked)} />
+    </label>
+  )
+}
+
+export function Chip({ selected, onClick, children }: { selected?: boolean; onClick: () => void; children: ComponentChildren }) {
+  return <button type="button" class={`chip ${selected ? 'selected' : ''}`} aria-pressed={selected} onClick={onClick}>{children}</button>
+}
+
+export function Segmented<T extends string | number>({ value, options, onChange }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
+  return (
+    <div class="segmented" role="radiogroup">
+      {options.map((o) => (
+        <button type="button" role="radio" aria-checked={o.id === value} class={o.id === value ? 'on' : ''} onClick={() => onChange(o.id)}>{o.label}</button>
+      ))}
+    </div>
+  )
+}
+
+export function Slider(props: { value: number; min: number; max: number; step: number; onInput: (v: number) => void; label: string }) {
+  return (
+    <input
+      type="range" class="slider" aria-label={props.label}
+      min={props.min} max={props.max} step={props.step} value={props.value}
+      onInput={(e) => props.onInput(Number((e.target as HTMLInputElement).value))}
+    />
+  )
+}
+
+export function TextField(props: InputHTMLAttributes<HTMLInputElement> & { label?: string; multiline?: boolean }) {
+  const { label, multiline, ...rest } = props
+  return (
+    <label class="field">
+      {label && <span class="field-label">{label}</span>}
+      {multiline ? <textarea {...(rest as unknown as TextareaHTMLAttributes<HTMLTextAreaElement>)} rows={2} /> : <input {...rest} />}
+    </label>
+  )
+}
+
+// ---------------------------------------------------------------- thông báo
+
+const toastMsg = signal<string | null>(null)
+let toastTimer = 0
+export function toast(msg: string) {
+  toastMsg.value = msg
+  clearTimeout(toastTimer)
+  toastTimer = window.setTimeout(() => { toastMsg.value = null }, 3000)
+}
+export function ToastHost() {
+  return toastMsg.value ? <div class="toast" role="status">{toastMsg.value}</div> : null
+}
+
+export function Dialog({ title, body, confirm, onConfirm, onCancel }: { title: string; body: string; confirm: string; onConfirm: () => void; onCancel: () => void }) {
+  return (
+    <div class="scrim" onClick={onCancel}>
+      <div class="dialog" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+        <div class="title-l">{title}</div>
+        <p>{body}</p>
+        <div class="row end gap">
+          <button type="button" class="btn text" onClick={onCancel}>Huỷ</button>
+          <button type="button" class="btn text danger" onClick={onConfirm}>{confirm}</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Cảnh báo khi máy chưa có giọng đọc tiếng Trung. */
+export function TtsWarning() {
+  const s = ttsStatus.value
+  if (s !== 'missing' && s !== 'unavailable') return null
+  return (
+    <Card tone="tertiary">
+      <div class="title-s">Chưa có giọng đọc tiếng Trung</div>
+      <p class="small">
+        {s === 'unavailable'
+          ? 'Trình duyệt này không hỗ trợ đọc văn bản. Hãy mở bằng Safari (iPhone) hoặc Chrome (Android).'
+          : 'iPhone: vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung, tải giọng "Tingting". Android: cài giọng Trung cho "Dịch vụ lời nói của Google".'}
+      </p>
+    </Card>
+  )
+}
+
+// ---------------------------------------------------------------- thông tin từ
+
+/** Toàn bộ thông tin của một từ: pinyin, Hán Việt, nghĩa, ví dụ. */
+export function WordDetails({ item, showHanzi = true, write = true }: { item: StudyItem; showHanzi?: boolean; write?: boolean }) {
+  const [examples, setExamples] = useState<Example[]>([])
+  useEffect(() => { setExamples(item.wordId ? content.examples(item.wordId) : []) }, [item.key])
+  const s = settings.value
+  return (
+    <div class="word-details">
+      {showHanzi && <Hanzi text={item.hanzi} />}
+      <div class="row center gap">
+        <PinyinText pinyin={item.pinyin} class="pinyin-l" colored={s.toneColors} />
+        <SpeakButton text={item.hanzi} />
+      </div>
+      {s.showHanViet && item.hanViet && <div class="hanviet">Hán Việt: {item.hanViet.toUpperCase()}</div>}
+      <div class="meaning">{item.meaning}</div>
+      {item.meaning === item.meaningEn && item.meaningEn && <div class="tiny muted">(nghĩa tiếng Anh)</div>}
+      {write && (
+        <button type="button" class="chip" onClick={(e) => { e.stopPropagation(); nav.go(`/writing/${item.hanzi}`) }}>✍️ Luyện viết</button>
+      )}
+      {examples.length > 0 && (
+        <div class="examples">
+          {examples.map((ex) => <ExampleRow key={ex.id} zh={ex.zh} pinyin={ex.pinyin} vi={ex.translation} italic={ex.lang === 'en'} />)}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function ExampleRow({ zh, pinyin, vi, italic = false }: { zh: string; pinyin: string; vi: string; italic?: boolean }) {
+  return (
+    <div class="example">
+      <div class="grow">
+        <div class="ex-zh" lang="zh-CN">{zh}</div>
+        <PinyinText pinyin={pinyin} class="ex-py" colored={settings.value.toneColors} />
+        <div class={`ex-vi ${italic ? 'italic' : ''}`}>{vi}</div>
+      </div>
+      <SpeakButton text={zh} small />
+    </div>
+  )
+}

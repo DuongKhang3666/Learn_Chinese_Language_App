@@ -1,0 +1,70 @@
+import { useEffect } from 'preact/hooks'
+import { Volume2 } from 'lucide-preact'
+import { shuffle, type StudyItem } from '../data/repo'
+import { speak } from '../data/tts'
+import { PinyinText } from '../ui/components'
+import { shortMeaning } from '../ui/pinyin'
+
+export type QType = 'HANZI_TO_MEANING' | 'MEANING_TO_HANZI' | 'LISTEN_TO_HANZI' | 'HANZI_TO_PINYIN'
+export const QTYPES: { id: QType; title: string }[] = [
+  { id: 'HANZI_TO_MEANING', title: 'Chọn nghĩa đúng' },
+  { id: 'MEANING_TO_HANZI', title: 'Chọn chữ Hán đúng' },
+  { id: 'LISTEN_TO_HANZI', title: 'Nghe và chọn chữ Hán' },
+  { id: 'HANZI_TO_PINYIN', title: 'Chọn cách đọc đúng' },
+]
+
+export interface Question { item: StudyItem; type: QType; options: StudyItem[]; answerIndex: number }
+
+export function buildQuestions(targets: StudyItem[], pool: StudyItem[], types: QType[] = QTYPES.map((t) => t.id)): Question[] {
+  return targets.map((item, i) => {
+    const type = types[(i + Math.floor(Math.random() * types.length)) % types.length]
+    const seen = new Set<string>()
+    const others = shuffle(
+      pool.filter((p) =>
+        p.hanzi !== item.hanzi && shortMeaning(p.meaning) !== shortMeaning(item.meaning) && p.pinyin !== item.pinyin &&
+        !seen.has(p.hanzi) && !!seen.add(p.hanzi)),
+    ).slice(0, 3)
+    const options = shuffle([...others, item])
+    return { item, type, options, answerIndex: options.findIndex((o) => o.key === item.key) }
+  })
+}
+
+/** Một câu hỏi trắc nghiệm. `chosen` = -1 khi chưa chọn. */
+export function QuestionView({ q, chosen, onChoose }: { q: Question; chosen: number; onChoose: (i: number) => void }) {
+  useEffect(() => { if (q.type === 'LISTEN_TO_HANZI') speak(q.item.hanzi) }, [q])
+  const title = QTYPES.find((t) => t.id === q.type)!.title
+  return (
+    <div class="question">
+      <div class="label accent-primary">{title}</div>
+      <div class="q-prompt">
+        {(q.type === 'HANZI_TO_MEANING' || q.type === 'HANZI_TO_PINYIN') && (
+          <>
+            <div class={`hanzi-face ${q.item.hanzi.length > 3 ? 'long' : ''}`} lang="zh-CN">{q.item.hanzi}</div>
+            {q.type === 'HANZI_TO_MEANING' && chosen >= 0 && <PinyinText pinyin={q.item.pinyin} class="pinyin-m" />}
+          </>
+        )}
+        {q.type === 'MEANING_TO_HANZI' && <div class="title-l center">{shortMeaning(q.item.meaning)}</div>}
+        {q.type === 'LISTEN_TO_HANZI' && (
+          <button type="button" class="icon-btn tonal xl" aria-label="Nghe lại" onClick={() => speak(q.item.hanzi)}><Volume2 size={44} /></button>
+        )}
+      </div>
+      <div class="options">
+        {q.options.map((opt, i) => {
+          const state = chosen < 0 ? '' : i === q.answerIndex ? 'correct' : i === chosen ? 'wrong' : ''
+          return (
+            <button type="button" key={opt.key} class={`option ${state}`} disabled={chosen >= 0 && !state} onClick={() => chosen < 0 && onChoose(i)}>
+              {q.type === 'HANZI_TO_MEANING' && <span class="clamp2">{shortMeaning(opt.meaning)}</span>}
+              {q.type === 'HANZI_TO_PINYIN' && <PinyinText pinyin={opt.pinyin} colored={false} class="pinyin-m" />}
+              {(q.type === 'MEANING_TO_HANZI' || q.type === 'LISTEN_TO_HANZI') && (
+                <span class="opt-hanzi">
+                  <span class="title-l" lang="zh-CN">{opt.hanzi}</span>
+                  {chosen >= 0 && <PinyinText pinyin={opt.pinyin} class="small" />}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}

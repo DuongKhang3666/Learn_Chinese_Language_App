@@ -1,0 +1,25 @@
+{
+  "name": "hoctiengtrung-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.11.4",
+    "fflate": "^0.8.3",
+    "lucide-preact": "^1.87.0",
+    "preact": "^11.2.0",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/sql.js": "^1.16.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

@@ -1,0 +1,140 @@
+import initSqlJs, { type Database, type SqlValue } from 'sql.js'
+import wasmUrl from 'sql.js/dist/sql-wasm-browser.wasm?url'
+
+/**
+ * Dữ liệu nội dung (chỉ đọc): đúng file content.db của app Android, nén gzip.
+ * Lần đầu tải về rồi giữ trong Cache Storage để lần sau mở offline.
+ */
+
+declare const __CONTENT_URL__: string
+declare const __CONTENT_GZ_SIZE__: number
+
+export interface Word {
+  id: number; simplified: string; traditional: string; pinyin: string; pinyinPlain: string
+  hanViet: string; meaningVi: string; meaningEn: string; pos: string; level: number; lesson: number; orderInLevel: number
+}
+export interface Example { id: number; wordId: number; zh: string; pinyin: string; translation: string; lang: string }
+export interface CharInfo { ch: string; hanViet: string; pinyin: string; meaningVi: string; strokes: string }
+export interface DictEntry { id: number; simplified: string; traditional: string; pinyin: string; pinyinPlain: string; meaningVi: string }
+export interface Grammar { id: number; level: number; afterLesson: number; orderNo: number; title: string; pattern: string; body: string; examples: string }
+export interface LessonInfo { level: number; lesson: number; wordCount: number }
+export interface LevelCount { level: number; total: number }
+
+const CACHE = 'hoctiengtrung-content'
+
+async function gunzip(data: Uint8Array): Promise<Uint8Array> {
+  // Một số máy chủ gửi kèm Content-Encoding: gzip nên trình duyệt đã tự giải nén.
+  if (data[0] !== 0x1f || data[1] !== 0x8b) return data
+  if (typeof DecompressionStream !== 'undefined') {
+    const stream = new Blob([data as BlobPart]).stream().pipeThrough(new DecompressionStream('gzip'))
+    return new Uint8Array(await new Response(stream).arrayBuffer())
+  }
+  const { gunzipSync } = await import('fflate')
+  return gunzipSync(data)
+}
+
+/** Tải (hoặc lấy từ bộ nhớ đệm) file dữ liệu, báo tiến độ 0..1. */
+async function fetchContent(onProgress: (p: number) => void): Promise<Uint8Array> {
+  const url = new URL(__CONTENT_URL__, document.baseURI).href
+  let cache: Cache | null = null
+  try {
+    cache = await caches.open(CACHE)
+    const hit = await cache.match(url)
+    if (hit) {
+      onProgress(1)
+      return new Uint8Array(await hit.arrayBuffer())
+    }
+  } catch {
+    cache = null
+  }
+
+  const res = await fetch(url)
+  if (!res.ok || !res.body) throw new Error(`Không tải được dữ liệu (${res.status})`)
+  const total = Number(res.headers.get('content-length')) || __CONTENT_GZ_SIZE__
+  const reader = res.body.getReader()
+  const chunks: Uint8Array[] = []
+  let got = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    chunks.push(value)
+    got += value.length
+    onProgress(Math.min(0.99, got / total))
+  }
+  const buf = new Uint8Array(got)
+  let off = 0
+  for (const c of chunks) { buf.set(c, off); off += c.length }
+
+  if (cache) {
+    try {
+      // Xoá các phiên bản dữ liệu cũ rồi lưu bản mới.
+      for (const req of await cache.keys()) if (req.url !== url) await cache.delete(req)
+      await cache.put(url, new Response(buf as BlobPart, { headers: { 'content-type': 'application/gzip' } }))
+    } catch { /* hết dung lượng: lần sau tải lại */ }
+  }
+  onProgress(1)
+  return buf
+}
+
+let db: Database
+
+export async function openContent(onProgress: (p: number) => void) {
+  const [SQL, gz] = await Promise.all([initSqlJs({ locateFile: () => wasmUrl }), fetchContent(onProgress)])
+  db = new SQL.Database(await gunzip(gz))
+}
+
+function all<T>(sql: string, params: SqlValue[] = []): T[] {
+  const st = db.prepare(sql)
+  try {
+    st.bind(params)
+    const out: T[] = []
+    while (st.step()) out.push(st.getAsObject() as T)
+    return out
+  } finally {
+    st.free()
+  }
+}
+
+const one = <T>(sql: string, params: SqlValue[] = []): T | undefined => all<T>(sql, params)[0]
+
+/** Chia danh sách dài cho câu IN (...). */
+function inChunks<T>(list: string[], f: (marks: string, chunk: string[]) => T[]): T[] {
+  const out: T[] = []
+  for (let i = 0; i < list.length; i += 500) {
+    const chunk = list.slice(i, i + 500)
+    out.push(...f(chunk.map(() => '?').join(','), chunk))
+  }
+  return out
+}
+
+export const content = {
+  lessons: () => all<LessonInfo>('SELECT level, lesson, COUNT(*) AS wordCount FROM words GROUP BY level, lesson ORDER BY level, lesson'),
+  levelCounts: () => all<LevelCount>('SELECT level, COUNT(*) AS total FROM words GROUP BY level ORDER BY level'),
+  lessonWords: (level: number, lesson: number) =>
+    all<Word>('SELECT * FROM words WHERE level = ? AND lesson = ? ORDER BY orderInLevel', [level, lesson]),
+  wordBySimplified: (s: string) => one<Word>('SELECT * FROM words WHERE simplified = ? LIMIT 1', [s]),
+  wordsBySimplified: (list: string[]) =>
+    inChunks(list, (m, c) => all<Word>(`SELECT * FROM words WHERE simplified IN (${m})`, c)),
+  levelCountsFor: (list: string[]) =>
+    inChunks(list, (m, c) => all<LevelCount>(`SELECT level, COUNT(*) AS total FROM words WHERE simplified IN (${m}) GROUP BY level`, c)),
+  randomWords: (maxLevel: number, n: number) =>
+    all<Word>('SELECT * FROM words WHERE level <= ? ORDER BY RANDOM() LIMIT ?', [maxLevel, n]),
+  examples: (wordId: number) => all<Example>('SELECT * FROM examples WHERE wordId = ? ORDER BY id', [wordId]),
+  charInfo: (ch: string) => one<CharInfo>('SELECT * FROM chars WHERE ch = ?', [ch]),
+  chars: (list: string[]) => inChunks(list, (m, c) => all<CharInfo>(`SELECT * FROM chars WHERE ch IN (${m})`, c)),
+  searchWordsPrefix: (q: string, plain: string) =>
+    all<Word>(
+      `SELECT * FROM words WHERE simplified LIKE ? || '%' OR traditional LIKE ? || '%'
+       OR pinyinPlain LIKE ? || '%' ORDER BY length(simplified), level LIMIT 30`, [q, q, plain]),
+  searchWordsMeaning: (q: string) =>
+    all<Word>(`SELECT * FROM words WHERE meaningVi LIKE '%' || ? || '%' ORDER BY level, length(simplified) LIMIT 40`, [q]),
+  searchDictPrefix: (q: string, plain: string) =>
+    all<DictEntry>(
+      `SELECT * FROM dict WHERE simplified LIKE ? || '%' OR traditional LIKE ? || '%'
+       OR pinyinPlain LIKE ? || '%' ORDER BY length(simplified), id LIMIT 40`, [q, q, plain]),
+  searchDictMeaning: (q: string) =>
+    all<DictEntry>(`SELECT * FROM dict WHERE meaningVi LIKE '%' || ? || '%' ORDER BY length(simplified), id LIMIT 40`, [q]),
+  dictExact: (s: string) => all<DictEntry>('SELECT * FROM dict WHERE simplified = ? OR traditional = ? ORDER BY id', [s, s]),
+  grammarAll: () => all<Grammar>('SELECT * FROM grammar ORDER BY level, afterLesson, orderNo'),
+  grammar: (id: number) => one<Grammar>('SELECT * FROM grammar WHERE id = ?', [id]),
+}

@@ -1,0 +1,295 @@
+import { content, type CharInfo, type DictEntry, type Word } from './content'
+import { DAY_MS, Fsrs, MIN_MS, newCard, STATE_NEW, STATE_REVIEW, type Card } from './fsrs'
+import { settings } from './settings'
+import * as U from './user'
+
+/** Một mục học thống nhất cho từ giáo trình và từ tự thêm. */
+export interface StudyItem {
+  key: string
+  hanzi: string
+  pinyin: string
+  hanViet: string
+  meaning: string
+  meaningEn: string
+  level: number
+  wordId?: number
+  customId?: number
+}
+
+export interface SearchHit { hanzi: string; pinyin: string; meaning: string; level: number | null; dictId: number | null }
+
+export type PathItem =
+  | { kind: 'vocab'; level: number; lesson: number; wordCount: number }
+  | { kind: 'grammar'; level: number; id: number; afterLesson: number; title: string }
+
+export const levelName = (level: number) => (level >= 7 ? 'HSK 7–9' : `HSK ${level}`)
+export const grammarFlag = (id: number) => `g:${id}`
+export const wordKey = (s: string) => `w:${s}`
+export const customKey = (id: number) => `c:${id}`
+export const itemRoute = (p: PathItem) => (p.kind === 'vocab' ? `/lesson/${p.level}/${p.lesson}` : `/grammar/${p.id}`)
+export const itemLabel = (p: PathItem) =>
+  p.kind === 'vocab' ? `${levelName(p.level)} · Bài ${p.lesson}` : `Ngữ pháp · ${p.title}`
+
+/** Ngày địa phương dạng yyyy-MM-dd. */
+export function dayString(d = new Date()) {
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+export const today = () => dayString()
+
+export function toPlainPinyin(s: string) {
+  return s.toLowerCase().replace(/ü/g, 'v').normalize('NFD').replace(/[^a-z]/g, '')
+}
+
+const HAN = /\p{Script=Han}/u
+export const hanChars = (s: string) => [...new Set([...s].filter((c) => HAN.test(c)))]
+
+function shuffle<T>(a: T[]): T[] {
+  const b = [...a]
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[b[i], b[j]] = [b[j], b[i]]
+  }
+  return b
+}
+export { shuffle }
+
+// ---------------------------------------------------------------- chuyển đổi
+
+export function wordToItem(w: Word): StudyItem {
+  return {
+    key: wordKey(w.simplified), hanzi: w.simplified, pinyin: w.pinyin, hanViet: w.hanViet,
+    meaning: w.meaningVi || w.meaningEn, meaningEn: w.meaningEn, level: w.level, wordId: w.id,
+  }
+}
+
+function customToItem(c: U.CustomWord): StudyItem {
+  return { key: customKey(c.id), hanzi: c.simplified, pinyin: c.pinyin, hanViet: '', meaning: c.meaning, meaningEn: '', level: 0, customId: c.id }
+}
+
+export function itemsFor(keys: string[]): Map<string, StudyItem> {
+  const out = new Map<string, StudyItem>()
+  const simps = keys.filter((k) => k.startsWith('w:')).map((k) => k.slice(2))
+  content.wordsBySimplified(simps).forEach((w) => out.set(wordKey(w.simplified), wordToItem(w)))
+  keys.filter((k) => k.startsWith('c:')).forEach((k) => {
+    const c = U.customs.get(Number(k.slice(2)))
+    if (c) out.set(k, customToItem(c))
+  })
+  return out
+}
+
+export const item = (key: string) => itemsFor([key]).get(key)
+
+// ---------------------------------------------------------------- lộ trình
+
+let pathCache: PathItem[] | null = null
+
+/** Toàn bộ lộ trình: mỗi cấp gồm các bài từ vựng, xen bài ngữ pháp theo afterLesson. */
+export function path(): PathItem[] {
+  if (pathCache) return pathCache
+  const grammar = new Map<string, PathItem[]>()
+  content.grammarAll().forEach((g) => {
+    const k = `${g.level}:${g.afterLesson}`
+    if (!grammar.has(k)) grammar.set(k, [])
+    grammar.get(k)!.push({ kind: 'grammar', level: g.level, id: g.id, afterLesson: g.afterLesson, title: g.title })
+  })
+  const out: PathItem[] = []
+  content.lessons().forEach((l) => {
+    out.push({ kind: 'vocab', level: l.level, lesson: l.lesson, wordCount: l.wordCount })
+    out.push(...(grammar.get(`${l.level}:${l.lesson}`) ?? []))
+  })
+  return (pathCache = out)
+}
+
+export function isDone(p: PathItem) {
+  return p.kind === 'vocab' ? !!U.getLesson(p.level, p.lesson) : U.flags.has(grammarFlag(p.id))
+}
+
+export const nextItem = () => path().find((p) => !isDone(p)) ?? null
+export const nextLesson = () =>
+  (path().find((p) => p.kind === 'vocab' && !isDone(p)) as Extract<PathItem, { kind: 'vocab' }> | undefined) ?? null
+
+export const lessonWords = (level: number, lesson: number) => content.lessonWords(level, lesson).map(wordToItem)
+
+export const completeGrammar = (id: number) => U.setFlag(grammarFlag(id))
+
+/**
+ * Hoàn thành bài học. Kết quả kiểm tra cuối bài là lần ôn đầu tiên:
+ * đúng → "Được", sai → "Quên" (sẽ được hỏi lại sớm).
+ */
+export function completeLesson(level: number, lesson: number, results: Map<string, boolean>, score: number) {
+  const now = Date.now()
+  const f = fsrs()
+  for (const [key, correct] of results) {
+    const card = U.cards.get(key)
+    if (card && card.state !== STATE_NEW) continue
+    rateInternal(f, card ?? newCard(key, now), correct ? 3 : 1, now)
+  }
+  const old = U.getLesson(level, lesson)
+  U.putLesson({ level, lesson, completedAt: now, bestScore: Math.max(score, old?.bestScore ?? 0) })
+}
+
+// ---------------------------------------------------------------- ôn tập
+
+export const fsrs = () => new Fsrs(settings.value.retention)
+
+const activeCards = () => [...U.cards.values()].filter((c) => !c.suspended)
+
+export const dueCount = (now = Date.now()) => activeCards().filter((c) => c.due <= now).length
+
+export function dueQueue(limit = 300): { card: Card; item: StudyItem }[] {
+  const now = Date.now()
+  const due = activeCards().filter((c) => c.due <= now).sort((a, b) => a.due - b.due).slice(0, limit)
+  const items = itemsFor(due.map((c) => c.key))
+  return due.flatMap((card) => {
+    const it = items.get(card.key)
+    return it ? [{ card, item: it }] : []
+  })
+}
+
+export const rate = (card: Card, rating: number) => rateInternal(fsrs(), card, rating, Date.now())
+
+function rateInternal(f: Fsrs, card: Card, rating: number, now: number): Card {
+  const res = f.review(card, rating, now)
+  let updated = res.card
+  if (updated.state === STATE_REVIEW) updated = { ...updated, due: roundToDayStart(updated.due) }
+  U.putCard(updated)
+  U.addLog({ cardKey: card.key, rating, reviewedAt: now, day: today(), stateBefore: card.state, scheduledDays: res.scheduledDays })
+  return updated
+}
+
+/** Thẻ đến hạn ôn tính theo ngày (từ 4 giờ sáng), giống Anki. */
+function roundToDayStart(due: number) {
+  const d = new Date(due)
+  const start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 4, 0, 0, 0)
+  if (d < start) start.setDate(start.getDate() - 1)
+  return start.getTime()
+}
+
+export function addToReview(key: string) {
+  if (U.cards.has(key)) return false
+  U.putCard(newCard(key))
+  return true
+}
+
+export const isInReview = (key: string) => U.cards.has(key)
+
+// ---------------------------------------------------------------- luyện tập
+
+/** Các từ đã học để làm câu hỏi; nếu chưa đủ thì lấy từ HSK 1. */
+export function practicePool(n: number): StudyItem[] {
+  const picked = shuffle(activeCards()).slice(0, n)
+  const items = [...itemsFor(picked.map((c) => c.key)).values()]
+  if (items.length < 4) items.push(...content.randomWords(1, n - items.length).map(wordToItem))
+  const seen = new Set<string>()
+  return items.filter((i) => !seen.has(i.hanzi) && !!seen.add(i.hanzi))
+}
+
+export const distractors = (level: number, n: number) => content.randomWords(Math.max(level, 1), n).map(wordToItem)
+
+// ---------------------------------------------------------------- tra từ
+
+export function search(raw: string): SearchHit[] {
+  const q = raw.trim()
+  if (!q) return []
+  const hasHan = HAN.test(q)
+  const plain = toPlainPinyin(q)
+  const hits = new Map<string, SearchHit>()
+  const put = (h: SearchHit) => { if (!hits.has(h.hanzi)) hits.set(h.hanzi, h) }
+  const wordHit = (w: Word): SearchHit => ({ hanzi: w.simplified, pinyin: w.pinyin, meaning: w.meaningVi || w.meaningEn, level: w.level, dictId: null })
+  const dictHit = (d: DictEntry): SearchHit => ({ hanzi: d.simplified, pinyin: d.pinyin, meaning: d.meaningVi, level: null, dictId: d.id })
+  if (hasHan || plain) {
+    const p = hasHan ? '\u0001' : plain
+    content.searchWordsPrefix(q, p).forEach((w) => put(wordHit(w)))
+    content.searchDictPrefix(q, p).forEach((d) => put(dictHit(d)))
+  }
+  if (!hasHan && q.length >= 2) {
+    content.searchWordsMeaning(q).forEach((w) => put(wordHit(w)))
+    content.searchDictMeaning(q).forEach((d) => put(dictHit(d)))
+  }
+  return [...hits.values()].slice(0, 60)
+}
+
+export function suggest(hanzi: string): SearchHit | null {
+  const s = hanzi.trim()
+  if (!s) return null
+  const w = content.wordBySimplified(s)
+  if (w) return { hanzi: w.simplified, pinyin: w.pinyin, meaning: w.meaningVi || w.meaningEn, level: w.level, dictId: null }
+  const d = content.dictExact(s)[0]
+  return d ? { hanzi: d.simplified, pinyin: d.pinyin, meaning: d.meaningVi, level: null, dictId: d.id } : null
+}
+
+export function chars(text: string): CharInfo[] {
+  const list = hanChars(text)
+  if (list.length === 0) return []
+  const found = new Map(content.chars(list).map((c) => [c.ch, c]))
+  return list.flatMap((c) => (found.has(c) ? [found.get(c)!] : []))
+}
+
+// ---------------------------------------------------------------- từ của tôi
+
+export function addCustom(simplified: string, pinyin: string, meaning: string, note: string, review: boolean) {
+  const id = U.insertCustom({ simplified: simplified.trim(), pinyin: pinyin.trim(), meaning: meaning.trim(), note: note.trim(), createdAt: Date.now() })
+  if (review) addToReview(customKey(id))
+  return id
+}
+
+export function deleteCustom(id: number) {
+  U.deleteCustom(id)
+  U.deleteCard(customKey(id))
+}
+
+// ---------------------------------------------------------------- thống kê
+
+export const reviewsToday = () => { const d = today(); return U.logs.filter((l) => l.day === d).length }
+export const newToday = () => { const d = today(); return U.logs.filter((l) => l.day === d && l.stateBefore === 0).length }
+
+/** Chuỗi ngày học liên tiếp (tính cả hôm nay nếu đã học, nếu không thì tính đến hôm qua). */
+export function streak() {
+  const days = new Set(U.logs.map((l) => l.day))
+  const d = new Date()
+  if (!days.has(dayString(d))) d.setDate(d.getDate() - 1)
+  let n = 0
+  while (days.has(dayString(d))) { n++; d.setDate(d.getDate() - 1) }
+  return n
+}
+
+export function dayCounts(days: number) {
+  const from = new Date()
+  from.setDate(from.getDate() - (days - 1))
+  const fromDay = dayString(from)
+  const m = new Map<string, { total: number; correct: number }>()
+  U.logs.forEach((l) => {
+    if (l.day < fromDay) return
+    const e = m.get(l.day) ?? { total: 0, correct: 0 }
+    e.total++
+    if (l.rating > 1) e.correct++
+    m.set(l.day, e)
+  })
+  return m
+}
+
+export function stateCounts() {
+  const out = [0, 0, 0, 0]
+  U.cards.forEach((c) => { out[c.state] = (out[c.state] ?? 0) + 1 })
+  return out
+}
+
+export function levelProgress() {
+  const learned = [...U.cards.keys()].filter((k) => k.startsWith('w:')).map((k) => k.slice(2))
+  const byLevel = new Map<number, number>()
+  content.levelCountsFor(learned).forEach((r) => byLevel.set(r.level, (byLevel.get(r.level) ?? 0) + r.total))
+  return content.levelCounts().map((r) => ({ level: r.level, total: r.total, learned: byLevel.get(r.level) ?? 0 }))
+}
+
+export function forecast(days: number) {
+  const now = Date.now()
+  const out = new Array(days).fill(0)
+  activeCards().forEach((c) => {
+    if (c.due > now && c.due <= now + days * DAY_MS) out[Math.min(days - 1, Math.floor((c.due - now) / DAY_MS))]++
+  })
+  return out
+}
+
+/** Thẻ còn trong bước học (vài phút) được hỏi lại ngay trong phiên ôn. */
+export const isShortStep = (card: Card) => card.due - Date.now() < 20 * MIN_MS

@@ -1,0 +1,71 @@
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { gzipSync } from 'node:zlib'
+import { defineConfig } from 'vite'
+import preact from '@preact/preset-vite'
+import { VitePWA } from 'vite-plugin-pwa'
+
+/**
+ * Dùng chung đúng file content.db của app Android: nén gzip, đặt tên theo hash
+ * vào public/data/ (không đưa vào git) để trình duyệt tự nhận bản mới.
+ */
+function prepareContent() {
+  const src = resolve(import.meta.dirname, '../app/src/main/assets/content.db')
+  const outDir = resolve(import.meta.dirname, 'public/data')
+  if (!existsSync(src)) throw new Error(`Không thấy ${src} — hãy tạo bằng tools/build_content.py`)
+  const raw = readFileSync(src)
+  const hash = createHash('sha256').update(raw).digest('hex').slice(0, 10)
+  const name = `content-${hash}.gz.bin`
+  mkdirSync(outDir, { recursive: true })
+  const target = resolve(outDir, name)
+  if (!existsSync(target)) {
+    for (const f of readdirSync(outDir)) if (f.startsWith('content-')) rmSync(resolve(outDir, f))
+    writeFileSync(target, gzipSync(raw, { level: 9 }))
+  }
+  return { url: `data/${name}`, size: readFileSync(target).length }
+}
+
+const data = prepareContent()
+
+export default defineConfig({
+  base: process.env.VITE_BASE ?? '/',
+  define: {
+    __CONTENT_URL__: JSON.stringify(data.url),
+    __CONTENT_GZ_SIZE__: String(data.size),
+  },
+  plugins: [
+    preact(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: 'auto',
+      includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon.png'],
+      manifest: {
+        name: 'Học Tiếng Trung',
+        short_name: 'Học Trung',
+        description: 'Học tiếng Trung theo HSK 3.0 — từ vựng, ngữ pháp, ôn tập FSRS, luyện viết. Chạy offline.',
+        lang: 'vi',
+        theme_color: '#C8322B',
+        background_color: '#FBF7F2',
+        display: 'standalone',
+        orientation: 'portrait',
+        start_url: '.',
+        scope: '.',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,wasm,png,svg,ico}'],
+        // File dữ liệu lớn do app tự quản lý trong Cache Storage.
+        globIgnores: ['data/**'],
+        navigateFallback: 'index.html',
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        cleanupOutdatedCaches: true,
+      },
+    }),
+  ],
+  build: { target: 'es2022' },
+})
