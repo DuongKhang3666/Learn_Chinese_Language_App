@@ -19,6 +19,9 @@ export interface DictEntry { id: number; simplified: string; traditional: string
 export interface Grammar { id: number; level: number; afterLesson: number; orderNo: number; title: string; pattern: string; body: string; examples: string }
 export interface LessonInfo { level: number; lesson: number; wordCount: number }
 export interface LevelCount { level: number; total: number }
+/** Chữ có dữ liệu nét; số nét = số đường "M " trong JSON của Make Me a Hanzi. */
+export interface WritingCharRow { ch: string; pinyin: string; hanViet: string; meaningVi: string; strokeCount: number }
+export interface WordPos { simplified: string; level: number; lesson: number }
 
 const CACHE = 'hoctiengtrung-content'
 
@@ -135,6 +138,11 @@ export const content = {
   searchDictMeaning: (q: string) =>
     all<DictEntry>(`SELECT * FROM dict WHERE meaningVi LIKE '%' || ? || '%' ORDER BY length(simplified), id LIMIT 40`, [q]),
   dictExact: (s: string) => all<DictEntry>('SELECT * FROM dict WHERE simplified = ? OR traditional = ? ORDER BY id', [s, s]),
+  writingChars: () =>
+    all<WritingCharRow>(
+      `SELECT ch, pinyin, hanViet, meaningVi, (length(strokes) - length(replace(strokes, '"M ', ''))) / 3 AS strokeCount
+       FROM chars WHERE strokes != ''`),
+  wordPositions: () => all<WordPos>('SELECT simplified, level, lesson FROM words ORDER BY level, lesson, orderInLevel'),
   grammarAll: () => all<Grammar>('SELECT * FROM grammar ORDER BY level, afterLesson, orderNo'),
   grammar: (id: number) => one<Grammar>('SELECT * FROM grammar WHERE id = ?', [id]),
 }

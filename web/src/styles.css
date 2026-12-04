@@ -560,3 +560,24 @@ button.list-row:active { background: var(--surface-high); }
 }
 .app:has(.page-footer) .toast { bottom: calc(96px + var(--safe-b)); }
 .has-nav:has(.above-nav) .toast { bottom: calc(var(--nav-h) + var(--safe-b) + 96px); }
+
+/* ------------------------------------------------------------------ mục lục luyện viết */
+
+.scroll-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+.scroll-row::-webkit-scrollbar { display: none; }
+.scroll-row .chip { flex-shrink: 0; }
+.char-group { display: flex; flex-direction: column; gap: 6px; }
+.char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 6px; }
+.char-tile {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  aspect-ratio: .9; padding: 2px;
+  border: 0; border-radius: 12px;
+  background: var(--surface-low); color: var(--on-bg);
+}
+.char-tile:active { filter: brightness(.95); }
+.char-tile.done { background: var(--secondary-c); color: var(--on-secondary-c); }
+.char-big { font-family: var(--cjk); font-size: 26px; line-height: 1.15; }
+.char-py { font-size: 11px; white-space: nowrap; }
+.char-check { position: absolute; top: 4px; right: 4px; color: var(--secondary); }
+.card-primary .progress > div { background: var(--primary); }

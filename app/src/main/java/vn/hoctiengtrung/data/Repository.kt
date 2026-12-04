@@ -56,6 +56,20 @@ sealed interface PathItem {
 
 fun grammarFlag(id: Int) = "g:$id"
 
+/** Cờ đánh dấu đã tự viết xong một chữ (lưu thời điểm, đi kèm file sao lưu). */
+fun writingFlag(ch: String) = "wr:$ch"
+
+/** Một chữ trong mục lục luyện viết, xếp theo lần đầu xuất hiện trong lộ trình HSK. */
+data class WritingChar(
+    val ch: String,
+    val pinyin: String,
+    val hanViet: String,
+    val meaning: String,
+    val strokes: Int,
+    val level: Int,
+    val lesson: Int,
+)
+
 data class LevelProgress(val level: Int, val total: Int, val learned: Int)
 
 class Repository(
@@ -259,6 +273,34 @@ class Repository(
     }
 
     suspend fun charInfo(ch: String): CharEntity? = c.charInfo(ch)
+
+    // ------------------------------------------------------------------ luyện viết
+
+    @Volatile private var writingIndexCache: List<WritingChar>? = null
+
+    /** Mọi chữ có dữ liệu nét, theo thứ tự xuất hiện đầu tiên trong các bài HSK. */
+    suspend fun writingIndex(): List<WritingChar> {
+        writingIndexCache?.let { return it }
+        val rows = c.writingChars().associateBy { it.ch }
+        val out = LinkedHashMap<String, WritingChar>()
+        for (w in c.wordPositions()) {
+            var i = 0
+            while (i < w.simplified.length) {
+                val cp = w.simplified.codePointAt(i)
+                val ch = String(Character.toChars(cp))
+                i += Character.charCount(cp)
+                if (ch in out) continue
+                val r = rows[ch] ?: continue
+                out[ch] = WritingChar(ch, r.pinyin, r.hanViet, r.meaningVi, r.strokeCount, w.level, w.lesson)
+            }
+        }
+        return out.values.toList().also { writingIndexCache = it }
+    }
+
+    /** Các chữ nằm trong những từ giáo trình đã đưa vào ôn tập. */
+    suspend fun learnedChars(): Set<String> =
+        u.allCards().asSequence().filter { it.key.startsWith("w:") }
+            .flatMap { k -> k.key.removePrefix("w:").map { it.toString() } }.toSet()
 
     /** Gợi ý pinyin/nghĩa khi người dùng tự thêm từ. */
     suspend fun suggest(hanzi: String): SearchHit? {

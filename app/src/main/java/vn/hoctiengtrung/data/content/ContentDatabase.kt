@@ -99,6 +99,11 @@ data class LessonInfo(val level: Int, val lesson: Int, val wordCount: Int)
 
 data class LevelCount(val level: Int, val total: Int)
 
+/** Chữ có dữ liệu nét (số nét = số đường "M " trong JSON của Make Me a Hanzi). */
+data class WritingCharRow(val ch: String, val pinyin: String, val hanViet: String, val meaningVi: String, val strokeCount: Int)
+
+data class WordPosRow(val simplified: String, val level: Int, val lesson: Int)
+
 @Dao
 interface ContentDao {
     @Query("SELECT level, lesson, COUNT(*) AS wordCount FROM words GROUP BY level, lesson ORDER BY level, lesson")
@@ -160,6 +165,15 @@ interface ContentDao {
 
     @Query("SELECT * FROM dict WHERE id = :id")
     suspend fun dictEntry(id: Int): DictEntity?
+
+    @Query(
+        "SELECT ch, pinyin, hanViet, meaningVi, (length(strokes) - length(replace(strokes, '\"M ', ''))) / 3 AS strokeCount " +
+            "FROM chars WHERE strokes != ''"
+    )
+    suspend fun writingChars(): List<WritingCharRow>
+
+    @Query("SELECT simplified, level, lesson FROM words ORDER BY level, lesson, orderInLevel")
+    suspend fun wordPositions(): List<WordPosRow>
 
     @Query("SELECT * FROM grammar ORDER BY level, afterLesson, orderNo")
     suspend fun grammarAll(): List<GrammarEntity>

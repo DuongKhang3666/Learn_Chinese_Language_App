@@ -1,22 +1,35 @@
 package vn.hoctiengtrung.ui.writing
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AssistChip
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -24,28 +37,41 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import vn.hoctiengtrung.data.StudyItem
+import kotlinx.coroutines.launch
+import vn.hoctiengtrung.data.WritingChar
 import vn.hoctiengtrung.data.content.CharEntity
+import vn.hoctiengtrung.data.writingFlag
+import vn.hoctiengtrung.reminder.levelName
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.components.BackTopBar
+import vn.hoctiengtrung.ui.components.EmptyState
 import vn.hoctiengtrung.ui.components.LocalContainer
 import vn.hoctiengtrung.ui.components.PinyinText
 import vn.hoctiengtrung.ui.components.SectionCard
 import vn.hoctiengtrung.ui.components.SpeakButton
 
+/**
+ * Luyện viết: không có chữ cụ thể thì hiện mục lục (theo bài HSK, số nét, từ đã học, đã luyện);
+ * chọn một chữ thì sang phần xem thứ tự nét / tự viết.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WritingScreen(nav: Nav, initialText: String) {
@@ -54,39 +80,47 @@ fun WritingScreen(nav: Nav, initialText: String) {
     var input by rememberSaveable { mutableStateOf(initialText) }
     var chars by remember { mutableStateOf<List<CharEntity>>(emptyList()) }
     var selected by rememberSaveable { mutableIntStateOf(0) }
-    var suggestions by remember { mutableStateOf<List<StudyItem>>(emptyList()) }
+    var index by remember { mutableStateOf<List<WritingChar>?>(null) }
+    var learned by remember { mutableStateOf<Set<String>>(emptySet()) }
+    val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
+    val practiced = remember(flags) {
+        flags.filterKeys { it.startsWith("wr:") }.mapKeys { it.key.removePrefix("wr:") }
+    }
 
     LaunchedEffect(text) {
         chars = repo.chars(text).filter { it.strokes.isNotBlank() }
         selected = 0
     }
-    LaunchedEffect(Unit) { suggestions = repo.practicePool(12) }
+    LaunchedEffect(Unit) {
+        index = repo.writingIndex()
+        learned = repo.learnedChars()
+    }
 
-    Scaffold(topBar = { BackTopBar("Luyện viết", onBack = { nav.back() }) }) { padding ->
+    // Mở từ mục lục: nút quay lại trở về mục lục thay vì thoát màn hình.
+    val fromIndex = initialText.isBlank() && text.isNotBlank()
+    val backToIndex = { text = ""; input = "" }
+    BackHandler(enabled = fromIndex) { backToIndex() }
+    val pick: (String) -> Unit = { ch -> input = ch; text = ch }
+
+    Scaffold(topBar = {
+        BackTopBar(if (text.isBlank()) "Luyện viết" else "Luyện viết · $text", onBack = { if (fromIndex) backToIndex() else nav.back() })
+    }) { padding ->
+        if (text.isBlank()) {
+            WritingIndex(
+                index = index, practiced = practiced, learned = learned,
+                input = input, onInput = { input = it }, onSubmit = { text = input },
+                onPick = pick, contentPadding = padding,
+            )
+            return@Scaffold
+        }
         Column(
             Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                OutlinedTextField(
-                    value = input, onValueChange = { input = it },
-                    modifier = Modifier.weight(1f), singleLine = true,
-                    placeholder = { Text("Nhập chữ Hán muốn luyện") },
-                    shape = RoundedCornerShape(14.dp),
-                )
-                Spacer(Modifier.width(8.dp))
-                Button(onClick = { text = input }) { Text("Luyện") }
-            }
+            SearchRow(input, { input = it }, { text = input })
             if (chars.isEmpty()) {
-                if (text.isNotBlank()) Text("Chưa có dữ liệu nét cho chữ này (chỉ hỗ trợ ~3.000 chữ trong HSK).", style = MaterialTheme.typography.bodyMedium)
-                if (suggestions.isNotEmpty()) {
-                    Text("Gợi ý từ đã học", style = MaterialTheme.typography.titleSmall)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        suggestions.forEach { s ->
-                            AssistChip(onClick = { input = s.hanzi; text = s.hanzi }, label = { Text(s.hanzi, style = MaterialTheme.typography.titleMedium) })
-                        }
-                    }
-                }
+                Text("Chưa có dữ liệu nét cho chữ này (chỉ hỗ trợ ~3.000 chữ trong HSK).", style = MaterialTheme.typography.bodyMedium)
+                OutlinedButton(onClick = backToIndex, modifier = Modifier.fillMaxWidth()) { Text("Xem mục lục chữ") }
                 return@Column
             }
             if (chars.size > 1) {
@@ -97,14 +131,264 @@ fun WritingScreen(nav: Nav, initialText: String) {
                 }
             }
             val ch = chars[selected.coerceIn(0, chars.size - 1)]
-            CharPractice(ch)
+            CharPractice(ch, practicedAt = practiced[ch.ch])
+
+            // Đang luyện theo mục lục: sang chữ kế tiếp trong lộ trình.
+            val list = index
+            if (chars.size == 1 && list != null) {
+                val i = list.indexOfFirst { it.ch == ch.ch }
+                val next = list.getOrNull(i + 1)
+                if (i >= 0 && next != null) {
+                    Button(onClick = { pick(next.ch) }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Chữ tiếp theo: ${next.ch} ›", style = MaterialTheme.typography.titleSmall)
+                    }
+                }
+            }
+            if (initialText.isNotBlank()) {
+                OutlinedButton(onClick = backToIndex, modifier = Modifier.fillMaxWidth()) { Text("Xem mục lục chữ") }
+            }
+            Spacer(Modifier.height(8.dp))
         }
     }
 }
 
 @Composable
-private fun CharPractice(ch: CharEntity) {
+private fun SearchRow(input: String, onInput: (String) -> Unit, onSubmit: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        OutlinedTextField(
+            value = input, onValueChange = onInput,
+            modifier = Modifier.weight(1f), singleLine = true,
+            placeholder = { Text("Nhập chữ Hán muốn luyện") },
+            shape = RoundedCornerShape(14.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Button(onClick = onSubmit, enabled = input.isNotBlank()) { Text("Luyện") }
+    }
+}
+
+// ------------------------------------------------------------------ mục lục
+
+private val TABS = listOf("Theo bài HSK", "Theo số nét", "Từ đã học", "Đã luyện")
+
+private val STROKE_BUCKETS = listOf(1..3, 4..5, 6..7, 8..9, 10..11, 12..13, 14..99)
+
+private fun bucketName(r: IntRange) = if (r.last >= 99) "Từ ${r.first} nét trở lên" else "${r.first}–${r.last} nét"
+
+@Composable
+private fun WritingIndex(
+    index: List<WritingChar>?,
+    practiced: Map<String, Long>,
+    learned: Set<String>,
+    input: String,
+    onInput: (String) -> Unit,
+    onSubmit: () -> Unit,
+    onPick: (String) -> Unit,
+    contentPadding: PaddingValues,
+) {
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    // Mặc định mở cấp đang học dở (chữ đầu tiên chưa luyện).
+    val firstTodo = remember(index, practiced.size) { index?.firstOrNull { it.ch !in practiced } }
+    var open by remember(index == null) { mutableStateOf(setOfNotNull(firstTodo?.let { "L${it.level}" })) }
+    val toggle = { key: String -> open = if (key in open) open - key else open + key }
+
+    LazyColumn(
+        Modifier.padding(contentPadding).fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item { SearchRow(input, onInput, onSubmit) }
+        if (index == null) {
+            item { Text("Đang tải danh sách chữ…", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            return@LazyColumn
+        }
+        item { Summary(index, practiced, firstTodo, onPick) }
+        item {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TABS.forEachIndexed { i, t -> FilterChip(selected = tab == i, onClick = { tab = i }, label = { Text(t) }) }
+            }
+        }
+        when (tab) {
+            0 -> byLesson(index, practiced, open, toggle, onPick)
+            1 -> byStrokes(index, practiced, open, toggle, onPick)
+            2 -> byLearned(index, practiced, learned, onPick)
+            else -> byPracticed(index, practiced, onPick)
+        }
+    }
+}
+
+@Composable
+private fun Summary(index: List<WritingChar>, practiced: Map<String, Long>, next: WritingChar?, onPick: (String) -> Unit) {
+    val done = index.count { it.ch in practiced }
+    val cs = MaterialTheme.colorScheme
+    SectionCard(container = cs.primaryContainer) {
+        Text("Đã luyện $done / ${index.size} chữ", style = MaterialTheme.typography.titleMedium, color = cs.onPrimaryContainer)
+        Spacer(Modifier.height(8.dp))
+        LinearProgressIndicator(progress = { done / index.size.coerceAtLeast(1).toFloat() }, modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "Chữ được xếp theo lần đầu xuất hiện trong lộ trình HSK. Tự viết xong một chữ sẽ được đánh dấu ✓.",
+            style = MaterialTheme.typography.bodySmall, color = cs.onPrimaryContainer,
+        )
+        if (next != null) {
+            Spacer(Modifier.height(12.dp))
+            Button(onClick = { onPick(next.ch) }, modifier = Modifier.fillMaxWidth()) {
+                Text("Luyện tiếp: ${next.ch}  ·  ${levelName(next.level)} · Bài ${next.lesson}")
+            }
+        }
+    }
+}
+
+private fun LazyListScope.groupHeader(
+    key: String, title: String, subtitle: String, done: Int, total: Int, isOpen: Boolean, onToggle: () -> Unit,
+) {
+    item(key = key) {
+        SectionCard(onClick = onToggle) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Icon(if (isOpen) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = if (isOpen) "Thu gọn" else "Mở rộng")
+            }
+            Spacer(Modifier.height(8.dp))
+            LinearProgressIndicator(progress = { done / total.coerceAtLeast(1).toFloat() }, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(4.dp))
+            Text("Đã luyện $done/$total chữ", style = MaterialTheme.typography.labelMedium)
+        }
+    }
+}
+
+private fun LazyListScope.subGroup(key: String, title: String, chars: List<WritingChar>, practiced: Map<String, Long>, onPick: (String) -> Unit) {
+    item(key = key) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val done = chars.count { it.ch in practiced }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text("$done/${chars.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            CharGrid(chars, practiced, onPick)
+        }
+    }
+}
+
+private fun LazyListScope.byLesson(
+    index: List<WritingChar>, practiced: Map<String, Long>, open: Set<String>, toggle: (String) -> Unit, onPick: (String) -> Unit,
+) {
+    index.groupBy { it.level }.forEach { (level, chars) ->
+        val key = "L$level"
+        val isOpen = key in open
+        groupHeader(
+            key, levelName(level), "${chars.size} chữ mới · ${chars.map { it.lesson }.distinct().size} bài",
+            chars.count { it.ch in practiced }, chars.size, isOpen,
+        ) { toggle(key) }
+        if (isOpen) {
+            chars.groupBy { it.lesson }.forEach { (lesson, list) ->
+                subGroup("$key-$lesson", "Bài $lesson · ${list.size} chữ", list, practiced, onPick)
+            }
+        }
+    }
+}
+
+private fun LazyListScope.byStrokes(
+    index: List<WritingChar>, practiced: Map<String, Long>, open: Set<String>, toggle: (String) -> Unit, onPick: (String) -> Unit,
+) {
+    item {
+        Text(
+            "Chữ ít nét dễ viết hơn — nên bắt đầu từ nhóm đầu. Trong mỗi nhóm, chữ thông dụng (HSK thấp) đứng trước.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    STROKE_BUCKETS.forEach { range ->
+        val chars = index.filter { it.strokes in range }
+        if (chars.isEmpty()) return@forEach
+        val key = "S${range.first}"
+        val isOpen = key in open
+        groupHeader(key, bucketName(range), "${chars.size} chữ", chars.count { it.ch in practiced }, chars.size, isOpen) { toggle(key) }
+        if (isOpen) {
+            chars.groupBy { it.strokes }.toSortedMap().forEach { (n, list) ->
+                subGroup("$key-$n", "$n nét · ${list.size} chữ", list, practiced, onPick)
+            }
+        }
+    }
+}
+
+private fun LazyListScope.byLearned(index: List<WritingChar>, practiced: Map<String, Long>, learned: Set<String>, onPick: (String) -> Unit) {
+    val chars = index.filter { it.ch in learned }
+    if (chars.isEmpty()) {
+        item { EmptyState("Chưa có chữ nào", "Học xong bài từ vựng đầu tiên, các chữ trong bài sẽ xuất hiện ở đây để bạn luyện viết.") }
+        return
+    }
+    item {
+        Text(
+            "${chars.size} chữ trong các từ bạn đã học. Chữ chưa có dấu ✓ là chữ chưa tự viết lần nào.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    chars.groupBy { it.level }.forEach { (level, list) -> subGroup("K$level", levelName(level), list, practiced, onPick) }
+}
+
+private fun LazyListScope.byPracticed(index: List<WritingChar>, practiced: Map<String, Long>, onPick: (String) -> Unit) {
+    val byCh = index.associateBy { it.ch }
+    val list = practiced.entries.sortedByDescending { it.value }.mapNotNull { byCh[it.key] }
+    if (list.isEmpty()) {
+        item { EmptyState("Chưa luyện chữ nào", "Chọn một chữ, bấm \"Tự viết\" và viết hết các nét — chữ đó sẽ được lưu ở đây.") }
+        return
+    }
+    val startOfToday = java.time.LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+    val (today, earlier) = list.partition { (practiced[it.ch] ?: 0) >= startOfToday }
+    if (today.isNotEmpty()) subGroup("P-today", "Hôm nay", today, practiced, onPick)
+    if (earlier.isNotEmpty()) subGroup("P-earlier", "Trước đó (mới nhất trước)", earlier, practiced, onPick)
+}
+
+/** Lưới ô chữ: chữ + pinyin, ô đã luyện tô màu và có dấu ✓. */
+@Composable
+private fun CharGrid(chars: List<WritingChar>, practiced: Map<String, Long>, onPick: (String) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val cols = (maxWidth / 68.dp).toInt().coerceAtLeast(4)
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            chars.chunked(cols).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    row.forEach { c -> CharTile(c, c.ch in practiced, Modifier.weight(1f)) { onPick(c.ch) } }
+                    repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CharTile(c: WritingChar, done: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier.aspectRatio(0.9f),
+        shape = RoundedCornerShape(12.dp),
+        color = if (done) cs.secondaryContainer else cs.surfaceContainerLow,
+        contentColor = if (done) cs.onSecondaryContainer else cs.onSurface,
+    ) {
+        Column(
+            Modifier.clickable(onClick = onClick).padding(2.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Row(verticalAlignment = Alignment.Top) {
+                Text(c.ch, style = MaterialTheme.typography.headlineSmall)
+                if (done) Icon(Icons.Filled.CheckCircle, contentDescription = "Đã luyện", tint = cs.secondary, modifier = Modifier.padding(start = 1.dp).width(12.dp))
+            }
+            PinyinText(
+                c.pinyin.substringBefore(',').substringBefore(' ').trim(),
+                style = MaterialTheme.typography.labelSmall,
+            )
+        }
+    }
+}
+
+// ------------------------------------------------------------------ luyện một chữ
+
+@Composable
+private fun CharPractice(ch: CharEntity, practicedAt: Long?) {
     val data = remember(ch.ch) { StrokeData.parse(ch.strokes) } ?: return
+    val repo = LocalContainer.current.repository
+    val scope = rememberCoroutineScope()
     val cs = MaterialTheme.colorScheme
     var mode by rememberSaveable(ch.ch) { mutableIntStateOf(0) }
     var playKey by remember(ch.ch) { mutableIntStateOf(0) }
@@ -112,6 +396,7 @@ private fun CharPractice(ch: CharEntity) {
     var showOutline by rememberSaveable { mutableStateOf(true) }
     var done by remember(ch.ch, resetKey) { mutableIntStateOf(0) }
     var mistakes by remember(ch.ch, resetKey) { mutableIntStateOf(0) }
+    val finished = data.strokes.isNotEmpty() && done >= data.strokes.size
 
     SectionCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -120,7 +405,8 @@ private fun CharPractice(ch: CharEntity) {
             Column(Modifier.weight(1f)) {
                 PinyinText(ch.pinyin)
                 if (ch.hanViet.isNotBlank()) Text("Hán Việt: ${ch.hanViet.uppercase()}", style = MaterialTheme.typography.labelMedium, color = cs.tertiary)
-                Text("${data.strokes.size} nét · ${ch.meaningVi}", style = MaterialTheme.typography.bodySmall, maxLines = 2)
+                Text("${data.strokes.size} nét · ${ch.meaningVi}", style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (practicedAt != null) Text("✓ Đã tự viết chữ này", style = MaterialTheme.typography.labelMedium, color = cs.secondary)
             }
             SpeakButton(ch.ch)
         }
@@ -147,7 +433,10 @@ private fun CharPractice(ch: CharEntity) {
                 hintColor = cs.primary.copy(alpha = 0.6f),
                 userColor = cs.primary.copy(alpha = 0.8f),
                 gridColor = cs.primary.copy(alpha = 0.25f),
-                onProgress = { d, m -> done = d; mistakes = m },
+                onProgress = { d, m ->
+                    done = d; mistakes = m
+                    if (d >= data.strokes.size) scope.launch { repo.setFlag(writingFlag(ch.ch)) }
+                },
             )
         }
     }
@@ -157,9 +446,9 @@ private fun CharPractice(ch: CharEntity) {
     } else {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                if (done >= data.strokes.size) "Hoàn thành! Sai $mistakes lần 🎉" else "Nét ${done + 1}/${data.strokes.size} · Sai $mistakes",
+                if (finished) "Hoàn thành! Sai $mistakes lần 🎉" else "Nét ${done + 1}/${data.strokes.size} · Sai $mistakes",
                 style = MaterialTheme.typography.titleSmall,
-                color = if (done >= data.strokes.size) cs.secondary else cs.onSurface,
+                color = if (finished) cs.secondary else cs.onSurface,
                 modifier = Modifier.weight(1f),
             )
             Text("Hiện mẫu", style = MaterialTheme.typography.bodySmall)
@@ -170,7 +459,7 @@ private fun CharPractice(ch: CharEntity) {
         Text(
             "Viết từng nét theo đúng thứ tự: ngang trước sổ sau, trên trước dưới sau, trái trước phải sau. Sai 3 lần, nét đúng sẽ được gợi ý.",
             style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant,
+            textAlign = TextAlign.Start,
         )
     }
-    Spacer(Modifier.height(8.dp))
 }

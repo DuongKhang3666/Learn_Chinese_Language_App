@@ -8,7 +8,7 @@ App Android (và bản web cho iPhone) học tiếng Trung cho người Việt. 
 
 | Thiết bị | Cách dùng |
 |---|---|
-| **Android** 8.0+ | Tải file APK ở [**Releases → v1.0**](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases/latest) rồi cài lên máy |
+| **Android** 8.0+ | Tải file APK ở [**Releases**](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases/latest) rồi cài lên máy |
 | **iPhone / iPad** | Mở [**duongkhang3666.github.io/Learn_Chinese_Language_App**](https://duongkhang3666.github.io/Learn_Chinese_Language_App/) bằng Safari → Chia sẻ → Thêm vào MH chính |
 
 Hướng dẫn chi tiết ở mục [Cài đặt](#cài-đặt).
@@ -28,7 +28,7 @@ Hướng dẫn chi tiết ở mục [Cài đặt](#cài-đặt).
   - phát âm
 - **124 bài ngữ pháp**: đặt xen giữa các bài từ vựng. Mỗi bài có công thức, giải thích, ví dụ và bài luyện sắp xếp câu.
 - **Ôn tập ngắt quãng** theo thuật toán **FSRS-5**. App tự xếp lịch ôn đúng lúc bạn sắp quên và có thông báo nhắc ôn mỗi ngày (bản Android).
-- **Luyện viết chữ Hán** theo thứ tự nét, có hoạt ảnh nét viết mẫu.
+- **Luyện viết chữ Hán** theo thứ tự nét, có hoạt ảnh nét viết mẫu. Mục lục gần 3.000 chữ chia nhóm theo bài HSK, theo số nét, theo từ đã học; chữ đã tự viết xong được đánh dấu ✓.
 - **Trắc nghiệm** nghĩa, pinyin và nghe.
 - **Tra từ** bằng từ điển Trung–Việt CVDICT. Có thể tìm theo chữ Hán, theo pinyin (có dấu hoặc không) hoặc theo tiếng Việt.
 - **Từ của tôi**: tự thêm từ gặp ngoài đời vào bộ ôn tập.
@@ -48,7 +48,7 @@ Phát âm dùng giọng đọc tiếng Trung (zh-CN) có sẵn trên máy: **Goo
 
 Yêu cầu: Android 8.0 (API 26) trở lên.
 
-1. Tải file `HocTiengTrung-v1.0.apk` ở [Releases → v1.0](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases/latest) (hoặc tự build, xem bên dưới).
+1. Tải file APK mới nhất (`HocTiengTrung-v….apk`) ở [Releases](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases/latest) (hoặc tự build, xem bên dưới).
 2. Mở file trên điện thoại và cho phép "Cài ứng dụng không rõ nguồn gốc" (APK được ký bằng debug key).
 3. Để nghe phát âm offline, vào cài đặt giọng nói của máy, chọn **Google Text-to-Speech** và tải gói giọng tiếng Trung.
 

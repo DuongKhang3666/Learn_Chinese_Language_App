@@ -226,6 +226,46 @@ export function chars(text: string): CharInfo[] {
   return list.flatMap((c) => (found.has(c) ? [found.get(c)!] : []))
 }
 
+// ---------------------------------------------------------------- luyện viết
+
+/** Cờ đánh dấu đã tự viết xong một chữ (lưu thời điểm, đi kèm file sao lưu — giống bản Android). */
+export const writingFlag = (ch: string) => `wr:${ch}`
+
+/** Một chữ trong mục lục luyện viết, xếp theo lần đầu xuất hiện trong lộ trình HSK. */
+export interface WritingChar { ch: string; pinyin: string; hanViet: string; meaning: string; strokes: number; level: number; lesson: number }
+
+let writingIndexCache: WritingChar[] | null = null
+
+export function writingIndex(): WritingChar[] {
+  if (writingIndexCache) return writingIndexCache
+  const rows = new Map(content.writingChars().map((r) => [r.ch, r]))
+  const out = new Map<string, WritingChar>()
+  for (const w of content.wordPositions()) {
+    for (const ch of w.simplified) {
+      if (out.has(ch)) continue
+      const r = rows.get(ch)
+      if (r) out.set(ch, { ch, pinyin: r.pinyin, hanViet: r.hanViet, meaning: r.meaningVi, strokes: r.strokeCount, level: w.level, lesson: w.lesson })
+    }
+  }
+  return (writingIndexCache = [...out.values()])
+}
+
+/** Các chữ nằm trong những từ giáo trình đã đưa vào ôn tập. */
+export function learnedChars(): Set<string> {
+  const out = new Set<string>()
+  U.cards.forEach((_, k) => { if (k.startsWith('w:')) for (const ch of k.slice(2)) out.add(ch) })
+  return out
+}
+
+/** Chữ đã tự viết xong → thời điểm. */
+export function practicedChars(): Map<string, number> {
+  const out = new Map<string, number>()
+  U.flags.forEach((v, k) => { if (k.startsWith('wr:')) out.set(k.slice(3), v) })
+  return out
+}
+
+export const markPracticed = (ch: string) => U.setFlag(writingFlag(ch))
+
 // ---------------------------------------------------------------- từ của tôi
 
 export function addCustom(simplified: string, pinyin: string, meaning: string, note: string, review: boolean) {
