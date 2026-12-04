@@ -4,6 +4,15 @@ App Android (và bản web cho iPhone) học tiếng Trung cho người Việt. 
 
 Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng.
 
+## Tải về
+
+| Thiết bị | Cách dùng |
+|---|---|
+| **Android** 8.0+ | Tải file APK ở [**Releases → v1.0**](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases/latest) rồi cài lên máy |
+| **iPhone / iPad** | Mở [**duongkhang3666.github.io/Learn_Chinese_Language_App**](https://duongkhang3666.github.io/Learn_Chinese_Language_App/) bằng Safari → Chia sẻ → Thêm vào MH chính |
+
+Hướng dẫn chi tiết ở mục [Cài đặt](#cài-đặt).
+
 <p align="center">
   <img src="docs/screenshots/lo-trinh.png" width="240" alt="Lộ trình học">
   <img src="docs/screenshots/ngu-phap.png" width="240" alt="Bài ngữ pháp">
@@ -18,7 +27,7 @@ App Android (và bản web cho iPhone) học tiếng Trung cho người Việt. 
   - câu ví dụ kèm pinyin và bản dịch
   - phát âm
 - **124 bài ngữ pháp**: đặt xen giữa các bài từ vựng. Mỗi bài có công thức, giải thích, ví dụ và bài luyện sắp xếp câu.
-- **Ôn tập ngắt quãng** theo thuật toán **FSRS-5**. App tự xếp lịch ôn đúng lúc bạn sắp quên và có thông báo nhắc ôn mỗi ngày.
+- **Ôn tập ngắt quãng** theo thuật toán **FSRS-5**. App tự xếp lịch ôn đúng lúc bạn sắp quên và có thông báo nhắc ôn mỗi ngày (bản Android).
 - **Luyện viết chữ Hán** theo thứ tự nét, có hoạt ảnh nét viết mẫu.
 - **Trắc nghiệm** nghĩa, pinyin và nghe.
 - **Tra từ** bằng từ điển Trung–Việt CVDICT. Có thể tìm theo chữ Hán, theo pinyin (có dấu hoặc không) hoặc theo tiếng Việt.
@@ -28,9 +37,10 @@ App Android (và bản web cho iPhone) học tiếng Trung cho người Việt. 
   - số từ mới mỗi ngày
   - mức ghi nhớ mong muốn
   - tốc độ đọc
-  - giờ nhắc ôn
+  - giờ nhắc ôn (bản Android)
+  - giao diện sáng / tối
 
-Phát âm dùng engine **Google Text-to-Speech** của máy, giọng tiếng Trung (zh-CN). Nên tải sẵn gói giọng offline trong phần cài đặt giọng nói của Android.
+Phát âm dùng giọng đọc tiếng Trung (zh-CN) có sẵn trên máy: **Google Text-to-Speech** trên Android, giọng **Tingting** trên iPhone. Nên tải sẵn gói giọng để nghe được khi không có mạng.
 
 ## Cài đặt
 
@@ -38,7 +48,9 @@ Phát âm dùng engine **Google Text-to-Speech** của máy, giọng tiếng Tru
 
 Yêu cầu: Android 8.0 (API 26) trở lên.
 
-Tải file APK ở mục [Releases](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases) (hoặc tự build, xem bên dưới) rồi cài lên máy. File APK được ký bằng debug key nên cần cho phép "Cài ứng dụng không rõ nguồn gốc".
+1. Tải file `HocTiengTrung-v1.0.apk` ở [Releases → v1.0](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases/latest) (hoặc tự build, xem bên dưới).
+2. Mở file trên điện thoại và cho phép "Cài ứng dụng không rõ nguồn gốc" (APK được ký bằng debug key).
+3. Để nghe phát âm offline, vào cài đặt giọng nói của máy, chọn **Google Text-to-Speech** và tải gói giọng tiếng Trung.
 
 ### iPhone / iPad (bản web)
 
@@ -81,10 +93,17 @@ Khi build, `web/vite.config.ts` tự nén `app/src/main/assets/content.db` vào 
 
 ## Công nghệ
 
+**Android**
 - Kotlin, Jetpack Compose (Material 3), Navigation Compose
 - Room (2 cơ sở dữ liệu), DataStore, WorkManager
 - AGP 9 + Gradle 9, KSP
 - DI thủ công qua `AppContainer` và CompositionLocal
+
+**Web (`web/`)**
+- Vite, Preact + Signals, TypeScript
+- sql.js đọc `content.db`; tiến độ học lưu IndexedDB
+- Service worker (vite-plugin-pwa) để chạy offline, Web Speech API để phát âm
+- Thuật toán ôn tập FSRS-5 và định dạng file sao lưu giống hệt bản Android
 
 ## Cấu trúc dữ liệu
 
