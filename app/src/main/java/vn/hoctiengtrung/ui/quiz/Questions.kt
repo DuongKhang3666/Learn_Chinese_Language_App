@@ -1,0 +1,120 @@
+package vn.hoctiengtrung.ui.quiz
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.size
+import vn.hoctiengtrung.data.StudyItem
+import vn.hoctiengtrung.ui.components.LocalContainer
+import vn.hoctiengtrung.ui.components.PinyinText
+import vn.hoctiengtrung.ui.theme.HanziDisplay
+
+enum class QType(val title: String) {
+    HANZI_TO_MEANING("Chọn nghĩa đúng"),
+    MEANING_TO_HANZI("Chọn chữ Hán đúng"),
+    LISTEN_TO_HANZI("Nghe và chọn chữ Hán"),
+    HANZI_TO_PINYIN("Chọn cách đọc đúng"),
+}
+
+data class Question(val item: StudyItem, val type: QType, val options: List<StudyItem>) {
+    val answerIndex get() = options.indexOfFirst { it.key == item.key }
+}
+
+/** Rút gọn nghĩa để làm đáp án: lấy 1–2 nghĩa đầu. */
+fun shortMeaning(m: String): String =
+    m.split(';').map { it.trim() }.filter { it.isNotEmpty() }.take(2).joinToString("; ").let {
+        if (it.length > 60) it.take(57) + "…" else it
+    }
+
+fun buildQuestions(
+    targets: List<StudyItem>,
+    pool: List<StudyItem>,
+    types: List<QType> = QType.entries,
+    seed: Long = System.nanoTime(),
+): List<Question> {
+    val rnd = kotlin.random.Random(seed)
+    return targets.mapIndexed { i, item ->
+        val type = types[(i + rnd.nextInt(types.size)) % types.size]
+        val others = pool.filter {
+            it.hanzi != item.hanzi && shortMeaning(it.meaning) != shortMeaning(item.meaning) && it.pinyin != item.pinyin
+        }.distinctBy { it.hanzi }.shuffled(rnd).take(3)
+        Question(item, type, (others + item).shuffled(rnd))
+    }
+}
+
+/** Hiển thị một câu hỏi trắc nghiệm. [chosen] = -1 khi chưa chọn. */
+@Composable
+fun QuestionView(q: Question, chosen: Int, onChoose: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val speaker = LocalContainer.current.speaker
+    LaunchedEffect(q) {
+        if (q.type == QType.LISTEN_TO_HANZI) speaker.speak(q.item.hanzi)
+    }
+    Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(q.type.title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.height(16.dp))
+        when (q.type) {
+            QType.HANZI_TO_MEANING, QType.HANZI_TO_PINYIN -> {
+                Text(q.item.hanzi, style = HanziDisplay.copy(fontSize = if (q.item.hanzi.length > 3) 44.sp else 60.sp))
+                if (q.type == QType.HANZI_TO_MEANING && chosen >= 0) PinyinText(q.item.pinyin)
+            }
+            QType.MEANING_TO_HANZI -> Text(
+                shortMeaning(q.item.meaning), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center,
+            )
+            QType.LISTEN_TO_HANZI -> FilledTonalIconButton(onClick = { speaker.speak(q.item.hanzi) }, modifier = Modifier.size(88.dp)) {
+                Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Nghe lại", modifier = Modifier.size(44.dp))
+            }
+        }
+        Spacer(Modifier.height(24.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            q.options.forEachIndexed { i, opt ->
+                val cs = MaterialTheme.colorScheme
+                val target = when {
+                    chosen < 0 -> Color.Transparent
+                    i == q.answerIndex -> Color(0xFF2E7D32).copy(alpha = 0.18f)
+                    i == chosen -> cs.error.copy(alpha = 0.18f)
+                    else -> Color.Transparent
+                }
+                val bg by animateColorAsState(target, label = "opt")
+                OutlinedButton(
+                    onClick = { if (chosen < 0) onChoose(i) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(containerColor = bg, contentColor = cs.onSurface),
+                ) {
+                    when (q.type) {
+                        QType.HANZI_TO_MEANING -> Text(shortMeaning(opt.meaning), maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                        QType.HANZI_TO_PINYIN -> PinyinText(opt.pinyin, colored = false)
+                        else -> Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 4.dp)) {
+                            Text(opt.hanzi, style = MaterialTheme.typography.headlineSmall)
+                            if (chosen >= 0) PinyinText(opt.pinyin, style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

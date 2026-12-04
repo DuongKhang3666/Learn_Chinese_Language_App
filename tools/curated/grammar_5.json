@@ -1,0 +1,167 @@
+[
+  {
+    "title": "一旦…就…: một khi… thì…",
+    "pattern": "一旦 + điều kiện / sự việc xảy ra，(Chủ ngữ) + 就 + kết quả",
+    "body": "**一旦** = một khi, hễ mà: nêu một sự việc **có thể xảy ra** (hoặc đã xảy ra bất ngờ), vế sau dùng **就** nêu kết quả tất yếu.\nThường dùng để cảnh báo hậu quả.",
+    "examples": [
+      {"zh": "一旦 决定 了 ， 就 不要 后悔 。", "vi": "Một khi đã quyết thì đừng hối hận."},
+      {"zh": "一旦 发生 火灾 ， 就 要 马上 报警 。", "vi": "Một khi xảy ra hỏa hoạn phải báo cảnh sát ngay."},
+      {"zh": "习惯 一旦 养成 ， 就 很 难 改 。", "vi": "Thói quen một khi đã hình thành thì rất khó sửa."}
+    ]
+  },
+  {
+    "title": "除非…否则/才…: trừ phi… nếu không…",
+    "pattern": "除非 + điều kiện duy nhất，否则 / 不然 + hậu quả ; 除非 A，才 B",
+    "body": "**除非** nêu **điều kiện duy nhất**. Hai cách dùng:\n1) 除非 A，否则 B = trừ khi A, nếu không thì B.\n2) 除非 A，才 B = chỉ khi A thì mới B.\n除非你去，否则我不去 = Trừ phi bạn đi, nếu không tôi không đi.",
+    "examples": [
+      {"zh": "除非 你 去 ， 否则 我 不 去 。", "vi": "Trừ phi bạn đi, nếu không tôi không đi."},
+      {"zh": "除非 下 大雨 ， 否则 比赛 照常 进行 。", "vi": "Trừ khi mưa to, nếu không trận đấu vẫn diễn ra."},
+      {"zh": "除非 你 自己 努力 ， 才 能 成功 。", "vi": "Chỉ khi bạn tự cố gắng mới có thể thành công."}
+    ]
+  },
+  {
+    "title": "不仅…而且/还…: không chỉ… mà còn…",
+    "pattern": "不仅 + A ，而且 / 还 / 也 + B",
+    "body": "**不仅** (= 不但, văn viết hơn) dẫn ý thứ nhất, vế sau dùng **而且 / 还 / 也** để tăng tiến.\nNếu hai vế cùng chủ ngữ, chủ ngữ đặt **trước 不仅**; nếu khác chủ ngữ, đặt **sau 不仅**: 不仅我去，他也去.",
+    "examples": [
+      {"zh": "他 不仅 会 说 汉语 ， 而且 说 得|de 很 好 。", "vi": "Anh ấy không chỉ biết nói tiếng Trung mà còn nói rất giỏi."},
+      {"zh": "这 家 店 不仅 便宜 ， 还 很 干净 。", "vi": "Quán này không chỉ rẻ mà còn rất sạch."},
+      {"zh": "不仅 我 喜欢 ， 我 的 朋友 也 喜欢 。", "vi": "Không chỉ tôi thích, bạn tôi cũng thích."}
+    ]
+  },
+  {
+    "title": "与其…不如…: thà… còn hơn…",
+    "pattern": "与其 + A，不如 + B (B tốt hơn A)",
+    "body": "So sánh hai lựa chọn và chọn **vế sau**: **与其 A 不如 B** = làm A chẳng bằng làm B.\n与其在家睡觉，不如出去走走 = Ở nhà ngủ chẳng bằng ra ngoài đi dạo.",
+    "examples": [
+      {"zh": "与其 在家 睡觉 ， 不如 出去 走走 。", "vi": "Ở nhà ngủ chẳng bằng ra ngoài đi dạo."},
+      {"zh": "与其 等 他 ， 不如 我们 自己 做 。", "vi": "Chờ anh ấy chẳng bằng chúng ta tự làm."},
+      {"zh": "与其 坐 车 ， 不如 走路 ， 还 快 一点儿 。", "vi": "Đi xe chẳng bằng đi bộ, còn nhanh hơn một chút."}
+    ]
+  },
+  {
+    "title": "宁可…也不…: thà… chứ không…",
+    "pattern": "宁可 + A (chấp nhận hy sinh)，也不 + B",
+    "body": "**宁可** = thà, chấp nhận điều thiệt thòi A để **tránh** B (hoặc để đạt mục đích với 也要).\n我宁可走路，也不坐他的车 = Tôi thà đi bộ chứ không đi xe của hắn.",
+    "examples": [
+      {"zh": "我 宁可 走路 ， 也 不 坐 他 的 车 。", "vi": "Tôi thà đi bộ chứ không ngồi xe của hắn."},
+      {"zh": "他 宁可 少 睡 一会儿 ， 也 要 把 工作 做 完 。", "vi": "Anh ấy thà ngủ ít đi cũng phải làm xong việc."},
+      {"zh": "我 宁可 不 吃 ， 也 不 吃 这 种 东西 。", "vi": "Tôi thà nhịn còn hơn ăn thứ này."}
+    ]
+  },
+  {
+    "title": "以便 và 以免: để, để tránh",
+    "pattern": "Hành động ，以便 + mục đích ; Hành động ，以免 + điều không mong muốn",
+    "body": "Vế thứ hai nêu **mục đích**:\n**以便** = để (cho tiện…), **以免** = để tránh, kẻo (= 免得).\nCả hai thường dùng trong văn viết, đứng ở **đầu vế sau**.",
+    "examples": [
+      {"zh": "请 留 下 电话 ， 以便 联系 。", "vi": "Xin để lại số điện thoại để tiện liên lạc."},
+      {"zh": "出门 带 把 伞 ， 以免 下雨 淋湿 。", "vi": "Ra ngoài mang ô để tránh mưa ướt."},
+      {"zh": "要 早点儿 出发 ， 以免 迟到 。", "vi": "Phải xuất phát sớm để khỏi muộn."}
+    ]
+  },
+  {
+    "title": "毕竟: dù sao thì, rốt cuộc",
+    "pattern": "Chủ ngữ + 毕竟 + sự thật (lý do quan trọng nhất)",
+    "body": "**毕竟** nhấn mạnh một **sự thật cơ bản** không thể bỏ qua, dùng để giải thích hoặc bào chữa.\n他毕竟还是个孩子 = Dù sao nó vẫn còn là đứa trẻ (nên đừng trách nó).",
+    "examples": [
+      {"zh": "别 生气 ， 他 毕竟 还是 个 孩子 。", "vi": "Đừng giận, dù sao nó vẫn là đứa trẻ."},
+      {"zh": "毕竟 是 第一 次 ， 紧张 是 正常 的 。", "vi": "Dù sao cũng là lần đầu, hồi hộp là bình thường."},
+      {"zh": "他 毕竟 是 你 的 老师 ， 要 尊重 他 。", "vi": "Dù sao ông ấy cũng là thầy bạn, phải tôn trọng."}
+    ]
+  },
+  {
+    "title": "Câu chữ 把 nâng cao: 把…V成/V作/V给/V到",
+    "pattern": "把 + A + V成 B (biến thành) / V给 + người / V到 + nơi",
+    "body": "Bổ ngữ sau động từ trong câu 把 cho biết **kết quả biến đổi** của vật:\n**V成** (thành): 把美元换成人民币. **V给** (cho ai): 把书还给他. **V到/V在** (đến/ở đâu): 把车停在门口.\n**把…当作/看作** = coi… là….",
+    "examples": [
+      {"zh": "请 把 美元 换 成 人民币 。", "vi": "Hãy đổi đô la Mỹ thành Nhân dân tệ."},
+      {"zh": "我 把 书 还 给 他 了 。", "vi": "Tôi trả sách cho anh ấy rồi."},
+      {"zh": "他 把 车 停 在 门口 。", "vi": "Anh ấy đỗ xe ở cổng."},
+      {"zh": "她 把 我 当作 亲 妹妹 。", "vi": "Cô ấy coi tôi như em gái ruột."}
+    ]
+  },
+  {
+    "title": "Bị động không dùng 被: 让, 叫, 给 và bị động ý nghĩa",
+    "pattern": "A + 让 / 叫 / 给 + B + V… ; Vật + V了 (không có 被)",
+    "body": "Trong khẩu ngữ, **让 / 叫** có thể thay **被** (bắt buộc có người làm): 我的自行车让人偷了.\n**给** cũng dùng như 被, hoặc thêm trước động từ để nhấn mạnh: 杯子给打碎了.\nNhiều câu bị động **không cần 被**: 饭做好了, 信写完了.",
+    "examples": [
+      {"zh": "我 的 自行车 让 人 偷 了 。", "vi": "Xe đạp của tôi bị người ta lấy trộm."},
+      {"zh": "杯子 叫 弟弟 打 破 了 。", "vi": "Cái cốc bị em trai làm vỡ."},
+      {"zh": "饭 已经 做 好 了 。", "vi": "Cơm đã nấu xong rồi."},
+      {"zh": "衣服 给 雨 淋湿 了 。", "vi": "Quần áo bị mưa làm ướt."}
+    ]
+  },
+  {
+    "title": "Kết cấu 是…的 nhấn mạnh thái độ: 是 + Adj/V + 的",
+    "pattern": "Chủ ngữ + 是 + (很/可以/会…) + V/Adj + 的",
+    "body": "Ngoài nhấn mạnh thời gian, nơi chốn, **是…的** còn dùng để **khẳng định nhận định, thái độ** của người nói (giọng chắc chắn, thuyết phục).\n这个问题是可以解决的 = Vấn đề này hoàn toàn có thể giải quyết được.",
+    "examples": [
+      {"zh": "这个 问题 是 可以 解决 的 。", "vi": "Vấn đề này hoàn toàn có thể giải quyết."},
+      {"zh": "他 是 不 会 同意 的 。", "vi": "Anh ấy chắc chắn sẽ không đồng ý."},
+      {"zh": "学 汉语 是 很 有意思 的 。", "vi": "Học tiếng Trung thật sự rất thú vị."}
+    ]
+  },
+  {
+    "title": "Kết cấu 连…带… và 又…又… mở rộng",
+    "pattern": "连 + A + 带 + B ; 边…边… ; 一会儿…一会儿…",
+    "body": "**连A带B** = cả A lẫn B, gộp lại: 连吃带住一共五百块 (cả ăn lẫn ở 500 tệ). Hoặc hai hành động cùng lúc: 连说带笑.\n**一会儿…一会儿…** = lúc thì… lúc thì… (thay đổi liên tục).",
+    "examples": [
+      {"zh": "连 吃 带 住 一共 五百 块 。", "vi": "Cả ăn lẫn ở tổng cộng 500 tệ."},
+      {"zh": "孩子们 连 说 带 笑 地|de 回来 了 。", "vi": "Bọn trẻ vừa nói vừa cười trở về."},
+      {"zh": "天气 一会儿 晴 一会儿 雨 。", "vi": "Thời tiết lúc nắng lúc mưa."}
+    ]
+  },
+  {
+    "title": "从而 và 进而: nhờ đó, tiến thêm một bước",
+    "pattern": "Nguyên nhân / Phương pháp ，从而 + kết quả đạt được",
+    "body": "**从而** = từ đó, nhờ vậy: nối phương pháp với **kết quả / mục đích** đạt được (văn viết).\n**进而** = tiến thêm bước nữa, sau đó tiến tới.",
+    "examples": [
+      {"zh": "他 努力 学习 ， 从而 考上 了 大学 。", "vi": "Cậu ấy học chăm chỉ, nhờ đó đỗ đại học."},
+      {"zh": "多 运动 可以 增强 体质 ， 从而 少 生病 。", "vi": "Vận động nhiều tăng cường thể chất, nhờ đó ít ốm."},
+      {"zh": "先 了解 情况 ， 进而 解决 问题 。", "vi": "Trước tiên tìm hiểu tình hình, rồi tiến tới giải quyết vấn đề."}
+    ]
+  },
+  {
+    "title": "Trợ từ 嘛, 呗, 罢了 và 而已",
+    "pattern": "Câu + 嘛 (hiển nhiên) / 呗 (thì cứ thế) / 罢了, 而已 (chỉ… mà thôi)",
+    "body": "**嘛**: nhấn mạnh điều hiển nhiên — 这是我的嘛!\n**呗**: miễn cưỡng, \"thì cứ thế thôi\" — 不行就算了呗.\n**罢了 / 而已**: \"chỉ… mà thôi\", hạ thấp mức độ, hay đi với 只是 / 不过.",
+    "examples": [
+      {"zh": "有 问题 就 问 嘛 。", "vi": "Có vấn đề thì hỏi thôi mà."},
+      {"zh": "不 想 去 就 别 去 呗 。", "vi": "Không muốn đi thì đừng đi thôi."},
+      {"zh": "我 只是 开 个 玩笑 罢了 。", "vi": "Tôi chỉ đùa thôi mà."},
+      {"zh": "这 不过 是 一个 小 问题 而已 。", "vi": "Đây chỉ là một vấn đề nhỏ mà thôi."}
+    ]
+  },
+  {
+    "title": "Câu so sánh nâng cao: 不如, 比…还…, 越来越",
+    "pattern": "A + 不如 + B (+ Adj) ; A + 比 + B + 还/更 + Adj",
+    "body": "**A 不如 B** = A không bằng B (B tốt hơn).\n**A 比 B 还 Adj**: A còn … hơn cả B (B vốn đã rất Adj).\nSo sánh có số lượng: 他比我大三岁. Không dùng 很 / 非常 trong câu 比.",
+    "examples": [
+      {"zh": "坐 公交车 不如 坐 地铁 快 。", "vi": "Đi xe buýt không nhanh bằng đi tàu điện ngầm."},
+      {"zh": "今天 比 昨天 还 冷 。", "vi": "Hôm nay còn lạnh hơn hôm qua."},
+      {"zh": "他 比 我 大 三 岁 。", "vi": "Anh ấy lớn hơn tôi ba tuổi."},
+      {"zh": "我 的 汉语 不如 他 好 。", "vi": "Tiếng Trung của tôi không giỏi bằng anh ấy."}
+    ]
+  },
+  {
+    "title": "Lặp lượng từ và danh từ: 个个, 天天, 一个个",
+    "pattern": "Lượng từ/danh từ đơn âm lặp lại = mỗi, từng, tất cả",
+    "body": "Lặp lượng từ hoặc danh từ một âm tiết mang nghĩa **mỗi / ai ai cũng**: 人人, 天天, 个个, 件件. Thường đi với **都**.\n**一 + LT + LT**: lần lượt từng cái: 一个一个地进来.",
+    "examples": [
+      {"zh": "他们 个个 都 很 高 。", "vi": "Ai trong số họ cũng cao."},
+      {"zh": "我 天天 跑步 。", "vi": "Ngày nào tôi cũng chạy bộ."},
+      {"zh": "人人 都 有 自己 的 梦想 。", "vi": "Ai cũng có ước mơ của riêng mình."},
+      {"zh": "请 一个 一个 地|de 进来 。", "vi": "Xin lần lượt từng người vào."}
+    ]
+  },
+  {
+    "title": "以来, 以后, 之前, 之内: mốc thời gian",
+    "pattern": "Thời điểm + 以来 (từ… đến nay) ; Khoảng + 之内 (trong vòng)",
+    "body": "**…以来** = kể từ… đến nay: 今年以来, 改革开放以来.\n**…之内 / 以内** = trong vòng (thời gian, phạm vi). **…之前 / 之后** = trước / sau.",
+    "examples": [
+      {"zh": "今年 以来 ， 他 一直 很 忙 。", "vi": "Từ đầu năm đến nay anh ấy luôn bận."},
+      {"zh": "三 天 之内 必须 完成 。", "vi": "Phải hoàn thành trong vòng ba ngày."},
+      {"zh": "来 中国 以来 ， 我 交 了 很多 朋友 。", "vi": "Từ khi đến Trung Quốc tôi đã kết bạn với nhiều người."}
+    ]
+  }
+]

@@ -1,0 +1,208 @@
+package vn.hoctiengtrung.ui.settings
+
+import android.Manifest
+import android.app.TimePickerDialog
+import android.os.Build
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import vn.hoctiengtrung.data.AppSettings
+import vn.hoctiengtrung.tts.Speaker
+import vn.hoctiengtrung.ui.Nav
+import vn.hoctiengtrung.ui.components.BackTopBar
+import vn.hoctiengtrung.ui.components.LocalContainer
+import vn.hoctiengtrung.ui.components.LocalSettings
+import vn.hoctiengtrung.ui.components.SectionCard
+import vn.hoctiengtrung.ui.components.SectionTitle
+import java.time.LocalDate
+
+@Composable
+fun SettingsScreen(nav: Nav) {
+    val container = LocalContainer.current
+    val s = LocalSettings.current
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val speaker = container.speaker
+    val ttsStatus by speaker.status.collectAsState()
+    val engine by speaker.engineName.collectAsState()
+    var pendingImport by remember { mutableStateOf<String?>(null) }
+
+    fun update(f: (AppSettings) -> AppSettings) = scope.launch { container.settings.update(f) }
+
+    val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val ok = runCatching {
+                val json = container.backup.export()
+                withContext(Dispatchers.IO) {
+                    context.contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray()) }
+                }
+            }.isSuccess
+            Toast.makeText(context, if (ok) "Đã sao lưu" else "Sao lưu thất bại", Toast.LENGTH_SHORT).show()
+        }
+    }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            pendingImport = withContext(Dispatchers.IO) {
+                runCatching { context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } }.getOrNull()
+            }
+        }
+    }
+
+    Scaffold(topBar = { BackTopBar("Cài đặt", onBack = { nav.back() }) }) { padding ->
+        Column(
+            Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            SectionTitle("Học tập")
+            SectionCard {
+                Text("Số từ mới mỗi ngày: ${s.newPerDay}", style = MaterialTheme.typography.bodyLarge)
+                Slider(s.newPerDay.toFloat(), { v -> update { it.copy(newPerDay = v.toInt()) } }, valueRange = 5f..40f, steps = 6)
+                Text("Mức ghi nhớ mong muốn: ${(s.retention * 100).toInt()}%", style = MaterialTheme.typography.bodyLarge)
+                Slider(s.retention, { v -> update { it.copy(retention = (Math.round(v * 100) / 100f)) } }, valueRange = 0.8f..0.95f, steps = 2)
+                Text(
+                    "Cao hơn = nhớ chắc hơn nhưng phải ôn nhiều hơn. 90% là mức khuyên dùng.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ToggleRow("Hiện âm Hán Việt", s.showHanViet) { v -> update { it.copy(showHanViet = v) } }
+                ToggleRow("Tô màu pinyin theo thanh điệu", s.toneColors) { v -> update { it.copy(toneColors = v) } }
+            }
+
+            SectionTitle("Phát âm")
+            SectionCard {
+                Text(
+                    when (ttsStatus) {
+                        Speaker.Status.READY -> "✅ Sẵn sàng · $engine"
+                        Speaker.Status.LOADING -> "Đang khởi động giọng đọc…"
+                        Speaker.Status.MISSING_DATA -> "⚠️ Chưa có giọng tiếng Trung"
+                        Speaker.Status.UNAVAILABLE -> "⚠️ Máy chưa có công cụ đọc văn bản"
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                ToggleRow("Tự động phát âm", s.autoPlayAudio) { v -> update { it.copy(autoPlayAudio = v) } }
+                Text("Tốc độ đọc: ${"%.1f".format(s.ttsRate)}×", style = MaterialTheme.typography.bodyLarge)
+                Slider(s.ttsRate, { v -> update { it.copy(ttsRate = (Math.round(v * 10) / 10f)) } }, valueRange = 0.5f..1.3f, steps = 7)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { speaker.speak("你好，欢迎学习中文！") }) { Text("Nghe thử") }
+                    OutlinedButton(onClick = { if (!speaker.openInstallVoiceData()) speaker.openGoogleTtsInStore() }) { Text("Tải giọng") }
+                }
+                Spacer(Modifier.padding(2.dp))
+                TextButton(onClick = { speaker.openGoogleTtsInStore() }) { Text("Cài \"Dịch vụ lời nói của Google\" (khuyên dùng)") }
+                TextButton(onClick = { speaker.openTtsSettings() }) { Text("Mở cài đặt giọng nói của máy") }
+            }
+
+            SectionTitle("Nhắc học")
+            SectionCard {
+                ToggleRow("Nhắc học mỗi ngày", s.reminderEnabled) { v ->
+                    if (v && Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    update { it.copy(reminderEnabled = v) }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Giờ nhắc: %02d:%02d".format(s.reminderHour, s.reminderMinute), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    OutlinedButton(onClick = {
+                        TimePickerDialog(context, { _, h, m -> update { it.copy(reminderHour = h, reminderMinute = m) } }, s.reminderHour, s.reminderMinute, true).show()
+                    }) { Text("Đổi giờ") }
+                }
+            }
+
+            SectionTitle("Giao diện")
+            SectionCard {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    listOf("Theo máy", "Sáng", "Tối").forEachIndexed { i, label ->
+                        SegmentedButton(
+                            selected = s.theme == i,
+                            onClick = { update { it.copy(theme = i) } },
+                            shape = SegmentedButtonDefaults.itemShape(i, 3),
+                        ) { Text(label) }
+                    }
+                }
+            }
+
+            SectionTitle("Dữ liệu")
+            SectionCard {
+                Text(
+                    "Sao lưu tiến độ ra file để chuyển sang máy mới hoặc phòng khi cài lại app.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
+                    OutlinedButton(onClick = { exportLauncher.launch("hoctiengtrung-${LocalDate.now()}.json") }) { Text("Sao lưu") }
+                    OutlinedButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) }) { Text("Khôi phục") }
+                }
+            }
+
+            SectionTitle("Nguồn dữ liệu")
+            Text(
+                "Từ vựng HSK 3.0: complete-hsk-vocabulary (MIT) · Từ điển Trung–Việt: CVDICT (CC BY-SA 4.0) · " +
+                    "Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan · Câu ví dụ: Tatoeba (CC BY 2.0 FR) · " +
+                    "Nét viết: Make Me a Hanzi (Arphic Public License) · Ôn tập: thuật toán FSRS-5.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.padding(8.dp))
+        }
+    }
+
+    pendingImport?.let { json ->
+        AlertDialog(
+            onDismissRequest = { pendingImport = null },
+            title = { Text("Khôi phục tiến độ?") },
+            text = { Text("Toàn bộ tiến độ hiện tại trên máy sẽ bị thay bằng dữ liệu trong file sao lưu.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingImport = null
+                    scope.launch {
+                        val msg = runCatching { "Đã khôi phục ${container.backup.import(json)} thẻ" }
+                            .getOrElse { "Không đọc được file: ${it.message}" }
+                        Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                    }
+                }) { Text("Khôi phục") }
+            },
+            dismissButton = { TextButton(onClick = { pendingImport = null }) { Text("Huỷ") } },
+        )
+    }
+}
+
+@Composable
+private fun ToggleRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Spacer(Modifier.width(8.dp))
+        Switch(checked, onChange)
+    }
+}

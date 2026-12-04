@@ -1,0 +1,335 @@
+package vn.hoctiengtrung.data
+
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import vn.hoctiengtrung.data.content.CharEntity
+import vn.hoctiengtrung.data.content.ContentDatabase
+import vn.hoctiengtrung.data.content.DictEntity
+import vn.hoctiengtrung.data.content.ExampleEntity
+import vn.hoctiengtrung.data.content.LessonInfo
+import vn.hoctiengtrung.data.content.LevelCount
+import vn.hoctiengtrung.data.content.WordEntity
+import vn.hoctiengtrung.data.user.CardEntity
+import vn.hoctiengtrung.data.user.CustomWordEntity
+import vn.hoctiengtrung.data.user.FlagEntity
+import vn.hoctiengtrung.data.user.LessonProgressEntity
+import vn.hoctiengtrung.data.user.ReviewLogEntity
+import vn.hoctiengtrung.data.user.UserDatabase
+import vn.hoctiengtrung.srs.Fsrs
+import java.text.Normalizer
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
+
+/** Một mục học thống nhất cho từ giáo trình và từ tự thêm. */
+data class StudyItem(
+    val key: String,
+    val hanzi: String,
+    val pinyin: String,
+    val hanViet: String,
+    val meaning: String,
+    val meaningEn: String = "",
+    val level: Int = 0,
+    val wordId: Int? = null,
+    val customId: Long? = null,
+)
+
+/** Kết quả tra từ: từ giáo trình (có cấp HSK) hoặc mục từ điển. */
+data class SearchHit(
+    val hanzi: String,
+    val pinyin: String,
+    val meaning: String,
+    val level: Int?,
+    val dictId: Int?,
+)
+
+data class LessonRef(val level: Int, val lesson: Int)
+
+/** Một mục trên lộ trình: bài từ vựng hoặc bài ngữ pháp. */
+sealed interface PathItem {
+    val level: Int
+
+    data class Vocab(override val level: Int, val lesson: Int, val wordCount: Int) : PathItem
+    data class Grammar(override val level: Int, val id: Int, val afterLesson: Int, val title: String) : PathItem
+}
+
+fun grammarFlag(id: Int) = "g:$id"
+
+data class LevelProgress(val level: Int, val total: Int, val learned: Int)
+
+class Repository(
+    private val content: ContentDatabase,
+    private val user: UserDatabase,
+    private val settings: SettingsRepository,
+) {
+    private val c = content.dao()
+    private val u = user.dao()
+
+    // ------------------------------------------------------------------ chuyển đổi
+
+    fun wordKey(simplified: String) = "w:$simplified"
+    fun customKey(id: Long) = "c:$id"
+
+    private fun WordEntity.toItem() = StudyItem(
+        key = wordKey(simplified), hanzi = simplified, pinyin = pinyin, hanViet = hanViet,
+        meaning = meaningVi.ifBlank { meaningEn }, meaningEn = meaningEn, level = level, wordId = id,
+    )
+
+    private fun CustomWordEntity.toItem() = StudyItem(
+        key = customKey(id), hanzi = simplified, pinyin = pinyin, hanViet = "",
+        meaning = meaning, customId = id,
+    )
+
+    suspend fun itemsFor(keys: List<String>): Map<String, StudyItem> {
+        val wordSimps = keys.filter { it.startsWith("w:") }.map { it.substring(2) }
+        val customIds = keys.filter { it.startsWith("c:") }.mapNotNull { it.substring(2).toLongOrNull() }
+        val out = HashMap<String, StudyItem>()
+        wordSimps.chunked(900).forEach { chunk ->
+            c.wordsBySimplified(chunk).forEach { out[wordKey(it.simplified)] = it.toItem() }
+        }
+        if (customIds.isNotEmpty()) u.customs(customIds).forEach { out[customKey(it.id)] = it.toItem() }
+        return out
+    }
+
+    suspend fun item(key: String): StudyItem? = itemsFor(listOf(key))[key]
+
+    // ------------------------------------------------------------------ giáo trình
+
+    suspend fun lessons(): List<LessonInfo> = c.lessons()
+    suspend fun levelCounts(): List<LevelCount> = c.levelCounts()
+    suspend fun lessonWords(level: Int, lesson: Int): List<StudyItem> = c.lessonWords(level, lesson).map { it.toItem() }
+    fun lessonProgress(): Flow<List<LessonProgressEntity>> = u.lessonProgress()
+
+    private var pathCache: List<PathItem>? = null
+
+    /** Toàn bộ lộ trình: mỗi cấp gồm các bài từ vựng, xen bài ngữ pháp theo afterLesson. */
+    suspend fun path(): List<PathItem> = pathCache ?: run {
+        val grammar = c.grammarAll().groupBy { it.level to it.afterLesson }
+        val out = ArrayList<PathItem>()
+        c.lessons().forEach { l ->
+            out += PathItem.Vocab(l.level, l.lesson, l.wordCount)
+            grammar[l.level to l.lesson]?.forEach { g -> out += PathItem.Grammar(g.level, g.id, g.afterLesson, g.title) }
+        }
+        out.also { pathCache = it }
+    }
+
+    fun isDone(item: PathItem, lessonsDone: Set<Pair<Int, Int>>, flags: Set<String>): Boolean = when (item) {
+        is PathItem.Vocab -> (item.level to item.lesson) in lessonsDone
+        is PathItem.Grammar -> grammarFlag(item.id) in flags
+    }
+
+    /** Mục đầu tiên chưa học trên lộ trình. */
+    suspend fun nextItem(): PathItem? {
+        val done = u.allLessonProgress().map { it.level to it.lesson }.toSet()
+        val flags = u.allFlags().map { it.key }.toSet()
+        return path().firstOrNull { !isDone(it, done, flags) }
+    }
+
+    suspend fun nextLesson(): LessonRef? {
+        val done = u.allLessonProgress().map { it.level to it.lesson }.toSet()
+        return c.lessons().firstOrNull { (it.level to it.lesson) !in done }?.let { LessonRef(it.level, it.lesson) }
+    }
+
+    suspend fun grammar(id: Int) = c.grammar(id)
+
+    suspend fun completeGrammar(id: Int) = setFlag(grammarFlag(id))
+
+    suspend fun isLessonDone(level: Int, lesson: Int) =
+        u.allLessonProgress().any { it.level == level && it.lesson == lesson }
+
+    /**
+     * Hoàn thành bài học. Kết quả kiểm tra cuối bài được dùng làm lần ôn đầu tiên:
+     * trả lời đúng -> "Được", sai -> "Quên" (sẽ được hỏi lại sớm).
+     */
+    suspend fun completeLesson(level: Int, lesson: Int, results: Map<String, Boolean>, score: Int) {
+        val now = System.currentTimeMillis()
+        val fsrs = fsrs()
+        val existing = u.cards(results.keys.toList()).associateBy { it.key }
+        for ((key, correct) in results) {
+            val card = existing[key]
+            if (card != null && card.state != Fsrs.STATE_NEW) continue
+            rateInternal(fsrs, card ?: CardEntity(key = key, due = now), if (correct) 3 else 1, now)
+        }
+        val old = u.allLessonProgress().firstOrNull { it.level == level && it.lesson == lesson }
+        u.upsertLesson(LessonProgressEntity(level, lesson, now, maxOf(score, old?.bestScore ?: 0)))
+    }
+
+    // ------------------------------------------------------------------ ôn tập
+
+    suspend fun fsrs() = Fsrs(desiredRetention = settings.current().retention.toDouble())
+
+    fun dueCount(): Flow<Int> = u.dueCount(System.currentTimeMillis())
+    suspend fun dueCountNow(): Int = u.dueCountNow(System.currentTimeMillis())
+
+    suspend fun dueQueue(limit: Int = 300): List<Pair<CardEntity, StudyItem>> {
+        val cards = u.dueCards(System.currentTimeMillis(), limit)
+        val items = itemsFor(cards.map { it.key })
+        return cards.mapNotNull { card -> items[card.key]?.let { card to it } }
+    }
+
+    suspend fun card(key: String): CardEntity? = u.card(key)
+
+    suspend fun rate(card: CardEntity, rating: Int): CardEntity {
+        val now = System.currentTimeMillis()
+        return rateInternal(fsrs(), card, rating, now)
+    }
+
+    private suspend fun rateInternal(fsrs: Fsrs, card: CardEntity, rating: Int, now: Long): CardEntity {
+        val result = fsrs.review(card, rating, now)
+        var updated = result.card
+        if (updated.state == Fsrs.STATE_REVIEW) updated = updated.copy(due = roundToDayStart(updated.due))
+        u.upsertCard(updated)
+        u.insertLog(
+            ReviewLogEntity(
+                cardKey = card.key, rating = rating, reviewedAt = now, day = today(),
+                stateBefore = card.state, scheduledDays = result.scheduledDays,
+            )
+        )
+        return updated
+    }
+
+    /** Thẻ đến hạn ôn tính theo ngày (từ 4 giờ sáng), giống Anki. */
+    private fun roundToDayStart(due: Long): Long {
+        val zone = ZoneId.systemDefault()
+        val dt = LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(due), zone)
+        val dayStart = dt.toLocalDate().atTime(4, 0)
+        val start = if (dt.isBefore(dayStart)) dayStart.minusDays(1) else dayStart
+        return start.atZone(zone).toInstant().toEpochMilli()
+    }
+
+    suspend fun addToReview(key: String): Boolean {
+        if (u.card(key) != null) return false
+        u.upsertCard(CardEntity(key = key, due = System.currentTimeMillis()))
+        return true
+    }
+
+    suspend fun isInReview(key: String) = u.card(key) != null
+
+    suspend fun removeFromReview(key: String) = u.deleteCard(key)
+
+    // ------------------------------------------------------------------ luyện tập / quiz
+
+    /** Các từ đã học để làm câu hỏi; nếu chưa đủ thì lấy từ HSK 1. */
+    suspend fun practicePool(n: Int): List<StudyItem> {
+        val cards = u.randomCards(n)
+        val items = itemsFor(cards.map { it.key }).values.toMutableList()
+        if (items.size < 4) {
+            items += c.randomWords(1, n - items.size).map { it.toItem() }
+        }
+        return items.distinctBy { it.hanzi }
+    }
+
+    suspend fun distractors(level: Int, n: Int): List<StudyItem> =
+        c.randomWords(maxOf(level, 1), n).map { it.toItem() }
+
+    // ------------------------------------------------------------------ tra từ / chi tiết
+
+    suspend fun search(raw: String): List<SearchHit> {
+        val q = raw.trim()
+        if (q.isEmpty()) return emptyList()
+        val hasHan = q.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }
+        val plain = toPlainPinyin(q)
+        val hits = LinkedHashMap<String, SearchHit>()
+        if (hasHan || plain.isNotEmpty()) {
+            val p = if (hasHan) "\u0001" else plain
+            c.searchWordsPrefix(q, p).forEach { hits.putIfAbsent(it.simplified, it.toHit()) }
+            c.searchDictPrefix(q, p).forEach { hits.putIfAbsent(it.simplified, it.toHit(null)) }
+        }
+        if (!hasHan && q.length >= 2) {
+            c.searchWordsMeaning(q).forEach { hits.putIfAbsent(it.simplified, it.toHit()) }
+            c.searchDictMeaning(q).forEach { hits.putIfAbsent(it.simplified, it.toHit(null)) }
+        }
+        val hsk = hits.values.filter { it.level != null }.associateBy { it.hanzi }
+        return hits.values.map { h -> if (h.level == null) hsk[h.hanzi] ?: h else h }.take(60)
+    }
+
+    private fun WordEntity.toHit() = SearchHit(simplified, pinyin, meaningVi.ifBlank { meaningEn }, level, null)
+    private fun DictEntity.toHit(level: Int?) = SearchHit(simplified, pinyin, meaningVi, level, id)
+
+    suspend fun wordBySimplified(s: String): WordEntity? = c.wordBySimplified(s)
+    suspend fun dictExact(s: String): List<DictEntity> = c.dictExact(s)
+    suspend fun examples(wordId: Int): List<ExampleEntity> = c.examples(wordId)
+    suspend fun chars(text: String): List<CharEntity> {
+        val list = text.filter { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }
+            .map { it.toString() }.distinct()
+        if (list.isEmpty()) return emptyList()
+        val found = c.chars(list).associateBy { it.ch }
+        return list.mapNotNull { found[it] }
+    }
+
+    suspend fun charInfo(ch: String): CharEntity? = c.charInfo(ch)
+
+    /** Gợi ý pinyin/nghĩa khi người dùng tự thêm từ. */
+    suspend fun suggest(hanzi: String): SearchHit? {
+        val s = hanzi.trim()
+        if (s.isEmpty()) return null
+        c.wordBySimplified(s)?.let { return it.toHit() }
+        return c.dictExact(s).firstOrNull()?.toHit(null)
+    }
+
+    // ------------------------------------------------------------------ từ của tôi
+
+    fun customWords(): Flow<List<CustomWordEntity>> = u.customWords()
+
+    suspend fun addCustom(simplified: String, pinyin: String, meaning: String, note: String, addToReview: Boolean): Long {
+        val id = u.insertCustom(CustomWordEntity(simplified = simplified.trim(), pinyin = pinyin.trim(), meaning = meaning.trim(), note = note.trim()))
+        if (addToReview) this.addToReview(customKey(id))
+        return id
+    }
+
+    suspend fun deleteCustom(id: Long) {
+        u.deleteCustom(id)
+        u.deleteCard(customKey(id))
+    }
+
+    // ------------------------------------------------------------------ thống kê
+
+    fun stateCounts() = u.stateCounts()
+    fun cardCount() = u.cardCount()
+    fun dayCounts(days: Int) = u.dayCounts(LocalDate.now().minusDays(days.toLong() - 1).toString())
+    fun reviewsToday() = u.reviewsOnDay(today())
+    fun newToday() = u.newOnDay(today())
+
+    /** Chuỗi ngày học liên tiếp (tính cả hôm nay nếu đã học, nếu không thì tính đến hôm qua). */
+    fun streak(): Flow<Int> = u.activeDays().map { days ->
+        val set = days.toSet()
+        var d = LocalDate.now()
+        if (d.toString() !in set) d = d.minusDays(1)
+        var n = 0
+        while (d.toString() in set) { n++; d = d.minusDays(1) }
+        n
+    }
+
+    fun levelProgress(): Flow<List<LevelProgress>> = combine(u.cardCount(), u.lessonProgress()) { _, _ -> Unit }
+        .map {
+            val learned = u.wordCardKeys().map { it.substring(2) }
+            val byLevel = HashMap<Int, Int>()
+            learned.chunked(900).forEach { chunk ->
+                c.levelCountsFor(chunk).forEach { byLevel[it.level] = (byLevel[it.level] ?: 0) + it.total }
+            }
+            c.levelCounts().map { LevelProgress(it.level, it.total, byLevel[it.level] ?: 0) }
+        }
+
+    suspend fun forecast(days: Int): List<Int> {
+        val now = System.currentTimeMillis()
+        val dues = u.dueBetween(now, now + days * Fsrs.DAY_MS)
+        val out = IntArray(days)
+        dues.forEach { d -> out[((d - now) / Fsrs.DAY_MS).toInt().coerceIn(0, days - 1)]++ }
+        return out.toList()
+    }
+
+    // ------------------------------------------------------------------ cờ
+
+    fun flags(): Flow<Map<String, Long>> = u.flags().map { l -> l.associate { it.key to it.value } }
+    suspend fun setFlag(key: String) = u.setFlag(FlagEntity(key, System.currentTimeMillis()))
+
+    companion object {
+        fun today(): String = LocalDate.now().toString()
+
+        fun toPlainPinyin(s: String): String {
+            val n = Normalizer.normalize(s.lowercase().replace("ü", "v"), Normalizer.Form.NFD)
+            return n.filter { it in 'a'..'z' }
+        }
+    }
+}

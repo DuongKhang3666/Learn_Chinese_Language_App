@@ -1,0 +1,45 @@
+# Học Tiếng Trung — app Android cá nhân
+
+App học tiếng Trung cho một người dùng (chủ dự án), không phát hành/không bán. Toàn bộ giao diện **tiếng Việt**.
+Lộ trình theo **HSK 3.0 (2021)** cấp 1 → 6 và 7–9, bắt đầu từ Pinyin, chạy **offline**.
+
+## Công nghệ
+- Kotlin + Jetpack Compose (Material 3), một module `:app`, package `vn.hoctiengtrung`.
+- AGP 9.5 (Kotlin tích hợp sẵn), Gradle 9.8 wrapper, KSP + Room 2.8, DataStore, WorkManager, Navigation Compose.
+- `compileSdk 37`, `minSdk 26`, `targetSdk 36`. Khi nâng thư viện, kiểm tra yêu cầu compileSdk (SDK máy đang có: 37.0).
+- DI thủ công: `AppContainer` trong `App.kt`, lấy qua `LocalContainer` / `LocalSettings` (CompositionLocal).
+
+## Build
+```
+export JAVA_HOME="C:/Program Files/Android/openjdk/jdk-21.0.8"   # JDK 25 mặc định của máy không dùng được
+./gradlew :app:assembleRelease      # APK ký debug key, cài thẳng lên điện thoại
+```
+APK: `app/build/outputs/apk/release/app-release.apk` (bản đã kiểm tra được chép ra `dist/`).
+
+## Hai cơ sở dữ liệu (quan trọng)
+- `ContentDatabase` (`assets/content.db`, chỉ đọc): từ vựng, câu ví dụ, chữ + nét viết, từ điển CVDICT.
+  Được **tạo sẵn** bằng `tools/build_content.py` từ schema Room xuất ra ở `app/schemas/`.
+  - Đổi entity nội dung → chạy `./gradlew :app:kspDebugKotlin` để xuất schema mới → chạy lại script.
+  - Mỗi lần thay `content.db` phải **tăng `ContentDatabase.VERSION`** (và version trong `@Database`), nếu không máy đã cài vẫn dùng bản cũ.
+- `UserDatabase` (`user.db`): thẻ ôn tập, nhật ký ôn, từ tự thêm, tiến độ bài học. **Không được làm mất dữ liệu này** —
+  đổi schema thì viết Migration, không dùng destructive migration.
+- Khoá thẻ: `w:<chữ giản thể>` (từ giáo trình) và `c:<id>` (từ tự thêm). Dùng chữ giản thể chứ không dùng id số,
+  để tạo lại content.db không làm lệch tiến độ.
+
+## Tạo lại dữ liệu
+```
+sh tools/download_data.sh <thư_mục_tạm>
+python -I tools/build_content.py <thư_mục_tạm>
+```
+Nguồn: complete-hsk-vocabulary (MIT), CVDICT (CC BY-SA 4.0), Wiktionary/kaikki (CC BY-SA, âm Hán Việt),
+Unihan, Tatoeba (CC BY 2.0 FR), Make Me a Hanzi (Arphic PL). Âm Hán Việt tự động chưa hoàn hảo —
+sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
+
+## Thuật toán ôn tập
+`srs/Fsrs.kt` — FSRS-5, tham số mặc định; bước học 1 phút/10 phút, học lại 10 phút; thẻ ở trạng thái ôn tập
+được làm tròn về 4 giờ sáng của ngày đến hạn (giống Anki). Bài kiểm tra cuối bài học = lần ôn đầu tiên.
+
+## Quy ước
+- Chuỗi hiển thị viết thẳng tiếng Việt trong code (app một ngôn ngữ, không cần strings.xml).
+- Pinyin tô màu theo thanh: 1 đỏ, 2 xanh lá, 3 xanh dương, 4 tím (`PinyinText`).
+- Phát âm: `tts/Speaker.kt`, ưu tiên engine Google TTS, giọng zh-CN offline.

@@ -1,0 +1,206 @@
+[
+  {
+    "title": "Câu so sánh với 比",
+    "pattern": "A + 比 + B + Tính từ　·　A + 没有 + B + Tính từ",
+    "body": "**A 比 B + tính từ** = A … hơn B: 我比他高 = Tôi cao hơn anh ấy.\nKhông dùng 很, 非常 trước tính từ trong câu 比. Muốn nói hơn bao nhiêu, đặt sau tính từ: 高**一点儿**, 高**得多**, 高**三厘米**.\nCó thể thêm **更 / 还** trước tính từ: 今天比昨天还冷.\nPhủ định: **A 没有 B + tính từ** = A không bằng B.",
+    "examples": [
+      {"zh": "我 比 他 高 。", "vi": "Tôi cao hơn anh ấy."},
+      {"zh": "今天 比 昨天 冷 一点儿 。", "vi": "Hôm nay lạnh hơn hôm qua một chút."},
+      {"zh": "哥哥 比 我 大 三 岁 。", "vi": "Anh trai lớn hơn tôi ba tuổi."},
+      {"zh": "这 个 比 那 个 贵 得|de 多 。", "vi": "Cái này đắt hơn cái kia nhiều."},
+      {"zh": "我 的 汉语 没有 他 好 。", "vi": "Tiếng Trung của tôi không bằng anh ấy."}
+    ]
+  },
+  {
+    "title": "因为…所以…: vì… nên…",
+    "pattern": "因为 + Nguyên nhân ，所以 + Kết quả",
+    "body": "**因为** nêu nguyên nhân, **所以** nêu kết quả. Có thể dùng cả hai hoặc chỉ một.\nNgười Việt hay dịch \"vì… nên…\", trật tự giống tiếng Việt.\nHỏi nguyên nhân: **为什么…?** — trả lời bằng 因为….",
+    "examples": [
+      {"zh": "因为 下雨 ， 所以 我 没 去 。", "vi": "Vì trời mưa nên tôi không đi."},
+      {"zh": "因为 他 病 了 ， 所以 没 来 上课 。", "vi": "Vì anh ấy ốm nên không đến lớp."},
+      {"zh": "我 很 累 ， 所以 想 早 点 睡 。", "vi": "Tôi rất mệt nên muốn ngủ sớm."},
+      {"zh": "你 为什么 不 吃 ？", "vi": "Tại sao bạn không ăn?"},
+      {"zh": "因为 我 不 饿 。", "vi": "Vì tôi không đói."}
+    ]
+  },
+  {
+    "title": "Trợ từ 着: trạng thái đang kéo dài",
+    "pattern": "Động từ + 着",
+    "body": "**着 (zhe)** sau động từ chỉ **trạng thái kéo dài**: 门开着 = Cửa đang mở (để đó).\nCũng dùng cho cách thức đi kèm: **V1 着 + V2**: 站着说话 = đứng nói chuyện.\nKhác 在 + V (đang làm một hành động): 他在穿衣服 (đang mặc) ≠ 他穿着红衣服 (đang mặc sẵn áo đỏ).",
+    "examples": [
+      {"zh": "门 开 着 。", "vi": "Cửa đang mở."},
+      {"zh": "她 穿 着 一 件 红 衣服 。", "vi": "Cô ấy đang mặc một chiếc áo đỏ."},
+      {"zh": "墙 上 挂 着 一 张 地图 。", "vi": "Trên tường treo một tấm bản đồ."},
+      {"zh": "他 笑 着 说 ： “ 好 ！ ”", "vi": "Anh ấy cười nói: \"Được!\""},
+      {"zh": "我们 坐 着 吃 饭 吧 。", "vi": "Chúng ta ngồi ăn cơm nhé."}
+    ]
+  },
+  {
+    "title": "Sắp xảy ra: 要…了, 快要…了, 就要…了",
+    "pattern": "(快/就) 要 + Động từ/Tính từ + 了",
+    "body": "**要…了** = sắp …: 要下雨了 = Sắp mưa rồi.\n**快要…了 / 快…了** nhấn mạnh rất gần.\n**就要…了** cũng là sắp, và **có thể** đi với thời gian cụ thể: 明天就要考试了. (快要… không đi với thời gian cụ thể.)",
+    "examples": [
+      {"zh": "要 下雨 了 。", "vi": "Sắp mưa rồi."},
+      {"zh": "火车 快要 开 了 。", "vi": "Tàu sắp chạy rồi."},
+      {"zh": "我 明天 就要 回国 了 。", "vi": "Ngày mai tôi về nước rồi."},
+      {"zh": "快 到 家 了 。", "vi": "Sắp về đến nhà rồi."},
+      {"zh": "电影 就要 开始 了 。", "vi": "Phim sắp bắt đầu rồi."}
+    ]
+  },
+  {
+    "title": "Bổ ngữ kết quả: V完, V到, V好, V懂, V错",
+    "pattern": "Động từ + 完/到/好/懂/错/见 (+ 了)",
+    "body": "Đặt một động từ/tính từ sau động từ chính để nói **kết quả** của hành động.\n**完** xong; **到** đạt được, tới; **好** xong xuôi, tốt; **懂** hiểu; **错** sai; **见** thấy (看见, 听见).\nPhủ định dùng **没**: 我没听懂 = Tôi nghe không hiểu.",
+    "examples": [
+      {"zh": "我 吃 完 了 。", "vi": "Tôi ăn xong rồi."},
+      {"zh": "我 找 到 我 的 手机 了 。", "vi": "Tôi tìm thấy điện thoại rồi."},
+      {"zh": "你 听 懂 了 吗 ？", "vi": "Bạn nghe hiểu chưa?"},
+      {"zh": "对不起 ， 我 写 错 了 。", "vi": "Xin lỗi, tôi viết sai rồi."},
+      {"zh": "饭 做 好 了 。", "vi": "Cơm nấu xong rồi."}
+    ]
+  },
+  {
+    "title": "Câu nhấn mạnh 是…的",
+    "pattern": "Chủ ngữ + 是 + Thời gian/Nơi/Cách thức + Động từ + 的",
+    "body": "Với việc **đã xảy ra**, muốn nhấn mạnh **khi nào, ở đâu, bằng cách nào, với ai**, đặt chi tiết đó giữa **是…的**.\n你是什么时候来的? = Bạn đến lúc nào? — 我是昨天来的.\n是 có thể lược bỏ trong câu khẳng định, nhưng 的 thì không.",
+    "examples": [
+      {"zh": "我 是 昨天 来 的 。", "vi": "Tôi đến (là) hôm qua."},
+      {"zh": "你 是 怎么 来 的 ？", "vi": "Bạn đến bằng cách nào?"},
+      {"zh": "我 是 坐 飞机 来 的 。", "vi": "Tôi đến bằng máy bay."},
+      {"zh": "他 是 在 北京 学 的 汉语 。", "vi": "Anh ấy học tiếng Trung ở Bắc Kinh."},
+      {"zh": "这 是 谁 做 的 ？", "vi": "Cái này ai làm vậy?"}
+    ]
+  },
+  {
+    "title": "虽然…但是…: tuy… nhưng…",
+    "pattern": "虽然 + A ，但是/可是 + B",
+    "body": "Diễn tả sự **tương phản**: mặc dù A nhưng B.\n虽然 có thể đứng trước hoặc sau chủ ngữ. Vế sau thường có **但是 / 可是 / 不过**.\nKhác tiếng Anh, tiếng Trung **dùng cả hai** liên từ cùng lúc.",
+    "examples": [
+      {"zh": "虽然 很 累 ， 但是 我 很 高兴 。", "vi": "Tuy rất mệt nhưng tôi rất vui."},
+      {"zh": "汉语 虽然 难 ， 但是 很 有意思 。", "vi": "Tiếng Trung tuy khó nhưng rất thú vị."},
+      {"zh": "虽然 下雨 了 ， 可是 他 还是 来 了 。", "vi": "Tuy trời mưa nhưng anh ấy vẫn đến."},
+      {"zh": "这 件 衣服 虽然 贵 ， 但是 很 好看 。", "vi": "Cái áo này tuy đắt nhưng rất đẹp."},
+      {"zh": "他 虽然 年轻 ， 但是 很 有 经验 。", "vi": "Anh ấy tuy trẻ nhưng rất có kinh nghiệm."}
+    ]
+  },
+  {
+    "title": "如果…就…: nếu… thì…",
+    "pattern": "如果 (…的话) + Điều kiện ，(Chủ ngữ) + 就 + Kết quả",
+    "body": "**如果** = nếu; vế sau thường có **就** (thì) đứng **sau chủ ngữ, trước động từ**.\nCó thể thêm **的话** ở cuối vế điều kiện, hoặc chỉ dùng **…的话** không cần 如果.\n要是 cũng = nếu (khẩu ngữ hơn).",
+    "examples": [
+      {"zh": "如果 明天 下雨 ， 我 就 不 去 了 。", "vi": "Nếu mai trời mưa thì tôi không đi nữa."},
+      {"zh": "如果 你 有 时间 ， 就 来 我 家 吧 。", "vi": "Nếu bạn có thời gian thì đến nhà tôi nhé."},
+      {"zh": "你 不 想 去 的话 ， 就 别 去 了 。", "vi": "Nếu bạn không muốn đi thì đừng đi."},
+      {"zh": "如果 你 累 了 ， 就 休息 一下 。", "vi": "Nếu bạn mệt thì nghỉ một chút."},
+      {"zh": "要是 我 是 你 ， 我 就 去 。", "vi": "Nếu tôi là bạn thì tôi sẽ đi."}
+    ]
+  },
+  {
+    "title": "就 và 才: sớm/dễ và muộn/khó",
+    "pattern": "Thời gian + 就 + V + 了　·　Thời gian + 才 + V",
+    "body": "**就** cho thấy sự việc xảy ra **sớm, nhanh, dễ** hơn mong đợi: 他六点就起床了.\n**才** cho thấy **muộn, chậm, khó** hơn mong đợi: 他十点才起床.\nLưu ý: câu với 才 thường **không có 了** ở cuối.",
+    "examples": [
+      {"zh": "他 六 点 就 起床 了 。", "vi": "Mới sáu giờ anh ấy đã dậy rồi."},
+      {"zh": "他 十 点 才 起床 。", "vi": "Mười giờ anh ấy mới dậy."},
+      {"zh": "我 等 了 一 个 小时 他 才 来 。", "vi": "Tôi đợi một tiếng anh ấy mới đến."},
+      {"zh": "电影 八 点 开始 ， 他 七 点 就 到 了 。", "vi": "Phim tám giờ bắt đầu, bảy giờ anh ấy đã đến."},
+      {"zh": "我 学 了 三 年 才 会 说 。", "vi": "Tôi học ba năm mới biết nói."}
+    ]
+  },
+  {
+    "title": "越来越 và 越…越…",
+    "pattern": "越来越 + Tính từ　·　越 + A ，越 + B",
+    "body": "**越来越 + tính từ/động từ tâm lý** = càng ngày càng: 天气越来越冷.\n**越 A 越 B** = càng A càng B: 雨越下越大 = Mưa càng lúc càng to.\nKhông thêm 很 trước tính từ sau 越.",
+    "examples": [
+      {"zh": "天气 越来越 冷 了 。", "vi": "Trời càng ngày càng lạnh."},
+      {"zh": "他 的 汉语 越来越 好 。", "vi": "Tiếng Trung của anh ấy càng ngày càng giỏi."},
+      {"zh": "雨 越 下 越 大 。", "vi": "Mưa càng lúc càng to."},
+      {"zh": "我 越 看 越 喜欢 。", "vi": "Tôi càng xem càng thích."},
+      {"zh": "我 越来越 喜欢 中国 菜 了 。", "vi": "Tôi càng ngày càng thích món Trung Quốc."}
+    ]
+  },
+  {
+    "title": "Động lượng từ: 次, 遍, 下",
+    "pattern": "Động từ + Số + 次/遍/下 (+ Tân ngữ)",
+    "body": "Đếm **số lần** làm một hành động: đặt **số + 次/遍** sau động từ.\n**次** = lần (nói chung); **遍** = lượt, từ đầu đến cuối (đọc, nghe, nói lại).\nTân ngữ là danh từ chỉ vật thường đứng sau: 我去过两次北京. Tân ngữ là đại từ thì đứng trước: 我见过他两次.",
+    "examples": [
+      {"zh": "我 去 过 两 次 北京 。", "vi": "Tôi đã đến Bắc Kinh hai lần."},
+      {"zh": "请 再 说 一 遍 。", "vi": "Xin nói lại một lần nữa."},
+      {"zh": "这 本 书 我 看 了 三 遍 。", "vi": "Cuốn sách này tôi đã đọc ba lượt."},
+      {"zh": "我 见 过 他 一 次 。", "vi": "Tôi đã gặp anh ấy một lần."},
+      {"zh": "你 来 中国 几 次 了 ？", "vi": "Bạn đến Trung Quốc mấy lần rồi?"}
+    ]
+  },
+  {
+    "title": "Bổ ngữ xu hướng: V来 / V去",
+    "pattern": "Động từ + 来 / 去",
+    "body": "Sau động từ chuyển động (进, 出, 上, 下, 回, 过…), thêm **来** nếu hướng **về phía người nói**, **去** nếu hướng **ra xa**.\n进来 = vào (đây), 进去 = vào (đó). 上来 = lên (đây), 下去 = xuống (đó).\nNơi chốn đặt **giữa** động từ và 来/去: 回家来, 进教室去.",
+    "examples": [
+      {"zh": "请 进来 。", "vi": "Mời vào (đây)."},
+      {"zh": "他 出去 了 。", "vi": "Anh ấy ra ngoài rồi."},
+      {"zh": "你 快 下来 ！", "vi": "Bạn mau xuống đây!"},
+      {"zh": "我 明天 回 家 去 。", "vi": "Ngày mai tôi về nhà."},
+      {"zh": "他 跑 进 教室 来 了 。", "vi": "Cậu ấy chạy vào lớp."}
+    ]
+  },
+  {
+    "title": "已经…了 và 还没…呢",
+    "pattern": "已经 + V + 了　·　还没 (有) + V + 呢",
+    "body": "**已经…了** = đã … rồi: 我已经吃了.\n**还没 (有)…呢** = vẫn chưa …: 我还没吃呢.\n**还** + động từ/tính từ = vẫn còn: 他还在睡觉.",
+    "examples": [
+      {"zh": "我 已经 吃 饭 了 。", "vi": "Tôi đã ăn cơm rồi."},
+      {"zh": "他 还 没 来 呢 。", "vi": "Anh ấy vẫn chưa đến."},
+      {"zh": "电影 已经 开始 了 。", "vi": "Phim đã bắt đầu rồi."},
+      {"zh": "我 还 没有 做 作业 呢 。", "vi": "Tôi vẫn chưa làm bài tập."},
+      {"zh": "他 还 在 睡觉 。", "vi": "Anh ấy vẫn còn đang ngủ."}
+    ]
+  },
+  {
+    "title": "Câu cầu khiến: 让, 叫, 请",
+    "pattern": "A + 让/叫/请 + B + Động từ",
+    "body": "**让 / 叫** = bảo, để, cho (ai làm gì): 妈妈让我早点睡.\n**请** = mời, nhờ (lịch sự): 我请你吃饭 = Tôi mời bạn ăn cơm.\nPhủ định đặt trước 让: **不让 / 别让**: 妈妈不让我玩儿手机.",
+    "examples": [
+      {"zh": "妈妈 让 我 早 点 睡觉 。", "vi": "Mẹ bảo tôi đi ngủ sớm."},
+      {"zh": "老师 叫 我们 读 课文 。", "vi": "Giáo viên bảo chúng tôi đọc bài khóa."},
+      {"zh": "我 请 你 吃 饭 。", "vi": "Tôi mời bạn ăn cơm."},
+      {"zh": "爸爸 不 让 我 玩儿 手机 。", "vi": "Bố không cho tôi chơi điện thoại."},
+      {"zh": "这 件 事 让 我 很 高兴 。", "vi": "Việc này làm tôi rất vui."}
+    ]
+  },
+  {
+    "title": "离, 从…到…: khoảng cách và phạm vi",
+    "pattern": "A + 离 + B + 远/近　·　从 + A + 到 + B",
+    "body": "**A 离 B 很远/很近** = A cách B xa/gần: 我家离学校很近.\nCó thể kèm con số: 学校离这儿两公里.\n**从 A 到 B** = từ A đến B (nơi chốn hoặc thời gian): 从八点到十二点.",
+    "examples": [
+      {"zh": "我 家 离 学校 很 近 。", "vi": "Nhà tôi rất gần trường."},
+      {"zh": "机场 离 这儿 远 吗 ？", "vi": "Sân bay cách đây có xa không?"},
+      {"zh": "从 我 家 到 公司 要 半 个 小时 。", "vi": "Từ nhà tôi đến công ty mất nửa tiếng."},
+      {"zh": "我们 从 八 点 到 十二 点 上课 。", "vi": "Chúng tôi học từ tám giờ đến mười hai giờ."},
+      {"zh": "离 考试 还 有 三 天 。", "vi": "Còn ba ngày nữa là đến kỳ thi."}
+    ]
+  },
+  {
+    "title": "又…又…, 一边…一边…",
+    "pattern": "又 + A + 又 + B　·　一边 + V1 + 一边 + V2",
+    "body": "**又 A 又 B** = vừa A vừa B (hai đặc điểm cùng lúc): 又便宜又好吃.\n**一边 V1 一边 V2** = vừa làm V1 vừa làm V2 (hai hành động cùng lúc).\nPhân biệt 还是 (hay là — dùng trong câu hỏi) và 或者 (hoặc — dùng trong câu trần thuật).",
+    "examples": [
+      {"zh": "这 家 饭店 的 菜 又 便宜 又 好吃 。", "vi": "Món ở nhà hàng này vừa rẻ vừa ngon."},
+      {"zh": "她 又 聪明 又 漂亮 。", "vi": "Cô ấy vừa thông minh vừa xinh đẹp."},
+      {"zh": "他 一边 吃 饭 一边 看 电视 。", "vi": "Anh ấy vừa ăn cơm vừa xem ti vi."},
+      {"zh": "你 喝 茶 还是 喝 咖啡 ？", "vi": "Bạn uống trà hay cà phê?"},
+      {"zh": "我 明天 或者 后天 去 。", "vi": "Tôi đi ngày mai hoặc ngày kia."}
+    ]
+  },
+  {
+    "title": "不但…而且…: không những… mà còn…",
+    "pattern": "不但 + A ，而且 + (也/还) + B",
+    "body": "Nối hai ý theo kiểu **tăng tiến**: không những A mà còn B.\nNếu hai vế cùng chủ ngữ, chủ ngữ đứng **trước** 不但. Vế sau hay có **也 / 还**.\nTương tự: **不仅…而且…** (trang trọng hơn).",
+    "examples": [
+      {"zh": "他 不但 会 说 汉语 ， 而且 会 写 汉字 。", "vi": "Anh ấy không những biết nói tiếng Trung mà còn biết viết chữ Hán."},
+      {"zh": "这 里 不但 便宜 ， 而且 很 干净 。", "vi": "Ở đây không những rẻ mà còn rất sạch."},
+      {"zh": "她 不但 漂亮 ， 而且 很 聪明 。", "vi": "Cô ấy không những xinh mà còn rất thông minh."},
+      {"zh": "不但 我 喜欢 ， 我 妈妈 也 喜欢 。", "vi": "Không những tôi thích mà mẹ tôi cũng thích."},
+      {"zh": "他 不但 学习 好 ， 而且 身体 也 好 。", "vi": "Cậu ấy không những học giỏi mà sức khỏe cũng tốt."}
+    ]
+  }
+]
