@@ -1,5 +1,6 @@
 [
   {
+    "id": 1,
     "after": 1,
     "title": "Câu với 是: A là B",
     "pattern": "A + 是 + B　·　A + 不是 + B",
@@ -13,6 +14,7 @@
     ]
   },
   {
+    "id": 2,
     "after": 2,
     "title": "Tính từ làm vị ngữ với 很",
     "pattern": "Chủ ngữ + 很 + Tính từ",
@@ -26,6 +28,35 @@
     ]
   },
   {
+    "id": 125,
+    "after": 2,
+    "title": "Đại từ nhân xưng và 们",
+    "pattern": "我 / 你 / 他 / 她 + 们 = chúng tôi / các bạn / họ",
+    "body": "Đại từ số ít: **我** (tôi), **你** (bạn), **您** (ngài, lịch sự), **他** (anh ấy), **她** (cô ấy), **它** (nó).\nThêm **们 (men)** để chỉ số nhiều: **我们** chúng tôi/chúng ta, **你们** các bạn, **他们** họ (nam hoặc chung), **她们** họ (toàn nữ).\nĐại từ không đổi hình thức khi làm chủ ngữ hay tân ngữ: 我爱你 / 你爱我.\nKhông thêm 们 sau danh từ đã có số đếm: ✗ 三个学生们 → ✓ 三个学生.",
+    "examples": [
+      {"zh": "我们 是 学生 。", "vi": "Chúng tôi là học sinh."},
+      {"zh": "你们 好 ！", "vi": "Chào các bạn!"},
+      {"zh": "他们 都 很 好 。", "vi": "Họ đều khỏe."},
+      {"zh": "她 是 我 的 朋友 。", "vi": "Cô ấy là bạn của tôi."},
+      {"zh": "老师 也 来 了 ， 他 很 高兴 。", "vi": "Thầy giáo cũng đến rồi, thầy rất vui."}
+    ]
+  },
+  {
+    "id": 126,
+    "after": 2,
+    "title": "Phó từ 还: còn, vẫn",
+    "pattern": "Chủ ngữ + 还 + Động từ / Tính từ",
+    "body": "**还 (hái)** đứng trước động từ, có hai nghĩa chính:\n1. **Vẫn, vẫn còn**: hành động/trạng thái tiếp diễn: 他还在睡 = Anh ấy vẫn đang ngủ.\n2. **Còn, thêm nữa**: bổ sung: 我还要一杯水 = Tôi còn muốn một cốc nước nữa.\n**还没 + V** = vẫn chưa: 我还没吃饭. **还是** cũng có nghĩa \"vẫn\" (xem bài 还是).",
+    "examples": [
+      {"zh": "他 还 在 学校 。", "vi": "Anh ấy vẫn còn ở trường."},
+      {"zh": "我 还 要 一 个 。", "vi": "Tôi còn muốn một cái nữa."},
+      {"zh": "现在 还 很 早 。", "vi": "Bây giờ vẫn còn sớm."},
+      {"zh": "你 还 有 时间 吗 ？", "vi": "Bạn còn thời gian không?"},
+      {"zh": "妈妈 还 没 回来 。", "vi": "Mẹ vẫn chưa về."}
+    ]
+  },
+  {
+    "id": 3,
     "after": 3,
     "title": "有 và 没有: có / không có",
     "pattern": "A + 有 + B　·　A + 没有 + B",
@@ -39,6 +70,21 @@
     ]
   },
   {
+    "id": 127,
+    "after": 3,
+    "title": "Giới từ 给 và 对",
+    "pattern": "A + 给 + B + Động từ　·　A + 对 + B + Tính từ / Động từ",
+    "body": "**给 (gěi)** vừa là động từ \"cho\", vừa là giới từ \"cho, giúp, gửi tới\" đặt **trước** động từ: 给妈妈打电话 = gọi điện cho mẹ.\n**对 (duì)** = \"đối với, với\": 他对我很好 = Anh ấy đối với tôi rất tốt.\nChú ý trật tự: giới từ + người đứng **trước** động từ, khác tiếng Việt (gọi điện **cho mẹ**).",
+    "examples": [
+      {"zh": "我 给 你 一 本 书 。", "vi": "Tôi cho bạn một quyển sách."},
+      {"zh": "我 给 妈妈 打电话 。", "vi": "Tôi gọi điện cho mẹ."},
+      {"zh": "老师 对 我们 很 好 。", "vi": "Thầy giáo đối với chúng tôi rất tốt."},
+      {"zh": "他 对 我 说 ： “ 谢谢 。 ”", "vi": "Anh ấy nói với tôi: \"Cảm ơn.\""},
+      {"zh": "请 给 我 一 杯 水 。", "vi": "Làm ơn cho tôi một cốc nước."}
+    ]
+  },
+  {
+    "id": 4,
     "after": 4,
     "title": "Câu hỏi với 吗",
     "pattern": "Câu trần thuật + 吗 ？",
@@ -52,6 +98,20 @@
     ]
   },
   {
+    "id": 128,
+    "after": 4,
+    "title": "Giới từ 从: từ (nơi chốn, thời gian)",
+    "pattern": "从 + Nơi chốn / Thời gian + Động từ",
+    "body": "**从 (cóng)** = từ, chỉ điểm xuất phát về **nơi chốn** hoặc **thời gian**.\n从 + nơi chốn đặt **trước** động từ: 他从中国来 = Anh ấy đến từ Trung Quốc (không nói ✗ 他来从中国).\nHay đi với 来, 去, 出: 从家里出来 = đi ra từ nhà. Phạm vi \"từ… đến…\" dùng 从…到… (học ở HSK 2).",
+    "examples": [
+      {"zh": "他 从 中国 来 。", "vi": "Anh ấy đến từ Trung Quốc."},
+      {"zh": "你 从 哪儿 来 ？", "vi": "Bạn từ đâu đến?"},
+      {"zh": "我 从 家 里 出来 了 。", "vi": "Tôi đã ra khỏi nhà rồi."},
+      {"zh": "从 明天 起 ， 我 早上 六 点 起床 。", "vi": "Từ ngày mai, tôi dậy lúc sáu giờ sáng."}
+    ]
+  },
+  {
+    "id": 5,
     "after": 5,
     "title": "Trợ từ 的: của",
     "pattern": "Người/vật + 的 + Danh từ",
@@ -65,6 +125,33 @@
     ]
   },
   {
+    "id": 129,
+    "after": 5,
+    "title": "Phó từ 再: lại, nữa (sẽ làm)",
+    "pattern": "再 + Động từ (lặp lại trong tương lai)",
+    "body": "**再 (zài)** = lại, nữa, dùng cho hành động **sẽ** lặp lại hoặc tiếp tục **trong tương lai**: 明天再来 = Mai lại đến.\n**再见** = tạm biệt (hẹn gặp lại).\n再 cũng có nghĩa \"rồi mới\": 吃了饭再走 = Ăn cơm rồi hãy đi.\nKhác với 又 (lặp lại đã xảy ra, HSK 2): 他昨天又来了.",
+    "examples": [
+      {"zh": "请 再 说 一 次 。", "vi": "Làm ơn nói lại một lần nữa."},
+      {"zh": "我们 明天 再 见 。", "vi": "Mai chúng ta gặp lại."},
+      {"zh": "你 再 吃 一点 吧 。", "vi": "Bạn ăn thêm chút nữa đi."},
+      {"zh": "吃 了 饭 再 走 。", "vi": "Ăn cơm xong rồi hãy đi."}
+    ]
+  },
+  {
+    "id": 130,
+    "after": 5,
+    "title": "…的时候: khi…, lúc…",
+    "pattern": "Sự việc / Thời điểm + 的时候 ，Câu chính",
+    "body": "**…的时候 (de shíhou)** = khi…, lúc…, đặt **sau** sự việc làm mốc thời gian (ngược tiếng Việt: \"khi tôi ăn cơm\" → 我吃饭的时候).\nCả cụm đứng **đầu câu** hoặc ngay sau chủ ngữ.\nHỏi \"khi nào\": **什么时候**: 你什么时候来？",
+    "examples": [
+      {"zh": "我 吃 饭 的 时候 ， 他 来 了 。", "vi": "Lúc tôi ăn cơm thì anh ấy đến."},
+      {"zh": "你 什么 时候 回家 ？", "vi": "Khi nào bạn về nhà?"},
+      {"zh": "小 的 时候 ， 我 很 喜欢 唱歌 。", "vi": "Hồi nhỏ, tôi rất thích hát."},
+      {"zh": "工作 的 时候 ， 他 不 说话 。", "vi": "Lúc làm việc, anh ấy không nói chuyện."}
+    ]
+  },
+  {
+    "id": 6,
     "after": 6,
     "title": "在 + nơi chốn: ở đâu",
     "pattern": "A + 在 + Nơi chốn　·　A + 在 + Nơi chốn + Động từ",
@@ -78,6 +165,20 @@
     ]
   },
   {
+    "id": 131,
+    "after": 6,
+    "title": "怎么: thế nào, sao",
+    "pattern": "怎么 + Động từ (cách thức)　·　怎么 + (không / chưa)… (lý do, ngạc nhiên)",
+    "body": "**怎么 (zěnme)** đứng trước động từ để hỏi **cách thức**: 这个字怎么读？ = Chữ này đọc thế nào?\nCũng dùng để hỏi **tại sao** với giọng ngạc nhiên: 你怎么没来？ = Sao bạn không đến?\n**怎么了？** = Sao thế? Có chuyện gì vậy?",
+    "examples": [
+      {"zh": "这 个 字 怎么 写 ？", "vi": "Chữ này viết thế nào?"},
+      {"zh": "去 学校 怎么 走 ？", "vi": "Đến trường đi đường nào?"},
+      {"zh": "你 怎么 不 吃 ？", "vi": "Sao bạn không ăn?"},
+      {"zh": "你 怎么 了 ？", "vi": "Bạn sao thế?"}
+    ]
+  },
+  {
+    "id": 7,
     "after": 7,
     "title": "Câu hỏi với 什么, 谁, 哪儿",
     "pattern": "Từ để hỏi đứng đúng vị trí của thông tin cần hỏi",
@@ -91,6 +192,33 @@
     ]
   },
   {
+    "id": 132,
+    "after": 7,
+    "title": "Câu hỏi lựa chọn với 还是",
+    "pattern": "A + 还是 + B ？",
+    "body": "**还是 (háishi)** = hay là, dùng trong **câu hỏi** đưa ra hai lựa chọn: 你喝茶还是喝水？\nCâu hỏi với 还是 **không thêm 吗** ở cuối.\nTrong câu trần thuật, \"hoặc\" dùng **或者** (HSK 2), không dùng 还是.",
+    "examples": [
+      {"zh": "你 是 老师 还是 学生 ？", "vi": "Bạn là giáo viên hay học sinh?"},
+      {"zh": "你 喝 茶 还是 喝 水 ？", "vi": "Bạn uống trà hay uống nước?"},
+      {"zh": "我们 今天 去 还是 明天 去 ？", "vi": "Chúng ta đi hôm nay hay ngày mai?"},
+      {"zh": "这 个 大 还是 那 个 大 ？", "vi": "Cái này to hay cái kia to?"}
+    ]
+  },
+  {
+    "id": 133,
+    "after": 7,
+    "title": "觉得, 知道, 喜欢 + cả một câu",
+    "pattern": "Chủ ngữ + 觉得 / 知道 / 喜欢 / 想 + Câu (hoặc cụm động từ)",
+    "body": "Một số động từ có thể mang **cả một câu** hoặc **cụm động từ** làm tân ngữ, giống tiếng Việt.\n**觉得** = cảm thấy, thấy rằng: 我觉得汉语不难.\n**知道** = biết (một thông tin): 我知道他是老师.\n**喜欢** + V = thích làm gì: 我喜欢看书. Không cần thêm từ nối như \"rằng\".",
+    "examples": [
+      {"zh": "我 觉得 汉语 不 难 。", "vi": "Tôi thấy tiếng Trung không khó."},
+      {"zh": "你 知道 他 在 哪儿 吗 ？", "vi": "Bạn có biết anh ấy ở đâu không?"},
+      {"zh": "我 喜欢 看 书 。", "vi": "Tôi thích đọc sách."},
+      {"zh": "他 觉得 今天 很 冷 。", "vi": "Anh ấy thấy hôm nay rất lạnh."}
+    ]
+  },
+  {
+    "id": 8,
     "after": 8,
     "title": "Phó từ 也 và 都",
     "pattern": "Chủ ngữ + 也 / 都 + Động từ / Tính từ",
@@ -104,6 +232,47 @@
     ]
   },
   {
+    "id": 134,
+    "after": 8,
+    "title": "Phó từ mức độ: 非常, 真, 最",
+    "pattern": "非常 / 真 / 最 / 很 / 太 + Tính từ",
+    "body": "Các phó từ chỉ mức độ đứng **trước** tính từ (hoặc động từ tâm lý như 喜欢, 爱):\n**很** rất (nhẹ) → **非常** vô cùng (mạnh hơn) → **最** nhất.\n**真** = thật là, dùng để cảm thán: 你真好！ (thường không dùng trong câu hỏi hay sau danh từ làm định ngữ).\n**太…了** = quá (xem bài riêng).",
+    "examples": [
+      {"zh": "他 非常 高兴 。", "vi": "Anh ấy vô cùng vui."},
+      {"zh": "今天 真 冷 ！", "vi": "Hôm nay lạnh thật!"},
+      {"zh": "我 最 喜欢 吃 米饭 。", "vi": "Tôi thích ăn cơm nhất."},
+      {"zh": "这 本 书 非常 好看 。", "vi": "Quyển sách này cực kỳ hay."}
+    ]
+  },
+  {
+    "id": 135,
+    "after": 8,
+    "title": "Câu cầu khiến: 请 và 别",
+    "pattern": "请 + Động từ (mời, làm ơn)　·　别 + Động từ (đừng)",
+    "body": "**请 (qǐng)** đặt đầu câu = mời, xin, làm ơn: 请坐 = Mời ngồi. 请进 = Mời vào.\n**别 (bié)** = đừng: 别说话 = Đừng nói chuyện. Có thể thêm 了 cuối câu để khuyên dừng việc đang làm: 别哭了.\nCâu cầu khiến thường lược chủ ngữ (你).",
+    "examples": [
+      {"zh": "请 坐 。", "vi": "Mời ngồi."},
+      {"zh": "请 喝 茶 。", "vi": "Mời uống trà."},
+      {"zh": "别 说话 ！", "vi": "Đừng nói chuyện!"},
+      {"zh": "你 别 走 。", "vi": "Bạn đừng đi."},
+      {"zh": "请 你 等 一下 。", "vi": "Làm ơn đợi một chút."}
+    ]
+  },
+  {
+    "id": 136,
+    "after": 9,
+    "title": "Hỏi tuổi: 几岁, 多大",
+    "pattern": "Chủ ngữ + (今年) + 几岁 / 多大 (了) ？　·　Chủ ngữ + Số + 岁",
+    "body": "Trả lời tuổi: **Số + 岁 (suì)**, thường **không cần 是**: 我二十岁 = Tôi 20 tuổi.\nHỏi trẻ nhỏ (dưới 10 tuổi): **你几岁了？**\nHỏi người lớn, bạn bè: **你多大了？** Hỏi người cao tuổi lịch sự: 您多大年纪了？\nPhủ định thì cần 不是: 他不是十岁.",
+    "examples": [
+      {"zh": "你 几 岁 了 ？", "vi": "Cháu mấy tuổi rồi?"},
+      {"zh": "我 今年 二十 岁 。", "vi": "Năm nay tôi 20 tuổi."},
+      {"zh": "你 妈妈 多 大 了 ？", "vi": "Mẹ bạn bao nhiêu tuổi rồi?"},
+      {"zh": "我 儿子 五 岁 。", "vi": "Con trai tôi 5 tuổi."}
+    ]
+  },
+  {
+    "id": 9,
     "after": 10,
     "title": "Số đếm và lượng từ",
     "pattern": "Số + Lượng từ + Danh từ",
@@ -117,6 +286,34 @@
     ]
   },
   {
+    "id": 137,
+    "after": 10,
+    "title": "这 / 那 + lượng từ, 这些 / 那些",
+    "pattern": "这 / 那 + (Số) + Lượng từ + Danh từ　·　这些 / 那些 + Danh từ",
+    "body": "Khi chỉ một vật cụ thể, giữa **这 (này) / 那 (kia)** và danh từ phải có **lượng từ**: 这个人, 那本书.\nCó số đếm thì đặt số sau 这/那: **这两本书** = hai quyển sách này (trật tự ngược tiếng Việt).\nSố nhiều không xác định: **这些** (những… này), **那些** (những… kia), không cần lượng từ.",
+    "examples": [
+      {"zh": "这 个 人 是 我 的 老师 。", "vi": "Người này là thầy giáo của tôi."},
+      {"zh": "那 本 书 很 好看 。", "vi": "Quyển sách kia rất hay."},
+      {"zh": "这 两 个 孩子 是 我 的 。", "vi": "Hai đứa trẻ này là con tôi."},
+      {"zh": "这些 东西 都 是 你 的 吗 ？", "vi": "Những thứ này đều là của bạn à?"},
+      {"zh": "那些 人 是 学生 。", "vi": "Những người kia là học sinh."}
+    ]
+  },
+  {
+    "id": 138,
+    "after": 10,
+    "title": "Câu hai tân ngữ: 给, 送, 告诉, 问",
+    "pattern": "Chủ ngữ + Động từ + Người + Vật / Thông tin",
+    "body": "Một số động từ mang **hai tân ngữ**: người nhận đứng trước, vật/thông tin đứng sau.\nCác động từ hay gặp: **给** (cho), **送** (tặng), **告诉** (nói cho biết), **问** (hỏi), **教** (dạy).\nKhông cần giới từ: 我告诉你一件事 (không nói ✗ 我告诉一件事给你).",
+    "examples": [
+      {"zh": "妈妈 给 我 一 个 包 。", "vi": "Mẹ cho tôi một cái túi."},
+      {"zh": "我 送 他 一 本 书 。", "vi": "Tôi tặng anh ấy một quyển sách."},
+      {"zh": "请 告诉 我 你 的 名字 。", "vi": "Làm ơn cho tôi biết tên của bạn."},
+      {"zh": "我 问 老师 几 个 字 。", "vi": "Tôi hỏi thầy mấy chữ."}
+    ]
+  },
+  {
+    "id": 10,
     "after": 11,
     "title": "Hỏi số lượng: 几 và 多少",
     "pattern": "几 + Lượng từ + Danh từ　·　多少 (+ Danh từ)",
@@ -130,6 +327,21 @@
     ]
   },
   {
+    "id": 139,
+    "after": 12,
+    "title": "Khi nào bỏ 的",
+    "pattern": "我妈妈 · 我们学校 · 中国人 (bỏ 的)　·　我的书 (giữ 的)",
+    "body": "**的** chỉ sở hữu thường được **bỏ** khi:\n1. Đại từ + người thân / tập thể quen thuộc: 我妈妈, 我朋友, 我们学校, 你家.\n2. Danh từ chỉ tính chất, nguồn gốc: 中国人, 汉语书, 电影票.\nVới đồ vật sở hữu thông thường thì **giữ 的**: 我的手机, 老师的书.\nTính từ một âm tiết + danh từ cũng không cần 的: 好人, 新书.",
+    "examples": [
+      {"zh": "我 妈妈 是 医生 。", "vi": "Mẹ tôi là bác sĩ."},
+      {"zh": "他 是 中国 人 。", "vi": "Anh ấy là người Trung Quốc."},
+      {"zh": "这 是 我 的 手机 。", "vi": "Đây là điện thoại của tôi."},
+      {"zh": "我们 学校 很 大 。", "vi": "Trường chúng tôi rất lớn."},
+      {"zh": "他 是 好 人 。", "vi": "Anh ấy là người tốt."}
+    ]
+  },
+  {
+    "id": 11,
     "after": 13,
     "title": "Trợ từ 了: hành động đã xảy ra",
     "pattern": "Động từ + 了　·　Câu + 了",
@@ -143,6 +355,20 @@
     ]
   },
   {
+    "id": 140,
+    "after": 13,
+    "title": "Thời gian + 前 / 后: trước, sau",
+    "pattern": "Khoảng thời gian / Sự việc + 前 / 后",
+    "body": "**前 (qián)** = trước, **后 (hòu)** = sau, đặt **sau** mốc thời gian hoặc sự việc (ngược tiếng Việt): 三天前 = ba ngày trước, 吃饭后 = sau khi ăn cơm.\nCả cụm thường đứng đầu câu hoặc trước động từ.\nMở rộng: **以前 / 以后** (HSK 2) dùng giống vậy: 下课以后.",
+    "examples": [
+      {"zh": "三 天 前 ， 我 去 了 北京 。", "vi": "Ba ngày trước, tôi đã đi Bắc Kinh."},
+      {"zh": "吃 饭 后 ， 我们 去 看 电影 。", "vi": "Sau khi ăn cơm, chúng ta đi xem phim."},
+      {"zh": "他 一 个 小时 后 回来 。", "vi": "Một tiếng nữa anh ấy về."},
+      {"zh": "睡觉 前 别 喝 茶 。", "vi": "Trước khi ngủ đừng uống trà."}
+    ]
+  },
+  {
+    "id": 12,
     "after": 14,
     "title": "Thời gian đứng trước động từ",
     "pattern": "Chủ ngữ + Thời gian + (在 + Nơi chốn) + Động từ",
@@ -156,6 +382,33 @@
     ]
   },
   {
+    "id": 141,
+    "after": 14,
+    "title": "二 và 两: hai",
+    "pattern": "两 + Lượng từ + Danh từ　·　二 khi đếm, số thứ tự, số nhiều chữ số",
+    "body": "Cả hai đều là \"hai\" nhưng dùng khác nhau:\n**两 (liǎng)** đứng **trước lượng từ**: 两个人, 两本书, 两点 (2 giờ).\n**二 (èr)** dùng khi **đếm số**, đọc số, số thứ tự, số có nhiều chữ số: 一二三, 第二, 十二, 二十二.\n200 có thể nói 二百 hoặc 两百.",
+    "examples": [
+      {"zh": "我 有 两 个 哥哥 。", "vi": "Tôi có hai anh trai."},
+      {"zh": "现在 两 点 。", "vi": "Bây giờ là hai giờ."},
+      {"zh": "他 十二 岁 。", "vi": "Cậu ấy 12 tuổi."},
+      {"zh": "今天 是 第二 天 。", "vi": "Hôm nay là ngày thứ hai."}
+    ]
+  },
+  {
+    "id": 142,
+    "after": 15,
+    "title": "多 + tính từ: hỏi mức độ",
+    "pattern": "Chủ ngữ + (有) + 多 + 大 / 高 / 远 / 长 ？",
+    "body": "**多 (duō) + tính từ** dùng để hỏi mức độ, số đo: **多大** (bao nhiêu tuổi, to cỡ nào), **多高** (cao bao nhiêu), **多远** (xa bao nhiêu), **多长时间** (bao lâu).\nCó thể thêm 有 trước 多: 他有多高？\nTrả lời bằng số đo: 学校离这儿两公里.",
+    "examples": [
+      {"zh": "你 多 高 ？", "vi": "Bạn cao bao nhiêu?"},
+      {"zh": "学校 有 多 远 ？", "vi": "Trường xa bao nhiêu?"},
+      {"zh": "你 学 汉语 多 长|cháng 时间 了 ？", "vi": "Bạn học tiếng Trung bao lâu rồi?"},
+      {"zh": "这 个 房间 多 大 ？", "vi": "Phòng này rộng bao nhiêu?"}
+    ]
+  },
+  {
+    "id": 13,
     "after": 16,
     "title": "Động từ năng nguyện: 想, 要, 会, 能",
     "pattern": "Chủ ngữ + 想/要/会/能 + Động từ",
@@ -169,6 +422,7 @@
     ]
   },
   {
+    "id": 14,
     "after": 17,
     "title": "Trợ từ 呢 và 吧",
     "pattern": "Danh từ + 呢 ？　·　Câu + 吧",
@@ -182,6 +436,33 @@
     ]
   },
   {
+    "id": 143,
+    "after": 18,
+    "title": "第 + số: số thứ tự",
+    "pattern": "第 + Số (+ Lượng từ + Danh từ)",
+    "body": "Thêm **第 (dì)** trước số để tạo số thứ tự: 第一 (thứ nhất), 第二 (thứ hai), 第十 (thứ mười).\nSau đó là lượng từ + danh từ: **第一次** (lần đầu), **第三课** (bài thứ ba), **第二个人**.\nChú ý: \"thứ hai\" luôn là **第二**, không dùng 两.",
+    "examples": [
+      {"zh": "这 是 我 第一 次 来 中国 。", "vi": "Đây là lần đầu tiên tôi đến Trung Quốc."},
+      {"zh": "我们 今天 学 第 五 课 。", "vi": "Hôm nay chúng ta học bài thứ năm."},
+      {"zh": "他 是 第二 个 来 的 。", "vi": "Anh ấy là người thứ hai đến."},
+      {"zh": "第一 天 我 很 累 。", "vi": "Ngày đầu tiên tôi rất mệt."}
+    ]
+  },
+  {
+    "id": 144,
+    "after": 18,
+    "title": "Định ngữ: Tính từ + 的 + Danh từ",
+    "pattern": "(很) + Tính từ + 的 + Danh từ",
+    "body": "Trong tiếng Trung, từ bổ nghĩa luôn đứng **trước** danh từ (ngược tiếng Việt): \"căn phòng sạch\" → 干净的房间.\nTính từ hai âm tiết hoặc có phó từ (很, 非常) thì **cần 的**: 很大的房子, 漂亮的衣服.\nTính từ một âm tiết thường không cần: 新书, 大学校.\nCụm động từ cũng làm định ngữ với 的: 我买的书 = sách tôi mua.",
+    "examples": [
+      {"zh": "这 是 一 个 很 大 的 房间 。", "vi": "Đây là một căn phòng rất rộng."},
+      {"zh": "他 有 很 多 好 朋友 。", "vi": "Anh ấy có nhiều bạn tốt."},
+      {"zh": "我 喜欢 认真 的 学生 。", "vi": "Tôi thích những học sinh chăm chỉ."},
+      {"zh": "这 是 我 买 的 书 。", "vi": "Đây là quyển sách tôi mua."}
+    ]
+  },
+  {
+    "id": 15,
     "after": 19,
     "title": "Câu liên động: đi đâu làm gì",
     "pattern": "Chủ ngữ + 去/来 + Nơi chốn + Động từ (+ Tân ngữ)",
@@ -195,6 +476,20 @@
     ]
   },
   {
+    "id": 145,
+    "after": 20,
+    "title": "Nói giá tiền: 块, 元, 毛, 分",
+    "pattern": "Số + 块 (元) + Số + 毛 (角) (+ 钱)　·　…多少钱？",
+    "body": "Đơn vị tiền Trung Quốc: 1 **元** = 10 **角** = 100 **分**. Khẩu ngữ: **块** = 元, **毛** = 角.\nĐọc giá: 5,50 元 → **五块五 (毛)**. Đơn vị cuối có thể bỏ.\nHỏi giá: **…多少钱？** Thêm 一 + lượng từ khi hỏi giá một đơn vị: 一斤多少钱？\n2 đồng nói **两块**, không nói ✗ 二块.",
+    "examples": [
+      {"zh": "这 个 多少 钱 ？", "vi": "Cái này bao nhiêu tiền?"},
+      {"zh": "十 块 钱 。", "vi": "Mười tệ."},
+      {"zh": "一 杯 茶 三 块 五 。", "vi": "Một cốc trà ba tệ rưỡi."},
+      {"zh": "包子 两 块 钱 一 个 。", "vi": "Bánh bao hai tệ một cái."}
+    ]
+  },
+  {
+    "id": 16,
     "after": 21,
     "title": "Hành động đang diễn ra: 在 / 正在",
     "pattern": "Chủ ngữ + (正)在 + Động từ (+ 呢)",
@@ -208,6 +503,7 @@
     ]
   },
   {
+    "id": 17,
     "after": 22,
     "title": "不 và 没: hai cách phủ định",
     "pattern": "不 + V (hiện tại, tương lai, thói quen)　·　没 + V (quá khứ)",
@@ -221,6 +517,20 @@
     ]
   },
   {
+    "id": 146,
+    "after": 22,
+    "title": "都不 và 不都: tất cả không / không phải tất cả",
+    "pattern": "都 + 不 + V (đều không)　·　不 + 都 + V (không phải đều)",
+    "body": "Vị trí của 不 làm thay đổi nghĩa:\n**都不** = **tất cả đều không**: 他们都不是学生 = Họ đều không phải học sinh.\n**不都** = **không phải tất cả**: 他们不都是学生 = Họ không phải ai cũng là học sinh.\nTương tự với 没: 都没来 (không ai đến) ≠ 没都来 (ít dùng).",
+    "examples": [
+      {"zh": "他们 都 不 是 中国 人 。", "vi": "Họ đều không phải người Trung Quốc."},
+      {"zh": "他们 不 都 是 中国 人 。", "vi": "Họ không phải ai cũng là người Trung Quốc."},
+      {"zh": "这些 菜 我 都 不 喜欢 。", "vi": "Mấy món này tôi đều không thích."},
+      {"zh": "学生 们 不 都 喜欢 考试 。", "vi": "Không phải học sinh nào cũng thích thi."}
+    ]
+  },
+  {
+    "id": 18,
     "after": 23,
     "title": "太…了: …quá",
     "pattern": "太 + Tính từ + 了",
@@ -234,6 +544,7 @@
     ]
   },
   {
+    "id": 19,
     "after": 24,
     "title": "Trợ từ 过: đã từng",
     "pattern": "Động từ + 过　·　没 + Động từ + 过",
@@ -247,6 +558,7 @@
     ]
   },
   {
+    "id": 20,
     "after": 25,
     "title": "Ngày, tháng, thứ, giờ",
     "pattern": "Năm + 月 + 号/日 + 星期… + Giờ (点) + Phút (分)",
@@ -260,6 +572,7 @@
     ]
   },
   {
+    "id": 21,
     "after": 26,
     "title": "Câu hỏi chính phản: V 不 V",
     "pattern": "Động từ/Tính từ + 不 + Động từ/Tính từ ？",
@@ -273,6 +586,20 @@
     ]
   },
   {
+    "id": 147,
+    "after": 27,
+    "title": "Số lớn: 十, 百 và 零",
+    "pattern": "Số + 百 + Số + 十 + Số　·　Số có khoảng trống đọc 零",
+    "body": "Đọc số giống tiếng Việt: 35 = **三十五**, 128 = **一百二十八**.\nSố 10–19 đọc **十…** (không nói 一十): 15 = 十五. Nhưng trong số lớn thì giữ 一: 115 = 一百一十五.\nChữ số 0 ở giữa đọc **零 (líng)**: 105 = 一百零五 (như \"lẻ/linh\" trong tiếng Việt).\nSố tròn trăm: 300 = 三百.",
+    "examples": [
+      {"zh": "我们 学校 有 三 百 个 学生 。", "vi": "Trường chúng tôi có ba trăm học sinh."},
+      {"zh": "这 本 书 一 百 零 五 页 。", "vi": "Quyển sách này dài một trăm lẻ năm trang."},
+      {"zh": "我 的 房间 是 二 百 一 十 号 。", "vi": "Phòng tôi số hai trăm mười."},
+      {"zh": "他 今年 八十 岁 了 。", "vi": "Năm nay ông ấy tám mươi tuổi rồi."}
+    ]
+  },
+  {
+    "id": 22,
     "after": 28,
     "title": "和 và 跟…一起",
     "pattern": "A + 和 + B　·　A + 跟 + B + 一起 + Động từ",
@@ -286,6 +613,20 @@
     ]
   },
   {
+    "id": 148,
+    "after": 28,
+    "title": "哪 + lượng từ: cái nào, những… nào",
+    "pattern": "哪 + (Số) + Lượng từ + Danh từ ？　·　哪些 + Danh từ ？",
+    "body": "**哪 (nǎ)** = nào, phải đi kèm **lượng từ** (giống 这/那): **哪个** (cái nào), **哪本书** (quyển nào), **哪国人** (người nước nào).\nSố nhiều: **哪些** (những… nào).\nPhân biệt: **哪儿 / 哪里** = ở đâu (nơi chốn), **哪** = nào (lựa chọn).",
+    "examples": [
+      {"zh": "你 是 哪 国 人 ？", "vi": "Bạn là người nước nào?"},
+      {"zh": "你 喜欢 哪 个 ？", "vi": "Bạn thích cái nào?"},
+      {"zh": "哪 本 书 是 你 的 ？", "vi": "Quyển sách nào là của bạn?"},
+      {"zh": "你 去 过 哪些 地方 ？", "vi": "Bạn đã từng đến những nơi nào?"}
+    ]
+  },
+  {
+    "id": 23,
     "after": 30,
     "title": "Trợ từ kết cấu 得: bổ ngữ trạng thái",
     "pattern": "Động từ + 得 + (很) + Tính từ",
@@ -299,6 +640,7 @@
     ]
   },
   {
+    "id": 24,
     "after": 33,
     "title": "Phương vị từ: trên, dưới, trong, ngoài…",
     "pattern": "Danh từ + 上/下/里/外/前/后 (+ 边)",
@@ -312,6 +654,7 @@
     ]
   },
   {
+    "id": 25,
     "after": 34,
     "title": "Làm nhẹ: 一下 và 一点儿",
     "pattern": "Động từ + 一下　·　Tính từ + 一点儿",

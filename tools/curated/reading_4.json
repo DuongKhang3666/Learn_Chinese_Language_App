@@ -1,0 +1,2136 @@
+[
+ {
+  "id": 25,
+  "title": "Mua sắm trên mạng",
+  "titleZh": "网上 购物",
+  "body": [
+   {
+    "zh": "现在 ， 越来越 多 的 人 喜欢 在 网上 购物 。",
+    "vi": "Ngày nay, ngày càng nhiều người thích mua sắm trên mạng."
+   },
+   {
+    "zh": "网上 购物 有 很 多 好处 。 首先 ， 很 方便 ， 不 用 出门 ， 坐 在 家里 就 能 买 到 各种 东西 。 其次 ， 网上 的 东西 一般 比 商店 里 便宜 。",
+    "vi": "Mua sắm trên mạng có nhiều lợi ích. Trước hết là rất tiện, không cần ra ngoài, ngồi ở nhà cũng mua được đủ thứ. Thứ hai, đồ trên mạng thường rẻ hơn trong cửa hàng."
+   },
+   {
+    "zh": "不过 ， 网上 购物 也 有 一些 问题 。 因为 看 不 到 真 的 东西 ， 有时候 买 到 的 东西 和 照片 上 的 不 一样 ， 质量 也 不 太 好 。",
+    "vi": "Tuy nhiên, mua sắm trên mạng cũng có một số vấn đề. Vì không nhìn thấy hàng thật, đôi khi đồ mua về khác với ảnh, chất lượng cũng không tốt lắm."
+   },
+   {
+    "zh": "所以 ， 在 网上 买 东西 的 时候 ， 最好 先 看 看 别人 的 评价 ， 选择 信用 好 的 商店 。",
+    "vi": "Vì vậy, khi mua đồ trên mạng, tốt nhất nên xem đánh giá của người khác trước, chọn cửa hàng có uy tín."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Theo bài, lợi ích đầu tiên của mua sắm trên mạng là gì?",
+    "o": [
+     "Tiện lợi, không cần ra ngoài",
+     "Chất lượng tốt hơn",
+     "Giao hàng miễn phí"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vấn đề của mua sắm trên mạng là gì?",
+    "o": [
+     "Hàng có thể khác ảnh, chất lượng kém",
+     "Quá đắt",
+     "Không thể trả tiền"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Bài khuyên nên làm gì trước khi mua?",
+    "o": [
+     "Xem đánh giá của người khác",
+     "Gọi điện cho cửa hàng",
+     "Đến tận cửa hàng xem"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 22,
+  "names": [
+   "信用"
+  ]
+ },
+ {
+  "id": 29,
+  "title": "Bảo vệ môi trường",
+  "titleZh": "保护 环境",
+  "body": [
+   {
+    "zh": "随着 经济 的 发展 ， 人们 的 生活 越来越 好 ， 但是 环境 问题 也 越来越 严重 。",
+    "vi": "Cùng với sự phát triển kinh tế, đời sống con người ngày càng tốt hơn, nhưng vấn đề môi trường cũng ngày càng nghiêm trọng."
+   },
+   {
+    "zh": "空气 污染 、 塑料 垃圾 ， 这些 都 影响 着 我们 的 健康 。",
+    "vi": "Ô nhiễm không khí, rác thải nhựa, những điều này đều đang ảnh hưởng đến sức khỏe của chúng ta."
+   },
+   {
+    "zh": "保护 环境 不 只是 政府 的 责任 ， 也 是 每 个 人 的 责任 。 其实 ， 在 生活 中 我们 能 做 的 事情 很 多 ： 少 开车 ， 多 坐 地铁 或者 骑 自行车 ； 购物 的 时候 自己 带 袋 子 ； 离开 房间 的 时候 记得 关 灯 。",
+    "vi": "Bảo vệ môi trường không chỉ là trách nhiệm của chính phủ, mà còn là trách nhiệm của mỗi người. Thật ra, trong cuộc sống có rất nhiều việc chúng ta làm được: ít lái xe, đi tàu điện ngầm hoặc xe đạp nhiều hơn; khi mua sắm tự mang túi; ra khỏi phòng nhớ tắt đèn."
+   },
+   {
+    "zh": "这些 事情 虽然 很 小 ， 但是 如果 每 个 人 都 这样 做 ， 我们 的 地球 就 会 变 得 更 美丽 。",
+    "vi": "Những việc này tuy nhỏ, nhưng nếu ai cũng làm như vậy, trái đất của chúng ta sẽ trở nên đẹp hơn."
+   }
+  ],
+  "names": [
+   "塑料",
+   "垃圾",
+   "地球",
+   "随着",
+   "污染"
+  ],
+  "questions": [
+   {
+    "q": "Theo bài, bảo vệ môi trường là trách nhiệm của ai?",
+    "o": [
+     "Chính phủ và mỗi người",
+     "Chỉ chính phủ",
+     "Chỉ các nhà khoa học"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Việc nào KHÔNG được nhắc đến trong bài?",
+    "o": [
+     "Trồng cây",
+     "Tự mang túi khi mua sắm",
+     "Tắt đèn khi ra khỏi phòng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Ý chính của đoạn cuối là gì?",
+    "o": [
+     "Việc nhỏ, nếu ai cũng làm sẽ có ích",
+     "Việc nhỏ không có tác dụng",
+     "Cần nhiều tiền để bảo vệ môi trường"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 22
+ },
+ {
+  "id": 27,
+  "title": "Học ngoại ngữ thế nào",
+  "titleZh": "怎样 学 好 外语",
+  "body": [
+   {
+    "zh": "很 多 人 都 问 我 ： “ 怎样 才 能 学 好 外语 ？ ” 我 觉得 ， 最 重要 的 是 兴趣 和 坚持 。",
+    "vi": "Nhiều người hỏi tôi: \"Làm thế nào mới học tốt ngoại ngữ?\" Tôi cho rằng quan trọng nhất là hứng thú và kiên trì."
+   },
+   {
+    "zh": "如果 对 一 种 语言 没有 兴趣 ， 学习 就 会 变成 一 件 很 痛苦 的 事情 。 我 学 汉语 是 因为 喜欢 中国 电影 ， 所以 我 常常 一边 看 电影 一边 学 。",
+    "vi": "Nếu không có hứng thú với một ngôn ngữ, việc học sẽ trở thành một điều rất khổ sở. Tôi học tiếng Trung vì thích phim Trung Quốc, nên tôi thường vừa xem phim vừa học."
+   },
+   {
+    "zh": "另外 ， 学 语言 不 能 着急 ， 每 天 学 一点儿 ， 比 一 个 星期 学 一 次 效果 好 得 多 。",
+    "vi": "Ngoài ra, học ngôn ngữ không được vội, mỗi ngày học một chút hiệu quả hơn nhiều so với tuần học một lần."
+   },
+   {
+    "zh": "最后 ， 不要 害怕 说 错 。 说 错 了 没关系 ， 别人 会 帮 你 改 。 只有 多 说 ， 才 能 说 得 流利 。",
+    "vi": "Cuối cùng, đừng sợ nói sai. Nói sai cũng không sao, người khác sẽ giúp bạn sửa. Chỉ có nói nhiều mới nói lưu loát được."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Theo tác giả, điều quan trọng nhất khi học ngoại ngữ là gì?",
+    "o": [
+     "Hứng thú và kiên trì",
+     "Có giáo viên giỏi",
+     "Đi du học"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tác giả học tiếng Trung bằng cách nào?",
+    "o": [
+     "Vừa xem phim vừa học",
+     "Học thuộc từ điển",
+     "Đi học thêm buổi tối"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Muốn nói lưu loát thì phải làm gì?",
+    "o": [
+     "Nói nhiều, không sợ sai",
+     "Đọc nhiều sách",
+     "Nghe nhạc"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 35
+ },
+ {
+  "id": 28,
+  "title": "Một lần lạc đường",
+  "titleZh": "一 次 迷路",
+  "names": [
+   "杭州",
+   "糟糕",
+   "迷路"
+  ],
+  "body": [
+   {
+    "zh": "去年 秋天 ， 我 一 个人 去 杭州|Hángzhōu 旅行 。 那里 的 风景 非常 美丽 ， 我 一边 走 一边 拍照 ， 完全 忘 了 时间 。",
+    "vi": "Mùa thu năm ngoái, tôi đi du lịch Hàng Châu một mình. Phong cảnh ở đó vô cùng đẹp, tôi vừa đi vừa chụp ảnh, hoàn toàn quên mất thời gian."
+   },
+   {
+    "zh": "等 我 发现 天 快 黑 了 的 时候 ， 已经 不 知道 自己 在 哪儿 了 。 更 糟糕 的 是 ， 我 的 手机 也 没 电 了 。",
+    "vi": "Đến khi tôi nhận ra trời sắp tối thì đã không biết mình đang ở đâu. Tệ hơn nữa là điện thoại cũng hết pin."
+   },
+   {
+    "zh": "正 当 我 着急 的 时候 ， 一 位 老人 走 过来 问 我 需要 什么 帮助 。 我 告诉 他 我 住 的 酒店 的 名字 ， 他 说 离 这儿 不 远 ， 并且 亲自 把 我 送到 了 酒店 门口 。",
+    "vi": "Đúng lúc tôi đang cuống thì một cụ già đi tới hỏi tôi cần giúp gì. Tôi nói tên khách sạn mình ở, cụ bảo không xa đây, rồi tự đưa tôi đến tận cửa khách sạn."
+   },
+   {
+    "zh": "这 件 事情 让 我 很 感动 。 现在 想起 那 次 旅行 ， 我 记得 最 清楚 的 不 是 风景 ， 而是 那 位 热情 的 老人 。",
+    "vi": "Chuyện này khiến tôi rất cảm động. Giờ nhớ lại chuyến đi ấy, điều tôi nhớ rõ nhất không phải là phong cảnh, mà là cụ già nhiệt tình kia."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao tác giả bị lạc đường?",
+    "o": [
+     "Mải chụp ảnh, quên thời gian",
+     "Đi nhầm xe",
+     "Bị bạn bỏ lại"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Điều gì khiến tình hình tệ hơn?",
+    "o": [
+     "Điện thoại hết pin",
+     "Trời mưa",
+     "Bị mất ví"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Điều tác giả nhớ nhất về chuyến đi là gì?",
+    "o": [
+     "Cụ già nhiệt tình",
+     "Phong cảnh",
+     "Món ăn"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 35
+ },
+ {
+  "id": 30,
+  "title": "Đi xem mắt",
+  "titleZh": "相亲",
+  "names": [
+   "小美",
+   "礼貌",
+   "二十五",
+   "相亲"
+  ],
+  "body": [
+   {
+    "sp": "妈妈",
+    "zh": "小美|Xiǎo_Měi ， 这 个 周末 你 有 空 吗 ？ 我 同事 的 儿子 刚 从 国外 回来 ， 想 介绍 你们 认识 一 下 。",
+    "vi": "Tiểu Mỹ, cuối tuần này con rảnh không? Con trai đồng nghiệp của mẹ vừa ở nước ngoài về, mẹ muốn giới thiệu hai đứa làm quen."
+   },
+   {
+    "sp": "小美",
+    "zh": "妈 ， 我 才 二十五 岁 ， 不 着急 。 现在 我 想 把 精力 放 在 工作 上 。",
+    "vi": "Mẹ ơi, con mới hai mươi lăm tuổi, không vội đâu. Bây giờ con muốn dồn sức cho công việc."
+   },
+   {
+    "sp": "妈妈",
+    "zh": "就 见 一 面 ， 又 不 是 让 你 马上 结婚 。 听说 他 性格 很 好 ， 又 懂 礼貌 。",
+    "vi": "Chỉ gặp một lần thôi, có phải bắt con cưới ngay đâu. Nghe nói cậu ấy tính tình tốt, lại lễ phép."
+   },
+   {
+    "sp": "小美",
+    "zh": "好 吧 ， 好 吧 。 不过 我们 先 说 好 ， 如果 我 觉得 不 合适 ， 您 以后 别 再 安排 了 。",
+    "vi": "Thôi được rồi. Nhưng mình nói trước nhé, nếu con thấy không hợp thì sau này mẹ đừng sắp xếp nữa."
+   },
+   {
+    "sp": "妈妈",
+    "zh": "行 ， 都 听 你 的 ！",
+    "vi": "Được, nghe con hết!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Mẹ muốn giới thiệu Tiểu Mỹ với ai?",
+    "o": [
+     "Con trai đồng nghiệp của mẹ",
+     "Bạn học cũ",
+     "Hàng xóm"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Lúc đầu vì sao Tiểu Mỹ không muốn đi?",
+    "o": [
+     "Muốn tập trung cho công việc",
+     "Đã có bạn trai",
+     "Cuối tuần bận"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tiểu Mỹ đặt điều kiện gì?",
+    "o": [
+     "Nếu không hợp thì mẹ đừng sắp xếp nữa",
+     "Phải đi cùng mẹ",
+     "Gặp ở nhà"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 35
+ },
+ {
+  "id": 31,
+  "title": "Tiết kiệm hay tiêu xài?",
+  "titleZh": "省钱 还是 花 钱",
+  "body": [
+   {
+    "zh": "关于 钱 ， 不同 年龄 的 人 有 不同 的 看法 。",
+    "vi": "Về chuyện tiền bạc, người ở các độ tuổi khác nhau có cách nhìn khác nhau."
+   },
+   {
+    "zh": "老 一 代 人 大多 认为 ， 钱 应该 存 起来 ， 以后 万一 有 什么 事情 ， 手 里 有 钱 才 不 会 着急 。",
+    "vi": "Thế hệ trước phần lớn cho rằng tiền nên để dành, sau này lỡ có chuyện gì thì trong tay có tiền mới không lo."
+   },
+   {
+    "zh": "而 很 多 年轻 人 觉得 ， 赚 钱 就是 为了 让 生活 更 好 ， 所以 应该 把 钱 花 在 旅游 、 学习 这些 让 自己 快乐 的 事情 上 。",
+    "vi": "Còn nhiều người trẻ cho rằng kiếm tiền là để cuộc sống tốt hơn, nên phải tiêu tiền vào du lịch, học tập — những việc khiến mình vui."
+   },
+   {
+    "zh": "我 认为 两 种 看法 都 有 道理 。 最 好 的 办法 是 每 个 月 先 存 一部分 钱 ， 剩下 的 再 按照 计划 来 花 。",
+    "vi": "Tôi thấy cả hai cách nhìn đều có lý. Cách tốt nhất là mỗi tháng để dành một phần tiền trước, phần còn lại thì tiêu theo kế hoạch."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Thế hệ trước nghĩ gì về tiền?",
+    "o": [
+     "Nên để dành phòng khi có việc",
+     "Nên tiêu hết",
+     "Nên đầu tư cổ phiếu"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Người trẻ muốn tiêu tiền vào việc gì?",
+    "o": [
+     "Du lịch, học tập",
+     "Mua nhà",
+     "Gửi ngân hàng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tác giả đề xuất cách nào?",
+    "o": [
+     "Để dành một phần trước, phần còn lại tiêu theo kế hoạch",
+     "Không tiêu gì cả",
+     "Vay tiền để tiêu"
+    ],
+    "a": 0
+   }
+  ],
+  "names": [
+   "年龄",
+   "剩下",
+   "省钱",
+   "赚"
+  ],
+  "after": 41
+ },
+ {
+  "id": 24,
+  "title": "Phỏng vấn xin việc",
+  "titleZh": "找 工作",
+  "body": [
+   {
+    "sp": "经理",
+    "zh": "请 你 先 简单 介绍 一 下 自己 。",
+    "vi": "Mời anh giới thiệu ngắn gọn về bản thân trước."
+   },
+   {
+    "sp": "应聘 者",
+    "zh": "我 叫 李明 ， 去年 大学 毕业 ， 专业 是 国际 贸易 。 毕业 以后 我 在 一 家 小 公司 工作 了 一 年 。",
+    "vi": "Tôi tên Lý Minh, tốt nghiệp đại học năm ngoái, chuyên ngành thương mại quốc tế. Sau khi tốt nghiệp tôi làm ở một công ty nhỏ một năm."
+   },
+   {
+    "sp": "经理",
+    "zh": "你 为什么 想 换 工作 ？",
+    "vi": "Tại sao anh muốn đổi việc?"
+   },
+   {
+    "sp": "应聘 者",
+    "zh": "那 家 公司 很 好 ， 但是 我 希望 能 有 更 多 机会 ， 积累 更 多 经验 。 贵 公司 很 有名 ， 而且 和 很 多 国家 都 有 联系 。",
+    "vi": "Công ty đó rất tốt, nhưng tôi mong có nhiều cơ hội hơn, tích lũy nhiều kinh nghiệm hơn. Quý công ty rất nổi tiếng, hơn nữa có liên hệ với nhiều nước."
+   },
+   {
+    "sp": "经理",
+    "zh": "你 觉得 自己 有 什么 优点 和 缺点 ？",
+    "vi": "Anh thấy mình có ưu điểm và khuyết điểm gì?"
+   },
+   {
+    "sp": "应聘 者",
+    "zh": "我 做 事 认真 ， 也 很 愿意 和 别人 合作 。 缺点 是 有时候 太 着急 ， 不过 我 正在 努力 改 。",
+    "vi": "Tôi làm việc cẩn thận, cũng rất sẵn lòng hợp tác với người khác. Khuyết điểm là đôi khi quá nóng vội, nhưng tôi đang cố gắng sửa."
+   },
+   {
+    "sp": "经理",
+    "zh": "好 的 。 我们 下 周 会 通知 你 结果 。",
+    "vi": "Được. Tuần sau chúng tôi sẽ báo kết quả cho anh."
+   }
+  ],
+  "names": [
+   "李明",
+   "经理",
+   "贸易",
+   "应聘"
+  ],
+  "questions": [
+   {
+    "q": "Lý Minh học chuyên ngành gì?",
+    "o": [
+     "Thương mại quốc tế",
+     "Y học",
+     "Luật"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vì sao Lý Minh muốn đổi việc?",
+    "o": [
+     "Muốn có thêm cơ hội và kinh nghiệm",
+     "Lương thấp",
+     "Công ty cũ không tốt"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Khuyết điểm của Lý Minh là gì?",
+    "o": [
+     "Đôi khi quá nóng vội",
+     "Không thích hợp tác",
+     "Hay đi muộn"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 53
+ },
+ {
+  "id": 26,
+  "title": "Thói quen ngủ muộn",
+  "titleZh": "晚 睡 的 习惯",
+  "names": [
+   "小陈",
+   "小周",
+   "可",
+   "客厅",
+   "昨晚",
+   "熬夜"
+  ],
+  "body": [
+   {
+    "sp": "小陈|Xiǎo_Chén",
+    "zh": "你 怎么 这么 没 精神 ？ 昨晚 又 熬夜 了 吧 ？",
+    "vi": "Sao trông cậu uể oải thế? Tối qua lại thức khuya hả?"
+   },
+   {
+    "sp": "小周|Xiǎo_Zhōu",
+    "zh": "是 啊 ， 我 看 了 一 部 电视剧 ， 一直 看到 三 点 。",
+    "vi": "Ừ, mình xem một bộ phim truyền hình, xem đến tận ba giờ."
+   },
+   {
+    "sp": "小陈",
+    "zh": "你 这样 下去 可 不 行 。 经常 晚 睡 对 身体 的 影响 很 大 ， 不但 容易 生病 ， 而且 工作 的 时候 也 没 办法 集中 注意 力 。",
+    "vi": "Cứ thế này không được đâu. Thường xuyên ngủ muộn ảnh hưởng rất lớn đến sức khỏe, không những dễ ốm mà khi làm việc cũng không tập trung được."
+   },
+   {
+    "sp": "小周",
+    "zh": "我 也 知道 ， 可是 一 躺 在 床 上 就 想 玩儿 手机 。",
+    "vi": "Mình cũng biết, nhưng cứ nằm lên giường là lại muốn chơi điện thoại."
+   },
+   {
+    "sp": "小陈",
+    "zh": "你 可以 试 试 睡觉 前 把 手机 放 在 客厅 里 ， 看 一会儿 书 。 坚持 一 段 时间 ， 就 会 养成 好 习惯 的 。",
+    "vi": "Cậu thử để điện thoại ở phòng khách trước khi ngủ, đọc sách một lát. Kiên trì một thời gian sẽ hình thành thói quen tốt."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tối qua Tiểu Chu thức đến mấy giờ?",
+    "o": [
+     "3 giờ",
+     "12 giờ",
+     "1 giờ"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Theo Tiểu Trần, ngủ muộn có hại gì?",
+    "o": [
+     "Dễ ốm, khó tập trung",
+     "Béo lên",
+     "Tốn tiền"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tiểu Trần khuyên Tiểu Chu làm gì?",
+    "o": [
+     "Để điện thoại ở phòng khách, đọc sách",
+     "Uống thuốc ngủ",
+     "Xem phim ít hơn"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 60
+ },
+ {
+  "id": 64,
+  "title": "Lần đầu đi làm thêm",
+  "titleZh": "第一 次 打工",
+  "names": [
+   "兼职",
+   "咖啡店",
+   "学会",
+   "店长",
+   "第一",
+   "耐心",
+   "辛苦"
+  ],
+  "body": [
+   {
+    "zh": "上 大学 以后 ， 我 在 一 家 咖啡店 找 了 一 份 兼职 工作 。",
+    "vi": "Lên đại học, tôi tìm được một công việc bán thời gian ở quán cà phê."
+   },
+   {
+    "zh": "刚 开始 的 时候 ， 我 什么 都 不 会 ， 常常 把 客人 点 的 东西 弄 错 。",
+    "vi": "Lúc mới bắt đầu tôi chẳng biết gì, thường làm nhầm đồ khách gọi."
+   },
+   {
+    "zh": "店长 不但 没有 批评 我 ， 反而 耐心 地 教 我 怎么 做 咖啡 、 怎么 跟 客人 交流 。",
+    "vi": "Quản lý không những không phê bình mà còn kiên nhẫn dạy tôi pha cà phê và giao tiếp với khách."
+   },
+   {
+    "zh": "一 个 月 以后 ， 我 已经 能 独立 工作 了 。 这 份 工作 虽然 很 辛苦 ， 但是 让 我 学会 了 很 多 课堂 上 学 不 到 的 东西 。",
+    "vi": "Một tháng sau tôi đã làm việc độc lập được. Công việc này tuy vất vả nhưng giúp tôi học được nhiều điều không học được trên lớp."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tôi làm thêm ở đâu?",
+    "o": [
+     "Siêu thị",
+     "Quán cà phê",
+     "Nhà hàng"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Quản lý đối xử với tôi thế nào?",
+    "o": [
+     "Không quan tâm",
+     "Kiên nhẫn dạy tôi",
+     "Phê bình tôi"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Tôi học được gì từ công việc này?",
+    "o": [
+     "Cách nấu ăn",
+     "Tiếng Anh",
+     "Những điều không học được trên lớp"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 65,
+  "title": "Ô nhiễm không khí",
+  "titleZh": "空气 污染",
+  "names": [
+   "取暖",
+   "口罩",
+   "废气",
+   "排放",
+   "污染",
+   "煤"
+  ],
+  "body": [
+   {
+    "zh": "最近 几 年 ， 很 多 大 城市 的 空气 污染 越来越 严重 。",
+    "vi": "Mấy năm gần đây, ô nhiễm không khí ở nhiều thành phố lớn ngày càng nghiêm trọng."
+   },
+   {
+    "zh": "污染 的 原因 主要 有 三 个 ： 汽车 太 多 、 工厂 排放 废气 ， 还有 冬天 烧 煤 取暖 。",
+    "vi": "Nguyên nhân chủ yếu có ba: quá nhiều ô tô, nhà máy thải khí, và mùa đông đốt than sưởi ấm."
+   },
+   {
+    "zh": "空气 不 好 的 时候 ， 很 多 人 出门 都 要 戴 口罩 ， 老人 和 孩子 最好 不要 去 外面 运动 。",
+    "vi": "Khi không khí xấu, nhiều người ra ngoài phải đeo khẩu trang, người già và trẻ em tốt nhất đừng ra ngoài vận động."
+   },
+   {
+    "zh": "为了 改善 空气 质量 ， 我们 每 个 人 都 应该 少 开车 ， 多 坐 地铁 或者 骑 自行车 。",
+    "vi": "Để cải thiện chất lượng không khí, mỗi người chúng ta nên ít lái xe, đi tàu điện ngầm hoặc xe đạp nhiều hơn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Bài nêu mấy nguyên nhân gây ô nhiễm?",
+    "o": [
+     "Bốn",
+     "Ba",
+     "Hai"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Khi không khí xấu, ai không nên ra ngoài vận động?",
+    "o": [
+     "Học sinh",
+     "Người già và trẻ em",
+     "Tài xế"
+    ],
+    "a": 1
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 66,
+  "title": "Phỏng vấn một vận động viên",
+  "titleZh": "采访 运动员",
+  "names": [
+   "冠军",
+   "差点儿",
+   "恭喜",
+   "放弃",
+   "记者",
+   "运动员",
+   "鼓励"
+  ],
+  "body": [
+   {
+    "sp": "记者",
+    "zh": "恭喜 你 获得 了 冠军 ！ 你 现在 的 心情 怎么样 ？",
+    "vi": "Chúc mừng anh giành chức vô địch! Tâm trạng anh bây giờ thế nào?"
+   },
+   {
+    "sp": "运动员",
+    "zh": "非常 激动 。 为了 这 一 天 ， 我 准备 了 整整 四 年 。",
+    "vi": "Rất xúc động. Vì ngày hôm nay, tôi đã chuẩn bị suốt bốn năm."
+   },
+   {
+    "sp": "记者",
+    "zh": "训练 的 时候 遇到 过 什么 困难 吗 ？",
+    "vi": "Khi tập luyện anh có gặp khó khăn gì không?"
+   },
+   {
+    "sp": "运动员",
+    "zh": "前年 我 受 了 伤 ， 差点儿 放弃 。 是 家人 和 教练 一直 鼓励 我 。",
+    "vi": "Năm kia tôi bị chấn thương, suýt bỏ cuộc. Chính gia đình và huấn luyện viên luôn động viên tôi."
+   },
+   {
+    "sp": "记者",
+    "zh": "你 想 对 年轻 的 运动员 说 什么 ？",
+    "vi": "Anh muốn nói gì với các vận động viên trẻ?"
+   },
+   {
+    "sp": "运动员",
+    "zh": "不管 遇到 什么 困难 ， 都 不要 轻易 放弃 。",
+    "vi": "Dù gặp khó khăn gì cũng đừng dễ dàng bỏ cuộc."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vận động viên đã chuẩn bị bao lâu?",
+    "o": [
+     "Hai năm",
+     "Một năm",
+     "Bốn năm"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Ai đã động viên anh ấy khi bị thương?",
+    "o": [
+     "Gia đình và huấn luyện viên",
+     "Người hâm mộ",
+     "Bạn bè"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 67,
+  "title": "Nhà ở thành phố",
+  "titleZh": "城市 里 的 房子",
+  "names": [
+   "年轻人",
+   "房"
+  ],
+  "body": [
+   {
+    "zh": "在 大 城市 ， 房子 越来越 贵 ， 很 多 年轻人 买 不 起 房子 ， 只好 租 房子 住 。",
+    "vi": "Ở thành phố lớn nhà ngày càng đắt, nhiều người trẻ không mua nổi nên đành thuê nhà."
+   },
+   {
+    "zh": "有 的 人 觉得 租 房子 也 不错 ， 压力 小 ， 换 工作 的 时候 搬家 也 方便 。",
+    "vi": "Có người thấy thuê nhà cũng tốt, áp lực ít, khi đổi việc chuyển nhà cũng tiện."
+   },
+   {
+    "zh": "但是 也 有 人 认为 ， 只有 买 了 房子 ， 才 有 家 的 感觉 。",
+    "vi": "Nhưng cũng có người cho rằng chỉ khi mua nhà mới có cảm giác gia đình."
+   },
+   {
+    "zh": "其实 ， 买 房 还是 租 房 ， 应该 根据 自己 的 经济 情况 来 决定 。",
+    "vi": "Thực ra, mua nhà hay thuê nhà nên dựa vào tình hình kinh tế của bản thân để quyết định."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Theo bài, ưu điểm của việc thuê nhà là gì?",
+    "o": [
+     "Rẻ hơn mua nhà",
+     "Nhà đẹp hơn",
+     "Áp lực ít, đổi việc chuyển nhà tiện"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Tác giả cho rằng nên quyết định dựa vào gì?",
+    "o": [
+     "Giá nhà",
+     "Ý kiến bố mẹ",
+     "Tình hình kinh tế của bản thân"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 68,
+  "title": "Chiếc ví bị mất",
+  "titleZh": "丢 了 的 钱包",
+  "names": [
+   "丢",
+   "几百",
+   "拒绝",
+   "捡到",
+   "表示",
+   "陌生"
+  ],
+  "body": [
+   {
+    "zh": "那 天 下班 回家 ， 我 发现 钱包 不 见 了 ， 里面 有 银行卡 、 身份证 和 几百 块 钱 。",
+    "vi": "Hôm đó tan làm về nhà, tôi phát hiện ví mất rồi, bên trong có thẻ ngân hàng, chứng minh thư và vài trăm tệ."
+   },
+   {
+    "zh": "我 着急 极了 ， 马上 给 银行 打 电话 ， 把 卡 停 了 。",
+    "vi": "Tôi cuống lên, lập tức gọi ngân hàng khóa thẻ."
+   },
+   {
+    "zh": "第二 天 早上 ， 一 个 陌生 的 号码 给 我 打 电话 ， 说 在 出租车 上 捡到 了 我 的 钱包 。",
+    "vi": "Sáng hôm sau, một số lạ gọi cho tôi, nói nhặt được ví của tôi trên taxi."
+   },
+   {
+    "zh": "原来 是 那 位 出租车 司机 。 我 想 给 他 一些 钱 表示 感谢 ， 他 却 笑 着 拒绝 了 。",
+    "vi": "Hóa ra là bác tài taxi đó. Tôi muốn đưa bác ít tiền để cảm ơn, nhưng bác cười từ chối."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tôi làm gì đầu tiên khi phát hiện mất ví?",
+    "o": [
+     "Báo cảnh sát",
+     "Gọi taxi",
+     "Gọi ngân hàng khóa thẻ"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Ví được tìm thấy ở đâu?",
+    "o": [
+     "Ở công ty",
+     "Trên xe buýt",
+     "Trên taxi"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 69,
+  "title": "Học qua mạng",
+  "titleZh": "网上 学习",
+  "names": [
+   "学好",
+   "玩",
+   "自觉性",
+   "随地"
+  ],
+  "body": [
+   {
+    "zh": "现在 ， 网上 学习 已经 成为 一 种 很 普遍 的 学习 方式 。",
+    "vi": "Hiện nay, học trực tuyến đã trở thành một cách học rất phổ biến."
+   },
+   {
+    "zh": "网上 学习 的 好处 是 时间 和 地点 都 很 自由 ， 只要 有 电脑 或者 手机 ， 随时 随地 都 能 学 。",
+    "vi": "Ưu điểm của học trực tuyến là thời gian và địa điểm rất tự do, chỉ cần có máy tính hoặc điện thoại là học được mọi lúc mọi nơi."
+   },
+   {
+    "zh": "不过 ， 网上 学习 需要 很 强 的 自觉性 。 因为 没有 老师 在 旁边 ， 很 多 人 学 着 学 着 就 开始 玩 手机 了 。",
+    "vi": "Tuy nhiên học trực tuyến cần tính tự giác cao. Vì không có thầy cô bên cạnh, nhiều người học một lúc là bắt đầu chơi điện thoại."
+   },
+   {
+    "zh": "所以 ， 如果 你 想 在 网上 学好 ， 最好 先 给 自己 定 一 个 计划 ， 并且 严格 按照 计划 去 做 。",
+    "vi": "Vì vậy, nếu muốn học tốt trên mạng, tốt nhất hãy tự lập kế hoạch trước và làm nghiêm túc theo kế hoạch."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Ưu điểm của học trực tuyến là gì?",
+    "o": [
+     "Thời gian và địa điểm tự do",
+     "Rẻ hơn",
+     "Có thầy kèm riêng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Học trực tuyến cần điều gì?",
+    "o": [
+     "Máy tính đắt tiền",
+     "Nhiều bạn bè",
+     "Tính tự giác cao"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 89,
+  "title": "Một chuyến du lịch không như ý",
+  "titleZh": "不顺利的旅行",
+  "names": [
+   "不顺利的旅行",
+   "另",
+   "大雪",
+   "幸好",
+   "海南",
+   "玩",
+   "糟糕"
+  ],
+  "body": [
+   {
+    "zh": "去年 寒假 ， 我 和 两 个 朋友 决定 去 海南 旅游 。 我们 提前 一 个 月 就 订 好 了 机票 和 酒店 ， 心里 非常 期待 。",
+    "vi": "Kỳ nghỉ đông năm ngoái, tôi và hai người bạn quyết định đi du lịch Hải Nam. Chúng tôi đặt vé máy bay và khách sạn trước một tháng, trong lòng vô cùng mong đợi."
+   },
+   {
+    "zh": "没想到 ， 出发 那 天 早上 下 起 了 大雪 ， 飞机 推迟 了 五 个 小时 。 我们 只好 在 机场 一边 等 一边 玩 手机 。",
+    "vi": "Không ngờ, sáng hôm xuất phát tuyết rơi dày, máy bay hoãn năm tiếng. Chúng tôi đành vừa đợi ở sân bay vừa chơi điện thoại."
+   },
+   {
+    "zh": "到 了 海南 ， 已经 是 晚上 十 一 点 了 。 更 糟糕 的 是 ， 酒店 说 我们 的 房间 没 有 了 ， 因为 系统 出 了 问题 。",
+    "vi": "Đến Hải Nam đã là mười một giờ đêm. Tệ hơn nữa, khách sạn nói phòng của chúng tôi không còn vì hệ thống gặp trục trặc."
+   },
+   {
+    "zh": "我们 又 累 又 饿 ， 心情 坏 极了 。 幸好 服务员 很 热情 ， 帮 我们 在 附近 找到 了 另 一 家 酒店 ， 还 送 了 我们 一 顿 早饭 。",
+    "vi": "Chúng tôi vừa mệt vừa đói, tâm trạng tồi tệ vô cùng. May mà nhân viên rất nhiệt tình, giúp chúng tôi tìm được khách sạn khác gần đó, còn tặng một bữa sáng."
+   },
+   {
+    "zh": "第二 天 ， 天气 特别 好 。 我们 去 海边 游泳 、 吃 海鲜 ， 还 认识 了 几 个 当地 的 朋友 。",
+    "vi": "Hôm sau, thời tiết đặc biệt đẹp. Chúng tôi ra biển bơi, ăn hải sản, còn quen được mấy người bạn địa phương."
+   },
+   {
+    "zh": "现在 想起 这 次 旅行 ， 我 觉得 那些 不 顺利 的 事情 反而 让 旅行 变 得 更 有 意思 了 。",
+    "vi": "Giờ nghĩ lại chuyến đi này, tôi thấy những chuyện không suôn sẻ ấy ngược lại khiến chuyến đi thú vị hơn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao máy bay bị hoãn?",
+    "o": [
+     "Máy bay hỏng",
+     "Tuyết rơi dày",
+     "Thiếu phi công"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Chuyện gì xảy ra ở khách sạn?",
+    "o": [
+     "Khách sạn đóng cửa",
+     "Họ quên đặt phòng",
+     "Phòng không còn vì lỗi hệ thống"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Người viết nghĩ gì về chuyến đi?",
+    "o": [
+     "Những chuyện không suôn sẻ làm chuyến đi thú vị hơn",
+     "Nên đi một mình",
+     "Không bao giờ đi Hải Nam nữa"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 90,
+  "title": "Bảo vệ môi trường từ việc nhỏ",
+  "titleZh": "从小事做起",
+  "names": [
+   "从小事做起",
+   "做起",
+   "出行",
+   "分类",
+   "小事",
+   "污染",
+   "购物袋"
+  ],
+  "body": [
+   {
+    "zh": "现在 ， 环境 污染 已经 成为 一 个 严重 的 问题 。 空气 不 干净 ， 河 水 变 脏 ， 很 多 动物 也 失去 了 家 。",
+    "vi": "Hiện nay ô nhiễm môi trường đã trở thành vấn đề nghiêm trọng. Không khí không sạch, nước sông bẩn, nhiều động vật cũng mất nhà."
+   },
+   {
+    "zh": "很 多 人 觉得 保护 环境 是 政府 的 事 ， 跟 自己 没 关系 。 其实 ， 每 个 人 都 可以 从 小事 做起 。",
+    "vi": "Nhiều người cho rằng bảo vệ môi trường là việc của chính phủ, không liên quan đến mình. Thực ra ai cũng có thể bắt đầu từ việc nhỏ."
+   },
+   {
+    "zh": "比如 ， 去 超市 买 东西 时 自己 带 购物袋 ， 少 用 塑料袋 ； 离开 房间 时 记得 关 灯 ； 短 距离 出行 尽量 走路 或者 骑 自行车 。",
+    "vi": "Ví dụ, đi siêu thị tự mang túi, dùng ít túi ni-lông; rời phòng nhớ tắt đèn; đi quãng ngắn cố gắng đi bộ hoặc xe đạp."
+   },
+   {
+    "zh": "另外 ， 我们 还 应该 把 垃圾 分类 。 这样 ， 有些 垃圾 可以 再 利用 ， 既 节约 了 资源 ， 又 减少 了 污染 。",
+    "vi": "Ngoài ra chúng ta còn nên phân loại rác. Như vậy một số rác có thể tái sử dụng, vừa tiết kiệm tài nguyên vừa giảm ô nhiễm."
+   },
+   {
+    "zh": "这些 事情 看 起来 很 小 ， 但是 如果 每 个 人 都 坚持 去 做 ， 我们 的 地球 就 会 变 得 更 美丽 。",
+    "vi": "Những việc này trông có vẻ nhỏ, nhưng nếu ai cũng kiên trì làm, trái đất của chúng ta sẽ đẹp hơn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Theo bài, ai có thể bảo vệ môi trường?",
+    "o": [
+     "Chỉ chính phủ",
+     "Chỉ nhà khoa học",
+     "Mỗi người đều có thể"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Việc nào KHÔNG được nhắc đến trong bài?",
+    "o": [
+     "Phân loại rác",
+     "Tự mang túi đi siêu thị",
+     "Trồng cây trên núi"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Phân loại rác có lợi gì?",
+    "o": [
+     "Kiếm được nhiều tiền",
+     "Làm nhà sạch hơn",
+     "Tiết kiệm tài nguyên và giảm ô nhiễm"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 100,
+  "title": "Gọi điện hỏi thuê nhà",
+  "titleZh": "租房子",
+  "names": [
+   "厅",
+   "小林",
+   "房东",
+   "押",
+   "押金",
+   "水电费",
+   "看看",
+   "租房子",
+   "签"
+  ],
+  "body": [
+   {
+    "sp": "小林",
+    "zh": "喂 ， 您 好 ！ 我 在 网上 看到 您 的 房子 要 出租 ， 现在 还 有 吗 ？",
+    "vi": "Alô, chào chú! Cháu thấy trên mạng nhà chú cho thuê, giờ còn không ạ?"
+   },
+   {
+    "sp": "房东",
+    "zh": "还 有 。 是 一 室 一 厅 ， 在 七 楼 ， 有 电梯 ， 离 地铁站 走路 只要 五 分钟 。",
+    "vi": "Vẫn còn. Một phòng ngủ một phòng khách, ở tầng bảy, có thang máy, đi bộ đến ga tàu điện chỉ năm phút."
+   },
+   {
+    "sp": "小林",
+    "zh": "房租 一 个 月 多少 钱 ？ 包括 水电费 吗 ？",
+    "vi": "Tiền thuê một tháng bao nhiêu ạ? Có gồm điện nước không?"
+   },
+   {
+    "sp": "房东",
+    "zh": "每 个 月 三 千 五 ， 水电费 另外 算 。 押 一 付 三 ， 就是 先 交 一 个 月 押金 和 三 个 月 房租 。",
+    "vi": "Mỗi tháng ba nghìn rưỡi, điện nước tính riêng. Cọc một trả ba, tức là đóng trước một tháng tiền cọc và ba tháng tiền nhà."
+   },
+   {
+    "sp": "小林",
+    "zh": "有点儿 贵 。 能 便宜 一点儿 吗 ？ 我 打算 至少 住 一 年 。",
+    "vi": "Hơi đắt ạ. Có thể rẻ hơn chút không? Cháu định ở ít nhất một năm."
+   },
+   {
+    "sp": "房东",
+    "zh": "如果 签 一 年 的 合同 ， 可以 每 个 月 少 两 百 。 你 什么 时候 方便 来 看看 ？",
+    "vi": "Nếu ký hợp đồng một năm thì mỗi tháng bớt hai trăm. Khi nào cháu tiện đến xem?"
+   },
+   {
+    "sp": "小林",
+    "zh": "明天 下午 三 点 可以 吗 ？",
+    "vi": "Chiều mai ba giờ được không ạ?"
+   },
+   {
+    "sp": "房东",
+    "zh": "没 问题 ， 到 了 楼下 给 我 打 电话 。",
+    "vi": "Không vấn đề gì, đến dưới nhà thì gọi cho chú."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Nhà cho thuê ở tầng mấy?",
+    "o": [
+     "Tầng ba",
+     "Tầng bảy",
+     "Tầng năm"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Nếu ký hợp đồng một năm, tiền thuê mỗi tháng là bao nhiêu?",
+    "o": [
+     "3.000 tệ",
+     "3.300 tệ",
+     "3.500 tệ"
+    ],
+    "a": 1
+   },
+   {
+    "q": "\"Cọc một trả ba\" nghĩa là gì?",
+    "o": [
+     "Trả 3 lần một năm",
+     "Cọc 3 tháng",
+     "Đóng trước 1 tháng cọc và 3 tháng tiền nhà"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Khi nào Tiểu Lâm đến xem nhà?",
+    "o": [
+     "Cuối tuần sau",
+     "Chiều mai ba giờ",
+     "Sáng nay"
+    ],
+    "a": 1
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 101,
+  "title": "Ngày đầu đi làm",
+  "titleZh": "第一天上班",
+  "names": [
+   "同事们",
+   "很快",
+   "第一",
+   "第一天上班",
+   "聊"
+  ],
+  "body": [
+   {
+    "zh": "今天 是 我 第一 天 上班 。 为了 不 迟到 ， 我 六 点 就 起床 了 ， 结果 七 点 半 就 到 了 公司 ， 比 上班 时间 早 了 一 个 小时 。",
+    "vi": "Hôm nay là ngày đầu tôi đi làm. Để không muộn, sáu giờ tôi đã dậy, kết quả bảy rưỡi đã đến công ty, sớm hơn giờ làm cả tiếng."
+   },
+   {
+    "zh": "经理 带 我 认识 了 部门 的 同事 。 大家 都 很 友好 ， 坐 在 我 旁边 的 小 张 还 主动 教 我 怎么 使用 公司 的 系统 。",
+    "vi": "Giám đốc dẫn tôi làm quen đồng nghiệp trong phòng. Mọi người đều rất thân thiện, Tiểu Trương ngồi cạnh còn chủ động chỉ tôi cách dùng hệ thống công ty."
+   },
+   {
+    "zh": "上午 ， 我 参加 了 一 个 会议 。 很 多 内容 我 都 听 不 太 懂 ， 只好 把 不 明白 的 地方 都 记 下来 ， 准备 下班 后 再 查 。",
+    "vi": "Buổi sáng tôi dự một cuộc họp. Nhiều nội dung tôi nghe không hiểu lắm, đành ghi lại những chỗ chưa rõ, định tan làm sẽ tra."
+   },
+   {
+    "zh": "中午 ， 同事们 请 我 去 公司 附近 的 饭馆 吃饭 ， 我们 一边 吃 一边 聊 ， 我 对 公司 有 了 更 多 的 了解 。",
+    "vi": "Buổi trưa đồng nghiệp mời tôi ăn ở quán gần công ty, chúng tôi vừa ăn vừa trò chuyện, tôi hiểu thêm nhiều về công ty."
+   },
+   {
+    "zh": "虽然 第一 天 有点儿 紧张 ， 也 有 很 多 不 懂 的 事情 ， 但是 我 相信 ， 只要 认真 学习 ， 很快 就 能 适应 新 工作 。",
+    "vi": "Tuy ngày đầu hơi căng thẳng, cũng nhiều điều chưa hiểu, nhưng tôi tin chỉ cần chăm chỉ học hỏi, sẽ sớm thích nghi với công việc mới."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Người viết đến công ty sớm bao lâu?",
+    "o": [
+     "Nửa tiếng",
+     "Một tiếng",
+     "Hai tiếng"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Ai chỉ người viết cách dùng hệ thống?",
+    "o": [
+     "Giám đốc",
+     "Bạn cũ",
+     "Tiểu Trương"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Người viết làm gì với nội dung họp không hiểu?",
+    "o": [
+     "Ghi lại để tan làm tra",
+     "Bỏ qua",
+     "Hỏi ngay giám đốc"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 108,
+  "title": "Ở ngân hàng",
+  "titleZh": "在银行",
+  "names": [
+   "一下",
+   "业务",
+   "出示",
+   "在银行",
+   "签",
+   "职员",
+   "表上",
+   "账户",
+   "转账",
+   "顾客"
+  ],
+  "body": [
+   {
+    "sp": "职员",
+    "zh": "您 好 ， 请问 您 要 办理 什么 业务 ？",
+    "vi": "Xin chào, xin hỏi anh muốn làm thủ tục gì?"
+   },
+   {
+    "sp": "顾客",
+    "zh": "我 想 开 一 个 账户 ， 再 办 一 张 银行卡 。",
+    "vi": "Tôi muốn mở một tài khoản và làm một thẻ ngân hàng."
+   },
+   {
+    "sp": "职员",
+    "zh": "好 的 ， 请 出示 一下 您 的 护照 ， 然后 填 一下 这 张 表 。",
+    "vi": "Vâng, xin cho xem hộ chiếu của anh, sau đó điền tờ đơn này."
+   },
+   {
+    "sp": "顾客",
+    "zh": "表上 有些 地方 我 看 不 懂 ， 你 能 帮 我 一下 吗 ？",
+    "vi": "Có chỗ trên đơn tôi đọc không hiểu, chị giúp tôi được không?"
+   },
+   {
+    "sp": "职员",
+    "zh": "当然 可以 。 这里 写 您 的 名字 ， 这里 写 电话 号码 和 地址 ， 最后 在 下面 签 字 。",
+    "vi": "Tất nhiên. Ở đây viết tên anh, ở đây viết số điện thoại và địa chỉ, cuối cùng ký tên ở dưới."
+   },
+   {
+    "sp": "顾客",
+    "zh": "办 卡 需要 交 钱 吗 ？",
+    "vi": "Làm thẻ có mất phí không?"
+   },
+   {
+    "sp": "职员",
+    "zh": "不 需要 ， 是 免费 的 。 卡 今天 就 能 拿到 ， 您 还 可以 下载 我们 的 手机 银行 ， 在 网上 转账 很 方便 。",
+    "vi": "Không, miễn phí. Thẻ hôm nay lấy được luôn, anh còn có thể tải ngân hàng trên điện thoại, chuyển khoản trực tuyến rất tiện."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Khách hàng muốn làm gì?",
+    "o": [
+     "Vay tiền",
+     "Mở tài khoản và làm thẻ",
+     "Đổi tiền"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Khách cần xuất trình gì?",
+    "o": [
+     "Thẻ sinh viên",
+     "Hộ chiếu",
+     "Bằng lái xe"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Làm thẻ mất bao nhiêu tiền?",
+    "o": [
+     "Mười tệ",
+     "Năm mươi tệ",
+     "Miễn phí"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 109,
+  "title": "Thư gửi bạn cũ",
+  "titleZh": "给老朋友的一封信",
+  "names": [
+   "上海",
+   "上海话",
+   "不是",
+   "出差",
+   "到时候",
+   "回信",
+   "小明",
+   "小红",
+   "惯",
+   "想家",
+   "早日",
+   "盼",
+   "给老朋友的一封信",
+   "逛逛",
+   "魅力"
+  ],
+  "body": [
+   {
+    "zh": "亲爱 的 小红 ： 你 好 ！ 好久 没 联系 了 ， 最近 过 得 怎么样 ？ 工作 还 顺利 吗 ？",
+    "vi": "Tiểu Hồng thân mến, chào bạn! Lâu lắm không liên lạc, dạo này bạn thế nào? Công việc vẫn thuận lợi chứ?"
+   },
+   {
+    "zh": "我 来 上海 已经 半年 了 。 刚 来 的 时候 ， 什么 都 不 习惯 ： 听 不 懂 上海话 ， 吃 不 惯 这里 的 甜 菜 ， 也 没有 朋友 ， 常常 想家 。",
+    "vi": "Tôi đến Thượng Hải đã nửa năm. Lúc mới đến, cái gì cũng không quen: nghe không hiểu tiếng Thượng Hải, ăn không quen món ngọt ở đây, cũng không có bạn, thường xuyên nhớ nhà."
+   },
+   {
+    "zh": "后来 ， 我 参加 了 公司 的 篮球 队 ， 认识 了 不少 同事 。 周末 我们 常常 一起 打球 、 吃饭 ， 慢慢 地 我 就 适应 了 这里 的 生活 。",
+    "vi": "Sau đó tôi tham gia đội bóng rổ công ty, quen được không ít đồng nghiệp. Cuối tuần chúng tôi hay cùng chơi bóng, ăn cơm, dần dần tôi thích nghi với cuộc sống ở đây."
+   },
+   {
+    "zh": "现在 我 觉得 上海 是 一 个 很 有 魅力 的 城市 ， 既 现代 又 有 历史 。 下 个 月 你 不是 要 来 出差 吗 ？ 到时候 我 带 你 好好 逛逛 。",
+    "vi": "Giờ tôi thấy Thượng Hải là thành phố rất có sức hút, vừa hiện đại vừa có lịch sử. Tháng sau chẳng phải bạn đến công tác sao? Đến lúc đó tôi dẫn bạn đi dạo cho thỏa."
+   },
+   {
+    "zh": "盼 你 早日 回信 ！ 祝 你 一切 顺利 ！ 你 的 朋友 小明",
+    "vi": "Mong sớm nhận thư hồi âm! Chúc bạn mọi việc thuận lợi! Bạn của bạn, Tiểu Minh."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Người viết đến Thượng Hải bao lâu rồi?",
+    "o": [
+     "Ba tháng",
+     "Nửa năm",
+     "Một năm"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Điều gì giúp người viết thích nghi?",
+    "o": [
+     "Học tiếng Thượng Hải",
+     "Tham gia đội bóng rổ công ty",
+     "Chuyển nhà"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Tháng sau Tiểu Hồng làm gì?",
+    "o": [
+     "Đi du học",
+     "Kết hôn",
+     "Đến Thượng Hải công tác"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 110,
+  "title": "Xếp hàng",
+  "titleZh": "排队",
+  "names": [
+   "买票",
+   "尊重",
+   "挂号",
+   "挤",
+   "火车票",
+   "看出",
+   "秩序",
+   "窗口",
+   "素质",
+   "遵守"
+  ],
+  "body": [
+   {
+    "zh": "在 中国 的 很 多 地方 ， 你 都 能 看到 人们 排队 ： 买 火车票 要 排队 ， 去 医院 看病 要 排队 ， 甚至 买 一 杯 有名 的 奶茶 也 要 排 很 长 时间 的 队 。",
+    "vi": "Ở nhiều nơi tại Trung Quốc, bạn đều thấy người ta xếp hàng: mua vé tàu phải xếp hàng, đi viện khám phải xếp hàng, thậm chí mua một cốc trà sữa nổi tiếng cũng phải xếp hàng rất lâu."
+   },
+   {
+    "zh": "以前 ， 有些 人 不 习惯 排队 ， 喜欢 往 前 挤 ， 常常 引起 别人 的 不满 。 现在 情况 已经 好 多 了 ， 大部分 人 都 能 自觉 地 排队 。",
+    "vi": "Trước đây có người không quen xếp hàng, thích chen lên trước, thường gây bất mãn cho người khác. Giờ tình hình đã tốt hơn nhiều, phần lớn mọi người đều tự giác xếp hàng."
+   },
+   {
+    "zh": "另外 ， 科技 也 减少 了 排队 的 时间 。 很 多 人 在 手机 上 买票 、 挂号 、 点 菜 ， 不用 再 在 窗口 前 等 很 久 。",
+    "vi": "Ngoài ra công nghệ cũng giảm thời gian xếp hàng. Nhiều người mua vé, đăng ký khám, gọi món trên điện thoại, không phải đợi lâu trước quầy nữa."
+   },
+   {
+    "zh": "排队 虽然 是 一 件 小 事 ， 却 能 看出 一 个 人 的 素质 。 遵守 秩序 ， 不仅 方便 了 自己 ， 也 尊重 了 别人 。",
+    "vi": "Xếp hàng tuy là chuyện nhỏ nhưng lại thấy được ý thức của một người. Tuân thủ trật tự không chỉ tiện cho mình mà còn tôn trọng người khác."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Theo bài, điều gì đã giảm thời gian xếp hàng?",
+    "o": [
+     "Công nghệ, dùng điện thoại",
+     "Giá vé rẻ hơn",
+     "Mở thêm quầy"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Trước đây một số người có thói quen gì?",
+    "o": [
+     "Đến rất sớm",
+     "Không mua vé",
+     "Chen lên trước"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Tác giả cho rằng xếp hàng thể hiện điều gì?",
+    "o": [
+     "Sức khỏe",
+     "Sự giàu có",
+     "Ý thức của một người"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 111,
+  "title": "Câu lạc bộ sách",
+  "titleZh": "读书会",
+  "names": [
+   "十几",
+   "同",
+   "好几",
+   "小区",
+   "年轻人",
+   "年龄",
+   "玩",
+   "看书",
+   "读书会",
+   "邻居"
+  ],
+  "body": [
+   {
+    "zh": "上 个 月 ， 我们 小区 成立 了 一 个 读书会 。 每 个 星期 六 下午 ， 十几 个 喜欢 看书 的 邻居 聚 在 一起 ， 讨论 同 一 本 书 。",
+    "vi": "Tháng trước khu chung cư chúng tôi lập một câu lạc bộ đọc sách. Chiều thứ Bảy hằng tuần, hơn chục người hàng xóm thích đọc sách tụ họp để thảo luận cùng một cuốn sách."
+   },
+   {
+    "zh": "读书会 的 成员 有 老人 ， 有 年轻人 ， 也 有 中学生 。 因为 年龄 和 经历 不同 ， 大家 对 同 一 个 故事 常常 有 完全 不同 的 理解 。",
+    "vi": "Thành viên có người già, người trẻ, cả học sinh trung học. Vì tuổi tác và trải nghiệm khác nhau, mọi người thường hiểu cùng một câu chuyện hoàn toàn khác nhau."
+   },
+   {
+    "zh": "我 本来 是 一 个 很 少 看书 的 人 ， 每 天 下班 后 只 想 玩 手机 。 参加 读书会 以后 ， 为了 能 参加 讨论 ， 我 每 天 都 会 读 上 一 个 小时 。",
+    "vi": "Tôi vốn là người ít đọc sách, mỗi ngày tan làm chỉ muốn chơi điện thoại. Từ khi tham gia câu lạc bộ, để tham gia thảo luận được, ngày nào tôi cũng đọc một tiếng."
+   },
+   {
+    "zh": "现在 ， 读书 已经 成 了 我 的 习惯 。 我 不仅 读 了 更 多 的 书 ， 还 交 到 了 好几 个 新 朋友 。",
+    "vi": "Giờ đọc sách đã thành thói quen của tôi. Tôi không chỉ đọc nhiều sách hơn mà còn kết được mấy người bạn mới."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Câu lạc bộ họp khi nào?",
+    "o": [
+     "Tối thứ Sáu",
+     "Mỗi ngày",
+     "Chiều thứ Bảy hằng tuần"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Vì sao mọi người hiểu câu chuyện khác nhau?",
+    "o": [
+     "Đọc sách khác nhau",
+     "Không đọc hết sách",
+     "Tuổi tác và trải nghiệm khác nhau"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Từ khi tham gia, người viết thay đổi thế nào?",
+    "o": [
+     "Ngày nào cũng đọc một tiếng",
+     "Bỏ đọc sách",
+     "Viết sách"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 124,
+  "title": "Đặt món qua điện thoại",
+  "titleZh": "打电话订餐",
+  "names": [
+   "宫保",
+   "小区",
+   "打电话订餐",
+   "服务员",
+   "点儿",
+   "西红柿",
+   "辣椒",
+   "顾客",
+   "餐",
+   "鸡丁"
+  ],
+  "body": [
+   {
+    "sp": "服务员",
+    "zh": "您 好 ， 这里 是 好 味道 饭馆 ， 请问 您 要 点 什么 ？",
+    "vi": "Xin chào, đây là quán Hảo Vị, xin hỏi anh muốn gọi món gì?"
+   },
+   {
+    "sp": "顾客",
+    "zh": "我 要 一 个 西红柿 鸡蛋 ， 一 个 宫保 鸡丁 ， 再 来 两 碗 米饭 。",
+    "vi": "Cho tôi một đĩa trứng xào cà chua, một đĩa gà Cung Bảo, thêm hai bát cơm."
+   },
+   {
+    "sp": "服务员",
+    "zh": "宫保 鸡丁 有点儿 辣 ， 可以 吗 ？",
+    "vi": "Gà Cung Bảo hơi cay, được không ạ?"
+   },
+   {
+    "sp": "顾客",
+    "zh": "少 放 点儿 辣椒 吧 ， 我 女朋友 不 太 能 吃 辣 。 大概 多 长 时间 能 送到 ？",
+    "vi": "Cho ít ớt thôi, bạn gái tôi không ăn cay được lắm. Khoảng bao lâu thì giao đến?"
+   },
+   {
+    "sp": "服务员",
+    "zh": "现在 是 午饭 时间 ， 人 比较 多 ， 大概 四 十 分钟 。 一共 六 十 八 块 ， 送 餐 免费 。 请 告诉 我 您 的 地址 。",
+    "vi": "Giờ đang giờ cơm trưa, khá đông, khoảng bốn mươi phút. Tổng cộng sáu mươi tám tệ, giao miễn phí. Xin cho biết địa chỉ của anh."
+   },
+   {
+    "sp": "顾客",
+    "zh": "阳光 小区 八 号 楼 三 单元 五 零 二 。 到 了 请 给 我 打电话 。",
+    "vi": "Khu Dương Quang, tòa số 8, đơn nguyên 3, phòng 502. Đến nơi thì gọi điện cho tôi nhé."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Khách yêu cầu gì về món gà Cung Bảo?",
+    "o": [
+     "Không có thịt gà",
+     "Cho ít ớt",
+     "Cho nhiều ớt"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Bao lâu thì giao đồ ăn?",
+    "o": [
+     "Khoảng 2 tiếng",
+     "Khoảng 40 phút",
+     "Khoảng 10 phút"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Tổng cộng bao nhiêu tiền?",
+    "o": [
+     "86 tệ",
+     "68 tệ cộng phí giao",
+     "68 tệ, giao miễn phí"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 125,
+  "title": "Chiếc xe đạp cũ",
+  "titleZh": "旧自行车",
+  "names": [
+   "上下班",
+   "修车",
+   "好几",
+   "居然",
+   "师傅",
+   "旧自行车",
+   "时光",
+   "每次",
+   "灰",
+   "点儿",
+   "轮胎",
+   "阻"
+  ],
+  "body": [
+   {
+    "zh": "我 有 一 辆 很 旧 的 自行车 ， 是 我 上 中学 时 爸爸 给 我 买 的 。 那 时候 ， 我 每 天 骑 着 它 去 学校 ， 风 雨 无 阻 。",
+    "vi": "Tôi có một chiếc xe đạp rất cũ, bố mua cho hồi tôi học trung học. Hồi đó ngày nào tôi cũng đạp nó đến trường, mưa gió không ngại."
+   },
+   {
+    "zh": "后来 我 上 了 大学 ， 又 开始 工作 ， 很 少 再 骑 它 了 。 它 一直 放 在 楼下 ， 上面 落 满 了 灰 。 妈妈 好几 次 说 要 把 它 卖 了 ， 我 都 没 同意 。",
+    "vi": "Sau đó tôi vào đại học rồi đi làm, ít khi đạp nữa. Nó cứ để dưới nhà, phủ đầy bụi. Mẹ mấy lần nói muốn bán nó đi, tôi đều không đồng ý."
+   },
+   {
+    "zh": "去年 ， 为了 锻炼 身体 ， 我 决定 骑 车 上班 。 我 把 这 辆 旧 车 推 到 修车 店 ， 师傅 换 了 轮胎 ， 又 加 了 点儿 油 ， 它 居然 跟 新 的 差不多 了 。",
+    "vi": "Năm ngoái, để rèn luyện sức khỏe, tôi quyết định đạp xe đi làm. Tôi đẩy chiếc xe cũ đến tiệm sửa, bác thợ thay lốp, tra thêm chút dầu, nó lại gần như mới."
+   },
+   {
+    "zh": "现在 ， 我 每 天 骑 车 上下班 ， 不但 不 用 担心 堵车 ， 身体 也 比 以前 好 多 了 。 每次 骑 上 它 ， 我 都 会 想起 中学 时 的 快乐 时光 。",
+    "vi": "Giờ ngày nào tôi cũng đạp xe đi làm, không những không lo tắc đường mà sức khỏe cũng tốt hơn trước nhiều. Mỗi lần đạp nó, tôi lại nhớ thời trung học vui vẻ."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Ai mua chiếc xe đạp cho người viết?",
+    "o": [
+     "Ông nội",
+     "Bố",
+     "Mẹ"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Vì sao năm ngoái người viết đạp xe lại?",
+    "o": [
+     "Vì ô tô hỏng",
+     "Để rèn luyện sức khỏe",
+     "Vì không có tiền đi xe buýt"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Ở tiệm sửa, bác thợ đã làm gì?",
+    "o": [
+     "Sơn lại xe",
+     "Mua xe mới",
+     "Thay lốp và tra dầu"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 126,
+  "title": "Đi khám răng",
+  "titleZh": "看牙医",
+  "names": [
+   "医生",
+   "可",
+   "哪颗",
+   "小王",
+   "洞",
+   "看牙医",
+   "看看",
+   "蛀牙",
+   "颗"
+  ],
+  "body": [
+   {
+    "sp": "医生",
+    "zh": "你 哪颗 牙 疼 ？ 疼 了 多 久 了 ？",
+    "vi": "Bạn đau răng nào? Đau bao lâu rồi?"
+   },
+   {
+    "sp": "小王",
+    "zh": "右边 下面 这 颗 ， 疼 了 快 一 个 星期 了 ， 吃 冷 的 、 甜 的 东西 时 特别 疼 。",
+    "vi": "Cái răng dưới bên phải này, đau gần một tuần rồi, ăn đồ lạnh, đồ ngọt thì đặc biệt đau."
+   },
+   {
+    "sp": "医生",
+    "zh": "我 看看 …… 有 一 个 洞 ， 是 蛀牙 。 你 平时 每 天 刷 几 次 牙 ？",
+    "vi": "Để tôi xem… Có một lỗ, là sâu răng. Bình thường mỗi ngày bạn đánh răng mấy lần?"
+   },
+   {
+    "sp": "小王",
+    "zh": "早上 刷 一 次 。 晚上 有时候 太 累 了 ， 就 忘 了 。",
+    "vi": "Sáng đánh một lần. Tối có khi mệt quá thì quên."
+   },
+   {
+    "sp": "医生",
+    "zh": "这 可 不 行 。 晚上 刷 牙 比 早上 更 重要 。 今天 我 先 帮 你 把 洞 补 上 ， 以后 每 天 早 晚 都 要 刷 牙 ， 少 吃 糖 ， 半年 来 检查 一 次 。",
+    "vi": "Thế không được đâu. Đánh răng buổi tối còn quan trọng hơn buổi sáng. Hôm nay tôi trám lỗ cho bạn trước, sau này ngày nào cũng phải đánh răng sáng tối, ăn ít đường, nửa năm đến kiểm tra một lần."
+   },
+   {
+    "sp": "小王",
+    "zh": "好 的 ， 我 一定 记住 。",
+    "vi": "Vâng, tôi nhất định ghi nhớ."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tiểu Vương bị gì?",
+    "o": [
+     "Sâu răng",
+     "Viêm họng",
+     "Gãy răng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Theo bác sĩ, khi nào đánh răng quan trọng hơn?",
+    "o": [
+     "Buổi sáng",
+     "Sau bữa trưa",
+     "Buổi tối"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Bác sĩ khuyên bao lâu kiểm tra một lần?",
+    "o": [
+     "Hai năm",
+     "Một tháng",
+     "Nửa năm"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 127,
+  "title": "Lễ hội mùa xuân ở quê",
+  "titleZh": "老家的春节",
+  "names": [
+   "一家人",
+   "亲戚",
+   "团聚",
+   "大年",
+   "孩子们",
+   "抢",
+   "拜年",
+   "春联",
+   "火车票",
+   "老家的春节",
+   "聊",
+   "视频",
+   "长辈",
+   "除夕"
+  ],
+  "body": [
+   {
+    "zh": "每 年 春节 ， 不管 离 家 多 远 ， 人们 都 想 回家 和 家人 团聚 。 我 也 一样 ， 每 年 都 提前 一 个 月 就 开始 抢 回家 的 火车票 。",
+    "vi": "Mỗi năm Tết, dù xa nhà bao nhiêu người ta đều muốn về đoàn tụ. Tôi cũng vậy, năm nào cũng giành vé tàu về quê từ trước một tháng."
+   },
+   {
+    "zh": "在 我 的 老家 ， 过年 前 大家 要 打扫 房子 ， 贴 春联 ， 买 很 多 好吃 的 。 除夕 晚上 ， 全家 人 坐 在 一起 包 饺子 、 看 电视 ， 一直 聊 到 半夜 。",
+    "vi": "Ở quê tôi, trước Tết mọi người dọn nhà, dán câu đối, mua nhiều đồ ngon. Đêm giao thừa cả nhà ngồi cùng gói sủi cảo, xem ti vi, trò chuyện đến nửa đêm."
+   },
+   {
+    "zh": "大年 初一 早上 ， 孩子们 穿 上 新 衣服 ， 给 长辈 拜年 ， 长辈 会 给 他们 红包 。 接下来 的 几 天 ， 我们 要 去 亲戚 朋友 家 拜年 ， 每 家 都 很 热闹 。",
+    "vi": "Sáng mùng Một, trẻ con mặc quần áo mới, chúc Tết người lớn, người lớn mừng tuổi lì xì. Mấy ngày tiếp theo chúng tôi đi chúc Tết họ hàng bạn bè, nhà nào cũng náo nhiệt."
+   },
+   {
+    "zh": "现在 ， 越来越 多 的 人 用 手机 发 红包 、 视频 拜年 ， 过年 的 方式 变 了 很 多 。 但是 我 觉得 ， 不管 怎么 变 ， 春节 最 重要 的 意义 还是 一家人 在 一起 。",
+    "vi": "Bây giờ ngày càng nhiều người dùng điện thoại lì xì, chúc Tết qua video, cách đón Tết thay đổi nhiều. Nhưng tôi thấy dù thay đổi thế nào, ý nghĩa quan trọng nhất của Tết vẫn là cả nhà ở bên nhau."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Đêm giao thừa cả nhà làm gì?",
+    "o": [
+     "Đi du lịch",
+     "Đi chùa",
+     "Gói sủi cảo, xem ti vi, trò chuyện"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Sáng mùng Một trẻ con được gì?",
+    "o": [
+     "Sách mới",
+     "Đồ chơi",
+     "Lì xì"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Theo tác giả, ý nghĩa quan trọng nhất của Tết là gì?",
+    "o": [
+     "Cả nhà ở bên nhau",
+     "Có nhiều đồ ăn ngon",
+     "Được nghỉ làm"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 128,
+  "title": "Chọn quà sinh nhật",
+  "titleZh": "选生日礼物",
+  "names": [
+   "做成",
+   "全班",
+   "剩",
+   "卡片",
+   "周六",
+   "女老师",
+   "小丽",
+   "小美",
+   "收集",
+   "相册",
+   "选生日礼物"
+  ],
+  "body": [
+   {
+    "sp": "小丽",
+    "zh": "下 周六 是 王 老师 的 生日 ， 我们 班 想 送 她 一 个 礼物 ， 你 觉得 送 什么 好 ？",
+    "vi": "Thứ Bảy tuần sau là sinh nhật cô Vương, lớp mình muốn tặng cô một món quà, bạn thấy tặng gì thì hay?"
+   },
+   {
+    "sp": "小美",
+    "zh": "送 花 怎么样 ？ 女老师 一般 都 喜欢 花 。",
+    "vi": "Tặng hoa thì sao? Cô giáo thường đều thích hoa."
+   },
+   {
+    "sp": "小丽",
+    "zh": "花 很 漂亮 ， 可是 过 几 天 就 没 了 。 我 想 送 一 个 能 留 下来 的 东西 。",
+    "vi": "Hoa đẹp nhưng vài ngày là tàn. Mình muốn tặng thứ gì giữ lại được."
+   },
+   {
+    "sp": "小美",
+    "zh": "那 我们 每 个 人 写 一 张 卡片 ， 再 把 全班 的 照片 做成 一 本 相册 ， 怎么样 ？ 既 有 意义 ， 又 不 太 贵 。",
+    "vi": "Vậy mỗi người viết một tấm thiệp, rồi làm ảnh của cả lớp thành một cuốn album, thế nào? Vừa ý nghĩa vừa không đắt lắm."
+   },
+   {
+    "sp": "小丽",
+    "zh": "这 个 主意 太 好 了 ！ 我 负责 收集 照片 ， 你 去 买 卡片 吧 。 我们 得 抓紧 时间 ， 只 剩 一 个 星期 了 。",
+    "vi": "Ý này hay quá! Mình phụ trách thu thập ảnh, bạn đi mua thiệp nhé. Mình phải tranh thủ thời gian, chỉ còn một tuần."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao Tiểu Lệ không muốn tặng hoa?",
+    "o": [
+     "Hoa quá đắt",
+     "Cô giáo bị dị ứng hoa",
+     "Hoa vài ngày là tàn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Cuối cùng họ quyết định tặng gì?",
+    "o": [
+     "Một bó hoa",
+     "Một chiếc đồng hồ",
+     "Thiệp và album ảnh của lớp"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Tiểu Lệ phụ trách việc gì?",
+    "o": [
+     "Thu thập ảnh",
+     "Mua bánh",
+     "Mua thiệp"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 129,
+  "title": "Học bơi",
+  "titleZh": "学游泳",
+  "names": [
+   "一动",
+   "不是",
+   "学游泳",
+   "本身",
+   "每次",
+   "水里",
+   "沙滩",
+   "玩",
+   "第一",
+   "耐心",
+   "迈出"
+  ],
+  "body": [
+   {
+    "zh": "我 小时候 很 怕 水 ， 一直 不 会 游泳 。 每次 和 朋友 去 海边 ， 别人 在 水里 玩 得 很 开心 ， 我 只能 坐 在 沙滩 上 看 着 。",
+    "vi": "Hồi nhỏ tôi rất sợ nước, mãi không biết bơi. Mỗi lần cùng bạn ra biển, người khác chơi dưới nước vui vẻ, tôi chỉ ngồi trên bãi cát nhìn."
+   },
+   {
+    "zh": "今年 夏天 ， 我 终于 下 决心 报 了 一 个 游泳 班 。 第一 节 课 ， 我 站 在 水里 ， 紧张 得 一动 也 不 敢 动 。 教练 很 有 耐心 ， 先 教 我 在 水里 呼吸 ， 让 我 慢慢 不 怕 水 。",
+    "vi": "Hè năm nay cuối cùng tôi quyết tâm đăng ký lớp bơi. Buổi đầu tôi đứng dưới nước căng thẳng không dám động đậy. Huấn luyện viên rất kiên nhẫn, trước hết dạy tôi thở dưới nước để tôi dần không sợ nước."
+   },
+   {
+    "zh": "练 了 两 个 星期 以后 ， 我 能 游 十 米 了 。 一 个 月 后 ， 我 已经 能 轻松 地 游 完 一 百 米 。 那 天 我 高兴 极了 ， 马上 给 妈妈 打 了 电话 。",
+    "vi": "Tập hai tuần, tôi bơi được mười mét. Một tháng sau tôi đã có thể bơi nhẹ nhàng hết một trăm mét. Hôm đó tôi vui cực kỳ, gọi ngay cho mẹ."
+   },
+   {
+    "zh": "通过 学 游泳 ， 我 明白 了 一 个 道理 ： 很 多 时候 ， 让 我们 害怕 的 不是 事情 本身 ， 而是 我们 自己 的 想法 。 只要 勇敢 地 迈出 第一 步 ， 就 没有 学 不 会 的 东西 。",
+    "vi": "Qua học bơi tôi hiểu một đạo lý: nhiều khi điều làm ta sợ không phải bản thân sự việc mà là suy nghĩ của chính mình. Chỉ cần dũng cảm bước bước đầu tiên thì không có gì không học được."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Huấn luyện viên dạy gì trước tiên?",
+    "o": [
+     "Bơi ếch",
+     "Nhảy cầu",
+     "Thở dưới nước"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Sau một tháng người viết bơi được bao xa?",
+    "o": [
+     "100 mét",
+     "10 mét",
+     "1.000 mét"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Người viết rút ra đạo lý gì?",
+    "o": [
+     "Bơi rất nguy hiểm",
+     "Điều làm ta sợ thường là suy nghĩ của mình",
+     "Nên học bơi từ nhỏ"
+    ],
+    "a": 1
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 130,
+  "title": "Hàng xóm mới",
+  "titleZh": "新邻居",
+  "names": [
+   "不到",
+   "俗话",
+   "借给",
+   "停电",
+   "出差",
+   "好几",
+   "开关",
+   "手电筒",
+   "敲",
+   "新邻居",
+   "浇水",
+   "熟悉",
+   "男主人",
+   "近邻",
+   "远亲",
+   "邻居"
+  ],
+  "body": [
+   {
+    "zh": "上 个 月 ， 我 家 对面 搬 来 了 一 对 年轻 夫妻 。 刚 开始 ， 我们 只是 在 电梯 里 见面 时 点 点 头 ， 连 对方 姓 什么 都 不 知道 。",
+    "vi": "Tháng trước, đối diện nhà tôi có một đôi vợ chồng trẻ chuyển đến. Lúc đầu chúng tôi chỉ gật đầu khi gặp trong thang máy, đến họ gì cũng không biết."
+   },
+   {
+    "zh": "有 一 天 晚上 ， 我 家 突然 停电 了 ， 我 找 不到 手电筒 ， 只好 去 敲 对面 的 门 。 男主人 不但 借给 我 手电筒 ， 还 帮 我 检查 了 电 表 ， 原来 是 开关 坏 了 。",
+    "vi": "Một tối nhà tôi đột nhiên mất điện, tôi không tìm thấy đèn pin, đành sang gõ cửa nhà đối diện. Anh chủ nhà không những cho mượn đèn pin mà còn giúp kiểm tra đồng hồ điện, hóa ra công tắc hỏng."
+   },
+   {
+    "zh": "为了 感谢 他们 ， 第二 天 我 做 了 一些 饺子 送 过去 。 从 那 以后 ， 我们 就 熟悉 起来 了 。 他们 出差 时 ， 我 帮 他们 收 快递 ； 我 去 旅行 时 ， 他们 帮 我 给 花 浇水 。",
+    "vi": "Để cảm ơn họ, hôm sau tôi làm ít sủi cảo mang sang. Từ đó chúng tôi thân quen dần. Họ đi công tác thì tôi nhận hàng giúp; tôi đi du lịch thì họ tưới hoa giúp tôi."
+   },
+   {
+    "zh": "俗话 说 “ 远亲 不如 近邻 ” 。 在 城市 里 ， 很 多 人 住 了 好几 年 都 不 认识 邻居 ， 其实 ， 主动 打 个 招呼 ， 也许 就 能 多 一 个 朋友 。",
+    "vi": "Tục ngữ nói \"bà con xa không bằng láng giềng gần\". Ở thành phố nhiều người sống mấy năm không quen hàng xóm, thực ra chủ động chào một tiếng có lẽ là có thêm một người bạn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao người viết sang gõ cửa nhà đối diện?",
+    "o": [
+     "Muốn mượn tiền",
+     "Nhà bị dột",
+     "Nhà mất điện, không tìm thấy đèn pin"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Nguyên nhân mất điện là gì?",
+    "o": [
+     "Quên đóng tiền điện",
+     "Công tắc hỏng",
+     "Cả tòa nhà mất điện"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Câu tục ngữ trong bài có ý gì?",
+    "o": [
+     "Nên ở gần họ hàng",
+     "Láng giềng gần quý hơn bà con xa",
+     "Không nên tin hàng xóm"
+    ],
+    "a": 1
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 131,
+  "title": "Kỳ thi quan trọng",
+  "titleZh": "一次重要的考试",
+  "names": [
+   "一下",
+   "一次重要的考试",
+   "五级",
+   "准考证",
+   "单词",
+   "四级",
+   "慌",
+   "早点儿",
+   "考场"
+  ],
+  "body": [
+   {
+    "zh": "明天 就 要 参加 HSK 四级 考试 了 ， 我 心里 有点儿 紧张 。 为了 这 次 考试 ， 我 已经 准备 了 半年 ， 每 天 背 单词 、 做 练习 、 听 录音 。",
+    "vi": "Mai là thi HSK cấp 4 rồi, trong lòng tôi hơi căng thẳng. Vì kỳ thi này tôi đã chuẩn bị nửa năm, ngày nào cũng học từ, làm bài tập, nghe băng."
+   },
+   {
+    "zh": "我 的 中文 老师 说 ， 考试 前 一 天 不要 再 学习 新 的 内容 了 ， 最好 复习 一下 错 题 ， 然后 早点儿 睡觉 。 她 还 提醒 我 ， 一定 要 带 好 准考证 和 护照 。",
+    "vi": "Cô giáo tiếng Trung nói trước ngày thi đừng học thêm nội dung mới, tốt nhất ôn lại câu sai rồi đi ngủ sớm. Cô còn nhắc tôi nhất định phải mang giấy báo dự thi và hộ chiếu."
+   },
+   {
+    "zh": "考试 那 天 ， 我 提前 半 个 小时 到 了 考场 。 听力 部分 有 几 个 问题 没 听 清楚 ， 但 我 没有 慌 ， 先 做 自己 会 的 题 ， 最后 再 回来 想 。",
+    "vi": "Hôm thi tôi đến phòng thi sớm nửa tiếng. Phần nghe có vài câu nghe không rõ, nhưng tôi không hoảng, làm câu mình biết trước, cuối cùng mới quay lại nghĩ."
+   },
+   {
+    "zh": "一 个 月 以后 ， 成绩 出来 了 ， 我 考 了 二 百 五 十 分 ， 顺利 通过 了 ！ 我 打算 继续 努力 ， 明年 参加 五级 考试 。",
+    "vi": "Một tháng sau có kết quả, tôi được hai trăm năm mươi điểm, đậu suôn sẻ! Tôi định tiếp tục cố gắng, năm sau thi cấp 5."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Cô giáo khuyên làm gì trước ngày thi?",
+    "o": [
+     "Học thật nhiều từ mới",
+     "Ôn câu sai và ngủ sớm",
+     "Thức khuya ôn bài"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Khi gặp câu nghe không rõ, người viết làm gì?",
+    "o": [
+     "Bỏ thi",
+     "Làm câu biết trước rồi quay lại",
+     "Hỏi người bên cạnh"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Người viết được bao nhiêu điểm?",
+    "o": [
+     "250 điểm",
+     "300 điểm",
+     "180 điểm"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 132,
+  "title": "Thuê xe đi chơi",
+  "titleZh": "租车旅行",
+  "names": [
+   "一下",
+   "不到",
+   "小张",
+   "小李",
+   "山里",
+   "火车票",
+   "租车旅行",
+   "自驾",
+   "节假日",
+   "要不",
+   "驾照"
+  ],
+  "body": [
+   {
+    "sp": "小张",
+    "zh": "五 一 放假 五 天 ， 我们 去 哪儿 玩儿 ？",
+    "vi": "Nghỉ lễ 1/5 được năm ngày, chúng ta đi đâu chơi?"
+   },
+   {
+    "sp": "小李",
+    "zh": "坐 飞机 太 贵 ， 火车票 也 买 不到 。 要不 我们 租 一 辆 车 ， 自己 开 车 去 附近 的 山里 玩儿 ？",
+    "vi": "Đi máy bay đắt quá, vé tàu cũng không mua được. Hay mình thuê một chiếc xe tự lái lên núi gần đây chơi?"
+   },
+   {
+    "sp": "小张",
+    "zh": "好 主意 ！ 自驾 游 比较 自由 ， 想 在 哪儿 停 就 在 哪儿 停 。 不过 租 车 贵 不 贵 ？",
+    "vi": "Ý hay! Tự lái khá tự do, muốn dừng đâu thì dừng. Nhưng thuê xe có đắt không?"
+   },
+   {
+    "sp": "小李",
+    "zh": "我 在 网上 查 了 一下 ， 一 天 两 百 块 左右 ， 我们 四 个 人 一起 分 ， 每 人 不 到 五 十 块 ， 比 坐 火车 还 便宜 。",
+    "vi": "Mình tra trên mạng rồi, một ngày khoảng hai trăm tệ, bốn người chia nhau mỗi người chưa tới năm mươi, còn rẻ hơn đi tàu."
+   },
+   {
+    "sp": "小张",
+    "zh": "那 谁 开 车 呢 ？ 我 刚 拿到 驾照 ， 还 不 太 熟练 。",
+    "vi": "Vậy ai lái? Mình mới có bằng, chưa thạo lắm."
+   },
+   {
+    "sp": "小李",
+    "zh": "我 开 了 三 年 车 了 ， 我 来 开 吧 ， 你 负责 看 地图 。 不过 节假日 路上 车 多 ， 我们 最好 早上 六 点 就 出发 。",
+    "vi": "Mình lái ba năm rồi, để mình lái, bạn phụ trách xem bản đồ. Nhưng ngày lễ đường đông, tốt nhất sáu giờ sáng xuất phát."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao họ chọn thuê xe?",
+    "o": [
+     "Máy bay đắt, vé tàu hết",
+     "Thuê xe miễn phí",
+     "Họ có ô tô riêng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Thuê xe mỗi người mỗi ngày khoảng bao nhiêu?",
+    "o": [
+     "Chưa tới 50 tệ",
+     "200 tệ",
+     "100 tệ"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vì sao nên xuất phát lúc sáu giờ sáng?",
+    "o": [
+     "Ngày lễ đường đông",
+     "Muốn ngắm bình minh",
+     "Trời mát"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 65
+ },
+ {
+  "id": 133,
+  "title": "Điện thoại và trẻ em",
+  "titleZh": "孩子与手机",
+  "names": [
+   "关键",
+   "学到",
+   "孩子与手机",
+   "屏幕",
+   "控制",
+   "榜样",
+   "注意力",
+   "玩",
+   "睡眠",
+   "聊天",
+   "长时间",
+   "陪"
+  ],
+  "body": [
+   {
+    "zh": "现在 ， 很 多 孩子 从 很 小 就 开始 玩 手机 。 在 饭店 里 ， 常常 可以 看到 这样 的 情景 ： 父母 在 聊天 ， 孩子 在 一边 低 着 头 看 动画片 。",
+    "vi": "Bây giờ nhiều trẻ em chơi điện thoại từ rất nhỏ. Trong nhà hàng thường thấy cảnh: bố mẹ trò chuyện, con ngồi một bên cúi đầu xem phim hoạt hình."
+   },
+   {
+    "zh": "有些 父母 觉得 ， 给 孩子 手机 很 方便 ， 孩子 不 哭 也 不 闹 ， 还 能 学到 一些 知识 。 但是 医生 提醒 ， 孩子 长时间 看 屏幕 ， 对 眼睛 的 伤害 很 大 ， 还 会 影响 他们 的 睡眠 和 注意力 。",
+    "vi": "Có cha mẹ thấy đưa điện thoại cho con rất tiện, con không khóc không quấy, còn học được chút kiến thức. Nhưng bác sĩ nhắc trẻ nhìn màn hình lâu hại mắt rất nhiều, còn ảnh hưởng giấc ngủ và sự tập trung."
+   },
+   {
+    "zh": "那么 ， 应该 完全 不 让 孩子 用 手机 吗 ？ 专家 认为 ， 这 也 不 现实 。 关键 是 要 控制 时间 ， 比如 每 天 不 超过 一 个 小时 ， 而且 父母 最好 陪 着 孩子 一起 看 。",
+    "vi": "Vậy có nên hoàn toàn không cho trẻ dùng điện thoại? Chuyên gia cho rằng điều đó cũng không thực tế. Mấu chốt là kiểm soát thời gian, ví dụ mỗi ngày không quá một tiếng, và cha mẹ tốt nhất nên ngồi xem cùng con."
+   },
+   {
+    "zh": "另外 ， 父母 自己 也 要 做 好 榜样 。 如果 父母 回到 家 就 一直 玩 手机 ， 却 要求 孩子 不 玩 ， 这 是 很 难 做到 的 。",
+    "vi": "Ngoài ra cha mẹ cũng phải làm gương. Nếu cha mẹ về nhà cứ chơi điện thoại mà lại yêu cầu con không chơi thì rất khó làm được."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Bác sĩ nhắc tác hại nào?",
+    "o": [
+     "Làm trẻ béo phì",
+     "Làm trẻ nói nhiều",
+     "Hại mắt, ảnh hưởng giấc ngủ và sự tập trung"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Chuyên gia khuyên mỗi ngày dùng bao lâu?",
+    "o": [
+     "Không quá ba tiếng",
+     "Không quá một tiếng",
+     "Hoàn toàn không dùng"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Vì sao cha mẹ cần làm gương?",
+    "o": [
+     "Vì điện thoại rất đắt",
+     "Vì con thích bắt chước bạn bè",
+     "Cha mẹ cứ chơi điện thoại thì khó yêu cầu con không chơi"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 65
+ }
+]

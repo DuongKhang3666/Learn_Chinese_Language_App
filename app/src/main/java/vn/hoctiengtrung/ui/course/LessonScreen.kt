@@ -293,13 +293,7 @@ private fun Result(vm: LessonVM, nav: Nav) {
         Spacer(Modifier.height(8.dp))
         vm.next?.let { n ->
             Button(onClick = { nav.back(); nav.go(Routes.item(n)) }, modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    when (n) {
-                        is PathItem.Vocab -> "Tiếp theo: ${levelName(n.level)} · Bài ${n.lesson}"
-                        is PathItem.Grammar -> "Tiếp theo: Ngữ pháp · ${n.title}"
-                    },
-                    maxLines = 1,
-                )
+                Text(Routes.nextLabel(n), maxLines = 1)
             }
         }
         OutlinedButton(onClick = { vm.startQuiz() }, modifier = Modifier.fillMaxWidth()) { Text("Làm lại bài kiểm tra") }

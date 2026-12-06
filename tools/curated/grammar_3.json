@@ -1,194 +1,2052 @@
 [
-  {
-    "title": "Câu chữ 把",
-    "pattern": "Chủ ngữ + 把 + Tân ngữ + Động từ + Thành phần khác",
-    "body": "**把** đưa tân ngữ lên trước động từ để nhấn mạnh **tác động lên vật đó** (đem nó làm gì, kết quả ra sao).\n请把门关上 = Hãy đóng cửa lại. Tân ngữ phải là vật **xác định** (cái cửa này).\nĐộng từ **không đứng một mình**: phải có kết quả, hướng, nơi chốn… (关上, 放在桌子上, 吃完).\nPhủ định và động từ năng nguyện đặt **trước 把**: 我没把书带来.",
-    "examples": [
-      {"zh": "请 把 门 关上 。", "vi": "Hãy đóng cửa lại."},
-      {"zh": "我 把 作业 做 完 了 。", "vi": "Tôi đã làm xong bài tập."},
-      {"zh": "把 书 放 在 桌子 上 。", "vi": "Đặt sách lên bàn."},
-      {"zh": "他 把 我 的 手机 弄 坏 了 。", "vi": "Anh ấy làm hỏng điện thoại của tôi rồi."},
-      {"zh": "我 没 把 钱包 带 来 。", "vi": "Tôi không mang ví theo."}
-    ]
-  },
-  {
-    "title": "Câu bị động với 被",
-    "pattern": "Vật/Người chịu tác động + 被 + (Người làm) + Động từ + Thành phần khác",
-    "body": "**被** = bị, được. Chủ ngữ là đối tượng **chịu** hành động: 我的自行车被偷了.\nNgười gây ra có thể lược: 被偷了. Động từ cũng phải có thành phần kèm theo (了, kết quả…).\nKhẩu ngữ còn dùng **叫 / 让** thay 被 (khi đó không được lược người làm).",
-    "examples": [
-      {"zh": "我 的 自行车 被 偷 了 。", "vi": "Xe đạp của tôi bị trộm rồi."},
-      {"zh": "蛋糕 被 弟弟 吃 完 了 。", "vi": "Bánh bị em trai ăn hết rồi."},
-      {"zh": "他 被 老师 批评 了 。", "vi": "Cậu ấy bị thầy giáo phê bình."},
-      {"zh": "我 的 书 被 人 拿 走 了 。", "vi": "Sách của tôi bị người ta lấy mất rồi."},
-      {"zh": "窗户 被 风 吹 开 了 。", "vi": "Cửa sổ bị gió thổi bật ra."}
-    ]
-  },
-  {
-    "title": "Bổ ngữ khả năng: V得… / V不…",
-    "pattern": "Động từ + 得/不 + Bổ ngữ kết quả/xu hướng",
-    "body": "Chen **得** (được) hoặc **不** (không) vào giữa động từ và bổ ngữ để nói **có làm được hay không**.\n听得懂 = nghe hiểu được; 听不懂 = nghe không hiểu. 看得见 / 看不见. 回得来 / 回不来.\n**V得了 / V不了 (liǎo)** = làm nổi / không làm nổi: 吃不了 = ăn không hết.",
-    "examples": [
-      {"zh": "我 听 不 懂 。", "vi": "Tôi nghe không hiểu."},
-      {"zh": "你 看 得|de 见 吗 ？", "vi": "Bạn có nhìn thấy không?"},
-      {"zh": "太 多 了 ， 我 吃 不 了|liǎo 。", "vi": "Nhiều quá, tôi ăn không hết."},
-      {"zh": "今天 我 回 不 来 了 。", "vi": "Hôm nay tôi không về được nữa."},
-      {"zh": "这 个 字 我 写 不 好 。", "vi": "Chữ này tôi viết không đẹp được."}
-    ]
-  },
-  {
-    "title": "Bổ ngữ xu hướng kép: 起来, 下去, 出来…",
-    "pattern": "Động từ + 上/下/进/出/回/过/起 + 来/去",
-    "body": "Ghép hướng (上, 下, 进, 出, 回, 过, 起) với 来/去 để chỉ chuyển động: 走进来, 跑出去, 站起来.\nNghĩa mở rộng hay gặp:\n**V起来** = bắt đầu (笑起来) hoặc \"xem ra\" (看起来很好吃).\n**V下去** = tiếp tục (说下去). **V出来** = nhận ra, làm ra (认出来, 想出来).",
-    "examples": [
-      {"zh": "他 站 起来 了 。", "vi": "Anh ấy đứng dậy rồi."},
-      {"zh": "大家 都 笑 起来 了 。", "vi": "Mọi người đều bật cười."},
-      {"zh": "这 个 菜 看 起来 很 好吃 。", "vi": "Món này trông có vẻ rất ngon."},
-      {"zh": "请 你 说 下去 。", "vi": "Mời bạn nói tiếp."},
-      {"zh": "我 一下子 就 认 出来 了 。", "vi": "Tôi nhận ra ngay lập tức."}
-    ]
-  },
-  {
-    "title": "除了…以外: ngoài… ra",
-    "pattern": "除了 A (以外) ，都… / 还/也…",
-    "body": "**除了 A 以外，(B) 都…** = ngoài A ra, (B) đều… (loại trừ A).\n**除了 A 以外，还/也…** = ngoài A ra còn… (bổ sung thêm).\n以外 có thể lược bỏ.",
-    "examples": [
-      {"zh": "除了 他 以外 ， 大家 都 来 了 。", "vi": "Ngoài anh ấy ra, mọi người đều đến."},
-      {"zh": "除了 汉语 ， 我 还 学 英语 。", "vi": "Ngoài tiếng Trung, tôi còn học tiếng Anh."},
-      {"zh": "除了 星期天 ， 我 每天 都 上班 。", "vi": "Ngoài chủ nhật ra, ngày nào tôi cũng đi làm."},
-      {"zh": "除了 茶 ， 你 还 想 喝 什么 ？", "vi": "Ngoài trà ra, bạn còn muốn uống gì?"},
-      {"zh": "除了 苹果 以外 ， 我 也 喜欢 香蕉 。", "vi": "Ngoài táo ra, tôi cũng thích chuối."}
-    ]
-  },
-  {
-    "title": "连…都/也…: ngay cả… cũng…",
-    "pattern": "连 + A + 都/也 + Động từ",
-    "body": "**连 A 都/也 …** nhấn mạnh mức độ: ngay cả A (điều không ngờ tới) cũng….\n他连饭都没吃 = Ngay cả cơm anh ấy cũng chưa ăn.\nThường dùng với phủ định hoặc với những thứ rất dễ/rất khó.",
-    "examples": [
-      {"zh": "他 连 饭 都 没 吃 。", "vi": "Ngay cả cơm anh ấy cũng chưa ăn."},
-      {"zh": "这 个 字 连 老师 也 不 认识 。", "vi": "Chữ này ngay cả giáo viên cũng không biết."},
-      {"zh": "我 忙 得|de 连 水 都 没 喝 。", "vi": "Tôi bận đến mức nước cũng chưa uống."},
-      {"zh": "连 孩子 都 知道 这 件 事 。", "vi": "Ngay cả trẻ con cũng biết việc này."},
-      {"zh": "他 连 一 句 话 也 没 说 。", "vi": "Anh ấy một câu cũng không nói."}
-    ]
-  },
-  {
-    "title": "只要…就… và 只有…才…",
-    "pattern": "只要 A ，就 B　·　只有 A ，才 B",
-    "body": "**只要 A 就 B** = chỉ cần A là B (điều kiện **đủ**, dễ đạt): 只要努力就能学好.\n**只有 A 才 B** = chỉ có A mới B (điều kiện **duy nhất**, bắt buộc): 只有努力才能学好.\n就 và 才 đứng sau chủ ngữ vế sau.",
-    "examples": [
-      {"zh": "只要 你 努力 ， 就 能 学 好 汉语 。", "vi": "Chỉ cần bạn cố gắng là sẽ học giỏi tiếng Trung."},
-      {"zh": "只要 有 时间 ， 我 就 去 看 你 。", "vi": "Chỉ cần có thời gian là tôi sẽ đi thăm bạn."},
-      {"zh": "只有 多 练习 ， 才 能 说 得|de 好 。", "vi": "Chỉ có luyện nhiều mới nói giỏi được."},
-      {"zh": "只有 他 才 知道 答案 。", "vi": "Chỉ có anh ấy mới biết đáp án."},
-      {"zh": "只要 不 下雨 ， 我们 就 去 爬山 。", "vi": "Chỉ cần không mưa là chúng ta đi leo núi."}
-    ]
-  },
-  {
-    "title": "一…就…: vừa… là…",
-    "pattern": "A + 一 + V1 ，(B) + 就 + V2",
-    "body": "**一 V1 就 V2** = vừa V1 là V2 ngay (hai việc nối tiếp nhanh), hoặc hễ V1 là V2 (quy luật).\n我一到家就给你打电话 = Tôi vừa về đến nhà là gọi cho bạn ngay.\n他一喝酒就脸红 = Hễ uống rượu là anh ấy đỏ mặt.",
-    "examples": [
-      {"zh": "我 一 到 家 就 给 你 打 电话 。", "vi": "Tôi vừa về đến nhà là gọi điện cho bạn."},
-      {"zh": "他 一 喝 酒 就 脸 红 。", "vi": "Hễ uống rượu là anh ấy đỏ mặt."},
-      {"zh": "我 一 看 就 明白 了 。", "vi": "Tôi vừa nhìn là hiểu ngay."},
-      {"zh": "天 一 黑 ， 他 就 回家 了 。", "vi": "Trời vừa tối là anh ấy về nhà."},
-      {"zh": "她 一 听 就 笑 了 。", "vi": "Cô ấy vừa nghe đã bật cười."}
-    ]
-  },
-  {
-    "title": "不管/无论…都…: bất kể… đều…",
-    "pattern": "不管/无论 + Câu hỏi/lựa chọn ，都/也 + …",
-    "body": "**不管 (khẩu ngữ) / 无论 (trang trọng) … 都 …** = bất kể … đều ….\nSau 不管 thường là **từ để hỏi** (什么, 谁, 多…) hoặc **lựa chọn** (A还是B, V不V).\n不管多忙，他都运动 = Bận đến mấy anh ấy cũng tập thể dục.",
-    "examples": [
-      {"zh": "不管 多 忙 ， 他 都 每天 运动 。", "vi": "Bận đến mấy anh ấy cũng tập thể dục mỗi ngày."},
-      {"zh": "不管 你 去 不 去 ， 我 都 去 。", "vi": "Dù bạn đi hay không, tôi cũng đi."},
-      {"zh": "无论 遇到 什么 困难 ， 我们 都 不 怕 。", "vi": "Dù gặp khó khăn gì, chúng ta cũng không sợ."},
-      {"zh": "不管 谁 来 ， 我 都 不 开 门 。", "vi": "Bất kể ai đến, tôi cũng không mở cửa."},
-      {"zh": "不管 下 不 下雨 ， 比赛 都 会 进行 。", "vi": "Dù mưa hay không, trận đấu vẫn diễn ra."}
-    ]
-  },
-  {
-    "title": "为了: để, vì mục đích",
-    "pattern": "为了 + Mục đích ，(Chủ ngữ) + Hành động",
-    "body": "**为了** nêu **mục đích**, thường đứng **đầu câu**: 为了学汉语，他来了中国.\nPhân biệt: **因为** nêu nguyên nhân (vì đã xảy ra gì), **为了** nêu mục đích (để đạt cái gì).\n为 + người = cho ai: 我为你高兴.",
-    "examples": [
-      {"zh": "为了 学 汉语 ， 他 来 了 中国 。", "vi": "Để học tiếng Trung, anh ấy đã đến Trung Quốc."},
-      {"zh": "为了 身体 健康 ， 我 每天 跑步 。", "vi": "Để có sức khỏe, mỗi ngày tôi chạy bộ."},
-      {"zh": "为了 孩子 ， 父母 很 努力 地|de 工作 。", "vi": "Vì con cái, bố mẹ làm việc rất chăm chỉ."},
-      {"zh": "他 为了 考试 ， 每天 学习 到 很 晚 。", "vi": "Để thi, ngày nào anh ấy cũng học đến khuya."},
-      {"zh": "我 为 你 感到 高兴 。", "vi": "Tôi cảm thấy vui cho bạn."}
-    ]
-  },
-  {
-    "title": "先…再/然后…: trước… sau đó…",
-    "pattern": "先 + V1 ，再/然后 (再) + V2",
-    "body": "Diễn tả **thứ tự** hành động: **先** = trước; **再** = rồi mới (việc chưa làm); **然后** = sau đó.\n我先吃饭，再做作业.\nThêm **最后** cho bước cuối: 先…，然后…，最后….",
-    "examples": [
-      {"zh": "我 先 吃 饭 ， 再 做 作业 。", "vi": "Tôi ăn cơm trước rồi mới làm bài tập."},
-      {"zh": "你 先 休息 一下 ， 然后 再 说 。", "vi": "Bạn nghỉ một chút trước, rồi hãy nói."},
-      {"zh": "我们 先 去 北京 ， 然后 去 上海 。", "vi": "Chúng ta đi Bắc Kinh trước, sau đó đi Thượng Hải."},
-      {"zh": "先 洗 手 ， 再 吃 饭 。", "vi": "Rửa tay trước rồi mới ăn cơm."},
-      {"zh": "他 先 看 了 看 ， 最后 买 了 一 个 。", "vi": "Anh ấy xem trước, cuối cùng mua một cái."}
-    ]
-  },
-  {
-    "title": "So sánh bằng: 跟…一样, 没有…那么",
-    "pattern": "A 跟 B 一样 (+ Tính từ)　·　A 没有 B 那么 + Tính từ",
-    "body": "**A 跟/和 B 一样** = A giống B; thêm tính từ: 我跟他一样高 = Tôi cao bằng anh ấy.\nPhủ định: **A 跟 B 不一样**.\n**A 没有 B 那么/这么 + tính từ** = A không … bằng B.\n**A 不如 B** = A không bằng B.",
-    "examples": [
-      {"zh": "我 跟 他 一样 高 。", "vi": "Tôi cao bằng anh ấy."},
-      {"zh": "这 两 本 书 不 一样 。", "vi": "Hai cuốn sách này không giống nhau."},
-      {"zh": "今天 没有 昨天 那么 冷 。", "vi": "Hôm nay không lạnh bằng hôm qua."},
-      {"zh": "我 的 想法 和 你 一样 。", "vi": "Suy nghĩ của tôi giống bạn."},
-      {"zh": "坐 车 不如 走路 快 。", "vi": "Đi xe không nhanh bằng đi bộ."}
-    ]
-  },
-  {
-    "title": "Lặp động từ: 看看, 试试, 休息休息",
-    "pattern": "V + V　·　V + 一 + V　·　AB + AB",
-    "body": "Lặp lại động từ để làm câu **nhẹ nhàng**, mang nghĩa \"thử, một chút\".\nĐộng từ một âm tiết: **看看, 看一看, 试试**. Hai âm tiết: **休息休息, 介绍介绍** (lặp nguyên cả từ).\nĐã xảy ra: **看了看**. Không dùng lặp với 着 hoặc 在.",
-    "examples": [
-      {"zh": "我 可以 试试 吗 ？", "vi": "Tôi có thể thử một chút không?"},
-      {"zh": "你 看 一 看 这 本 书 。", "vi": "Bạn xem thử quyển sách này."},
-      {"zh": "我们 休息 休息 吧 。", "vi": "Chúng ta nghỉ ngơi một chút nhé."},
-      {"zh": "他 想 了 想 ， 说 ： “ 好 吧 。 ”", "vi": "Anh ấy nghĩ một lát rồi nói: \"Được thôi.\""},
-      {"zh": "请 你 介绍 介绍 你 的 家 。", "vi": "Mời bạn giới thiệu một chút về gia đình mình."}
-    ]
-  },
-  {
-    "title": "Câu tồn hiện: Nơi chốn + V着 / V了 + Vật",
-    "pattern": "Nơi chốn + Động từ + 着/了 + Số lượng + Vật/Người",
-    "body": "Để miêu tả **ở đâu có/xuất hiện/mất đi cái gì**, đặt nơi chốn lên đầu câu.\n桌子上放着一本书 = Trên bàn có đặt một quyển sách.\n前面走来了一个人 = Phía trước có một người đi tới.\nVật/người phía sau thường **không xác định** (một cái, một người…).",
-    "examples": [
-      {"zh": "桌子 上 放 着 一 本 书 。", "vi": "Trên bàn có đặt một quyển sách."},
-      {"zh": "墙 上 挂 着 一 张 画 。", "vi": "Trên tường treo một bức tranh."},
-      {"zh": "门口 站 着 很 多 人 。", "vi": "Ở cửa có rất nhiều người đang đứng."},
-      {"zh": "前面 走 来 了 一 个 人 。", "vi": "Phía trước có một người đi tới."},
-      {"zh": "我们 班 来 了 一 个 新 同学 。", "vi": "Lớp chúng tôi có một bạn mới đến."}
-    ]
-  },
-  {
-    "title": "难道…吗: lẽ nào… sao?",
-    "pattern": "难道 + Câu + 吗 ？",
-    "body": "**难道…吗?** là câu hỏi **tu từ**, không cần trả lời, dùng để nhấn mạnh hoặc tỏ ý ngạc nhiên, trách móc.\n难道你不知道吗? = Lẽ nào bạn không biết? (= Bạn phải biết chứ!)\nKhẳng định trong câu → ý phủ định, và ngược lại.",
-    "examples": [
-      {"zh": "难道 你 不 知道 吗 ？", "vi": "Lẽ nào bạn không biết sao?"},
-      {"zh": "难道 他 忘 了 吗 ？", "vi": "Lẽ nào anh ấy quên rồi?"},
-      {"zh": "这么 简单 ， 难道 你 不 会 吗 ？", "vi": "Đơn giản thế này, lẽ nào bạn không biết làm?"},
-      {"zh": "难道 我 说 错 了 吗 ？", "vi": "Lẽ nào tôi nói sai rồi sao?"},
-      {"zh": "难道 你 不 想 去 中国 吗 ？", "vi": "Lẽ nào bạn không muốn đi Trung Quốc?"}
-    ]
-  },
-  {
-    "title": "Thời lượng: V + 了 + thời gian (+ 了)",
-    "pattern": "Động từ + 了 + Khoảng thời gian (+ Tân ngữ) (+ 了)",
-    "body": "Nói làm việc gì **bao lâu**: đặt khoảng thời gian **sau** động từ: 我学了三年汉语.\nThêm **了** cuối câu nghĩa là **vẫn đang tiếp tục**: 我学了三年汉语了 = Tôi học tiếng Trung được ba năm rồi (vẫn đang học).\nHỏi: **多长时间 / 多久**?",
-    "examples": [
-      {"zh": "我 学 了 三 年 汉语 。", "vi": "Tôi đã học tiếng Trung ba năm."},
-      {"zh": "我 学 汉语 学 了 三 年 了 。", "vi": "Tôi học tiếng Trung được ba năm rồi."},
-      {"zh": "他 睡 了 十 个 小时 。", "vi": "Anh ấy đã ngủ mười tiếng."},
-      {"zh": "你 等 了 多 长|cháng 时间 ？", "vi": "Bạn đã đợi bao lâu?"},
-      {"zh": "我 在 这里 住 了 两 年 了 。", "vi": "Tôi sống ở đây được hai năm rồi."}
-    ]
-  }
+ {
+  "id": 201,
+  "after": 1,
+  "title": "每 + lượng từ + 都: mỗi… đều",
+  "pattern": "每 + (Số) + Lượng từ + Danh từ + 都 + Động từ",
+  "body": "**每 (měi)** = mỗi, đứng trước lượng từ: 每个人, 每本书, 每天 (天, 年 không cần lượng từ).\nVế sau hầu như luôn có **都** để nhấn mạnh \"không trừ ai\": 每个人都知道.\n每 + số + lượng từ: 每两天 = cứ hai ngày.",
+  "examples": [
+   {
+    "zh": "我 每 天 都 学习 汉语 。",
+    "vi": "Ngày nào tôi cũng học tiếng Trung."
+   },
+   {
+    "zh": "每 个 人 都 有 自己 的 想法 。",
+    "vi": "Mỗi người đều có suy nghĩ riêng."
+   },
+   {
+    "zh": "他 每 个 星期 都 去 爬山 。",
+    "vi": "Tuần nào anh ấy cũng đi leo núi."
+   },
+   {
+    "zh": "每 两 天 我 给 妈妈 打 一 次 电话 。",
+    "vi": "Cứ hai ngày tôi gọi điện cho mẹ một lần."
+   }
+  ]
+ },
+ {
+  "id": 202,
+  "after": 2,
+  "title": "开始 + động từ: bắt đầu",
+  "pattern": "Chủ ngữ + 开始 + Động từ (+ 了)",
+  "body": "**开始 (kāishǐ)** = bắt đầu, có thể đứng trước động từ/cụm động từ: 我开始学汉语了.\nCũng đứng một mình làm vị ngữ: 电影开始了.\n**从…开始** = bắt đầu từ…: 从明天开始.",
+  "examples": [
+   {
+    "zh": "我 去年 开始 学 汉语 。",
+    "vi": "Tôi bắt đầu học tiếng Trung từ năm ngoái."
+   },
+   {
+    "zh": "电影 快 开始 了 。",
+    "vi": "Phim sắp bắt đầu rồi."
+   },
+   {
+    "zh": "从 明天 开始 ， 我 要 早 点儿 起床 。",
+    "vi": "Từ mai, tôi phải dậy sớm hơn."
+   },
+   {
+    "zh": "天 开始 黑 了 。",
+    "vi": "Trời bắt đầu tối rồi."
+   }
+  ]
+ },
+ {
+  "id": 203,
+  "after": 3,
+  "title": "还是: vẫn; tốt hơn là",
+  "pattern": "还是 + V (vẫn)　·　(我看) 还是 + V + 吧 (tốt hơn nên)",
+  "body": "Ngoài nghĩa \"hay là\" trong câu hỏi, **还是** còn có hai nghĩa:\n1. **Vẫn** (không thay đổi): 他还是那么忙.\n2. **Tốt hơn là, thì hơn** (sau khi cân nhắc), thường có 吧: 太晚了，我们还是打车吧.",
+  "examples": [
+   {
+    "zh": "十 年 了 ， 他 还是 那么 年轻 。",
+    "vi": "Mười năm rồi, anh ấy vẫn trẻ như vậy."
+   },
+   {
+    "zh": "我 说 了 很 多 次 ， 他 还是 不 听 。",
+    "vi": "Tôi nói rất nhiều lần, anh ấy vẫn không nghe."
+   },
+   {
+    "zh": "太 晚 了 ， 我们 还是 打车 吧 。",
+    "vi": "Muộn quá rồi, chúng ta đi taxi thì hơn."
+   },
+   {
+    "zh": "外边 很 冷 ， 你 还是 别 出去 了 。",
+    "vi": "Bên ngoài lạnh lắm, bạn đừng ra ngoài thì hơn."
+   }
+  ]
+ },
+ {
+  "id": 249,
+  "after": 3,
+  "title": "其他 và 别的: khác",
+  "pattern": "其他 (的) + Danh từ　·　别的 + Danh từ",
+  "body": "**其他 (qítā)** = những… khác (còn lại trong phạm vi đã nói): 其他同学都走了 = Các bạn khác đều đi rồi.\n**别的 (biéde)** = khác (bất kỳ cái khác), khẩu ngữ hơn: 还有别的吗？\nCả hai có thể đứng một mình làm đại từ: 其他的我不知道.",
+  "examples": [
+   {
+    "zh": "其他 同学 都 回家 了 。",
+    "vi": "Các bạn khác đều về nhà rồi."
+   },
+   {
+    "zh": "你 还 要 别的 吗 ？",
+    "vi": "Bạn còn cần gì khác không?"
+   },
+   {
+    "zh": "这 个 我 不 喜欢 ， 有 别的 颜色 吗 ？",
+    "vi": "Cái này tôi không thích, có màu khác không?"
+   },
+   {
+    "zh": "我 只 知道 这些 ， 其他 的 我 不 清楚 。",
+    "vi": "Tôi chỉ biết những điều này, còn lại tôi không rõ."
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "after": 4,
+  "title": "Câu chữ 把",
+  "pattern": "Chủ ngữ + 把 + Tân ngữ + Động từ + Thành phần khác",
+  "body": "**把** đưa tân ngữ lên trước động từ để nhấn mạnh **tác động lên vật đó** (đem nó làm gì, kết quả ra sao).\n请把门关上 = Hãy đóng cửa lại. Tân ngữ phải là vật **xác định** (cái cửa này).\nĐộng từ **không đứng một mình**: phải có kết quả, hướng, nơi chốn… (关上, 放在桌子上, 吃完).\nPhủ định và động từ năng nguyện đặt **trước 把**: 我没把书带来.",
+  "examples": [
+   {
+    "zh": "请 把 门 关上 。",
+    "vi": "Hãy đóng cửa lại."
+   },
+   {
+    "zh": "我 把 作业 做 完 了 。",
+    "vi": "Tôi đã làm xong bài tập."
+   },
+   {
+    "zh": "把 书 放 在 桌子 上 。",
+    "vi": "Đặt sách lên bàn."
+   },
+   {
+    "zh": "他 把 我 的 手机 弄 坏 了 。",
+    "vi": "Anh ấy làm hỏng điện thoại của tôi rồi."
+   },
+   {
+    "zh": "我 没 把 钱包 带 来 。",
+    "vi": "Tôi không mang ví theo."
+   }
+  ]
+ },
+ {
+  "id": 204,
+  "after": 5,
+  "title": "互相: lẫn nhau",
+  "pattern": "Chủ ngữ (số nhiều) + 互相 + Động từ",
+  "body": "**互相 (hùxiāng)** = lẫn nhau, cùng nhau, đứng **trước động từ**: 我们互相帮助.\nChủ ngữ phải là **số nhiều** (hai người trở lên).\nKhông đặt sau động từ như tiếng Việt \"giúp đỡ lẫn nhau\".",
+  "examples": [
+   {
+    "zh": "同学 们 应该 互相 帮助 。",
+    "vi": "Bạn học nên giúp đỡ lẫn nhau."
+   },
+   {
+    "zh": "我们 互相 认识 很 多 年 了 。",
+    "vi": "Chúng tôi quen nhau nhiều năm rồi."
+   },
+   {
+    "zh": "他们 互相 看 了 一 眼 。",
+    "vi": "Họ nhìn nhau một cái."
+   },
+   {
+    "zh": "朋友 要 互相 关心 。",
+    "vi": "Bạn bè phải quan tâm lẫn nhau."
+   }
+  ]
+ },
+ {
+  "id": 206,
+  "after": 7,
+  "title": "比较: khá, tương đối",
+  "pattern": "比较 + Tính từ / Động từ tâm lý",
+  "body": "**比较 (bǐjiào)** làm phó từ = khá, tương đối (mức độ vừa phải): 今天比较冷.\nLàm động từ = so sánh: 比较一下这两个.\nPhân biệt: câu so sánh dùng **比**, không dùng 比较: ✗ 他比较我高.",
+  "examples": [
+   {
+    "zh": "今天 比较 冷 ， 多 穿 点儿 衣服 。",
+    "vi": "Hôm nay khá lạnh, mặc thêm áo vào."
+   },
+   {
+    "zh": "我 比较 喜欢 安静 的 地方 。",
+    "vi": "Tôi khá thích những nơi yên tĩnh."
+   },
+   {
+    "zh": "这 个 问题 比较 难 。",
+    "vi": "Câu hỏi này tương đối khó."
+   },
+   {
+    "zh": "你 比较 一下 这 两 个 ， 哪 个 好 ？",
+    "vi": "Bạn so sánh hai cái này xem cái nào tốt?"
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "after": 8,
+  "title": "Câu bị động với 被",
+  "pattern": "Vật/Người chịu tác động + 被 + (Người làm) + Động từ + Thành phần khác",
+  "body": "**被** = bị, được. Chủ ngữ là đối tượng **chịu** hành động: 我的自行车被偷了.\nNgười gây ra có thể lược: 被偷了. Động từ cũng phải có thành phần kèm theo (了, kết quả…).\nKhẩu ngữ còn dùng **叫 / 让** thay 被 (khi đó không được lược người làm).",
+  "examples": [
+   {
+    "zh": "我 的 自行车 被 偷 了 。",
+    "vi": "Xe đạp của tôi bị trộm rồi."
+   },
+   {
+    "zh": "蛋糕 被 弟弟 吃 完 了 。",
+    "vi": "Bánh bị em trai ăn hết rồi."
+   },
+   {
+    "zh": "他 被 老师 批评 了 。",
+    "vi": "Cậu ấy bị thầy giáo phê bình."
+   },
+   {
+    "zh": "我 的 书 被 人 拿 走 了 。",
+    "vi": "Sách của tôi bị người ta lấy mất rồi."
+   },
+   {
+    "zh": "窗户 被 风 吹 开 了 。",
+    "vi": "Cửa sổ bị gió thổi bật ra."
+   }
+  ]
+ },
+ {
+  "id": 250,
+  "after": 8,
+  "title": "后来 và 以后",
+  "pattern": "后来 (chỉ quá khứ)　·　以后 (quá khứ hoặc tương lai)",
+  "body": "Cả hai đều là \"sau đó, về sau\" nhưng:\n**后来 (hòulái)** chỉ dùng cho **quá khứ**, đứng một mình: 我们见过一次，后来再也没见过.\n**以后** dùng cho cả **tương lai** và có thể đứng sau mốc thời gian: 以后我想当老师 / 毕业以后.\nKhông nói ✗ 下课后来.",
+  "examples": [
+   {
+    "zh": "我们 小时候 是 好 朋友 ， 后来 他 去 了 北京 。",
+    "vi": "Hồi nhỏ chúng tôi là bạn thân, sau đó cậu ấy đi Bắc Kinh."
+   },
+   {
+    "zh": "开始 他 不 同意 ， 后来 同意 了 。",
+    "vi": "Lúc đầu anh ấy không đồng ý, sau đó đồng ý rồi."
+   },
+   {
+    "zh": "以后 你 有 问题 可以 问 我 。",
+    "vi": "Sau này bạn có thắc mắc thì cứ hỏi tôi."
+   },
+   {
+    "zh": "下课 以后 我们 去 吃 饭 。",
+    "vi": "Tan học chúng ta đi ăn cơm."
+   }
+  ]
+ },
+ {
+  "id": 207,
+  "after": 9,
+  "title": "终于: cuối cùng (cũng)",
+  "pattern": "Chủ ngữ + 终于 + Động từ + 了",
+  "body": "**终于 (zhōngyú)** = cuối cùng thì, rốt cuộc cũng — sau khi **chờ đợi hoặc cố gắng lâu**, kết quả (thường là mong muốn) đã đến.\nĐứng trước động từ, câu thường có 了: 他终于来了！\nKhác 最后 (sau cùng, theo thứ tự), không mang sắc thái \"mong mãi mới được\".",
+  "examples": [
+   {
+    "zh": "等 了 一 个 小时 ， 车 终于 来 了 。",
+    "vi": "Đợi một tiếng, cuối cùng xe cũng đến."
+   },
+   {
+    "zh": "经过 努力 ， 他 终于 通过 了 考试 。",
+    "vi": "Qua nỗ lực, cuối cùng anh ấy đã thi đỗ."
+   },
+   {
+    "zh": "我 终于 明白 了 。",
+    "vi": "Cuối cùng tôi cũng hiểu rồi."
+   },
+   {
+    "zh": "雨 终于 停 了 。",
+    "vi": "Mưa cuối cùng cũng tạnh."
+   }
+  ]
+ },
+ {
+  "id": 208,
+  "after": 10,
+  "title": "突然 và 忽然: bỗng nhiên",
+  "pattern": "突然 / 忽然 + Động từ　·　很突然 (tính từ)",
+  "body": "Cả hai = bỗng nhiên, đột nhiên, đứng trước động từ hoặc đầu câu.\n**突然 (tūrán)** còn là **tính từ**: 这件事很突然 = Chuyện này rất đột ngột.\n**忽然 (hūrán)** chỉ là phó từ, không đứng sau 很.",
+  "examples": [
+   {
+    "zh": "天 突然 黑 了 。",
+    "vi": "Trời bỗng tối sầm."
+   },
+   {
+    "zh": "他 忽然 笑 了 起来 。",
+    "vi": "Anh ấy bỗng bật cười."
+   },
+   {
+    "zh": "这 个 消息 太 突然 了 。",
+    "vi": "Tin này quá đột ngột."
+   },
+   {
+    "zh": "我们 正在 上课 ， 突然 下 起 了 大雨 。",
+    "vi": "Chúng tôi đang học thì đột nhiên trời đổ mưa to."
+   }
+  ]
+ },
+ {
+  "id": 251,
+  "after": 10,
+  "title": "敢: dám",
+  "pattern": "Chủ ngữ + (不) 敢 + Động từ",
+  "body": "**敢 (gǎn)** = dám, là động từ năng nguyện đứng trước động từ: 我不敢一个人去.\nHỏi: 你敢不敢…？ Đáp ngắn: 敢 / 不敢.\n**不敢当** = không dám nhận (đáp lại lời khen, khiêm tốn).",
+  "examples": [
+   {
+    "zh": "我 不 敢 一 个 人 晚上 出门 。",
+    "vi": "Tôi không dám ra ngoài một mình buổi tối."
+   },
+   {
+    "zh": "你 敢 吃 这 个 吗 ？",
+    "vi": "Bạn dám ăn cái này không?"
+   },
+   {
+    "zh": "他 不 敢 告诉 妈妈 。",
+    "vi": "Cậu ấy không dám nói với mẹ."
+   },
+   {
+    "zh": "我 敢 说 ， 他 明天 一定 会 来 。",
+    "vi": "Tôi dám nói, mai anh ấy nhất định sẽ đến."
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "after": 11,
+  "title": "Bổ ngữ khả năng: V得… / V不…",
+  "pattern": "Động từ + 得/不 + Bổ ngữ kết quả/xu hướng",
+  "body": "Chen **得** (được) hoặc **不** (không) vào giữa động từ và bổ ngữ để nói **có làm được hay không**.\n听得懂 = nghe hiểu được; 听不懂 = nghe không hiểu. 看得见 / 看不见. 回得来 / 回不来.\n**V得了 / V不了 (liǎo)** = làm nổi / không làm nổi: 吃不了 = ăn không hết.",
+  "examples": [
+   {
+    "zh": "我 听 不 懂 。",
+    "vi": "Tôi nghe không hiểu."
+   },
+   {
+    "zh": "你 看 得|de 见 吗 ？",
+    "vi": "Bạn có nhìn thấy không?"
+   },
+   {
+    "zh": "太 多 了 ， 我 吃 不 了|liǎo 。",
+    "vi": "Nhiều quá, tôi ăn không hết."
+   },
+   {
+    "zh": "今天 我 回 不 来 了 。",
+    "vi": "Hôm nay tôi không về được nữa."
+   },
+   {
+    "zh": "这 个 字 我 写 不 好 。",
+    "vi": "Chữ này tôi viết không đẹp được."
+   }
+  ]
+ },
+ {
+  "id": 209,
+  "after": 11,
+  "title": "其实: thực ra",
+  "pattern": "其实 + Sự thật (trái với điều nói trước / tưởng tượng)",
+  "body": "**其实 (qíshí)** = thực ra, kỳ thực, đưa ra **sự thật** khác với điều người ta tưởng hoặc vừa nói.\nĐứng đầu câu hoặc sau chủ ngữ: 他看起来很凶，其实人很好.\nHay dùng để đính chính nhẹ nhàng.",
+  "examples": [
+   {
+    "zh": "大家 都 以为 他 是 老师 ， 其实 他 是 学生 。",
+    "vi": "Mọi người đều tưởng anh ấy là giáo viên, thực ra anh ấy là học sinh."
+   },
+   {
+    "zh": "汉语 其实 没有 那么 难 。",
+    "vi": "Thực ra tiếng Trung không khó đến thế."
+   },
+   {
+    "zh": "其实 我 也 不 知道 。",
+    "vi": "Thực ra tôi cũng không biết."
+   },
+   {
+    "zh": "他 看 起来 很 年轻 ， 其实 已经 五十 岁 了 。",
+    "vi": "Ông ấy trông rất trẻ, thực ra đã năm mươi tuổi rồi."
+   }
+  ]
+ },
+ {
+  "id": 210,
+  "after": 12,
+  "title": "当然: đương nhiên",
+  "pattern": "当然 + (Động từ / Câu)　·　当然 (trả lời một mình)",
+  "body": "**当然 (dāngrán)** = đương nhiên, dĩ nhiên.\nĐứng trước động từ hoặc đầu câu: 我当然知道.\nMột mình làm câu trả lời khẳng định mạnh: 你会来吗？——当然！\nCó thể dùng **当然了** cho tự nhiên hơn.",
+  "examples": [
+   {
+    "zh": "你 会 来 吗 ？ —— 当然 ！",
+    "vi": "Bạn có đến không? — Đương nhiên!"
+   },
+   {
+    "zh": "我 当然 记得 你 。",
+    "vi": "Tôi đương nhiên nhớ bạn."
+   },
+   {
+    "zh": "学 外语 当然 要 多 说 。",
+    "vi": "Học ngoại ngữ đương nhiên phải nói nhiều."
+   },
+   {
+    "zh": "他 是 你 的 朋友 ， 当然 会 帮 你 。",
+    "vi": "Anh ấy là bạn bạn, đương nhiên sẽ giúp bạn."
+   }
+  ]
+ },
+ {
+  "id": 252,
+  "after": 12,
+  "title": "来 + động từ: để… làm",
+  "pattern": "(Chủ ngữ) + 来 + Động từ",
+  "body": "**来** đứng trước động từ không có nghĩa \"đến\", mà biểu thị **chủ động nhận làm** việc gì: 我来介绍一下 = Để tôi giới thiệu một chút.\nHay dùng khi xung phong, mời: 你休息，我来做饭.\n来 + V còn có thể đứng sau cụm chỉ cách thức: 用汉语来说.",
+  "examples": [
+   {
+    "zh": "我 来 介绍 一下 ， 这 是 我 的 朋友 。",
+    "vi": "Để tôi giới thiệu một chút, đây là bạn tôi."
+   },
+   {
+    "zh": "你 休息 吧 ， 我 来 做 饭 。",
+    "vi": "Bạn nghỉ đi, để tôi nấu cơm."
+   },
+   {
+    "zh": "这 个 问题 谁 来 回答 ？",
+    "vi": "Câu hỏi này ai trả lời?"
+   },
+   {
+    "zh": "我们 一起 来 想 办法 吧 。",
+    "vi": "Chúng ta cùng nghĩ cách nhé."
+   }
+  ]
+ },
+ {
+  "id": 211,
+  "after": 13,
+  "title": "本来 và 原来",
+  "pattern": "本来 + (dự định ban đầu)　·　原来 + (phát hiện ra sự thật)",
+  "body": "**本来 (běnlái)** = vốn dĩ, lúc đầu định…(nhưng sau đó thay đổi): 我本来想去，后来没去.\n**原来 (yuánlái)** = (1) ban đầu, trước kia: 他原来住在这儿; (2) **hóa ra** (bất ngờ phát hiện): 原来是你！\nChỉ 原来 có nghĩa \"hóa ra\".",
+  "examples": [
+   {
+    "zh": "我 本来 想 去 ， 可是 下雨 了 。",
+    "vi": "Tôi vốn định đi, nhưng trời mưa."
+   },
+   {
+    "zh": "原来 是 你 啊 ！",
+    "vi": "Hóa ra là bạn à!"
+   },
+   {
+    "zh": "他 原来 是 老师 ， 现在 当 了 经理 。",
+    "vi": "Anh ấy trước kia là giáo viên, giờ làm giám đốc."
+   },
+   {
+    "zh": "原来 他 早就 知道 了 。",
+    "vi": "Hóa ra anh ấy đã biết từ lâu."
+   }
+  ]
+ },
+ {
+  "id": 212,
+  "after": 14,
+  "title": "Tính từ lặp lại: AA, AABB",
+  "pattern": "AA (的) / AABB (的) — tính từ lặp để miêu tả sinh động",
+  "body": "Tính từ có thể lặp lại để miêu tả **sinh động, nhấn mạnh** (thường thêm 的):\nMột âm tiết: **AA**: 高高的, 长长的, 慢慢地.\nHai âm tiết: **AABB**: 干干净净, 高高兴兴, 清清楚楚.\nTính từ lặp **không** dùng với 很, 非常: ✗ 很高高.",
+  "examples": [
+   {
+    "zh": "她 有 一 双 大大 的 眼睛 。",
+    "vi": "Cô ấy có đôi mắt to tròn."
+   },
+   {
+    "zh": "衣服 洗 得 干干净净|gāngānjìngjìng 的 。",
+    "vi": "Quần áo được giặt sạch sẽ tinh tươm."
+   },
+   {
+    "zh": "孩子 们 高高兴兴 地 回家 了 。",
+    "vi": "Bọn trẻ vui vẻ về nhà."
+   },
+   {
+    "zh": "请 你 慢慢 说 。",
+    "vi": "Bạn cứ nói từ từ."
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "after": 15,
+  "title": "Bổ ngữ xu hướng kép: 起来, 下去, 出来…",
+  "pattern": "Động từ + 上/下/进/出/回/过/起 + 来/去",
+  "body": "Ghép hướng (上, 下, 进, 出, 回, 过, 起) với 来/去 để chỉ chuyển động: 走进来, 跑出去, 站起来.\nNghĩa mở rộng hay gặp:\n**V起来** = bắt đầu (笑起来) hoặc \"xem ra\" (看起来很好吃).\n**V下去** = tiếp tục (说下去). **V出来** = nhận ra, làm ra (认出来, 想出来).",
+  "examples": [
+   {
+    "zh": "他 站 起来 了 。",
+    "vi": "Anh ấy đứng dậy rồi."
+   },
+   {
+    "zh": "大家 都 笑 起来 了 。",
+    "vi": "Mọi người đều bật cười."
+   },
+   {
+    "zh": "这 个 菜 看 起来 很 好吃 。",
+    "vi": "Món này trông có vẻ rất ngon."
+   },
+   {
+    "zh": "请 你 说 下去 。",
+    "vi": "Mời bạn nói tiếp."
+   },
+   {
+    "zh": "我 一下子 就 认 出来 了 。",
+    "vi": "Tôi nhận ra ngay lập tức."
+   }
+  ]
+ },
+ {
+  "id": 213,
+  "after": 16,
+  "title": "Trợ từ 地: trạng ngữ chỉ cách thức",
+  "pattern": "Tính từ / Cụm từ + 地 + Động từ",
+  "body": "**地 (de)** nối từ miêu tả **cách thức** với động từ phía sau: 认真地学习 = học một cách chăm chỉ.\nPhân biệt ba chữ \"de\": **的** + danh từ (我的书); **地** + động từ (慢慢地走); động từ + **得** + bổ ngữ (走得很慢).\nTính từ một âm tiết thường không cần 地: 快走！",
+  "examples": [
+   {
+    "zh": "他 认真 地 听 老师 说话 。",
+    "vi": "Cậu ấy chăm chú nghe thầy giảng bài."
+   },
+   {
+    "zh": "她 高兴 地 说 ： “ 我 考 上 了 ！ ”",
+    "vi": "Cô ấy vui vẻ nói: \"Tớ đỗ rồi!\""
+   },
+   {
+    "zh": "我们 要 慢慢 地 走 。",
+    "vi": "Chúng ta phải đi từ từ."
+   },
+   {
+    "zh": "孩子 很 快 地 跑 了 过来 。",
+    "vi": "Đứa bé chạy nhanh tới."
+   }
+  ]
+ },
+ {
+  "id": 214,
+  "after": 17,
+  "title": "Bổ ngữ kết quả: 住, 走, 掉, 光",
+  "pattern": "Động từ + 住 / 走 / 掉 / 光 (+ 了)",
+  "body": "Một số bổ ngữ kết quả hay gặp:\n**住**: giữ chặt, cố định: 记住 (nhớ kỹ), 站住 (đứng lại).\n**走**: rời đi: 拿走 (cầm đi), 带走.\n**掉**: mất đi, khỏi: 忘掉, 吃掉, 卖掉.\n**光**: hết sạch: 吃光, 用光.",
+  "examples": [
+   {
+    "zh": "请 记住 我 的 电话 。",
+    "vi": "Hãy nhớ kỹ số điện thoại của tôi."
+   },
+   {
+    "zh": "谁 把 我 的 书 拿 走 了 ？",
+    "vi": "Ai cầm sách của tôi đi rồi?"
+   },
+   {
+    "zh": "这 件 事 你 就 忘 掉 吧 。",
+    "vi": "Chuyện này bạn quên đi thôi."
+   },
+   {
+    "zh": "钱 都 用 光 了 。",
+    "vi": "Tiền tiêu sạch hết rồi."
+   }
+  ]
+ },
+ {
+  "id": 215,
+  "after": 18,
+  "title": "V上 / V下: bổ ngữ nghĩa mở rộng",
+  "pattern": "Động từ + 上 (khép lại, đạt tới) / 下 (tách ra, lưu lại)",
+  "body": "**上** ngoài nghĩa \"lên\" còn chỉ:\n- khép lại, gắn vào: 关上门, 穿上衣服;\n- đạt được, bắt đầu: 考上大学, 爱上她.\n**下** chỉ:\n- tách ra, cởi: 脱下;\n- lưu lại, chứa: 写下, 留下, 坐得下 (ngồi vừa).",
+  "examples": [
+   {
+    "zh": "请 关上 门 。",
+    "vi": "Làm ơn đóng cửa lại."
+   },
+   {
+    "zh": "他 考 上 了 北京 大学 。",
+    "vi": "Cậu ấy đã đỗ Đại học Bắc Kinh."
+   },
+   {
+    "zh": "请 把 你 的 名字 写 下来 。",
+    "vi": "Hãy viết tên của bạn ra."
+   },
+   {
+    "zh": "他 留下 一 封 信 就 走 了 。",
+    "vi": "Anh ấy để lại một lá thư rồi đi."
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "after": 19,
+  "title": "除了…以外: ngoài… ra",
+  "pattern": "除了 A (以外) ，都… / 还/也…",
+  "body": "**除了 A 以外，(B) 都…** = ngoài A ra, (B) đều… (loại trừ A).\n**除了 A 以外，还/也…** = ngoài A ra còn… (bổ sung thêm).\n以外 có thể lược bỏ.",
+  "examples": [
+   {
+    "zh": "除了 他 以外 ， 大家 都 来 了 。",
+    "vi": "Ngoài anh ấy ra, mọi người đều đến."
+   },
+   {
+    "zh": "除了 汉语 ， 我 还 学 英语 。",
+    "vi": "Ngoài tiếng Trung, tôi còn học tiếng Anh."
+   },
+   {
+    "zh": "除了 星期天 ， 我 每天 都 上班 。",
+    "vi": "Ngoài chủ nhật ra, ngày nào tôi cũng đi làm."
+   },
+   {
+    "zh": "除了 茶 ， 你 还 想 喝 什么 ？",
+    "vi": "Ngoài trà ra, bạn còn muốn uống gì?"
+   },
+   {
+    "zh": "除了 苹果 以外 ， 我 也 喜欢 香蕉 。",
+    "vi": "Ngoài táo ra, tôi cũng thích chuối."
+   }
+  ]
+ },
+ {
+  "id": 216,
+  "after": 20,
+  "title": "千万: nhất thiết, ngàn vạn lần",
+  "pattern": "千万 + 要 / 别 / 不要 + Động từ",
+  "body": "**千万 (qiānwàn)** = nhất định, ngàn vạn lần (dặn dò khẩn thiết), dùng trong câu **khuyên bảo, cầu khiến**.\nHay nhất là với phủ định: **千万别…** = tuyệt đối đừng…\nChỉ dùng cho người nghe (ngôi thứ hai), không dùng để kể.",
+  "examples": [
+   {
+    "zh": "你 千万 别 忘 了 。",
+    "vi": "Bạn tuyệt đối đừng quên."
+   },
+   {
+    "zh": "路 上 千万 要 小心 。",
+    "vi": "Trên đường nhất định phải cẩn thận."
+   },
+   {
+    "zh": "这 件 事 千万 不要 告诉 别人 。",
+    "vi": "Chuyện này ngàn vạn lần đừng nói với người khác."
+   },
+   {
+    "zh": "千万 别 在 那 家 店 买 东西 。",
+    "vi": "Đừng bao giờ mua đồ ở cửa hàng đó."
+   }
+  ]
+ },
+ {
+  "id": 253,
+  "after": 20,
+  "title": "早就…了: đã… từ lâu",
+  "pattern": "Chủ ngữ + 早就 + Động từ + 了",
+  "body": "**早就 (zǎojiù)** = từ lâu đã, đã… từ sớm, nhấn mạnh sự việc xảy ra **sớm hơn nhiều** so với người khác nghĩ: 我早就知道了.\nCâu thường kết thúc bằng 了.\nNgược nghĩa: 才 (mới, muộn).",
+  "examples": [
+   {
+    "zh": "这 件 事 我 早就 知道 了 。",
+    "vi": "Chuyện này tôi biết từ lâu rồi."
+   },
+   {
+    "zh": "他 早就 回家 了 。",
+    "vi": "Anh ấy đã về nhà từ sớm rồi."
+   },
+   {
+    "zh": "电影 早就 开始 了 ， 你 怎么 才 来 ？",
+    "vi": "Phim bắt đầu từ lâu rồi, sao bạn mới đến?"
+   },
+   {
+    "zh": "我 早就 想 来 中国 了 。",
+    "vi": "Tôi muốn đến Trung Quốc từ lâu rồi."
+   }
+  ]
+ },
+ {
+  "id": 217,
+  "after": 21,
+  "title": "恐怕: e rằng",
+  "pattern": "恐怕 + (Câu / Động từ)",
+  "body": "**恐怕 (kǒngpà)** = e rằng, sợ là — phỏng đoán điều **không mong muốn**, giọng lo lắng hoặc lịch sự: 恐怕他不会来了.\nĐứng đầu câu hoặc sau chủ ngữ.\nDùng để từ chối khéo: 恐怕不行.",
+  "examples": [
+   {
+    "zh": "恐怕 他 今天 不 会 来 了 。",
+    "vi": "E rằng hôm nay anh ấy sẽ không đến."
+   },
+   {
+    "zh": "这么 晚 了 ， 商店 恐怕 已经 关门 了 。",
+    "vi": "Muộn thế này rồi, e là cửa hàng đã đóng cửa."
+   },
+   {
+    "zh": "明天 我 恐怕 没有 时间 。",
+    "vi": "Mai e là tôi không có thời gian."
+   },
+   {
+    "zh": "这 件 事 恐怕 不 行 。",
+    "vi": "Chuyện này e là không được."
+   }
+  ]
+ },
+ {
+  "id": 218,
+  "after": 22,
+  "title": "大概 và 也许: khoảng, có lẽ",
+  "pattern": "大概 + Số lượng / Động từ　·　也许 + Động từ / Câu",
+  "body": "**大概 (dàgài)** = khoảng, đại khái (ước lượng số), hoặc có lẽ (phỏng đoán khá chắc): 大概十分钟.\n**也许 (yěxǔ)** = có lẽ, biết đâu (không chắc lắm): 也许他忘了.\n大概 còn là danh từ/tính từ: 大概的意思 = ý chính.",
+  "examples": [
+   {
+    "zh": "从 这儿 到 机场 大概 要 一 个 小时 。",
+    "vi": "Từ đây đến sân bay khoảng một tiếng."
+   },
+   {
+    "zh": "他 大概 已经 到 了 。",
+    "vi": "Có lẽ anh ấy đã đến rồi."
+   },
+   {
+    "zh": "也许 他 忘 了 。",
+    "vi": "Có lẽ anh ấy quên rồi."
+   },
+   {
+    "zh": "我 大概 明白 你 的 意思 了 。",
+    "vi": "Tôi đại khái hiểu ý bạn rồi."
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "after": 23,
+  "title": "连…都/也…: ngay cả… cũng…",
+  "pattern": "连 + A + 都/也 + Động từ",
+  "body": "**连 A 都/也 …** nhấn mạnh mức độ: ngay cả A (điều không ngờ tới) cũng….\n他连饭都没吃 = Ngay cả cơm anh ấy cũng chưa ăn.\nThường dùng với phủ định hoặc với những thứ rất dễ/rất khó.",
+  "examples": [
+   {
+    "zh": "他 连 饭 都 没 吃 。",
+    "vi": "Ngay cả cơm anh ấy cũng chưa ăn."
+   },
+   {
+    "zh": "这 个 字 连 老师 也 不 认识 。",
+    "vi": "Chữ này ngay cả giáo viên cũng không biết."
+   },
+   {
+    "zh": "我 忙 得|de 连 水 都 没 喝 。",
+    "vi": "Tôi bận đến mức nước cũng chưa uống."
+   },
+   {
+    "zh": "连 孩子 都 知道 这 件 事 。",
+    "vi": "Ngay cả trẻ con cũng biết việc này."
+   },
+   {
+    "zh": "他 连 一 句 话 也 没 说 。",
+    "vi": "Anh ấy một câu cũng không nói."
+   }
+  ]
+ },
+ {
+  "id": 220,
+  "after": 25,
+  "title": "到底: rốt cuộc, cuối cùng",
+  "pattern": "到底 + Câu hỏi ？　·　到底 + V (cuối cùng cũng)",
+  "body": "**到底 (dàodǐ)** thường dùng trong **câu hỏi** để truy hỏi, nhấn mạnh sốt ruột: 你到底去不去？ = Rốt cuộc bạn có đi không?\nTrong câu kể = cuối cùng (sau nhiều quá trình): 他到底还是来了.\nKhông dùng 到底 trong câu hỏi có 吗.",
+  "examples": [
+   {
+    "zh": "你 到底 去 不 去 ？",
+    "vi": "Rốt cuộc bạn có đi hay không?"
+   },
+   {
+    "zh": "这 到底 是 怎么 回事 ？",
+    "vi": "Rốt cuộc chuyện này là thế nào?"
+   },
+   {
+    "zh": "你 到底 想 说 什么 ？",
+    "vi": "Rốt cuộc bạn muốn nói gì?"
+   },
+   {
+    "zh": "等 了 很 久 ， 他 到底 还是 来 了 。",
+    "vi": "Đợi rất lâu, cuối cùng anh ấy vẫn đến."
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "after": 26,
+  "title": "只要…就… và 只有…才…",
+  "pattern": "只要 A ，就 B　·　只有 A ，才 B",
+  "body": "**只要 A 就 B** = chỉ cần A là B (điều kiện **đủ**, dễ đạt): 只要努力就能学好.\n**只有 A 才 B** = chỉ có A mới B (điều kiện **duy nhất**, bắt buộc): 只有努力才能学好.\n就 và 才 đứng sau chủ ngữ vế sau.",
+  "examples": [
+   {
+    "zh": "只要 你 努力 ， 就 能 学 好 汉语 。",
+    "vi": "Chỉ cần bạn cố gắng là sẽ học giỏi tiếng Trung."
+   },
+   {
+    "zh": "只要 有 时间 ， 我 就 去 看 你 。",
+    "vi": "Chỉ cần có thời gian là tôi sẽ đi thăm bạn."
+   },
+   {
+    "zh": "只有 多 练习 ， 才 能 说 得|de 好 。",
+    "vi": "Chỉ có luyện nhiều mới nói giỏi được."
+   },
+   {
+    "zh": "只有 他 才 知道 答案 。",
+    "vi": "Chỉ có anh ấy mới biết đáp án."
+   },
+   {
+    "zh": "只要 不 下雨 ， 我们 就 去 爬山 。",
+    "vi": "Chỉ cần không mưa là chúng ta đi leo núi."
+   }
+  ]
+ },
+ {
+  "id": 254,
+  "after": 26,
+  "title": "So sánh với bổ ngữ trạng thái: A 比 B + V 得 + Adj",
+  "pattern": "A + V + 得 + 比 + B + Adj　·　A + 比 + B + V + 得 + Adj",
+  "body": "Muốn so sánh **cách làm** một việc, kết hợp câu 比 với bổ ngữ trạng thái 得.\nHai trật tự đều đúng: 他跑得比我快 = 他比我跑得快 (Anh ấy chạy nhanh hơn tôi).\nCó tân ngữ thì lặp động từ: 他说汉语说得比我好.",
+  "examples": [
+   {
+    "zh": "他 跑 得 比 我 快 。",
+    "vi": "Anh ấy chạy nhanh hơn tôi."
+   },
+   {
+    "zh": "妹妹 比 我 唱 得 好 。",
+    "vi": "Em gái hát hay hơn tôi."
+   },
+   {
+    "zh": "他 说 汉语 说 得 比 我 好 多 了 。",
+    "vi": "Anh ấy nói tiếng Trung giỏi hơn tôi nhiều."
+   },
+   {
+    "zh": "今天 我 起 得 比 昨天 早 。",
+    "vi": "Hôm nay tôi dậy sớm hơn hôm qua."
+   }
+  ]
+ },
+ {
+  "id": 221,
+  "after": 27,
+  "title": "并不 / 并没有: hoàn toàn không",
+  "pattern": "并 + 不 / 没 (有) + Động từ / Tính từ",
+  "body": "**并 (bìng)** đặt trước 不 / 没 để **nhấn mạnh phủ định**, thường để **bác bỏ** một suy nghĩ của người khác: 他并不是我哥哥 = Anh ấy (đâu có) phải anh trai tôi.\nGiọng điệu: \"thực ra không hề…\".",
+  "examples": [
+   {
+    "zh": "这 个 问题 并 不 难 。",
+    "vi": "Câu hỏi này đâu có khó."
+   },
+   {
+    "zh": "我 并 没有 说 过 这 句 话 。",
+    "vi": "Tôi hoàn toàn không hề nói câu này."
+   },
+   {
+    "zh": "他 并 不 是 你 想 的 那样 。",
+    "vi": "Anh ấy không hề như bạn nghĩ."
+   },
+   {
+    "zh": "贵 的 并 不 一定 好 。",
+    "vi": "Đắt chưa hẳn đã tốt."
+   }
+  ]
+ },
+ {
+  "id": 223,
+  "after": 29,
+  "title": "另外: ngoài ra, khác",
+  "pattern": "另外 ，+ Câu (bổ sung)　·　另外 + (的) + Danh từ",
+  "body": "**另外 (lìngwài)** có hai cách dùng:\n1. Liên từ = ngoài ra (bổ sung ý): 另外，别忘了带护照.\n2. Đại từ/tính từ = cái khác, người khác: 另外一个问题, 另外的人.\nLàm phó từ: 另外买一个 = mua thêm một cái khác.",
+  "examples": [
+   {
+    "zh": "另外 ， 别 忘 了 带 护照 。",
+    "vi": "Ngoài ra, đừng quên mang hộ chiếu."
+   },
+   {
+    "zh": "这 个 不 行 ， 我们 另外 想 个 办法 吧 。",
+    "vi": "Cái này không được, chúng ta nghĩ cách khác đi."
+   },
+   {
+    "zh": "我 有 两 个 姐姐 ， 一 个 在 北京 ， 另外 一 个 在 上海 。",
+    "vi": "Tôi có hai chị gái, một chị ở Bắc Kinh, chị kia ở Thượng Hải."
+   },
+   {
+    "zh": "另外 的 问题 我们 明天 再 说 。",
+    "vi": "Những vấn đề khác mai chúng ta nói tiếp."
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "after": 30,
+  "title": "一…就…: vừa… là…",
+  "pattern": "A + 一 + V1 ，(B) + 就 + V2",
+  "body": "**一 V1 就 V2** = vừa V1 là V2 ngay (hai việc nối tiếp nhanh), hoặc hễ V1 là V2 (quy luật).\n我一到家就给你打电话 = Tôi vừa về đến nhà là gọi cho bạn ngay.\n他一喝酒就脸红 = Hễ uống rượu là anh ấy đỏ mặt.",
+  "examples": [
+   {
+    "zh": "我 一 到 家 就 给 你 打 电话 。",
+    "vi": "Tôi vừa về đến nhà là gọi điện cho bạn."
+   },
+   {
+    "zh": "他 一 喝 酒 就 脸 红 。",
+    "vi": "Hễ uống rượu là anh ấy đỏ mặt."
+   },
+   {
+    "zh": "我 一 看 就 明白 了 。",
+    "vi": "Tôi vừa nhìn là hiểu ngay."
+   },
+   {
+    "zh": "天 一 黑 ， 他 就 回家 了 。",
+    "vi": "Trời vừa tối là anh ấy về nhà."
+   },
+   {
+    "zh": "她 一 听 就 笑 了 。",
+    "vi": "Cô ấy vừa nghe đã bật cười."
+   }
+  ]
+ },
+ {
+  "id": 224,
+  "after": 31,
+  "title": "比如 / 例如: ví dụ như",
+  "pattern": "…，比如 / 例如 + A、B (等)",
+  "body": "**比如 (bǐrú)** và **例如 (lìrú)** = ví dụ như, chẳng hạn, đưa ra ví dụ minh họa.\n比如 khẩu ngữ hơn (có thể nói 比如说); 例如 văn viết hơn.\nThường kết thúc liệt kê bằng **等 / 什么的**.",
+  "examples": [
+   {
+    "zh": "我 喜欢 运动 ， 比如 游泳 、 打 篮球 。",
+    "vi": "Tôi thích thể thao, ví dụ như bơi, chơi bóng rổ."
+   },
+   {
+    "zh": "中国 有 很 多 有名 的 城市 ， 例如 北京 、 上海 。",
+    "vi": "Trung Quốc có nhiều thành phố nổi tiếng, chẳng hạn Bắc Kinh, Thượng Hải."
+   },
+   {
+    "zh": "比如说 ， 你 可以 每 天 写 一点儿 汉字 。",
+    "vi": "Ví dụ, bạn có thể viết một ít chữ Hán mỗi ngày."
+   },
+   {
+    "zh": "水果 我 都 爱 吃 ， 比如 苹果 、 香蕉 什么的 。",
+    "vi": "Hoa quả tôi đều thích, như táo, chuối chẳng hạn."
+   }
+  ]
+ },
+ {
+  "id": 225,
+  "after": 32,
+  "title": "总是 và 老是: luôn luôn, cứ",
+  "pattern": "总是 / 老是 + Động từ / Tính từ",
+  "body": "**总是 (zǒngshì)** = luôn luôn, lúc nào cũng: 他总是很忙.\n**老是 (lǎoshì)** = cứ, toàn (khẩu ngữ), thường mang ý **phàn nàn, không hài lòng**: 你老是迟到！\nĐều đứng trước động từ.",
+  "examples": [
+   {
+    "zh": "他 总是 第一 个 到 学校 。",
+    "vi": "Cậu ấy luôn là người đến trường đầu tiên."
+   },
+   {
+    "zh": "她 总是 笑 着 跟 人 说话 。",
+    "vi": "Cô ấy luôn tươi cười nói chuyện với mọi người."
+   },
+   {
+    "zh": "你 怎么 老是 来 晚 ？",
+    "vi": "Sao bạn cứ đến muộn mãi thế?"
+   },
+   {
+    "zh": "最近 老是 下雨 。",
+    "vi": "Dạo này cứ mưa suốt."
+   }
+  ]
+ },
+ {
+  "id": 255,
+  "after": 33,
+  "title": "对…有好处 / 有帮助 / 不好",
+  "pattern": "A + 对 + B + 有好处 / 有帮助 / 有影响 / 不好",
+  "body": "Nói A **có lợi / có ích / có hại** cho B:\n**对…有好处** = có lợi cho; **对…有帮助** = giúp ích cho; **对…有影响** = ảnh hưởng tới; **对…不好** = không tốt cho.\nĐối tượng chịu tác động đặt sau 对.",
+  "examples": [
+   {
+    "zh": "多 运动 对 身体 有 好处 。",
+    "vi": "Vận động nhiều có lợi cho sức khỏe."
+   },
+   {
+    "zh": "看 中国 电影 对 学 汉语 很 有 帮助 。",
+    "vi": "Xem phim Trung Quốc rất có ích cho việc học tiếng Trung."
+   },
+   {
+    "zh": "晚上 玩儿 手机 对 眼睛 不 好 。",
+    "vi": "Buổi tối chơi điện thoại không tốt cho mắt."
+   },
+   {
+    "zh": "天气 对 我们 的 计划 有 影响 。",
+    "vi": "Thời tiết có ảnh hưởng tới kế hoạch của chúng tôi."
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "after": 34,
+  "title": "不管/无论…都…: bất kể… đều…",
+  "pattern": "不管/无论 + Câu hỏi/lựa chọn ，都/也 + …",
+  "body": "**不管 (khẩu ngữ) / 无论 (trang trọng) … 都 …** = bất kể … đều ….\nSau 不管 thường là **từ để hỏi** (什么, 谁, 多…) hoặc **lựa chọn** (A还是B, V不V).\n不管多忙，他都运动 = Bận đến mấy anh ấy cũng tập thể dục.",
+  "examples": [
+   {
+    "zh": "不管 多 忙 ， 他 都 每天 运动 。",
+    "vi": "Bận đến mấy anh ấy cũng tập thể dục mỗi ngày."
+   },
+   {
+    "zh": "不管 你 去 不 去 ， 我 都 去 。",
+    "vi": "Dù bạn đi hay không, tôi cũng đi."
+   },
+   {
+    "zh": "无论 遇到 什么 困难 ， 我们 都 不 怕 。",
+    "vi": "Dù gặp khó khăn gì, chúng ta cũng không sợ."
+   },
+   {
+    "zh": "不管 谁 来 ， 我 都 不 开 门 。",
+    "vi": "Bất kể ai đến, tôi cũng không mở cửa."
+   },
+   {
+    "zh": "不管 下 不 下雨 ， 比赛 都 会 进行 。",
+    "vi": "Dù mưa hay không, trận đấu vẫn diễn ra."
+   }
+  ]
+ },
+ {
+  "id": 227,
+  "after": 35,
+  "title": "要是…就…: nếu… thì…",
+  "pattern": "要是 + Điều kiện ，(Chủ ngữ) + 就 + Kết quả",
+  "body": "**要是 (yàoshi)** = nếu, giống 如果 nhưng **khẩu ngữ** hơn.\nVế sau thường có **就**; có thể thêm **的话** cuối vế điều kiện: 要是下雨的话，就别去了.\nChủ ngữ vế sau đặt **trước** 就.",
+  "examples": [
+   {
+    "zh": "要是 明天 下雨 ， 我们 就 不 去 了 。",
+    "vi": "Nếu mai mưa thì chúng ta không đi nữa."
+   },
+   {
+    "zh": "要是 你 有 时间 ， 就 来 我 家 玩儿 吧 。",
+    "vi": "Nếu bạn có thời gian thì đến nhà tôi chơi nhé."
+   },
+   {
+    "zh": "要是 我 是 你 ， 我 就 不 买 。",
+    "vi": "Nếu tôi là bạn thì tôi không mua."
+   },
+   {
+    "zh": "要是 累 的话 ， 就 休息 一下 。",
+    "vi": "Nếu mệt thì nghỉ một chút."
+   }
+  ]
+ },
+ {
+  "id": 229,
+  "after": 37,
+  "title": "会…的: sẽ… mà (khẳng định khả năng)",
+  "pattern": "Chủ ngữ + 会 + Động từ + 的",
+  "body": "**会** ngoài nghĩa \"biết làm\" còn chỉ **khả năng sẽ xảy ra** trong tương lai: 明天会下雨.\nThêm **的** cuối câu làm lời khẳng định **chắc chắn, trấn an**: 别担心，他会来的 = Đừng lo, anh ấy sẽ đến mà.\nPhủ định: 不会…的: 我不会忘的.",
+  "examples": [
+   {
+    "zh": "放心 ， 他 会 来 的 。",
+    "vi": "Yên tâm, anh ấy sẽ đến mà."
+   },
+   {
+    "zh": "我 不 会 忘记 你 的 。",
+    "vi": "Tôi sẽ không quên bạn đâu."
+   },
+   {
+    "zh": "你 这么 努力 ， 一定 会 成功 的 。",
+    "vi": "Bạn nỗ lực như vậy, nhất định sẽ thành công."
+   },
+   {
+    "zh": "明天 会 很 冷 。",
+    "vi": "Mai sẽ rất lạnh."
+   }
+  ]
+ },
+ {
+  "id": 256,
+  "after": 37,
+  "title": "好 / 难 + động từ: dễ…, khó…",
+  "pattern": "好 + V (dễ…, …hay)　·　难 + V (khó…, …dở)",
+  "body": "**好 + động từ giác quan** = …hay, ngon: 好吃 (ngon), 好看 (đẹp, hay), 好听 (hay, êm tai), 好玩儿 (vui).\n**难 + động từ** = khó…/ dở: 难吃 (dở), 难看 (xấu), 难听 (khó nghe).\n好 / 难 + động từ khác = dễ / khó làm: 好用 (dễ dùng), 难写 (khó viết), 好找 (dễ tìm).",
+  "examples": [
+   {
+    "zh": "这 个 字 很 难 写 。",
+    "vi": "Chữ này rất khó viết."
+   },
+   {
+    "zh": "这 个 手机 很 好用 。",
+    "vi": "Chiếc điện thoại này rất dễ dùng."
+   },
+   {
+    "zh": "这 家 饭馆 的 菜 太 难吃 了 。",
+    "vi": "Món ăn quán này dở quá."
+   },
+   {
+    "zh": "他 家 不 好 找 。",
+    "vi": "Nhà anh ấy khó tìm."
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "after": 38,
+  "title": "为了: để, vì mục đích",
+  "pattern": "为了 + Mục đích ，(Chủ ngữ) + Hành động",
+  "body": "**为了** nêu **mục đích**, thường đứng **đầu câu**: 为了学汉语，他来了中国.\nPhân biệt: **因为** nêu nguyên nhân (vì đã xảy ra gì), **为了** nêu mục đích (để đạt cái gì).\n为 + người = cho ai: 我为你高兴.",
+  "examples": [
+   {
+    "zh": "为了 学 汉语 ， 他 来 了 中国 。",
+    "vi": "Để học tiếng Trung, anh ấy đã đến Trung Quốc."
+   },
+   {
+    "zh": "为了 身体 健康 ， 我 每天 跑步 。",
+    "vi": "Để có sức khỏe, mỗi ngày tôi chạy bộ."
+   },
+   {
+    "zh": "为了 孩子 ， 父母 很 努力 地|de 工作 。",
+    "vi": "Vì con cái, bố mẹ làm việc rất chăm chỉ."
+   },
+   {
+    "zh": "他 为了 考试 ， 每天 学习 到 很 晚 。",
+    "vi": "Để thi, ngày nào anh ấy cũng học đến khuya."
+   },
+   {
+    "zh": "我 为 你 感到 高兴 。",
+    "vi": "Tôi cảm thấy vui cho bạn."
+   }
+  ]
+ },
+ {
+  "id": 230,
+  "after": 39,
+  "title": "…什么的 và 等: vân vân",
+  "pattern": "A、B + 什么的 (khẩu ngữ)　·　A、B + 等 (văn viết)",
+  "body": "Kết thúc một danh sách liệt kê chưa hết:\n**什么的 (shénmede)** = …các thứ, vân vân (khẩu ngữ).\n**等 (děng) / 等等** = vân vân (văn viết, trang trọng).\n**等** còn dùng để kết thúc danh sách đã đủ, trước tổng số: 北京、上海等三个城市.",
+  "examples": [
+   {
+    "zh": "我 买 了 苹果 、 香蕉 什么的 。",
+    "vi": "Tôi đã mua táo, chuối các thứ."
+   },
+   {
+    "zh": "周末 我 喜欢 看 书 、 听 音乐 什么的 。",
+    "vi": "Cuối tuần tôi thích đọc sách, nghe nhạc các kiểu."
+   },
+   {
+    "zh": "这 里 有 中国 、 日本 、 韩国 等 国家 的 学生 。",
+    "vi": "Ở đây có học sinh các nước Trung Quốc, Nhật Bản, Hàn Quốc…"
+   },
+   {
+    "zh": "桌子 上 有 书 、 笔 、 本子 等等 。",
+    "vi": "Trên bàn có sách, bút, vở v.v."
+   }
+  ]
+ },
+ {
+  "id": 257,
+  "after": 40,
+  "title": "只好: đành phải",
+  "pattern": "(Không còn cách khác) ，Chủ ngữ + 只好 + Động từ",
+  "body": "**只好 (zhǐhǎo)** = đành phải, chỉ còn cách — vì **không có lựa chọn nào khác**, dù không muốn.\nĐứng trước động từ, vế trước thường nêu hoàn cảnh: 没有车了，我们只好走路回家.\nKhác 只能 (chỉ có thể) ở sắc thái \"bất đắc dĩ\".",
+  "examples": [
+   {
+    "zh": "没有 车 了 ， 我们 只好 走路 回家 。",
+    "vi": "Hết xe rồi, chúng tôi đành đi bộ về nhà."
+   },
+   {
+    "zh": "下雨 了 ， 比赛 只好 改 到 明天 。",
+    "vi": "Trời mưa, trận đấu đành dời sang ngày mai."
+   },
+   {
+    "zh": "他 不 在 家 ， 我 只好 明天 再 来 。",
+    "vi": "Anh ấy không có nhà, tôi đành mai lại đến."
+   },
+   {
+    "zh": "票 卖 完 了 ， 我们 只好 回去 了 。",
+    "vi": "Vé bán hết rồi, chúng tôi đành phải về."
+   }
+  ]
+ },
+ {
+  "id": 53,
+  "after": 41,
+  "title": "先…再/然后…: trước… sau đó…",
+  "pattern": "先 + V1 ，再/然后 (再) + V2",
+  "body": "Diễn tả **thứ tự** hành động: **先** = trước; **再** = rồi mới (việc chưa làm); **然后** = sau đó.\n我先吃饭，再做作业.\nThêm **最后** cho bước cuối: 先…，然后…，最后….",
+  "examples": [
+   {
+    "zh": "我 先 吃 饭 ， 再 做 作业 。",
+    "vi": "Tôi ăn cơm trước rồi mới làm bài tập."
+   },
+   {
+    "zh": "你 先 休息 一下 ， 然后 再 说 。",
+    "vi": "Bạn nghỉ một chút trước, rồi hãy nói."
+   },
+   {
+    "zh": "我们 先 去 北京 ， 然后 去 上海 。",
+    "vi": "Chúng ta đi Bắc Kinh trước, sau đó đi Thượng Hải."
+   },
+   {
+    "zh": "先 洗 手 ， 再 吃 饭 。",
+    "vi": "Rửa tay trước rồi mới ăn cơm."
+   },
+   {
+    "zh": "他 先 看 了 看 ， 最后 买 了 一 个 。",
+    "vi": "Anh ấy xem trước, cuối cùng mua một cái."
+   }
+  ]
+ },
+ {
+  "id": 232,
+  "after": 42,
+  "title": "再也不 / 再也没: không bao giờ… nữa",
+  "pattern": "再也 + 不 / 没 (有) + Động từ (+ 了)",
+  "body": "**再也不 + V** = sẽ không bao giờ… nữa (quyết tâm, tương lai): 我再也不喝酒了.\n**再也没 + V** = từ đó không… nữa (quá khứ): 他走了以后，再也没回来.\n也 không thể bỏ.",
+  "examples": [
+   {
+    "zh": "我 再 也 不 相信 他 了 。",
+    "vi": "Tôi sẽ không bao giờ tin anh ta nữa."
+   },
+   {
+    "zh": "他 去 了 国外 以后 ， 再 也 没 回来 过 。",
+    "vi": "Sau khi ra nước ngoài, anh ấy không trở về nữa."
+   },
+   {
+    "zh": "我 再 也 不 玩儿 手机 了 。",
+    "vi": "Tôi sẽ không bao giờ chơi điện thoại nữa."
+   },
+   {
+    "zh": "从 那 天 起 ， 我们 再 也 没 见过 面 。",
+    "vi": "Từ hôm đó, chúng tôi không gặp nhau nữa."
+   }
+  ]
+ },
+ {
+  "id": 233,
+  "after": 43,
+  "title": "好几 + lượng từ: nhiều, mấy",
+  "pattern": "好几 + Lượng từ + Danh từ",
+  "body": "**好几 (hǎojǐ)** = nhiều, mấy (nhấn mạnh **số lượng nhiều** hơn mong đợi): 我等了好几个小时.\nCũng dùng: **好几次** (mấy lần liền), **好几天**, **好几年**.\nKhác 几 (vài — trung tính).",
+  "examples": [
+   {
+    "zh": "我 等 了 好 几 个 小时 。",
+    "vi": "Tôi đã đợi mấy tiếng liền."
+   },
+   {
+    "zh": "这 个 电影 我 看 了 好 几 遍 。",
+    "vi": "Bộ phim này tôi đã xem mấy lần."
+   },
+   {
+    "zh": "他 好 几 天 没 来 上课 了 。",
+    "vi": "Cậu ấy mấy ngày rồi không đến lớp."
+   },
+   {
+    "zh": "我 家 旁边 有 好 几 个 超市 。",
+    "vi": "Cạnh nhà tôi có mấy cái siêu thị."
+   }
+  ]
+ },
+ {
+  "id": 258,
+  "after": 44,
+  "title": "不是…就是…: không phải… thì là…",
+  "pattern": "不是 + A ，就是 + B (chỉ có A hoặc B)",
+  "body": "**不是 A 就是 B** = không A thì B — chỉ có **hai khả năng**, nhất định là một trong hai.\nCũng dùng để nói **lúc nào cũng** làm hai việc đó: 他周末不是睡觉就是玩儿手机.\nPhân biệt với 不是…而是… (bài HSK 4: phủ định A, khẳng định B).",
+  "examples": [
+   {
+    "zh": "他 周末 不 是 睡觉 就 是 玩儿 手机 。",
+    "vi": "Cuối tuần anh ấy không ngủ thì chơi điện thoại."
+   },
+   {
+    "zh": "这 本 书 不 是 你 的 就 是 他 的 。",
+    "vi": "Quyển sách này không phải của bạn thì là của anh ấy."
+   },
+   {
+    "zh": "最近 不 是 下雨 就 是 下雪 。",
+    "vi": "Dạo này không mưa thì tuyết."
+   },
+   {
+    "zh": "他 每 天 不 是 在 图书馆 就 是 在 教室 。",
+    "vi": "Ngày nào cậu ấy cũng không ở thư viện thì ở lớp học."
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "after": 45,
+  "title": "So sánh bằng: 跟…一样, 没有…那么",
+  "pattern": "A 跟 B 一样 (+ Tính từ)　·　A 没有 B 那么 + Tính từ",
+  "body": "**A 跟/和 B 一样** = A giống B; thêm tính từ: 我跟他一样高 = Tôi cao bằng anh ấy.\nPhủ định: **A 跟 B 不一样**.\n**A 没有 B 那么/这么 + tính từ** = A không … bằng B.\n**A 不如 B** = A không bằng B.",
+  "examples": [
+   {
+    "zh": "我 跟 他 一样 高 。",
+    "vi": "Tôi cao bằng anh ấy."
+   },
+   {
+    "zh": "这 两 本 书 不 一样 。",
+    "vi": "Hai cuốn sách này không giống nhau."
+   },
+   {
+    "zh": "今天 没有 昨天 那么 冷 。",
+    "vi": "Hôm nay không lạnh bằng hôm qua."
+   },
+   {
+    "zh": "我 的 想法 和 你 一样 。",
+    "vi": "Suy nghĩ của tôi giống bạn."
+   },
+   {
+    "zh": "坐 车 不如 走路 快 。",
+    "vi": "Đi xe không nhanh bằng đi bộ."
+   }
+  ]
+ },
+ {
+  "id": 234,
+  "after": 46,
+  "title": "以为 và 认为",
+  "pattern": "以为 + (tưởng sai)　·　认为 + (nhận định)",
+  "body": "**认为 (rènwéi)** = cho rằng (nêu quan điểm, nhận định nghiêm túc): 我认为这个办法很好.\n**以为 (yǐwéi)** = tưởng rằng — thường là **tưởng sai**, sự thật không phải vậy: 我以为你走了 = Tôi tưởng bạn đi rồi (nhưng bạn chưa đi).",
+  "examples": [
+   {
+    "zh": "我 以为 你 已经 回家 了 。",
+    "vi": "Tôi tưởng bạn về nhà rồi."
+   },
+   {
+    "zh": "我 认为 这 个 办法 很 好 。",
+    "vi": "Tôi cho rằng cách này rất tốt."
+   },
+   {
+    "zh": "大家 都 以为 他 是 中国 人 ， 其实 他 是 越南 人 。",
+    "vi": "Mọi người đều tưởng anh ấy là người Trung Quốc, thực ra anh ấy là người Việt Nam."
+   },
+   {
+    "zh": "你 认为 谁 说 得 对 ？",
+    "vi": "Bạn cho rằng ai nói đúng?"
+   }
+  ]
+ },
+ {
+  "id": 235,
+  "after": 47,
+  "title": "想起来, 想出来, 想到",
+  "pattern": "想起 (来) (nhớ ra)　·　想出 (来) (nghĩ ra)　·　想到 (nghĩ tới)",
+  "body": "Ba động từ kép với 想 dễ nhầm:\n**想起 (来)** = nhớ ra điều đã biết: 我想起来了，他姓李.\n**想出 (来)** = nghĩ ra cái mới (cách, ý tưởng): 想出一个好办法.\n**想到** = nghĩ tới, ngờ tới: 没想到你也来了.",
+  "examples": [
+   {
+    "zh": "我 想 起来 了 ， 他 是 我 的 小学 同学 。",
+    "vi": "Tôi nhớ ra rồi, anh ấy là bạn tiểu học của tôi."
+   },
+   {
+    "zh": "他 想 出 了 一 个 好 办法 。",
+    "vi": "Anh ấy đã nghĩ ra một cách hay."
+   },
+   {
+    "zh": "真 没 想到 你 也 来 了 ！",
+    "vi": "Thật không ngờ bạn cũng đến!"
+   },
+   {
+    "zh": "看到 这 张 照片 ， 我 想起 了 小时候 。",
+    "vi": "Nhìn bức ảnh này, tôi nhớ lại thời thơ ấu."
+   }
+  ]
+ },
+ {
+  "id": 236,
+  "after": 48,
+  "title": "跟…比 / 和…比起来: so với",
+  "pattern": "跟 / 和 + B + 比 (起来) ，A + …",
+  "body": "**跟 / 和 + B + 比 (起来)** = so với B, đặt **đầu câu** trước nhận xét: 跟去年比，今年冷多了.\nDạng văn viết: **与…相比**.\nVế sau thường có tính từ + 多了 / 一点儿 / 得多.",
+  "examples": [
+   {
+    "zh": "跟 去年 比 ， 今年 冷 多 了 。",
+    "vi": "So với năm ngoái, năm nay lạnh hơn nhiều."
+   },
+   {
+    "zh": "和 北京 比 起来 ， 这里 的 东西 便宜 一点儿 。",
+    "vi": "So với Bắc Kinh, đồ ở đây rẻ hơn một chút."
+   },
+   {
+    "zh": "跟 以前 比 ， 他 的 汉语 进步 了 很 多 。",
+    "vi": "So với trước kia, tiếng Trung của anh ấy tiến bộ nhiều."
+   },
+   {
+    "zh": "和 他 比 ， 我 还 差 得 远 。",
+    "vi": "So với anh ấy, tôi còn kém xa."
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "after": 49,
+  "title": "Lặp động từ: 看看, 试试, 休息休息",
+  "pattern": "V + V　·　V + 一 + V　·　AB + AB",
+  "body": "Lặp lại động từ để làm câu **nhẹ nhàng**, mang nghĩa \"thử, một chút\".\nĐộng từ một âm tiết: **看看, 看一看, 试试**. Hai âm tiết: **休息休息, 介绍介绍** (lặp nguyên cả từ).\nĐã xảy ra: **看了看**. Không dùng lặp với 着 hoặc 在.",
+  "examples": [
+   {
+    "zh": "我 可以 试试 吗 ？",
+    "vi": "Tôi có thể thử một chút không?"
+   },
+   {
+    "zh": "你 看 一 看 这 本 书 。",
+    "vi": "Bạn xem thử quyển sách này."
+   },
+   {
+    "zh": "我们 休息 休息 吧 。",
+    "vi": "Chúng ta nghỉ ngơi một chút nhé."
+   },
+   {
+    "zh": "他 想 了 想 ， 说 ： “ 好 吧 。 ”",
+    "vi": "Anh ấy nghĩ một lát rồi nói: \"Được thôi.\""
+   },
+   {
+    "zh": "请 你 介绍 介绍 你 的 家 。",
+    "vi": "Mời bạn giới thiệu một chút về gia đình mình."
+   }
+  ]
+ },
+ {
+  "id": 238,
+  "after": 52,
+  "title": "由: do (ai làm, ai phụ trách)",
+  "pattern": "Việc + 由 + Người + Động từ",
+  "body": "**由 (yóu)** = do, bởi — chỉ **người chịu trách nhiệm** làm việc gì: 这件事由我负责 = Việc này do tôi phụ trách.\nCũng chỉ thành phần cấu tạo: **由…组成** = gồm có, do… tạo thành.\nVăn phong hơi trang trọng.",
+  "examples": [
+   {
+    "zh": "这 件 事 由 我 来 负责 。",
+    "vi": "Việc này để tôi phụ trách."
+   },
+   {
+    "zh": "晚饭 由 爸爸 做 。",
+    "vi": "Bữa tối do bố nấu."
+   },
+   {
+    "zh": "我们 班 由 二十 个 学生 组成 。",
+    "vi": "Lớp chúng tôi gồm hai mươi học sinh."
+   },
+   {
+    "zh": "比赛 时间 由 老师 决定 。",
+    "vi": "Thời gian thi đấu do thầy giáo quyết định."
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "after": 53,
+  "title": "Câu tồn hiện: Nơi chốn + V着 / V了 + Vật",
+  "pattern": "Nơi chốn + Động từ + 着/了 + Số lượng + Vật/Người",
+  "body": "Để miêu tả **ở đâu có/xuất hiện/mất đi cái gì**, đặt nơi chốn lên đầu câu.\n桌子上放着一本书 = Trên bàn có đặt một quyển sách.\n前面走来了一个人 = Phía trước có một người đi tới.\nVật/người phía sau thường **không xác định** (một cái, một người…).",
+  "examples": [
+   {
+    "zh": "桌子 上 放 着 一 本 书 。",
+    "vi": "Trên bàn có đặt một quyển sách."
+   },
+   {
+    "zh": "墙 上 挂 着 一 张 画 。",
+    "vi": "Trên tường treo một bức tranh."
+   },
+   {
+    "zh": "门口 站 着 很 多 人 。",
+    "vi": "Ở cửa có rất nhiều người đang đứng."
+   },
+   {
+    "zh": "前面 走 来 了 一 个 人 。",
+    "vi": "Phía trước có một người đi tới."
+   },
+   {
+    "zh": "我们 班 来 了 一 个 新 同学 。",
+    "vi": "Lớp chúng tôi có một bạn mới đến."
+   }
+  ]
+ },
+ {
+  "id": 239,
+  "after": 53,
+  "title": "Phân số, phần trăm, số thập phân, 倍",
+  "pattern": "B 分之 A (A/B)　·　百分之 + Số (%)　·　Số + 点 + Số (thập phân)　·　Số + 倍",
+  "body": "Phân số: mẫu số đọc trước: **三分之一** = 1/3.\nPhần trăm: **百分之五十** = 50%.\nThập phân: dấu phẩy đọc **点**: 3,5 → **三点五**.\n**倍 (bèi)** = lần (gấp): 他的钱是我的两倍.",
+  "examples": [
+   {
+    "zh": "我们 班 三 分 之 一 的 学生 是 男生 。",
+    "vi": "Một phần ba học sinh lớp tôi là nam."
+   },
+   {
+    "zh": "百分 之 九十 的 人 都 同意 。",
+    "vi": "Chín mươi phần trăm mọi người đều đồng ý."
+   },
+   {
+    "zh": "今天 气温 是 二十 点 五 度 。",
+    "vi": "Nhiệt độ hôm nay là hai mươi phẩy năm độ."
+   },
+   {
+    "zh": "这 个 城市 的 人口 是 那 个 的 两 倍 。",
+    "vi": "Dân số thành phố này gấp đôi thành phố kia."
+   }
+  ]
+ },
+ {
+  "id": 259,
+  "after": 54,
+  "title": "Hỏi đuôi: 是不是, 对不对, 好不好",
+  "pattern": "Câu trần thuật ，是不是 / 对不对 / 好不好 ？",
+  "body": "Thêm **是不是 / 对不对** vào cuối (hoặc giữa) câu để **xác nhận** điều mình đoán: 你是越南人，是不是？\n**好不好 / 行不行** cuối câu đề nghị để hỏi ý kiến.\nCũng có thể đặt 是不是 trước vị ngữ: 你是不是病了？ = Có phải bạn ốm rồi không?",
+  "examples": [
+   {
+    "zh": "你 是 新 来 的 同学 ， 是 不 是 ？",
+    "vi": "Bạn là bạn học mới đến, phải không?"
+   },
+   {
+    "zh": "你 是 不 是 病 了 ？",
+    "vi": "Có phải bạn bị ốm rồi không?"
+   },
+   {
+    "zh": "这 个 字 这么 读 ， 对 不 对 ？",
+    "vi": "Chữ này đọc như vậy, đúng không?"
+   },
+   {
+    "zh": "我们 周末 去 爬山 ， 好 不 好 ？",
+    "vi": "Cuối tuần chúng ta đi leo núi, được không?"
+   }
+  ]
+ },
+ {
+  "id": 240,
+  "after": 55,
+  "title": "首先…其次…最后…: trước hết… tiếp theo… cuối cùng…",
+  "pattern": "首先 ，A ；其次 ，B ；最后 ，C",
+  "body": "Dùng để trình bày **các ý theo thứ tự** (khi nói, viết bài):\n**首先 (shǒuxiān)** = trước hết; **其次 (qícì)** = thứ đến; **然后** = sau đó; **最后** = cuối cùng.\nKhẩu ngữ hơn: 第一…第二…第三….",
+  "examples": [
+   {
+    "zh": "首先 ， 我 要 感谢 我 的 老师 。",
+    "vi": "Trước hết, tôi muốn cảm ơn thầy cô của tôi."
+   },
+   {
+    "zh": "学 汉语 ， 首先 要 学 好 拼音 ， 其次 要 多 听 多 说 。",
+    "vi": "Học tiếng Trung, trước hết phải học tốt pinyin, thứ đến phải nghe nhiều nói nhiều."
+   },
+   {
+    "zh": "最后 ， 祝 大家 新年 快乐 ！",
+    "vi": "Cuối cùng, chúc mọi người năm mới vui vẻ!"
+   },
+   {
+    "zh": "第一 ， 每 天 都 要 来 上课 ； 第二 ， 要 认真 完成 作业 。",
+    "vi": "Thứ nhất, ngày nào cũng phải lên lớp; thứ hai, phải hoàn thành bài tập nghiêm túc."
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "after": 56,
+  "title": "难道…吗: lẽ nào… sao?",
+  "pattern": "难道 + Câu + 吗 ？",
+  "body": "**难道…吗?** là câu hỏi **tu từ**, không cần trả lời, dùng để nhấn mạnh hoặc tỏ ý ngạc nhiên, trách móc.\n难道你不知道吗? = Lẽ nào bạn không biết? (= Bạn phải biết chứ!)\nKhẳng định trong câu → ý phủ định, và ngược lại.",
+  "examples": [
+   {
+    "zh": "难道 你 不 知道 吗 ？",
+    "vi": "Lẽ nào bạn không biết sao?"
+   },
+   {
+    "zh": "难道 他 忘 了 吗 ？",
+    "vi": "Lẽ nào anh ấy quên rồi?"
+   },
+   {
+    "zh": "这么 简单 ， 难道 你 不 会 吗 ？",
+    "vi": "Đơn giản thế này, lẽ nào bạn không biết làm?"
+   },
+   {
+    "zh": "难道 我 说 错 了 吗 ？",
+    "vi": "Lẽ nào tôi nói sai rồi sao?"
+   },
+   {
+    "zh": "难道 你 不 想 去 中国 吗 ？",
+    "vi": "Lẽ nào bạn không muốn đi Trung Quốc?"
+   }
+  ]
+ },
+ {
+  "id": 242,
+  "after": 58,
+  "title": "Câu có 使 / 让: khiến cho",
+  "pattern": "A + 使 / 让 + B + Động từ / Tính từ (kết quả)",
+  "body": "**使 (shǐ)** = làm cho, khiến cho (văn viết); **让** dùng tương tự trong khẩu ngữ.\nChủ ngữ thường là **sự việc** gây ra cảm xúc/thay đổi: 这个消息使大家很高兴.\nKhác 让 nghĩa \"bảo ai làm gì\" (cầu khiến).",
+  "examples": [
+   {
+    "zh": "这 个 消息 使 大家 很 高兴 。",
+    "vi": "Tin này khiến mọi người rất vui."
+   },
+   {
+    "zh": "运动 使 人 健康 。",
+    "vi": "Thể thao làm con người khỏe mạnh."
+   },
+   {
+    "zh": "他 的 话 让 我 很 感动 。",
+    "vi": "Lời anh ấy khiến tôi rất cảm động."
+   },
+   {
+    "zh": "旅行 使 我 认识 了 很 多 朋友 。",
+    "vi": "Du lịch giúp tôi quen được nhiều bạn."
+   }
+  ]
+ },
+ {
+  "id": 243,
+  "after": 59,
+  "title": "好不容易 / 好容易: mãi mới, vất vả lắm mới",
+  "pattern": "好 (不) 容易 + 才 + Động từ",
+  "body": "Đặc biệt: **好不容易** và **好容易** có **cùng nghĩa** = rất không dễ dàng, vất vả lắm mới…\nVế sau thường có **才**: 我好不容易才找到他.\nChỉ dùng cho việc **đã** thực hiện được.",
+  "examples": [
+   {
+    "zh": "我 好 不 容易 才 买 到 票 。",
+    "vi": "Tôi vất vả lắm mới mua được vé."
+   },
+   {
+    "zh": "他 好 不 容易 才 找到 工作 。",
+    "vi": "Anh ấy mãi mới tìm được việc."
+   },
+   {
+    "zh": "我们 好 容易 才 到 山 上 。",
+    "vi": "Chúng tôi vất vả lắm mới lên được núi."
+   },
+   {
+    "zh": "好 不 容易 等 到 周末 ， 又 下雨 了 。",
+    "vi": "Mãi mới đến cuối tuần thì lại mưa."
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "after": 60,
+  "title": "Thời lượng: V + 了 + thời gian (+ 了)",
+  "pattern": "Động từ + 了 + Khoảng thời gian (+ Tân ngữ) (+ 了)",
+  "body": "Nói làm việc gì **bao lâu**: đặt khoảng thời gian **sau** động từ: 我学了三年汉语.\nThêm **了** cuối câu nghĩa là **vẫn đang tiếp tục**: 我学了三年汉语了 = Tôi học tiếng Trung được ba năm rồi (vẫn đang học).\nHỏi: **多长时间 / 多久**?",
+  "examples": [
+   {
+    "zh": "我 学 了 三 年 汉语 。",
+    "vi": "Tôi đã học tiếng Trung ba năm."
+   },
+   {
+    "zh": "我 学 汉语 学 了 三 年 了 。",
+    "vi": "Tôi học tiếng Trung được ba năm rồi."
+   },
+   {
+    "zh": "他 睡 了 十 个 小时 。",
+    "vi": "Anh ấy đã ngủ mười tiếng."
+   },
+   {
+    "zh": "你 等 了 多 长|cháng 时间 ？",
+    "vi": "Bạn đã đợi bao lâu?"
+   },
+   {
+    "zh": "我 在 这里 住 了 两 年 了 。",
+    "vi": "Tôi sống ở đây được hai năm rồi."
+   }
+  ]
+ },
+ {
+  "id": 244,
+  "after": 60,
+  "title": "Lượng từ đôi, bộ: 双, 对, 套, 群",
+  "pattern": "一双 (đôi, vật đi cặp) · 一对 (cặp, đôi) · 一套 (bộ) · 一群 (đàn, nhóm)",
+  "body": "**双 (shuāng)**: vật luôn đi thành đôi: 一双鞋, 一双筷子.\n**对 (duì)**: cặp đôi (người, vật ghép cặp): 一对夫妻.\n**套 (tào)**: bộ, căn: 一套衣服, 一套房子.\n**群 (qún)**: đàn, nhóm đông: 一群人, 一群鸟.",
+  "examples": [
+   {
+    "zh": "我 买 了 一 双 新 鞋 。",
+    "vi": "Tôi mua một đôi giày mới."
+   },
+   {
+    "zh": "请 给 我 一 双 筷子 。",
+    "vi": "Làm ơn cho tôi một đôi đũa."
+   },
+   {
+    "zh": "他们 买 了 一 套 房子 。",
+    "vi": "Họ đã mua một căn nhà."
+   },
+   {
+    "zh": "公园 里 有 一 群 孩子 在 玩儿 。",
+    "vi": "Trong công viên có một đám trẻ đang chơi."
+   }
+  ]
+ },
+ {
+  "id": 245,
+  "after": 61,
+  "title": "反正: dù sao thì, đằng nào cũng",
+  "pattern": "反正 + Câu (lý do không đổi / kết luận)",
+  "body": "**反正 (fǎnzhèng)** = dù sao, đằng nào cũng — nhấn mạnh **kết quả không thay đổi** trong bất kỳ hoàn cảnh nào, hoặc đưa ra lý do: 反正我没事，我陪你去.\nThường đứng đầu vế.",
+  "examples": [
+   {
+    "zh": "反正 我 也 没 事 ， 我 跟 你 一起 去 吧 。",
+    "vi": "Dù sao tôi cũng rảnh, tôi đi cùng bạn nhé."
+   },
+   {
+    "zh": "你 去 不 去 都 行 ， 反正 我 要 去 。",
+    "vi": "Bạn đi hay không cũng được, dù sao tôi cũng đi."
+   },
+   {
+    "zh": "别 急 ， 反正 时间 还 早 。",
+    "vi": "Đừng vội, đằng nào cũng còn sớm."
+   },
+   {
+    "zh": "你 说 什么 都 没用 ， 反正 我 不 同意 。",
+    "vi": "Bạn nói gì cũng vô ích, đằng nào tôi cũng không đồng ý."
+   }
+  ]
+ },
+ {
+  "id": 246,
+  "after": 62,
+  "title": "在…上 / 在…中 / 在…下 (nghĩa trừu tượng)",
+  "pattern": "在 + Danh từ + 上 (về mặt) / 中 (trong quá trình) / 下 (dưới tác động)",
+  "body": "Ngoài chỉ vị trí, các cụm này còn mang nghĩa **trừu tượng**:\n**在…上** = về mặt…: 在学习上, 在生活上.\n**在…中** = trong (quá trình, phạm vi): 在工作中.\n**在…下** = dưới (sự giúp đỡ, điều kiện): 在老师的帮助下.",
+  "examples": [
+   {
+    "zh": "在 学习 上 ， 他 给 了 我 很 多 帮助 。",
+    "vi": "Về mặt học tập, anh ấy đã giúp tôi rất nhiều."
+   },
+   {
+    "zh": "在 工作 中 ， 我 学 到 了 很 多 东西 。",
+    "vi": "Trong công việc, tôi học được rất nhiều điều."
+   },
+   {
+    "zh": "在 老师 的 帮助 下 ， 我 的 成绩 提高 了 。",
+    "vi": "Dưới sự giúp đỡ của thầy, thành tích của tôi đã tiến bộ."
+   },
+   {
+    "zh": "在 生活 上 ， 你 有 什么 困难 吗 ？",
+    "vi": "Về mặt sinh hoạt, bạn có khó khăn gì không?"
+   }
+  ]
+ },
+ {
+  "id": 248,
+  "after": 64,
+  "title": "并且 và 同时: và, đồng thời",
+  "pattern": "A ，并且 + B　·　A ，同时 + B",
+  "body": "**并且 (bìngqiě)** = và, hơn nữa (nối hai vế/động từ, văn viết hơn 而且): 他同意了，并且马上开始准备.\n**同时 (tóngshí)** = đồng thời (cùng lúc, hoặc thêm một mặt nữa): 学习的同时，也要注意休息.\n**…的同时** = trong khi…, đồng thời….",
+  "examples": [
+   {
+    "zh": "他 同意 了 我们 的 计划 ， 并且 马上 开始 准备 。",
+    "vi": "Anh ấy đồng ý kế hoạch của chúng tôi và lập tức bắt đầu chuẩn bị."
+   },
+   {
+    "zh": "学习 的 同时 ， 也 要 注意 休息 。",
+    "vi": "Trong khi học, cũng phải chú ý nghỉ ngơi."
+   },
+   {
+    "zh": "他们 两 个 同时 到 了 。",
+    "vi": "Hai người họ đến cùng lúc."
+   },
+   {
+    "zh": "这 个 工作 很 有意思 ， 同时 也 很 累 。",
+    "vi": "Công việc này rất thú vị, đồng thời cũng rất mệt."
+   }
+  ]
+ },
+ {
+  "id": 564,
+  "after": 4,
+  "title": "Adj + 极了 / 死了 / 得很: cực kỳ",
+  "pattern": "Adj + 极了 ; Adj + 死了 ; Adj + 得很 / 得不得了",
+  "body": "Bổ ngữ chỉ mức độ cao đứng **sau** tính từ. **死了** (khẩu ngữ, thường cảm giác khó chịu), **得不得了** (vô cùng).",
+  "examples": [
+   {
+    "zh": "这里 的 风景 美 极了 。",
+    "vi": "Phong cảnh ở đây đẹp cực kỳ."
+   },
+   {
+    "zh": "今天 热 死 了 ！",
+    "vi": "Hôm nay nóng chết đi được!"
+   },
+   {
+    "zh": "听到 这个 消息 ， 她 高兴 得 不得了 。",
+    "vi": "Nghe tin này cô ấy vui vô cùng."
+   }
+  ]
+ },
+ {
+  "id": 565,
+  "after": 8,
+  "title": "V1 着 V2: vừa … vừa (tư thế)",
+  "pattern": "V1 + 着 + (O) + V2",
+  "body": "**V1着** chỉ trạng thái/cách thức khi làm V2: 坐着看书 (ngồi đọc sách), 笑着说 (cười nói).",
+  "examples": [
+   {
+    "zh": "他 喜欢 躺 着 看 手机 。",
+    "vi": "Anh ấy thích nằm xem điện thoại."
+   },
+   {
+    "zh": "老师 笑 着 说 ： “ 很 好 ！ ”",
+    "vi": "Cô giáo cười nói: \"Rất tốt!\""
+   },
+   {
+    "zh": "我们 走 着 去 吧 ， 不 远 。",
+    "vi": "Chúng ta đi bộ đi, không xa."
+   }
+  ]
+ },
+ {
+  "id": 566,
+  "after": 12,
+  "title": "不 + V + 了: không… nữa",
+  "pattern": "不 + V/Adj + 了",
+  "body": "**不…了** = trước định làm/đang làm, nay đổi ý không làm nữa.",
+  "examples": [
+   {
+    "zh": "我 吃 饱 了 ， 不 吃 了 。",
+    "vi": "Tôi no rồi, không ăn nữa."
+   },
+   {
+    "zh": "下雨 了 ， 我们 不 去 公园 了 。",
+    "vi": "Mưa rồi, chúng ta không đi công viên nữa."
+   },
+   {
+    "zh": "他 不 是 学生 了 ， 已经 工作 了 。",
+    "vi": "Anh ấy không còn là sinh viên, đã đi làm rồi."
+   }
+  ]
+ },
+ {
+  "id": 567,
+  "after": 16,
+  "title": "该…了: đến lúc… rồi",
+  "pattern": "(S) + 该 + V + 了",
+  "body": "**该…了** = đã đến lúc phải làm gì.",
+  "examples": [
+   {
+    "zh": "十一 点 了 ， 该 睡觉 了 。",
+    "vi": "Mười một giờ rồi, đến giờ đi ngủ."
+   },
+   {
+    "zh": "该 你 了 ， 快 说 吧 。",
+    "vi": "Đến lượt bạn rồi, nói nhanh đi."
+   },
+   {
+    "zh": "我们 该 走 了 ， 再见 ！",
+    "vi": "Chúng tôi phải đi rồi, tạm biệt!"
+   }
+  ]
+ },
+ {
+  "id": 568,
+  "after": 20,
+  "title": "要不 / 要不然: hay là, nếu không thì",
+  "pattern": "要不 + đề nghị ; A ，要不然 B",
+  "body": "**要不** = hay là (đề nghị lựa chọn khác); **要不然** = nếu không thì (giống **不然**).",
+  "examples": [
+   {
+    "zh": "外面 下雨 了 ， 要不 我们 明天 再 去 吧 。",
+    "vi": "Ngoài trời mưa rồi, hay là mai mình đi."
+   },
+   {
+    "zh": "快 走 吧 ， 要不然 就 迟到 了 。",
+    "vi": "Đi nhanh đi, nếu không sẽ muộn."
+   },
+   {
+    "zh": "要不 你 先 回家 ， 我 一会儿 就 来 。",
+    "vi": "Hay là bạn về trước, lát tôi đến."
+   }
+  ]
+ },
+ {
+  "id": 569,
+  "after": 24,
+  "title": "为 + người + V: vì ai, cho ai",
+  "pattern": "为 + người + V/Adj",
+  "body": "**为** nêu đối tượng được hưởng hoặc lý do: 为你高兴 (mừng cho bạn), 为大家服务 (phục vụ mọi người).",
+  "examples": [
+   {
+    "zh": "我 真 为 你 高兴 ！",
+    "vi": "Tôi thật mừng cho bạn!"
+   },
+   {
+    "zh": "妈妈 每天 为 我们 做饭 。",
+    "vi": "Mẹ ngày nào cũng nấu cơm cho chúng tôi."
+   },
+   {
+    "zh": "别 为 这 件 事 担心 。",
+    "vi": "Đừng lo vì chuyện này."
+   }
+  ]
+ },
+ {
+  "id": 570,
+  "after": 28,
+  "title": "从…起 / 从…开始: bắt đầu từ",
+  "pattern": "从 + thời điểm + 起 / 开始 ，…",
+  "body": "Nêu mốc bắt đầu kéo dài về sau.",
+  "examples": [
+   {
+    "zh": "从 明天 起 ， 我 要 每天 跑步 。",
+    "vi": "Từ mai tôi sẽ chạy bộ mỗi ngày."
+   },
+   {
+    "zh": "从 下 个 月 开始 ， 他 去 北京 工作 。",
+    "vi": "Từ tháng sau anh ấy đi Bắc Kinh làm việc."
+   },
+   {
+    "zh": "从 那 天 起 ， 我们 成 了 好 朋友 。",
+    "vi": "Từ hôm đó chúng tôi thành bạn tốt."
+   }
+  ]
+ },
+ {
+  "id": 571,
+  "after": 32,
+  "title": "把…V成 / 在 / 到 / 给: đổi thành, đặt ở",
+  "pattern": "把 + O + V + 成 / 在 / 到 / 给 + …",
+  "body": "Câu **把** với bổ ngữ chỉ kết quả/vị trí/người nhận. Đây là dạng **bắt buộc** dùng 把 vì có thành phần sau động từ.",
+  "examples": [
+   {
+    "zh": "请 把 这 句 话 翻译 成 汉语 。",
+    "vi": "Hãy dịch câu này sang tiếng Trung."
+   },
+   {
+    "zh": "我 把 书 放 在 桌子 上 了 。",
+    "vi": "Tôi để sách trên bàn rồi."
+   },
+   {
+    "zh": "你 把 这个 送 给 王 老师 吧 。",
+    "vi": "Bạn mang cái này tặng cô Vương nhé."
+   }
+  ]
+ },
+ {
+  "id": 572,
+  "after": 36,
+  "title": "叫 / 让 trong câu bị động",
+  "pattern": "S + 叫 / 让 + tác nhân + V + bổ ngữ",
+  "body": "Khẩu ngữ dùng **叫 / 让** thay **被**; sau chúng **bắt buộc** có người/vật gây ra hành động.",
+  "examples": [
+   {
+    "zh": "我 的 自行车 叫 人 骑 走 了 。",
+    "vi": "Xe đạp của tôi bị người ta đạp đi mất rồi."
+   },
+   {
+    "zh": "蛋糕 让 弟弟 吃 完 了 。",
+    "vi": "Bánh ngọt bị em trai ăn hết rồi."
+   },
+   {
+    "zh": "衣服 叫 雨 打 湿 了 。",
+    "vi": "Quần áo bị mưa làm ướt."
+   }
+  ]
+ },
+ {
+  "id": 573,
+  "after": 40,
+  "title": "可 + Adj: nhấn mạnh",
+  "pattern": "可 + Adj (+ 了 / 啦)",
+  "body": "**可** trong khẩu ngữ nhấn mạnh mức độ hoặc cảm xúc: 可好了 (hay lắm đấy), 可别… (nhất định đừng…).",
+  "examples": [
+   {
+    "zh": "这 部 电影 可 好看 了 ！",
+    "vi": "Bộ phim này hay lắm đấy!"
+   },
+   {
+    "zh": "你 可 别 忘 了 ！",
+    "vi": "Bạn nhất định đừng quên nhé!"
+   },
+   {
+    "zh": "他 可 认真 了 ， 每天 都 学习 到 很 晚 。",
+    "vi": "Anh ấy chăm lắm, ngày nào cũng học đến khuya."
+   }
+  ]
+ },
+ {
+  "id": 574,
+  "after": 44,
+  "title": "又 nhấn mạnh phủ định",
+  "pattern": "S + 又 + 不 / 没 + V",
+  "body": "**又** trong câu phủ định nhấn mạnh lý lẽ, mang ý \"đâu có, có phải… đâu\".",
+  "examples": [
+   {
+    "zh": "我 又 不 是 老师 ， 怎么 知道 答案 ？",
+    "vi": "Tôi đâu phải giáo viên, sao biết đáp án?"
+   },
+   {
+    "zh": "你 又 没 去 过 ， 别 乱 说 。",
+    "vi": "Bạn có đi bao giờ đâu, đừng nói bừa."
+   },
+   {
+    "zh": "这 又 不 是 你 的 错 ， 别 难过 了 。",
+    "vi": "Đây đâu phải lỗi của bạn, đừng buồn nữa."
+   }
+  ]
+ },
+ {
+  "id": 575,
+  "after": 48,
+  "title": "像…这样 / 那样的 + N",
+  "pattern": "像 + N + 这样 / 那样 + 的 + N",
+  "body": "Nêu ví dụ cụ thể để chỉ một loại người/vật.",
+  "examples": [
+   {
+    "zh": "像 他 这样 的 好 人 不 多 。",
+    "vi": "Người tốt như anh ấy không nhiều."
+   },
+   {
+    "zh": "我 也 想 买 像 你 那样 的 手机 。",
+    "vi": "Tôi cũng muốn mua chiếc điện thoại giống của bạn."
+   },
+   {
+    "zh": "像 北京 这样 的 大 城市 ， 交通 都 很 方便 。",
+    "vi": "Thành phố lớn như Bắc Kinh, giao thông đều rất thuận tiện."
+   }
+  ]
+ },
+ {
+  "id": 576,
+  "after": 52,
+  "title": "N + 呢: hỏi tắt",
+  "pattern": "N + 呢 ？",
+  "body": "Câu hỏi tỉnh lược: **…呢?** = còn … thì sao? / … đâu rồi?",
+  "examples": [
+   {
+    "zh": "我 很 好 ， 你 呢 ？",
+    "vi": "Tôi khỏe, còn bạn?"
+   },
+   {
+    "zh": "我 的 手机 呢 ？ 刚才 还 在 这儿 。",
+    "vi": "Điện thoại của tôi đâu? Vừa nãy còn ở đây."
+   },
+   {
+    "zh": "我 喜欢 喝 茶 ， 你 呢 ？",
+    "vi": "Tôi thích uống trà, còn bạn?"
+   }
+  ]
+ },
+ {
+  "id": 577,
+  "after": 56,
+  "title": "刚…就…: vừa… thì đã",
+  "pattern": "S + 刚 + V1 ，就 + V2",
+  "body": "Hai việc xảy ra nối tiếp ngay, việc sau đến rất nhanh.",
+  "examples": [
+   {
+    "zh": "我 刚 到 家 ， 就 下 起 雨 来 了 。",
+    "vi": "Tôi vừa về đến nhà thì trời đổ mưa."
+   },
+   {
+    "zh": "他 刚 来 公司 ， 就 认识 了 很多 人 。",
+    "vi": "Anh ấy vừa đến công ty đã quen nhiều người."
+   },
+   {
+    "zh": "电影 刚 开始 ， 她 就 睡着 了 。",
+    "vi": "Phim vừa bắt đầu cô ấy đã ngủ mất."
+   }
+  ]
+ },
+ {
+  "id": 578,
+  "after": 60,
+  "title": "对 + N + 满意 / 了解 / 熟悉",
+  "pattern": "S + 对 + N + 很 + 满意 / 了解 / 熟悉",
+  "body": "Động từ/tính từ tâm lý, nhận thức thường đi với **对** để nêu đối tượng.",
+  "examples": [
+   {
+    "zh": "我 对 这里 的 环境 很 满意 。",
+    "vi": "Tôi rất hài lòng với môi trường ở đây."
+   },
+   {
+    "zh": "你 对 这个 城市 了解 吗 ？",
+    "vi": "Bạn có hiểu về thành phố này không?"
+   },
+   {
+    "zh": "他 对 这儿 很 熟悉 ， 让 他 带 路 吧 。",
+    "vi": "Anh ấy rất thông thuộc nơi đây, để anh ấy dẫn đường."
+   }
+  ]
+ },
+ {
+  "id": 579,
+  "after": 63,
+  "title": "一点儿 vs 一些: một ít",
+  "pattern": "V + 一些 / 一点儿 + N ; 这些 / 那些",
+  "body": "**一些** = một số, một ít (số lượng không xác định, có thể nhiều hơn 一点儿); **一点儿** nhấn mạnh rất ít.",
+  "examples": [
+   {
+    "zh": "我 买 了 一些 水果 。",
+    "vi": "Tôi đã mua ít hoa quả."
+   },
+   {
+    "zh": "请 给 我 一点儿 时间 。",
+    "vi": "Xin cho tôi một chút thời gian."
+   },
+   {
+    "zh": "有 一些 问题 我 还 不 明白 。",
+    "vi": "Có một số vấn đề tôi vẫn chưa hiểu."
+   }
+  ]
+ }
 ]

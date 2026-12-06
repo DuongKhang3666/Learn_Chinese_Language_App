@@ -1,0 +1,324 @@
+package vn.hoctiengtrung.ui.reading
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
+import org.json.JSONArray
+import vn.hoctiengtrung.data.PathItem
+import vn.hoctiengtrung.data.SearchHit
+import vn.hoctiengtrung.data.content.ReadingEntity
+import vn.hoctiengtrung.reminder.levelName
+import vn.hoctiengtrung.ui.Nav
+import vn.hoctiengtrung.ui.Routes
+import vn.hoctiengtrung.ui.components.BackTopBar
+import vn.hoctiengtrung.ui.components.LevelBadge
+import vn.hoctiengtrung.ui.components.LocalContainer
+import vn.hoctiengtrung.ui.components.LocalSettings
+import vn.hoctiengtrung.ui.components.PinyinText
+import vn.hoctiengtrung.ui.components.SectionCard
+import vn.hoctiengtrung.ui.components.TtsWarning
+
+/** Một từ trong bài đọc; dấu câu có [py] rỗng. */
+data class ReadingToken(val zh: String, val py: String) {
+    val isWord get() = py.isNotEmpty()
+}
+
+/** Một đoạn văn hoặc một lượt thoại ([speaker] = người nói). */
+data class ReadingPara(val tokens: List<ReadingToken>, val vi: String, val speaker: List<ReadingToken>) {
+    val text get() = tokens.joinToString("") { it.zh }
+}
+
+data class ReadingQuestion(val q: String, val options: List<String>, val answer: Int)
+
+private fun parseTokens(arr: JSONArray?): List<ReadingToken> =
+    if (arr == null) emptyList() else (0 until arr.length()).map {
+        val t = arr.getJSONArray(it)
+        ReadingToken(t.getString(0), t.optString(1))
+    }
+
+fun parseReadingBody(json: String): List<ReadingPara> = runCatching {
+    val arr = JSONArray(json)
+    (0 until arr.length()).map { i ->
+        val o = arr.getJSONObject(i)
+        ReadingPara(parseTokens(o.getJSONArray("t")), o.optString("vi"), parseTokens(o.optJSONArray("sp")))
+    }
+}.getOrDefault(emptyList())
+
+fun parseQuestions(json: String): List<ReadingQuestion> = runCatching {
+    val arr = JSONArray(json)
+    (0 until arr.length()).map { i ->
+        val o = arr.getJSONObject(i)
+        val opts = o.getJSONArray("o")
+        ReadingQuestion(o.getString("q"), (0 until opts.length()).map { opts.getString(it) }, o.getInt("a"))
+    }
+}.getOrDefault(emptyList())
+
+/** Số chữ Hán của bài (để hiện độ dài). */
+fun hanziCount(paras: List<ReadingPara>) =
+    paras.sumOf { p -> p.text.count { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN } }
+
+@Composable
+fun ReadingScreen(nav: Nav, id: Int) {
+    val repo = LocalContainer.current.repository
+    val speaker = LocalContainer.current.speaker
+    val scope = rememberCoroutineScope()
+    var r by remember { mutableStateOf<ReadingEntity?>(null) }
+    var paras by remember { mutableStateOf<List<ReadingPara>>(emptyList()) }
+    var questions by remember { mutableStateOf<List<ReadingQuestion>>(emptyList()) }
+    var showPinyin by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    var showVi by rememberSaveable { mutableStateOf(false) }
+    val answers = remember { mutableStateMapOf<Int, Int>() }
+    var finished by remember { mutableStateOf(false) }
+    var next by remember { mutableStateOf<PathItem?>(null) }
+    var lookup by remember { mutableStateOf<ReadingToken?>(null) }
+
+    LaunchedEffect(id) {
+        val e = repo.reading(id)
+        r = e
+        if (e != null) {
+            paras = parseReadingBody(e.body)
+            questions = parseQuestions(e.questions)
+            if (showPinyin == null) showPinyin = e.level <= 3
+        }
+    }
+    DisposableEffect(Unit) { onDispose { speaker.stop() } }
+
+    Scaffold(topBar = { BackTopBar(r?.let { "Bài đọc · ${levelName(it.level)}" } ?: "Bài đọc", onBack = { nav.back() }) }) { padding ->
+        val rd = r
+        if (rd == null) {
+            Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            return@Scaffold
+        }
+        Column(
+            Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (finished) {
+                val correct = questions.indices.count { answers[it] == questions[it].answer }
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Spacer(Modifier.height(24.dp))
+                    Text("🎉", style = MaterialTheme.typography.displayLarge)
+                    Text("Hoàn thành: ${rd.title}", style = MaterialTheme.typography.titleLarge)
+                    if (questions.isNotEmpty()) Text("Trả lời đúng $correct/${questions.size} câu", style = MaterialTheme.typography.titleMedium)
+                    next?.let { n ->
+                        Button(onClick = { nav.back(); nav.go(Routes.item(n)) }, modifier = Modifier.fillMaxWidth()) { Text(Routes.nextLabel(n), maxLines = 1) }
+                    }
+                    OutlinedButton(onClick = { finished = false; answers.clear() }, modifier = Modifier.fillMaxWidth()) { Text("Đọc lại bài") }
+                    OutlinedButton(onClick = { nav.back() }, modifier = Modifier.fillMaxWidth()) { Text("Xong") }
+                }
+                return@Column
+            }
+
+            TtsWarning()
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(rd.titleZh, style = MaterialTheme.typography.headlineSmall)
+                    Text(rd.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                LevelBadge(rd.level)
+            }
+            Text(
+                "${hanziCount(paras)} chữ · chạm vào một từ để xem nghĩa",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                FilterChip(selected = showPinyin == true, onClick = { showPinyin = showPinyin != true }, label = { Text("Pinyin") })
+                FilterChip(selected = showVi, onClick = { showVi = !showVi }, label = { Text("Bản dịch") })
+                Spacer(Modifier.weight(1f))
+                FilledTonalButton(onClick = { speaker.speakDialogue(paras.map { p -> p.speaker.joinToString("") { it.zh } to p.text }) }) {
+                    Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null)
+                    Spacer(Modifier.width(6.dp))
+                    Text("Nghe cả bài")
+                }
+            }
+
+            SectionCard {
+                paras.forEachIndexed { i, p ->
+                    if (i > 0) Spacer(Modifier.height(14.dp))
+                    ParagraphView(p, showPinyin == true, showVi, onWord = { t -> lookup = t; speaker.speak(t.zh) }, onSpeak = { speaker.speak(p.text) })
+                }
+            }
+
+            if (questions.isNotEmpty()) {
+                Text("Câu hỏi đọc hiểu", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
+                questions.forEachIndexed { qi, q -> QuestionCard(qi, q, answers[qi]) { answers[qi] = it } }
+            }
+            val allAnswered = questions.indices.all { it in answers }
+            Button(
+                onClick = {
+                    scope.launch {
+                        repo.completeReading(rd.id)
+                        next = repo.nextItem()
+                        finished = true
+                    }
+                },
+                enabled = allAnswered,
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+            ) { Text(if (allAnswered) "Hoàn thành bài đọc" else "Trả lời hết câu hỏi để hoàn thành") }
+        }
+    }
+
+    lookup?.let { t -> WordLookupDialog(t, onOpen = { lookup = null; nav.go(Routes.word(t.zh)) }, onDismiss = { lookup = null }) }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ParagraphView(p: ReadingPara, showPinyin: Boolean, showVi: Boolean, onWord: (ReadingToken) -> Unit, onSpeak: () -> Unit) {
+    Row(verticalAlignment = Alignment.Top) {
+        FlowRow(
+            Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(if (showPinyin) 3.dp else 0.dp),
+            verticalArrangement = Arrangement.spacedBy(if (showPinyin) 6.dp else 2.dp),
+        ) {
+            if (p.speaker.isNotEmpty()) {
+                TokenView(ReadingToken(p.speaker.joinToString("") { it.zh } + "：", p.speaker.joinToString(" ") { it.py }), showPinyin, bold = true, onClick = null)
+            }
+            p.tokens.forEach { t -> TokenView(t, showPinyin, bold = false, onClick = if (t.isWord) ({ onWord(t) }) else null) }
+        }
+        IconButton(onClick = onSpeak) {
+            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Nghe đoạn này", tint = MaterialTheme.colorScheme.primary)
+        }
+    }
+    if (showVi && p.vi.isNotBlank()) {
+        Text(
+            p.vi, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp, end = 40.dp),
+        )
+    }
+}
+
+@Composable
+private fun TokenView(t: ReadingToken, showPinyin: Boolean, bold: Boolean, onClick: (() -> Unit)?) {
+    Column(
+        Modifier.clip(RoundedCornerShape(6.dp)).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = if (showPinyin) 1.dp else 0.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (showPinyin) PinyinText(t.py.ifEmpty { " " }, style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp))
+        Text(
+            t.zh,
+            style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, lineHeight = 32.sp),
+            fontWeight = if (bold) FontWeight.Bold else null,
+        )
+    }
+}
+
+@Composable
+private fun QuestionCard(index: Int, q: ReadingQuestion, chosen: Int?, onChoose: (Int) -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    SectionCard {
+        Text("${index + 1}. ${q.q}", style = MaterialTheme.typography.titleSmall)
+        Spacer(Modifier.height(8.dp))
+        q.options.forEachIndexed { oi, opt ->
+            val isAnswer = oi == q.answer
+            val bg = when {
+                chosen == null -> cs.surfaceContainer
+                isAnswer -> cs.secondaryContainer
+                oi == chosen -> cs.errorContainer
+                else -> cs.surfaceContainer
+            }
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(12.dp)).background(bg)
+                    .clickable(enabled = chosen == null) { onChoose(oi) }.padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("${'A' + oi}. $opt", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                if (chosen != null && isAnswer) Icon(Icons.Filled.Check, contentDescription = "Đáp án đúng", tint = cs.secondary)
+                if (chosen == oi && !isAnswer) Icon(Icons.Filled.Close, contentDescription = "Sai", tint = cs.error)
+            }
+        }
+    }
+}
+
+/** Hộp thoại nghĩa của từ được chạm trong bài đọc. */
+@Composable
+private fun WordLookupDialog(t: ReadingToken, onOpen: () -> Unit, onDismiss: () -> Unit) {
+    val repo = LocalContainer.current.repository
+    val settings = LocalSettings.current
+    var hit by remember(t.zh) { mutableStateOf<SearchHit?>(null) }
+    var hanViet by remember(t.zh) { mutableStateOf("") }
+    var loaded by remember(t.zh) { mutableStateOf(false) }
+    LaunchedEffect(t.zh) {
+        val w = repo.wordBySimplified(t.zh)
+        hit = repo.suggest(t.zh)
+        hanViet = w?.hanViet.orEmpty()
+        loaded = true
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(t.zh, style = MaterialTheme.typography.headlineMedium)
+                Spacer(Modifier.width(8.dp))
+                hit?.level?.let { LevelBadge(it) }
+            }
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                PinyinText(hit?.pinyin ?: t.py)
+                if (settings.showHanViet && hanViet.isNotBlank()) {
+                    Text(hanViet.uppercase(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary)
+                }
+                HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                Text(
+                    when {
+                        hit != null -> hit!!.meaning
+                        loaded -> "Không tìm thấy trong từ điển."
+                        else -> "…"
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = onOpen) { Text("Chi tiết") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Đóng") } },
+    )
+}

@@ -51,6 +51,7 @@ import vn.hoctiengtrung.ui.components.SectionCard
 import vn.hoctiengtrung.ui.components.SectionTitle
 import java.time.LocalDate
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(nav: Nav) {
     val container = LocalContainer.current
@@ -119,6 +120,20 @@ fun SettingsScreen(nav: Nav) {
                 ToggleRow("Tự động phát âm", s.autoPlayAudio) { v -> update { it.copy(autoPlayAudio = v) } }
                 Text("Tốc độ đọc: ${"%.1f".format(s.ttsRate)}×", style = MaterialTheme.typography.bodyLarge)
                 Slider(s.ttsRate, { v -> update { it.copy(ttsRate = (Math.round(v * 10) / 10f)) } }, valueRange = 0.5f..1.3f, steps = 7)
+                val voices by speaker.voices.collectAsState()
+                if (voices.size > 1) {
+                    Text("Giọng đọc", style = MaterialTheme.typography.bodyLarge)
+                    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        androidx.compose.material3.FilterChip(selected = s.ttsVoice.isEmpty(), onClick = { update { it.copy(ttsVoice = "") } }, label = { Text("Tự chọn") })
+                        voices.forEach { v ->
+                            androidx.compose.material3.FilterChip(
+                                selected = s.ttsVoice == v.name,
+                                onClick = { update { it.copy(ttsVoice = v.name) }; speaker.setVoice(v.name); speaker.speak("你好，我是你的中文老师。") },
+                                label = { Text(v.label) },
+                            )
+                        }
+                    }
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { speaker.speak("你好，欢迎学习中文！") }) { Text("Nghe thử") }
                     OutlinedButton(onClick = { if (!speaker.openInstallVoiceData()) speaker.openGoogleTtsInStore() }) { Text("Tải giọng") }

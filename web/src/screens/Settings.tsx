@@ -1,12 +1,14 @@
 import { useRef, useState } from 'preact/hooks'
-import { ChartLine, Bookmark, ListChecks, PenLine, Mic, Settings as SettingsIcon } from 'lucide-preact'
+import { ChartLine, Bookmark, FileText, ListChecks, Shuffle, Trophy, PenLine, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
 import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
 import { settings, updateSettings } from '../data/settings'
-import { speak, ttsStatus, ttsVoiceName } from '../data/tts'
+import { refreshVoice, speak, ttsStatus, ttsVoiceName, zhVoiceList } from '../data/tts'
 import { persistent } from '../data/user'
-import { Card, Dialog, Page, Segmented, Slider, Switch, toast } from '../ui/components'
+import { Card, Chip, Dialog, Page, Segmented, Slider, Switch, toast } from '../ui/components'
 import { nav } from '../ui/router'
+
+declare const __APP_VERSION__: string
 
 export function Settings() {
   const s = settings.value
@@ -45,6 +47,17 @@ export function Settings() {
         <Switch label="Tự động phát âm" checked={s.autoPlayAudio} onChange={(v) => updateSettings({ autoPlayAudio: v })} />
         <div>Tốc độ đọc: <b>{s.ttsRate.toFixed(1).replace('.', ',')}×</b></div>
         <Slider label="Tốc độ đọc" value={s.ttsRate} min={0.5} max={1.3} step={0.1} onInput={(v) => updateSettings({ ttsRate: Math.round(v * 10) / 10 })} />
+        {zhVoiceList.value.length > 1 && (
+          <>
+            <div>Giọng đọc</div>
+            <div class="chips">
+              <Chip selected={!s.ttsVoice} onClick={() => { updateSettings({ ttsVoice: '' }); refreshVoice() }}>Tự chọn</Chip>
+              {zhVoiceList.value.map((v) => (
+                <Chip key={v.name} selected={s.ttsVoice === v.name} onClick={() => { updateSettings({ ttsVoice: v.name }); refreshVoice(); speak('你好，我是你的中文老师。') }}>{v.label}</Chip>
+              ))}
+            </div>
+          </>
+        )}
         <button type="button" class="btn outlined" onClick={() => speak('你好，欢迎学习中文！')}>Nghe thử</button>
         <p class="small muted">
           Thiếu giọng? iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung → tải "Tingting" (bản Nâng cao nghe tự nhiên hơn).
@@ -88,6 +101,7 @@ export function Settings() {
         Từ vựng HSK 3.0: complete-hsk-vocabulary (MIT) · Từ điển Trung–Việt: CVDICT (CC BY-SA 4.0) · Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan ·
         Câu ví dụ: Tatoeba (CC BY 2.0 FR) · Nét viết: Make Me a Hanzi (Arphic Public License) · Ôn tập: thuật toán FSRS-5.
       </p>
+      <p class="small muted center">Phiên bản {__APP_VERSION__}</p>
 
       {pending !== null && (
         <Dialog
@@ -125,6 +139,11 @@ export function More() {
       <h1 class="headline">Thêm</h1>
       <Entry icon={<ChartLine />} title="Thống kê" subtitle="Chuỗi ngày học, số từ đã thuộc, dự báo ôn tập" to="/stats" />
       <Entry icon={<Bookmark />} title="Từ của tôi" subtitle="Những từ bạn tự thêm khi gặp ngoài đời" to="/mywords" />
+      <Entry icon={<FileText />} title="Bài đọc" subtitle="Đoạn văn, hội thoại ngắn theo cấp HSK, có câu hỏi đọc hiểu" to="/readings" />
+      <Entry icon={<Shuffle />} title="Luyện câu" subtitle="Sắp xếp câu, điền từ, nghe hiểu, đọc hiểu" to="/sentences" />
+      <Entry icon={<Trophy />} title="Thi thử HSK" subtitle="Đề Nghe – Đọc – Viết có tính giờ, chấm điểm như thi thật" to="/exam" />
+      <Entry icon={<Speech />} title="Luyện nói" subtitle="Đọc to câu mẫu, máy nhận giọng và chấm từng chữ" to="/speaking" />
+      <Entry icon={<NotebookPen />} title="Viết câu" subtitle="Dịch Việt → Trung và đặt câu với từ, có chấm điểm" to="/sentencewriting" />
       <Entry icon={<ListChecks />} title="Trắc nghiệm" subtitle="Ôn nhanh bằng câu hỏi nhiều lựa chọn" to="/quiz" />
       <Entry icon={<PenLine />} title="Luyện viết chữ" subtitle="Xem thứ tự nét và tự viết theo" to="/writing/" />
       <Entry icon={<Mic />} title="Nhập môn Pinyin" subtitle="Thanh điệu, thanh mẫu, vận mẫu, luyện nghe" to="/pinyin" />

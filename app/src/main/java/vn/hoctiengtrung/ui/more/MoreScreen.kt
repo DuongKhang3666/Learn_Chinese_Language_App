@@ -11,10 +11,15 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.Bookmarks
 import androidx.compose.material.icons.filled.Draw
 import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.Reorder
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
@@ -38,6 +43,11 @@ fun MoreScreen(nav: Nav) {
         Text("Thêm", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(bottom = 4.dp))
         Entry(Icons.AutoMirrored.Filled.ShowChart, "Thống kê", "Chuỗi ngày học, số từ đã thuộc, dự báo ôn tập") { nav.go(Routes.STATS) }
         Entry(Icons.Filled.Bookmarks, "Từ của tôi", "Những từ bạn tự thêm khi gặp ngoài đời") { nav.go(Routes.MY_WORDS) }
+        Entry(Icons.AutoMirrored.Filled.Article, "Bài đọc", "Đoạn văn, hội thoại ngắn theo cấp HSK, có câu hỏi đọc hiểu") { nav.go(Routes.READINGS) }
+        Entry(Icons.Filled.Reorder, "Luyện câu", "Sắp xếp câu, điền từ, nghe hiểu, đọc hiểu") { nav.go(Routes.SENTENCES) }
+        Entry(Icons.Filled.EmojiEvents, "Thi thử HSK", "Đề Nghe – Đọc – Viết có tính giờ, chấm điểm như thi thật") { nav.go(Routes.EXAM) }
+        Entry(Icons.Filled.Mic, "Luyện nói", "Đọc to câu mẫu, app nhận giọng và chấm từng chữ") { nav.go(Routes.SPEAKING) }
+        Entry(Icons.Filled.EditNote, "Luyện viết câu", "Dịch Việt → Trung và đặt câu với từ cho sẵn (phần Viết HSK)") { nav.go(Routes.SENTENCE_WRITING) }
         Entry(Icons.Filled.Quiz, "Trắc nghiệm", "Ôn nhanh bằng câu hỏi nhiều lựa chọn") { nav.go(Routes.QUIZ) }
         Entry(Icons.Filled.Draw, "Luyện viết chữ", "Xem thứ tự nét và tự viết theo") { nav.go(Routes.writing("")) }
         Entry(Icons.Filled.RecordVoiceOver, "Nhập môn Pinyin", "Thanh điệu, thanh mẫu, vận mẫu, luyện nghe") { nav.go(Routes.PINYIN) }

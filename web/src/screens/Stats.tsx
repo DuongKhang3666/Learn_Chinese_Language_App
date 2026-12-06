@@ -1,8 +1,25 @@
 import { useMemo } from 'preact/hooks'
 import { STATE_LEARNING, STATE_RELEARNING, STATE_REVIEW } from '../data/fsrs'
 import * as R from '../data/repo'
-import { userVersion } from '../data/user'
+import { flags, userVersion } from '../data/user'
 import { Card, Page, Progress } from '../ui/components'
+
+interface Badge { icon: string; title: string; desc: string; value: number; goal: number }
+
+/** Huy hiệu tính từ dữ liệu sẵn có. Port từ Android StatsScreen.achievements(). */
+function achievements(words: number, mature: number, streak: number, grammar: number, readings: number, examPassed: number[]): Badge[] {
+  return [
+    ...[10, 100, 500, 1000, 2500, 5000].map((g) => ({ icon: '📚', title: `Học ${g} từ`, desc: `Đã học ${words}/${g} từ`, value: words, goal: g })),
+    ...[100, 1000, 3000].map((g) => ({ icon: '🧠', title: `Thuộc ${g} từ`, desc: `Từ ở trạng thái ôn tập: ${mature}/${g}`, value: mature, goal: g })),
+    ...[3, 7, 30, 100, 365].map((g) => ({ icon: '🔥', title: `Chuỗi ${g} ngày`, desc: `Chuỗi hiện tại: ${streak}/${g} ngày`, value: streak, goal: g })),
+    ...[10, 50, 200].map((g) => ({ icon: '📐', title: `${g} bài ngữ pháp`, desc: `Đã xong ${grammar}/${g}`, value: grammar, goal: g })),
+    ...[5, 20, 50].map((g) => ({ icon: '📖', title: `${g} bài đọc`, desc: `Đã xong ${readings}/${g}`, value: readings, goal: g })),
+    ...[1, 2, 3, 4, 5, 6, 7].map((l) => {
+      const ok = examPassed.includes(l)
+      return { icon: '🏆', title: `Đậu thi thử ${R.levelName(l)}`, desc: ok ? 'Đạt từ 60 điểm' : 'Chưa đạt', value: ok ? 1 : 0, goal: 1 }
+    }),
+  ]
+}
 
 function Tile({ value, label }: { value: string; label: string }) {
   return (
@@ -45,6 +62,31 @@ export function Stats() {
         <Tile value={reviews30 ? `${Math.floor((correct30 * 100) / reviews30)}%` : '—'} label="nhớ đúng (30 ngày)" />
       </div>
       {learning > 0 && <div class="small">Đang học: {learning} từ</div>}
+
+      <h2 class="section-title">Thành tích</h2>
+      {(() => {
+        const keys = [...flags.keys()]
+        const passed = [1, 2, 3, 4, 5, 6, 7].filter((l) => Number(localStorage.getItem(`exam.best.${l}`) ?? -1) >= 60)
+        const badges = achievements(total, mature, data.streak, keys.filter((k) => k.startsWith('g:')).length, keys.filter((k) => k.startsWith('r:')).length, passed)
+        return (
+          <Card>
+            <div class="label">Đã mở {badges.filter((b) => b.value >= b.goal).length}/{badges.length} huy hiệu</div>
+            {badges.map((b, i) => {
+              const done = b.value >= b.goal
+              return (
+                <div class="badge-row" key={i}>
+                  <span class="badge-icon">{done ? b.icon : '🔒'}</span>
+                  <div style={{ flex: 1 }}>
+                    <div class={`title-s ${done ? '' : 'muted'}`}>{b.title}</div>
+                    <div class="small">{b.desc}</div>
+                    {!done && <Progress value={Math.min(1, b.value / b.goal)} />}
+                  </div>
+                </div>
+              )
+            })}
+          </Card>
+        )
+      })()}
 
       <h2 class="section-title">Lượt ôn 30 ngày qua</h2>
       <Card>

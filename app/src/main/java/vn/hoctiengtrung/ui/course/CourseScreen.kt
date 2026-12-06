@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import vn.hoctiengtrung.data.PathItem
 import vn.hoctiengtrung.data.grammarFlag
+import vn.hoctiengtrung.data.readingFlag
 import vn.hoctiengtrung.reminder.levelName
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.Routes
@@ -83,6 +84,7 @@ fun CourseScreen(nav: Nav) {
     val vocabCount = path.count { it is PathItem.Vocab }
     val wordTotal = path.sumOf { (it as? PathItem.Vocab)?.wordCount ?: 0 }
     val grammarTotal = path.count { it is PathItem.Grammar }
+    val readingTotal = path.count { it is PathItem.Reading }
 
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding(),
@@ -92,7 +94,7 @@ fun CourseScreen(nav: Nav) {
         item {
             Text("Lộ trình học", style = MaterialTheme.typography.headlineSmall)
             Text(
-                "Chuẩn HSK 3.0 · $wordTotal từ · $vocabCount bài từ vựng · $grammarTotal bài ngữ pháp",
+                "Chuẩn HSK 3.0 · $wordTotal từ · $vocabCount bài từ vựng · $grammarTotal bài ngữ pháp · $readingTotal bài đọc",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -113,6 +115,7 @@ fun CourseScreen(nav: Nav) {
             val items = byLevel[level].orEmpty()
             val ls = items.filterIsInstance<PathItem.Vocab>()
             val gs = items.filterIsInstance<PathItem.Grammar>()
+            val rs = items.filterIsInstance<PathItem.Reading>()
             val doneCount = ls.count { (level to it.lesson) in done }
             val open = expanded == level
             SectionCard(padding = PaddingValues(0.dp)) {
@@ -129,7 +132,7 @@ fun CourseScreen(nav: Nav) {
                             modifier = Modifier.fillMaxWidth(),
                         )
                         Text(
-                            "$doneCount/${ls.size} bài · ${ls.sumOf { it.wordCount }} từ · ${gs.count { grammarFlag(it.id) in flagSet }}/${gs.size} ngữ pháp",
+                            "$doneCount/${ls.size} bài · ${ls.sumOf { it.wordCount }} từ · ${gs.count { grammarFlag(it.id) in flagSet }}/${gs.size} ngữ pháp · ${rs.count { readingFlag(it.id) in flagSet }}/${rs.size} bài đọc",
                             style = MaterialTheme.typography.labelMedium,
                             modifier = Modifier.padding(top = 4.dp),
                         )
@@ -146,8 +149,9 @@ fun CourseScreen(nav: Nav) {
                             val isDone = repo.isDone(item, done.keys, flagSet)
                             val isNext = item == next
                             when (item) {
-                                is PathItem.Vocab -> LessonBubble("${item.lesson}", isDone, isNext, grammar = false) { nav.go(Routes.item(item)) }
-                                is PathItem.Grammar -> LessonBubble("语", isDone, isNext, grammar = true) { nav.go(Routes.item(item)) }
+                                is PathItem.Vocab -> LessonBubble("${item.lesson}", isDone, isNext, BubbleKind.VOCAB) { nav.go(Routes.item(item)) }
+                                is PathItem.Grammar -> LessonBubble("语", isDone, isNext, BubbleKind.GRAMMAR) { nav.go(Routes.item(item)) }
+                                is PathItem.Reading -> LessonBubble("读", isDone, isNext, BubbleKind.READING) { nav.go(Routes.item(item)) }
                             }
                         }
                     }
@@ -157,13 +161,16 @@ fun CourseScreen(nav: Nav) {
     }
 }
 
+private enum class BubbleKind { VOCAB, GRAMMAR, READING }
+
 @Composable
-private fun LessonBubble(label: String, done: Boolean, isNext: Boolean, grammar: Boolean, onClick: () -> Unit) {
+private fun LessonBubble(label: String, done: Boolean, isNext: Boolean, kind: BubbleKind, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val bg = when {
         done -> cs.secondary
         isNext -> cs.primary
-        grammar -> cs.tertiaryContainer
+        kind == BubbleKind.GRAMMAR -> cs.tertiaryContainer
+        kind == BubbleKind.READING -> cs.primaryContainer
         else -> cs.surfaceContainer
     }
     val fg = when {
@@ -178,6 +185,15 @@ private fun LessonBubble(label: String, done: Boolean, isNext: Boolean, grammar:
         contentAlignment = Alignment.Center,
     ) {
         if (done) Icon(Icons.Filled.Check, contentDescription = "Bài $label đã học", tint = fg)
-        else Text(label, color = if (grammar && !isNext) cs.onTertiaryContainer else fg, style = MaterialTheme.typography.titleSmall)
+        else Text(
+            label,
+            color = when {
+                isNext -> fg
+                kind == BubbleKind.GRAMMAR -> cs.onTertiaryContainer
+                kind == BubbleKind.READING -> cs.onPrimaryContainer
+                else -> fg
+            },
+            style = MaterialTheme.typography.titleSmall,
+        )
     }
 }

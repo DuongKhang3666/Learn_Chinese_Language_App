@@ -27,6 +27,8 @@ data class AppSettings(
     val reminderHour: Int = 20,
     val reminderMinute: Int = 0,
     val ttsRate: Float = 0.9f,
+    /** Tên giọng đọc đã chọn; rỗng = tự chọn giọng tốt nhất. */
+    val ttsVoice: String = "",
     /** 0 = theo hệ thống, 1 = sáng, 2 = tối. */
     val theme: Int = 0,
     val autoPlayAudio: Boolean = true,
@@ -44,6 +46,7 @@ class SettingsRepository(private val context: Context) {
         val reminderHour = intPreferencesKey("reminder_hour")
         val reminderMinute = intPreferencesKey("reminder_minute")
         val ttsRate = floatPreferencesKey("tts_rate")
+        val ttsVoice = stringPreferencesKey("tts_voice")
         val theme = intPreferencesKey("theme")
         val autoPlay = booleanPreferencesKey("auto_play")
         val showHanViet = booleanPreferencesKey("show_han_viet")
@@ -63,6 +66,7 @@ class SettingsRepository(private val context: Context) {
         reminderHour = this[K.reminderHour] ?: 20,
         reminderMinute = this[K.reminderMinute] ?: 0,
         ttsRate = this[K.ttsRate] ?: 0.9f,
+        ttsVoice = this[K.ttsVoice] ?: "",
         theme = this[K.theme] ?: 0,
         autoPlayAudio = this[K.autoPlay] ?: true,
         showHanViet = this[K.showHanViet] ?: true,
@@ -80,6 +84,7 @@ class SettingsRepository(private val context: Context) {
             p[K.reminderHour] = s.reminderHour
             p[K.reminderMinute] = s.reminderMinute
             p[K.ttsRate] = s.ttsRate
+            p[K.ttsVoice] = s.ttsVoice
             p[K.theme] = s.theme
             p[K.autoPlay] = s.autoPlayAudio
             p[K.showHanViet] = s.showHanViet

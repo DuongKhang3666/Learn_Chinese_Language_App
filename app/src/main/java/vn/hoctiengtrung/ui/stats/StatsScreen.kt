@@ -48,6 +48,9 @@ fun StatsScreen(nav: Nav) {
     val levels by remember { repo.levelProgress() }.collectAsState(initial = emptyList())
     var forecast by remember { mutableStateOf<List<Int>>(emptyList()) }
     LaunchedEffect(Unit) { forecast = repo.forecast(14) }
+    val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val examPassed = remember { val p = ctx.getSharedPreferences("exam", android.content.Context.MODE_PRIVATE); (1..7).filter { p.getInt("best_$it", -1) >= 60 } }
 
     val total = states.sumOf { it.n }
     val mature = states.filter { it.state == Fsrs.STATE_REVIEW }.sumOf { it.n }
@@ -69,6 +72,22 @@ fun StatsScreen(nav: Nav) {
                 Tile(if (reviews30 == 0) "—" else "${correct30 * 100 / reviews30}%", "nhớ đúng (30 ngày)", Modifier.weight(1f))
             }
             if (learning > 0) Text("Đang học: $learning từ", style = MaterialTheme.typography.bodySmall)
+
+            SectionTitle("Thành tích")
+            SectionCard {
+                val badges = achievements(total, mature, streak, flags.keys.count { it.startsWith("g:") }, flags.keys.count { it.startsWith("r:") }, examPassed)
+                Text("Đã mở ${badges.count { it.done }}/${badges.size} huy hiệu", style = MaterialTheme.typography.labelLarge)
+                badges.forEach { b ->
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                        Text(if (b.done) b.icon else "🔒", style = MaterialTheme.typography.titleLarge, modifier = Modifier.width(40.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(b.title, style = MaterialTheme.typography.titleSmall, color = if (b.done) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(b.desc, style = MaterialTheme.typography.bodySmall)
+                            if (!b.done) LinearProgressIndicator(progress = { b.progress }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+                        }
+                    }
+                }
+            }
 
             SectionTitle("Lượt ôn 30 ngày qua")
             SectionCard { ActivityChart(days) }
@@ -157,3 +176,17 @@ private fun ForecastChart(values: List<Int>) {
         Text("Tổng: ${values.sum()} lượt", style = MaterialTheme.typography.labelSmall)
     }
 }
+
+data class Badge(val icon: String, val title: String, val desc: String, val value: Int, val goal: Int) {
+    val done get() = value >= goal
+    val progress get() = (value.toFloat() / goal).coerceIn(0f, 1f)
+}
+
+/** Huy hiệu tính từ dữ liệu sẵn có (không lưu riêng). Bản web: screens/Stats.tsx achievements(). */
+fun achievements(words: Int, mature: Int, streak: Int, grammar: Int, readings: Int, examPassed: List<Int>): List<Badge> =
+    listOf(10, 100, 500, 1000, 2500, 5000).map { Badge("📚", "Học $it từ", "Đã học $words/$it từ", words, it) } +
+        listOf(100, 1000, 3000).map { Badge("🧠", "Thuộc $it từ", "Từ ở trạng thái ôn tập: $mature/$it", mature, it) } +
+        listOf(3, 7, 30, 100, 365).map { Badge("🔥", "Chuỗi $it ngày", "Chuỗi hiện tại: $streak/$it ngày", streak, it) } +
+        listOf(10, 50, 200).map { Badge("📐", "$it bài ngữ pháp", "Đã xong $grammar/$it", grammar, it) } +
+        listOf(5, 20, 50).map { Badge("📖", "$it bài đọc", "Đã xong $readings/$it", readings, it) } +
+        (1..7).map { l -> Badge("🏆", "Đậu thi thử ${levelName(l)}", if (l in examPassed) "Đạt từ 60 điểm" else "Chưa đạt", if (l in examPassed) 1 else 0, 1) }

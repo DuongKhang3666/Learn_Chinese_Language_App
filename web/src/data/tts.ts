@@ -9,6 +9,8 @@ import { settings } from './settings'
 export type TtsStatus = 'loading' | 'ready' | 'missing' | 'unavailable'
 export const ttsStatus = signal<TtsStatus>('loading')
 export const ttsVoiceName = signal('')
+/** Các giọng tiếng Trung có trên máy (để chọn trong Cài đặt). */
+export const zhVoiceList = signal<{ name: string; label: string }[]>([])
 
 const synth: SpeechSynthesis | undefined = typeof window !== 'undefined' ? window.speechSynthesis : undefined
 let voice: SpeechSynthesisVoice | null = null
@@ -30,8 +32,10 @@ function pickVoice() {
   if (!synth) return
   const voices = synth.getVoices()
   if (voices.length === 0) return
+  const ranked = voices.map((v) => [score(v), v] as const).filter(([s]) => s >= 6).sort((a, b) => b[0] - a[0])
+  zhVoiceList.value = ranked.map(([, v]) => ({ name: v.name, label: `${v.name}${v.localService ? '' : ' (cần mạng)'}` }))
   const best = voices.map((v) => [score(v), v] as const).filter(([s]) => s >= 0).sort((a, b) => b[0] - a[0])[0]
-  voice = best?.[1] ?? null
+  voice = voices.find((v) => v.name === settings.value.ttsVoice) ?? best?.[1] ?? null
   ttsVoiceName.value = voice ? `${voice.name}${voice.localService ? '' : ' (cần mạng)'}` : ''
   ttsStatus.value = voice ? 'ready' : 'missing'
 }
@@ -73,9 +77,34 @@ function unlock() {
 const UNLOCK_EVENTS = ['touchend', 'click', 'keydown'] as const
 if (synth) for (const ev of UNLOCK_EVENTS) window.addEventListener(ev, unlock, { capture: true, passive: true })
 
+/** Chọn lại giọng sau khi đổi cài đặt. */
+export function refreshVoice() { pickVoice() }
+
+function makeUtterance(text: string, rate: number) {
+  const u = new SpeechSynthesisUtterance(text)
+  u.lang = voice?.lang ?? 'zh-CN'
+  if (voice) u.voice = voice
+  u.rate = rate
+  return u
+}
+
 function utter(text: string, slow: boolean) {
   if (!synth) return
   if (ttsStatus.value === 'loading') pickVoice()
+  if (slow) {
+    // Đọc chậm: tách theo dấu câu, mỗi vế một lượt để có quãng nghỉ giữa các cụm.
+    const parts = text.split(/(?<=[，。！？；：、,.!?;:])/).map((p) => p.trim()).filter(Boolean)
+    if (parts.length > 1) {
+      if (synth.speaking || synth.pending) synth.cancel()
+      synth.resume()
+      parts.forEach((p, i) => {
+        const u = makeUtterance(p, settings.value.ttsRate * 0.65)
+        if (i === 0) u.onstart = () => { unlocked = true; pending = null }
+        synth.speak(u)
+      })
+      return
+    }
+  }
   const u = new SpeechSynthesisUtterance(text)
   u.lang = voice?.lang ?? 'zh-CN'
   if (voice) u.voice = voice
@@ -88,8 +117,41 @@ function utter(text: string, slow: boolean) {
   synth.speak(u)
 }
 
+export function stopSpeaking() {
+  pending = null
+  if (synth && (synth.speaking || synth.pending)) synth.cancel()
+}
+
 export function speak(text: string, slow = false) {
   if (!synth || !text) return
   if (!unlocked) pending = { text, slow, at: Date.now() }
   utter(text, slow)
+}
+
+/**
+ * Đọc hội thoại: mỗi người nói một giọng (nếu máy có nhiều giọng tiếng Trung),
+ * không thì đổi cao độ. Port từ Android Speaker.speakDialogue.
+ */
+export function speakDialogue(lines: [string, string][]) {
+  if (!synth || !lines.length) return
+  if (ttsStatus.value === 'loading') pickVoice()
+  const zh = synth.getVoices().filter((v) => score(v) >= 6).sort((a, b) => score(b) - score(a))
+  const speakers: string[] = []
+  lines.forEach(([s]) => { if (!speakers.includes(s)) speakers.push(s) })
+  const pitches = [1, 0.72, 1.25, 0.9]
+  if (synth.speaking || synth.pending) synth.cancel()
+  synth.resume()
+  unlocked = true
+  pending = null
+  lines.forEach(([s, text]) => {
+    if (!text.trim()) return
+    const i = Math.max(0, speakers.indexOf(s))
+    const u = new SpeechSynthesisUtterance(text)
+    const v = zh.length > 1 ? zh[i % zh.length] : voice
+    if (v) u.voice = v
+    u.lang = v?.lang ?? 'zh-CN'
+    u.rate = settings.value.ttsRate
+    u.pitch = zh.length > 1 && i < zh.length ? 1 : pitches[i % pitches.length]
+    synth.speak(u)
+  })
 }

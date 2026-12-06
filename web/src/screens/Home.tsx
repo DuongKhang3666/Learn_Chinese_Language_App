@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks'
-import { BookOpen, Bookmark, Flame, ListChecks, Network, PenLine, Plus, Share, Mic, X } from 'lucide-preact'
+import { BookOpen, Bookmark, FileText, Flame, ListChecks, Shuffle, Trophy, Network, PenLine, Plus, Share, Mic, X, Speech, NotebookPen } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
 import { daysSinceBackup, saveBackup, shouldRemindBackup, snoozeBackupReminder } from '../data/backup'
 import * as R from '../data/repo'
@@ -7,6 +7,7 @@ import { settings, updateSettings } from '../data/settings'
 import { flags, persistent, userVersion } from '../data/user'
 import { Card, Progress, Slider, toast, TtsWarning } from '../ui/components'
 import { nav } from '../ui/router'
+import { xpInfo } from '../data/xp'
 
 export const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1)
 export const isStandalone = () =>
@@ -102,6 +103,7 @@ export function Home() {
       <InstallHint />
       <BackupReminder />
       <TtsWarning />
+      <XpCard />
 
       <Card tone="primary">
         <div class="title-m">Hôm nay</div>
@@ -126,12 +128,11 @@ export function Home() {
       )}
 
       {next && (() => {
-        const isGrammar = next.kind === 'grammar'
-        const rest = goalReached && !isGrammar
+        const rest = goalReached && next.kind === 'vocab'
         return (
           <Card onClick={() => nav.go(R.itemRoute(next))} tone={rest ? 'muted' : undefined}>
             <div class="row gap">
-              <span class="icon-circle secondary">{isGrammar ? <Network size={20} /> : <BookOpen size={20} />}</span>
+              <span class="icon-circle secondary">{next.kind === 'grammar' ? <Network size={20} /> : next.kind === 'reading' ? <FileText size={20} /> : <BookOpen size={20} />}</span>
               <div class="grow">
                 <div class="label accent">
                   {rest ? `Đã đủ ${newToday} từ mới hôm nay 🎯` : !pinyinDone ? 'Bước 2: Học theo lộ trình' : 'Học tiếp'}
@@ -141,10 +142,15 @@ export function Home() {
                     <div class="title-m">{R.levelName(next.level)} · Bài {next.lesson}</div>
                     <div class="small">{rest ? 'Nên ôn tập rồi để mai học tiếp — học dồn sẽ làm số từ cần ôn tăng vọt.' : `${next.wordCount} từ mới, kèm kiểm tra cuối bài`}</div>
                   </>
-                ) : (
+                ) : next.kind === 'grammar' ? (
                   <>
                     <div class="title-m">Ngữ pháp · {next.title}</div>
                     <div class="small">{R.levelName(next.level)} · giải thích, ví dụ, bài tập sắp xếp câu</div>
+                  </>
+                ) : (
+                  <>
+                    <div class="title-m">Bài đọc · {next.title}</div>
+                    <div class="small">{R.levelName(next.level)} · {next.titleZh} · đọc hiểu, nghe, câu hỏi</div>
                   </>
                 )}
               </div>
@@ -158,10 +164,14 @@ export function Home() {
       <div class="grid2">
         <QuickTile label="Trắc nghiệm" icon={<ListChecks />} onClick={() => nav.go('/quiz')} />
         <QuickTile label="Luyện viết" icon={<PenLine />} onClick={() => nav.go('/writing/')} />
+        <QuickTile label="Luyện câu" icon={<Shuffle />} onClick={() => nav.go('/sentences')} />
+        <QuickTile label="Thi thử HSK" icon={<Trophy />} onClick={() => nav.go('/exam')} />
+        <QuickTile label="Luyện nói" icon={<Speech />} onClick={() => nav.go('/speaking')} />
+        <QuickTile label="Viết câu" icon={<NotebookPen />} onClick={() => nav.go('/sentencewriting')} />
         <QuickTile label="Pinyin" icon={<Mic />} onClick={() => nav.go('/pinyin')} />
         <QuickTile label="Thêm từ mới" icon={<Plus />} onClick={() => nav.go('/add/')} />
         <QuickTile label="Từ của tôi" icon={<Bookmark />} onClick={() => nav.go('/mywords')} />
-        <QuickTile label="Lộ trình" icon={<BookOpen />} onClick={() => nav.tab('/course')} />
+        <QuickTile label="Bài đọc" icon={<FileText />} onClick={() => nav.go('/readings')} />
       </div>
     </main>
   )
@@ -193,5 +203,24 @@ export function Onboarding() {
       <TtsWarning />
       <button type="button" class="btn filled block lg" onClick={() => updateSettings({ newPerDay: perDay, onboarded: true })}>Bắt đầu học</button>
     </main>
+  )
+}
+
+/** Cấp độ và XP (bấm để xem thống kê). Port từ Android HomeScreen. */
+function XpCard() {
+  void userVersion.value
+  const x = xpInfo()
+  return (
+    <Card onClick={() => nav.go('/stats')}>
+      <div class="row between">
+        <div>
+          <div class="title-m">Cấp {x.level} · {x.title}</div>
+          <div class="small muted">{x.total} XP · hôm nay +{x.today} XP</div>
+        </div>
+        <span style={{ fontSize: '1.6rem' }}>⭐</span>
+      </div>
+      <Progress value={x.into / x.size} />
+      <div class="tiny">Còn {x.size - x.into} XP lên cấp {x.level + 1}</div>
+    </Card>
   )
 }

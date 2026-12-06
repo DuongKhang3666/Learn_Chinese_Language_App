@@ -17,12 +17,17 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Draw
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.Reorder
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Style
 import androidx.compose.material3.Button
@@ -98,6 +103,22 @@ fun HomeScreen(nav: Nav) {
 
         TtsWarning()
 
+        val xp by remember { repo.xp() }.collectAsState(initial = null)
+        xp?.let { x ->
+            SectionCard(onClick = { nav.go(vn.hoctiengtrung.ui.Routes.STATS) }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Cấp ${x.level} · ${x.title}", style = MaterialTheme.typography.titleMedium)
+                        Text("${x.total} XP · hôm nay +${x.today} XP", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Text("⭐", style = MaterialTheme.typography.headlineSmall)
+                }
+                Spacer(Modifier.height(6.dp))
+                LinearProgressIndicator(progress = { x.intoLevel.toFloat() / x.levelSize }, modifier = Modifier.fillMaxWidth())
+                Text("Còn ${x.levelSize - x.intoLevel} XP lên cấp ${x.level + 1}", style = MaterialTheme.typography.labelSmall)
+            }
+        }
+
         // Mục tiêu hôm nay
         SectionCard(container = MaterialTheme.colorScheme.primaryContainer) {
             Text("Hôm nay", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
@@ -133,16 +154,19 @@ fun HomeScreen(nav: Nav) {
         }
         val goalReached = newToday >= settings.newPerDay
         next?.let { n ->
-            val isGrammar = n is PathItem.Grammar
-            // Đã đủ số từ mới hôm nay: vẫn cho học bài ngữ pháp, còn bài từ vựng thì khuyên để mai.
-            val rest = goalReached && !isGrammar
+            // Đã đủ số từ mới hôm nay: vẫn cho học bài ngữ pháp / bài đọc, còn bài từ vựng thì khuyên để mai.
+            val rest = goalReached && n is PathItem.Vocab
             SectionCard(
                 onClick = { nav.go(Routes.item(n)) },
                 container = if (rest) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surfaceContainerLowest,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconCircle(
-                        if (isGrammar) Icons.Filled.AccountTree else Icons.AutoMirrored.Filled.MenuBook,
+                        when (n) {
+                            is PathItem.Grammar -> Icons.Filled.AccountTree
+                            is PathItem.Reading -> Icons.AutoMirrored.Filled.Article
+                            else -> Icons.AutoMirrored.Filled.MenuBook
+                        },
                         MaterialTheme.colorScheme.onSecondaryContainer, MaterialTheme.colorScheme.secondaryContainer,
                     )
                     Spacer(Modifier.width(12.dp))
@@ -168,6 +192,10 @@ fun HomeScreen(nav: Nav) {
                                 Text("Ngữ pháp · ${n.title}", style = MaterialTheme.typography.titleMedium)
                                 Text("${levelName(n.level)} · giải thích, ví dụ, bài tập sắp xếp câu", style = MaterialTheme.typography.bodySmall)
                             }
+                            is PathItem.Reading -> {
+                                Text("Bài đọc · ${n.title}", style = MaterialTheme.typography.titleMedium)
+                                Text("${levelName(n.level)} · ${n.titleZh} · đọc hiểu, nghe, câu hỏi", style = MaterialTheme.typography.bodySmall)
+                            }
                         }
                     }
                     FilledTonalButton(onClick = { nav.go(Routes.item(n)) }) { Text(if (rest) "Vẫn học" else "Học") }
@@ -181,12 +209,20 @@ fun HomeScreen(nav: Nav) {
             QuickTile("Luyện viết", Icons.Filled.Draw, Modifier.weight(1f)) { nav.go(Routes.writing("")) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            QuickTile("Luyện câu", Icons.Filled.Reorder, Modifier.weight(1f)) { nav.go(Routes.SENTENCES) }
+            QuickTile("Thi thử HSK", Icons.Filled.EmojiEvents, Modifier.weight(1f)) { nav.go(Routes.EXAM) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            QuickTile("Luyện nói", Icons.Filled.Mic, Modifier.weight(1f)) { nav.go(Routes.SPEAKING) }
+            QuickTile("Viết câu", Icons.Filled.EditNote, Modifier.weight(1f)) { nav.go(Routes.SENTENCE_WRITING) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             QuickTile("Pinyin", Icons.Filled.RecordVoiceOver, Modifier.weight(1f)) { nav.go(Routes.PINYIN) }
             QuickTile("Thêm từ mới", Icons.Filled.Add, Modifier.weight(1f)) { nav.go(Routes.addWord()) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             QuickTile("Từ của tôi", Icons.Filled.Style, Modifier.weight(1f)) { nav.go(Routes.MY_WORDS) }
-            QuickTile("Lộ trình", Icons.AutoMirrored.Filled.MenuBook, Modifier.weight(1f)) { nav.tab(Routes.COURSE) }
+            QuickTile("Bài đọc", Icons.AutoMirrored.Filled.Article, Modifier.weight(1f)) { nav.go(Routes.READINGS) }
         }
         Spacer(Modifier.height(8.dp))
     }

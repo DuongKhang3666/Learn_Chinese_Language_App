@@ -51,6 +51,7 @@ export function Course() {
         const items = path.filter((p) => p.level === level)
         const ls = items.filter((p) => p.kind === 'vocab')
         const gs = items.filter((p) => p.kind === 'grammar')
+        const rs = items.filter((p) => p.kind === 'reading')
         const done = ls.filter(R.isDone).length
         const open = expanded === level
         return (
@@ -61,7 +62,7 @@ export function Course() {
                 <div class="small">{LEVEL_DESC[level]}</div>
                 <Progress value={ls.length ? done / ls.length : 0} />
                 <div class="label">
-                  {done}/{ls.length} bài · {ls.reduce((s, p) => s + (p.kind === 'vocab' ? p.wordCount : 0), 0)} từ · {gs.filter(R.isDone).length}/{gs.length} ngữ pháp
+                  {done}/{ls.length} bài · {ls.reduce((s, p) => s + (p.kind === 'vocab' ? p.wordCount : 0), 0)} từ · {gs.filter(R.isDone).length}/{gs.length} ngữ pháp · {rs.filter(R.isDone).length}/{rs.length} bài đọc
                 </div>
               </div>
               {open ? <ChevronUp /> : <ChevronDown />}
@@ -71,15 +72,15 @@ export function Course() {
                 {items.map((p) => {
                   const isDone = R.isDone(p)
                   const isNext = next === p
-                  const grammar = p.kind === 'grammar'
-                  const label = p.kind === 'vocab' ? String(p.lesson) : '语'
+                  const label = p.kind === 'vocab' ? String(p.lesson) : p.kind === 'grammar' ? '语' : '读'
+                  const name = p.kind === 'vocab' ? `Bài ${p.lesson}` : p.kind === 'grammar' ? `Ngữ pháp: ${p.title}` : `Bài đọc: ${p.title}`
                   return (
                     <button
                       type="button"
-                      key={p.kind + (p.kind === 'vocab' ? p.lesson : p.id)}
-                      class={`bubble ${isDone ? 'done' : isNext ? 'next' : grammar ? 'grammar' : ''}`}
-                      aria-label={p.kind === 'vocab' ? `Bài ${p.lesson}${isDone ? ' (đã học)' : ''}` : `Ngữ pháp: ${p.title}${isDone ? ' (đã học)' : ''}`}
-                      title={p.kind === 'grammar' ? p.title : undefined}
+                      key={R.itemKey(p)}
+                      class={`bubble ${isDone ? 'done' : isNext ? 'next' : p.kind === 'vocab' ? '' : p.kind}`}
+                      aria-label={name + (isDone ? ' (đã học)' : '')}
+                      title={p.kind === 'vocab' ? undefined : p.title}
                       onClick={() => nav.go(R.itemRoute(p))}
                     >
                       {isDone ? <Check size={20} /> : label}

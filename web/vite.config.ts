@@ -33,6 +33,7 @@ export default defineConfig({
   define: {
     __CONTENT_URL__: JSON.stringify(data.url),
     __CONTENT_GZ_SIZE__: String(data.size),
+    __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf8')).version.replace(/\.0$/, '')),
   },
   plugins: [
     preact(),

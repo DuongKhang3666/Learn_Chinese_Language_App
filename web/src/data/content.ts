@@ -13,10 +13,17 @@ export interface Word {
   id: number; simplified: string; traditional: string; pinyin: string; pinyinPlain: string
   hanViet: string; meaningVi: string; meaningEn: string; pos: string; level: number; lesson: number; orderInLevel: number
 }
-export interface Example { id: number; wordId: number; zh: string; pinyin: string; translation: string; lang: string }
+export interface Example { id: number; wordId: number; zh: string; pinyin: string; translation: string; lang: string; seg: string }
+/** Câu ví dụ kèm từ đích (bài tập mức câu, đề thi thử). */
+export interface SentenceRow { id: number; zh: string; pinyin: string; translation: string; seg: string; word: string; wordPinyin: string; wordMeaning: string; level: number }
 export interface CharInfo { ch: string; hanViet: string; pinyin: string; meaningVi: string; strokes: string }
 export interface DictEntry { id: number; simplified: string; traditional: string; pinyin: string; pinyinPlain: string; meaningVi: string }
 export interface Grammar { id: number; level: number; afterLesson: number; orderNo: number; title: string; pattern: string; body: string; examples: string }
+/**
+ * Bài đọc: body = JSON [{t: [[từ, pinyin], …], vi, sp?}] (mỗi phần tử là một đoạn / một lượt thoại),
+ * questions = JSON [{q, o: [...], a}].
+ */
+export interface Reading { id: number; level: number; afterLesson: number; orderNo: number; title: string; titleZh: string; body: string; questions: string }
 export interface LessonInfo { level: number; lesson: number; wordCount: number }
 export interface LevelCount { level: number; total: number }
 /** Chữ có dữ liệu nét; số nét = số đường "M " trong JSON của Make Me a Hanzi. */
@@ -122,6 +129,13 @@ export const content = {
     inChunks(list, (m, c) => all<LevelCount>(`SELECT level, COUNT(*) AS total FROM words WHERE simplified IN (${m}) GROUP BY level`, c)),
   randomWords: (maxLevel: number, n: number) =>
     all<Word>('SELECT * FROM words WHERE level <= ? ORDER BY RANDOM() LIMIT ?', [maxLevel, n]),
+  randomWordsAt: (level: number, n: number) => all<Word>('SELECT * FROM words WHERE level = ? ORDER BY RANDOM() LIMIT ?', [level, n]),
+  randomSentences: (minLevel: number, maxLevel: number, maxLen: number, n: number) =>
+    all<SentenceRow>(`SELECT e.id, e.zh, e.pinyin, e.translation, e.seg, w.simplified AS word, w.pinyin AS wordPinyin,
+     w.meaningVi AS wordMeaning, w.level FROM examples e JOIN words w ON w.id = e.wordId WHERE e.seg != '' AND w.level BETWEEN ? AND ? AND length(e.zh) <= ? ORDER BY RANDOM() LIMIT ?`, [minLevel, maxLevel, maxLen, n]),
+  sentencesFor: (list: string[], maxLen: number, n: number) =>
+    inChunks(list, (m, c) => all<SentenceRow>(`SELECT e.id, e.zh, e.pinyin, e.translation, e.seg, w.simplified AS word, w.pinyin AS wordPinyin,
+     w.meaningVi AS wordMeaning, w.level FROM examples e JOIN words w ON w.id = e.wordId WHERE e.seg != '' AND w.simplified IN (${m}) AND length(e.zh) <= ? ORDER BY RANDOM() LIMIT ?`, [...c, maxLen, n])),
   examples: (wordId: number) => all<Example>('SELECT * FROM examples WHERE wordId = ? ORDER BY id', [wordId]),
   charInfo: (ch: string) => one<CharInfo>('SELECT * FROM chars WHERE ch = ?', [ch]),
   chars: (list: string[]) => inChunks(list, (m, c) => all<CharInfo>(`SELECT * FROM chars WHERE ch IN (${m})`, c)),
@@ -145,4 +159,6 @@ export const content = {
   wordPositions: () => all<WordPos>('SELECT simplified, level, lesson FROM words ORDER BY level, lesson, orderInLevel'),
   grammarAll: () => all<Grammar>('SELECT * FROM grammar ORDER BY level, afterLesson, orderNo'),
   grammar: (id: number) => one<Grammar>('SELECT * FROM grammar WHERE id = ?', [id]),
+  readingsAll: () => all<Reading>('SELECT * FROM readings ORDER BY level, afterLesson, orderNo'),
+  reading: (id: number) => one<Reading>('SELECT * FROM readings WHERE id = ?', [id]),
 }

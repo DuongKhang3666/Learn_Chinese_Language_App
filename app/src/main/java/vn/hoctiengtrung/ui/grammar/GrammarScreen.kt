@@ -122,13 +122,7 @@ fun GrammarScreen(nav: Nav, id: Int) {
                         }
                         next?.let { n ->
                             Button(onClick = { nav.back(); nav.go(Routes.item(n)) }, modifier = Modifier.fillMaxWidth()) {
-                                Text(
-                                    when (n) {
-                                        is PathItem.Vocab -> "Tiếp theo: ${levelName(n.level)} · Bài ${n.lesson}"
-                                        is PathItem.Grammar -> "Tiếp theo: Ngữ pháp · ${n.title}"
-                                    },
-                                    maxLines = 1,
-                                )
+                                Text(Routes.nextLabel(n), maxLines = 1)
                             }
                         }
                         OutlinedButton(onClick = { finished = false; practicing = false }, modifier = Modifier.fillMaxWidth()) { Text("Xem lại bài") }

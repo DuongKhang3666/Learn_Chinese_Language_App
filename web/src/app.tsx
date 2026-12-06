@@ -13,6 +13,9 @@ import { Lesson } from './screens/Lesson'
 import { AddWord, MyWords } from './screens/MyWords'
 import { Pinyin } from './screens/Pinyin'
 import { Quiz } from './screens/Quiz'
+import { Exam, SentencePractice } from './screens/Practice'
+import { Reading, ReadingList } from './screens/Reading'
+import { SentenceWriting, Speaking } from './screens/Skills'
 import { Review } from './screens/Review'
 import { More, Settings } from './screens/Settings'
 import { Stats } from './screens/Stats'
@@ -28,10 +31,16 @@ const SCREENS: Screen[] = [
   ['/more', () => <More />],
   ['/lesson/:level/:lesson', (p) => <Lesson key={`${p.level}/${p.lesson}`} level={Number(p.level)} lesson={Number(p.lesson)} />],
   ['/grammar/:id', (p) => <Grammar key={p.id} id={Number(p.id)} />],
+  ['/reading/:id', (p) => <Reading key={p.id} id={Number(p.id)} />],
+  ['/readings', () => <ReadingList />],
   ['/word/:hanzi', (p) => <WordPage key={p.hanzi} hanzi={p.hanzi} />],
   ['/writing/:text', (p) => <Writing key={p.text} initial={p.text} />],
   ['/add/:hanzi', (p) => <AddWord key={p.hanzi} initial={p.hanzi} />],
   ['/quiz', () => <Quiz />],
+  ['/sentences', () => <SentencePractice />],
+  ['/exam', () => <Exam />],
+  ['/speaking', () => <Speaking />],
+  ['/sentencewriting', () => <SentenceWriting />],
   ['/pinyin', () => <Pinyin />],
   ['/mywords', () => <MyWords />],
   ['/stats', () => <Stats />],

@@ -52,6 +52,21 @@ data class ExampleEntity(
     val translation: String,
     /** "vi" hoặc "en". */
     val lang: String,
+    /** Câu đã tách từ (cách nhau dấu cách) — chỉ có ở câu biên soạn tay; rỗng với câu Tatoeba. */
+    @ColumnInfo(defaultValue = "") val seg: String,
+)
+
+/** Câu ví dụ kèm từ đích, dùng cho bài tập mức câu và đề thi thử. */
+data class SentenceRow(
+    val id: Int,
+    val zh: String,
+    val pinyin: String,
+    val translation: String,
+    val seg: String,
+    val word: String,
+    val wordPinyin: String,
+    val wordMeaning: String,
+    val level: Int,
 )
 
 /** Dữ liệu một chữ Hán: âm Hán Việt và nét viết (JSON từ Make Me a Hanzi). */
@@ -95,6 +110,24 @@ data class GrammarEntity(
     val examples: String,
 )
 
+/**
+ * Bài đọc ngắn, chèn vào lộ trình sau bài từ vựng [afterLesson] (sau các bài ngữ pháp cùng chỗ).
+ * body: JSON [{"t":[["我","wǒ"],["是","shì"],["。",""]],"vi":"…","sp":[["小明","Xiǎo Míng"]]}] — mỗi phần tử
+ * là một đoạn văn (hoặc một lượt thoại, sp = người nói), t = các từ kèm pinyin.
+ * questions: JSON [{"q":"…","o":["…","…"],"a":0}] — câu hỏi đọc hiểu, a = chỉ số đáp án đúng.
+ */
+@Entity(tableName = "readings", indices = [Index("level")])
+data class ReadingEntity(
+    @PrimaryKey val id: Int,
+    val level: Int,
+    val afterLesson: Int,
+    val orderNo: Int,
+    val title: String,
+    val titleZh: String,
+    val body: String,
+    val questions: String,
+)
+
 data class LessonInfo(val level: Int, val lesson: Int, val wordCount: Int)
 
 data class LevelCount(val level: Int, val total: Int)
@@ -133,8 +166,26 @@ interface ContentDao {
     @Query("SELECT * FROM words WHERE level <= :maxLevel ORDER BY RANDOM() LIMIT :n")
     suspend fun randomWords(maxLevel: Int, n: Int): List<WordEntity>
 
+    @Query("SELECT * FROM words WHERE level = :level ORDER BY RANDOM() LIMIT :n")
+    suspend fun randomWordsAt(level: Int, n: Int): List<WordEntity>
+
     @Query("SELECT * FROM examples WHERE wordId = :wordId ORDER BY id")
     suspend fun examples(wordId: Int): List<ExampleEntity>
+
+    @Query(
+        """SELECT e.id, e.zh, e.pinyin, e.translation, e.seg, w.simplified AS word, w.pinyin AS wordPinyin,
+           w.meaningVi AS wordMeaning, w.level FROM examples e JOIN words w ON w.id = e.wordId
+           WHERE e.seg != '' AND w.level BETWEEN :minLevel AND :maxLevel AND length(e.zh) <= :maxLen
+           ORDER BY RANDOM() LIMIT :n"""
+    )
+    suspend fun randomSentences(minLevel: Int, maxLevel: Int, maxLen: Int, n: Int): List<SentenceRow>
+
+    @Query(
+        """SELECT e.id, e.zh, e.pinyin, e.translation, e.seg, w.simplified AS word, w.pinyin AS wordPinyin,
+           w.meaningVi AS wordMeaning, w.level FROM examples e JOIN words w ON w.id = e.wordId
+           WHERE e.seg != '' AND w.simplified IN (:list) AND length(e.zh) <= :maxLen ORDER BY RANDOM() LIMIT :n"""
+    )
+    suspend fun sentencesFor(list: List<String>, maxLen: Int, n: Int): List<SentenceRow>
 
     @Query("SELECT * FROM chars WHERE ch = :ch")
     suspend fun charInfo(ch: String): CharEntity?
@@ -180,10 +231,17 @@ interface ContentDao {
 
     @Query("SELECT * FROM grammar WHERE id = :id")
     suspend fun grammar(id: Int): GrammarEntity?
+
+    @Query("SELECT * FROM readings ORDER BY level, afterLesson, orderNo")
+    suspend fun readingsAll(): List<ReadingEntity>
+
+    @Query("SELECT * FROM readings WHERE id = :id")
+    suspend fun reading(id: Int): ReadingEntity?
 }
 
 @Database(
-    entities = [WordEntity::class, ExampleEntity::class, CharEntity::class, DictEntity::class, GrammarEntity::class],
+    entities = [WordEntity::class, ExampleEntity::class, CharEntity::class, DictEntity::class, GrammarEntity::class,
+        ReadingEntity::class],
     version = ContentDatabase.VERSION,
     exportSchema = true,
 )
@@ -192,7 +250,7 @@ abstract class ContentDatabase : RoomDatabase() {
 
     companion object {
         /** Tăng số này mỗi khi tạo lại assets/content.db để app chép bản mới. */
-        const val VERSION = 3
+        const val VERSION = 9
 
         fun create(context: Context): ContentDatabase =
             Room.databaseBuilder(context, ContentDatabase::class.java, "content.db")

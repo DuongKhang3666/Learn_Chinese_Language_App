@@ -10,6 +10,8 @@ export const REVIEW_MODES: { id: ReviewMode; label: string }[] = [
 export interface AppSettings {
   newPerDay: number
   ttsRate: number
+  /** Tên giọng đọc đã chọn; rỗng = tự chọn. */
+  ttsVoice: string
   /** 0 = theo hệ thống, 1 = sáng, 2 = tối. */
   theme: number
   autoPlayAudio: boolean
@@ -28,6 +30,7 @@ export interface AppSettings {
 const DEFAULTS: AppSettings = {
   newPerDay: 10,
   ttsRate: 0.9,
+  ttsVoice: '',
   theme: 0,
   autoPlayAudio: true,
   showHanViet: true,

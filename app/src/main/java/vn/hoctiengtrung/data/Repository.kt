@@ -9,6 +9,7 @@ import vn.hoctiengtrung.data.content.DictEntity
 import vn.hoctiengtrung.data.content.ExampleEntity
 import vn.hoctiengtrung.data.content.LessonInfo
 import vn.hoctiengtrung.data.content.LevelCount
+import vn.hoctiengtrung.data.content.ReadingEntity
 import vn.hoctiengtrung.data.content.WordEntity
 import vn.hoctiengtrung.data.user.CardEntity
 import vn.hoctiengtrung.data.user.CustomWordEntity
@@ -46,15 +47,23 @@ data class SearchHit(
 
 data class LessonRef(val level: Int, val lesson: Int)
 
-/** Một mục trên lộ trình: bài từ vựng hoặc bài ngữ pháp. */
+/** Một mục trên lộ trình: bài từ vựng, bài ngữ pháp hoặc bài đọc. */
 sealed interface PathItem {
     val level: Int
 
     data class Vocab(override val level: Int, val lesson: Int, val wordCount: Int) : PathItem
     data class Grammar(override val level: Int, val id: Int, val afterLesson: Int, val title: String) : PathItem
+    data class Reading(override val level: Int, val id: Int, val afterLesson: Int, val title: String, val titleZh: String) : PathItem
 }
 
 fun grammarFlag(id: Int) = "g:$id"
+fun readingFlag(id: Int) = "r:$id"
+
+/** Mục chưa học đầu tiên sau mục đã học cuối cùng; nếu phía sau đã học hết thì lấy mục chưa học đầu tiên. */
+fun <T> nextAfterFrontier(path: List<T>, done: (T) -> Boolean): T? {
+    val last = path.indexOfLast(done)
+    return path.drop(last + 1).firstOrNull { !done(it) } ?: path.firstOrNull { !done(it) }
+}
 
 /** Cờ đánh dấu đã tự viết xong một chữ (lưu thời điểm, đi kèm file sao lưu). */
 fun writingFlag(ch: String) = "wr:$ch"
@@ -117,13 +126,15 @@ class Repository(
 
     private var pathCache: List<PathItem>? = null
 
-    /** Toàn bộ lộ trình: mỗi cấp gồm các bài từ vựng, xen bài ngữ pháp theo afterLesson. */
+    /** Toàn bộ lộ trình: mỗi cấp gồm các bài từ vựng, xen bài ngữ pháp rồi bài đọc theo afterLesson. */
     suspend fun path(): List<PathItem> = pathCache ?: run {
         val grammar = c.grammarAll().groupBy { it.level to it.afterLesson }
+        val readings = c.readingsAll().groupBy { it.level to it.afterLesson }
         val out = ArrayList<PathItem>()
         c.lessons().forEach { l ->
             out += PathItem.Vocab(l.level, l.lesson, l.wordCount)
             grammar[l.level to l.lesson]?.forEach { g -> out += PathItem.Grammar(g.level, g.id, g.afterLesson, g.title) }
+            readings[l.level to l.lesson]?.forEach { r -> out += PathItem.Reading(r.level, r.id, r.afterLesson, r.title, r.titleZh) }
         }
         out.also { pathCache = it }
     }
@@ -131,13 +142,17 @@ class Repository(
     fun isDone(item: PathItem, lessonsDone: Set<Pair<Int, Int>>, flags: Set<String>): Boolean = when (item) {
         is PathItem.Vocab -> (item.level to item.lesson) in lessonsDone
         is PathItem.Grammar -> grammarFlag(item.id) in flags
+        is PathItem.Reading -> readingFlag(item.id) in flags
     }
 
-    /** Mục đầu tiên chưa học trên lộ trình. */
+    /**
+     * Mục học tiếp theo: mục chưa học đầu tiên sau mục đã học xa nhất. Bài mới được chèn vào đoạn đã qua
+     * (khi cập nhật nội dung) không kéo người học quay lại; chúng vẫn hiện chưa học trên lộ trình.
+     */
     suspend fun nextItem(): PathItem? {
         val done = u.allLessonProgress().map { it.level to it.lesson }.toSet()
         val flags = u.allFlags().map { it.key }.toSet()
-        return path().firstOrNull { !isDone(it, done, flags) }
+        return nextAfterFrontier(path()) { isDone(it, done, flags) }
     }
 
     suspend fun nextLesson(): LessonRef? {
@@ -148,6 +163,10 @@ class Repository(
     suspend fun grammar(id: Int) = c.grammar(id)
 
     suspend fun completeGrammar(id: Int) = setFlag(grammarFlag(id))
+
+    suspend fun reading(id: Int): ReadingEntity? = c.reading(id)
+    suspend fun readingsAll(): List<ReadingEntity> = c.readingsAll()
+    suspend fun completeReading(id: Int) = setFlag(readingFlag(id))
 
     suspend fun isLessonDone(level: Int, lesson: Int) =
         u.allLessonProgress().any { it.level == level && it.lesson == lesson }
@@ -233,6 +252,23 @@ class Repository(
         }
         return items.distinctBy { it.hanzi }
     }
+
+    /** Câu biên soạn (đã tách từ) của một cấp, độ dài vừa với cấp đó. */
+    suspend fun sentences(level: Int, n: Int): List<vn.hoctiengtrung.data.content.SentenceRow> =
+        c.randomSentences(level, level, maxSentenceLen(level), n)
+
+    /** Câu của những từ đã có trong ôn tập; thiếu thì bù bằng câu HSK 1. */
+    suspend fun learnedSentences(n: Int): List<vn.hoctiengtrung.data.content.SentenceRow> {
+        val words = u.randomCards(400).map { it.key }.filter { it.startsWith("w:") }.map { it.substring(2) }
+        val rows = if (words.isEmpty()) emptyList() else words.chunked(400).flatMap { c.sentencesFor(it, 24, n) }
+        return (rows + if (rows.size < n) c.randomSentences(1, 1, 14, n - rows.size) else emptyList())
+            .distinctBy { it.id }.shuffled().take(n)
+    }
+
+    fun maxSentenceLen(level: Int) = when (level) { 1 -> 12; 2 -> 14; 3 -> 16; 4 -> 20; else -> 26 }
+
+    suspend fun levelWords(level: Int, n: Int): List<StudyItem> =
+        c.randomWordsAt(level, n).map { it.toItem() }
 
     suspend fun distractors(level: Int, n: Int): List<StudyItem> =
         c.randomWords(maxOf(level, 1), n).map { it.toItem() }
@@ -362,6 +398,20 @@ class Repository(
     }
 
     // ------------------------------------------------------------------ cờ
+
+    /** XP tổng và XP hôm nay (xem [Xp]). */
+    fun xp(): Flow<XpInfo> {
+        val today = LocalDate.now().toString()
+        val start = LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        return combine(u.logCount(), u.reviewsOnDay(today), u.lessonProgress(), u.flags()) { logs, logsToday, lessons, flags ->
+            val g = flags.filter { it.key.startsWith("g:") }
+            val r = flags.filter { it.key.startsWith("r:") }
+            XpInfo(
+                total = Xp.total(logs, lessons.size, g.size, r.size),
+                today = Xp.total(logsToday, lessons.count { it.completedAt >= start }, g.count { it.value >= start }, r.count { it.value >= start }),
+            )
+        }
+    }
 
     fun flags(): Flow<Map<String, Long>> = u.flags().map { l -> l.associate { it.key to it.value } }
     suspend fun setFlag(key: String) = u.setFlag(FlagEntity(key, System.currentTimeMillis()))

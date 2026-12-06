@@ -26,6 +26,13 @@ class Speaker(private val context: Context) {
 
     private var tts: TextToSpeech? = null
     private var rate = 0.9f
+    private var preferredVoice = ""
+
+    /** Các giọng tiếng Trung (giản thể) đã cài trên máy, để chọn trong Cài đặt. */
+    private val _voices = MutableStateFlow<List<VoiceInfo>>(emptyList())
+    val voices: StateFlow<List<VoiceInfo>> = _voices
+
+    data class VoiceInfo(val name: String, val label: String)
 
     init {
         start()
@@ -55,7 +62,15 @@ class Speaker(private val context: Context) {
             else -> Status.READY
         }
         if (_status.value == Status.READY) {
-            bestVoice(t)?.let { t.voice = it }
+            _voices.value = zhVoices(t).mapIndexed { i, v ->
+                val gender = when {
+                    v.name.contains("female", true) -> " · nữ"
+                    v.name.contains("male", true) -> " · nam"
+                    else -> ""
+                }
+                VoiceInfo(v.name, "Giọng ${i + 1}$gender")
+            }
+            applyVoice(t)
             t.setSpeechRate(rate)
         }
     }
@@ -69,6 +84,17 @@ class Speaker(private val context: Context) {
             ?.firstOrNull()
     }.getOrNull()
 
+    /** Chọn giọng theo tên (rỗng = tự chọn giọng tốt nhất). */
+    fun setVoice(name: String) {
+        preferredVoice = name
+        tts?.let { if (_status.value == Status.READY) applyVoice(it) }
+    }
+
+    private fun applyVoice(t: TextToSpeech) {
+        val v = zhVoices(t).firstOrNull { it.name == preferredVoice } ?: bestVoice(t)
+        v?.let { t.voice = it }
+    }
+
     fun setRate(value: Float) {
         rate = value
         tts?.setSpeechRate(value)
@@ -77,12 +103,54 @@ class Speaker(private val context: Context) {
     fun speak(text: String, slow: Boolean = false) {
         val t = tts ?: return
         if (_status.value != Status.READY) return
-        t.setSpeechRate(if (slow) rate * 0.6f else rate)
-        t.speak(text, TextToSpeech.QUEUE_FLUSH, null, text.hashCode().toString())
+        if (!slow) {
+            t.setSpeechRate(rate)
+            t.speak(text, TextToSpeech.QUEUE_FLUSH, null, text.hashCode().toString())
+            return
+        }
+        // Đọc chậm: tách theo dấu câu, nghỉ giữa các vế cho dễ nghe từng cụm.
+        t.setSpeechRate(rate * 0.65f)
+        val parts = text.split(Regex("(?<=[，。！？；：、,.!?;:])")).map { it.trim() }.filter { it.isNotEmpty() }
+        parts.forEachIndexed { i, p ->
+            t.speak(p, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "slow$i")
+            if (i < parts.size - 1) t.playSilentUtterance(400, TextToSpeech.QUEUE_ADD, "sgap$i")
+        }
     }
 
     fun stop() {
         tts?.stop()
+    }
+
+    /** Các giọng zh-CN đã cài (để đọc hội thoại nhiều người). */
+    private fun zhVoices(t: TextToSpeech): List<Voice> = runCatching {
+        t.voices.orEmpty()
+            .filter { it.locale.language == "zh" && (it.locale.country == "CN" || it.locale.country.isEmpty()) }
+            .filter { !it.features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED) && !it.isNetworkConnectionRequired }
+            .sortedByDescending { it.quality }
+    }.getOrDefault(emptyList())
+
+    /**
+     * Đọc lần lượt nhiều câu; [lines] = (người nói, câu). Mỗi người nói một giọng khác
+     * (giọng khác nếu máy có nhiều giọng, nếu không thì đổi cao độ).
+     */
+    fun speakDialogue(lines: List<Pair<String, String>>) {
+        val t = tts ?: return
+        if (_status.value != Status.READY || lines.isEmpty()) return
+        val voices = zhVoices(t)
+        val default = t.voice
+        val order = lines.map { it.first }.distinct()
+        t.setSpeechRate(rate)
+        lines.forEachIndexed { i, (sp, text) ->
+            val k = order.indexOf(sp).coerceAtLeast(0)
+            if (voices.size > 1) t.voice = voices[k % voices.size]
+            t.setPitch(if (voices.size > 1) 1f else listOf(1f, 0.72f, 1.25f, 0.9f)[k % 4])
+            t.speak(text, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "dlg$i")
+            t.playSilentUtterance(350, TextToSpeech.QUEUE_ADD, "gap$i")
+        }
+        t.setPitch(1f)
+        default?.let { t.voice = it }
+        // Giọng của câu cuối được đặt trước khi đọc xong; đặt lại giọng đã chọn cho lần sau.
+        applyVoice(t)
     }
 
     /** Mở màn hình tải dữ liệu giọng nói của engine hiện tại. */

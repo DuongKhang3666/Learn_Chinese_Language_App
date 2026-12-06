@@ -426,6 +426,7 @@ button.list-row:active { background: var(--surface-high); }
 .bubble.done { background: var(--secondary); border-color: var(--secondary); color: var(--on-secondary); }
 .bubble.next { background: var(--primary); border-color: var(--primary); color: var(--on-primary); box-shadow: 0 0 0 4px var(--primary-c); }
 .bubble.grammar { border-style: dashed; border-color: var(--tertiary); color: var(--tertiary); font-family: var(--cjk); }
+.bubble.reading { border-style: dashed; border-color: var(--primary); color: var(--primary); background: var(--primary-c); font-family: var(--cjk); }
 
 /* ------------------------------------------------------------------ học & ôn */
 
@@ -505,6 +506,22 @@ button.list-row:active { background: var(--surface-high); }
 .token.filled { background: var(--secondary-c); color: var(--on-secondary-c); }
 .token.outlined { background: var(--surface-lowest); border: 1px solid var(--outline); }
 
+/* ------------------------------------------------------------------ bài đọc */
+
+.wrap-row { flex-wrap: wrap; }
+.align-top { align-items: flex-start; }
+.reading { display: flex; flex-direction: column; gap: 16px; }
+.reading-text { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: flex-end; font-family: var(--cjk); font-size: 22px; line-height: 1.6; }
+.reading-text.ruby { gap: 6px 3px; }
+.tok { display: inline-flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; color: inherit; font: inherit; border-radius: 6px; }
+.tok.bold { font-weight: 700; }
+button.tok.word { cursor: pointer; }
+button.tok.word:active, button.tok.word:hover { background: var(--secondary-c); }
+.tok-py { font-family: var(--sans, system-ui); font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.reading-vi { margin-top: 4px; padding-right: 40px; color: var(--on-variant); font-size: 15px; }
+.reading-options { display: grid; gap: 8px; margin-top: 8px; }
+.option.left { justify-content: flex-start; gap: 8px; text-align: left; min-height: 48px; }
+
 /* ------------------------------------------------------------------ luyện viết */
 
 .board { display: flex; justify-content: center; padding: 12px; background: var(--surface-lowest); }
@@ -581,3 +598,32 @@ button.list-row:active { background: var(--surface-high); }
 .char-py { font-size: 11px; white-space: nowrap; }
 .char-check { position: absolute; top: 4px; right: 4px; color: var(--secondary); }
 .card-primary .progress > div { background: var(--primary); }
+
+/* ---- Bài tập mức câu / thi thử */
+.row-c { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.accent-ok { color: var(--ok); }
+.accent-error { color: var(--error); }
+.link { background: none; border: 0; padding: 0; color: inherit; text-align: left; cursor: pointer; }
+.sent-l { font-size: 26px; line-height: 1.5; text-align: center; margin-top: 8px; }
+.option.picked { border-color: var(--primary); }
+.order-answer {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 72px; margin: 16px 0;
+  padding: 10px; border-radius: 14px; background: var(--surface-high, var(--surface-low));
+}
+.order-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+.tok {
+  font-size: 22px; padding: 6px 14px; border-radius: 10px; border: 1px solid transparent;
+  background: var(--secondary-c, var(--primary-c)); color: inherit; cursor: pointer;
+}
+.tok.used { background: transparent; border-color: var(--outline-v); color: transparent; }
+.exam-level { display: flex; align-items: center; gap: 8px; }
+.exam-level.on { outline: 2px solid var(--primary); }
+.exam-head { display: flex; justify-content: space-between; align-items: center; }
+.score-row { display: flex; justify-content: space-between; padding: 4px 0; }
+
+.passage { background: var(--surface-2, rgba(127,127,127,.08)); border-radius: 12px; padding: 12px 14px; font-size: 1.15rem; line-height: 1.8; text-align: left; }
+.text-input { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.3rem; padding: 12px; border-radius: 12px; border: 1px solid var(--outline, #8888); background: transparent; color: inherit; resize: vertical; }
+.icon-btn.on { outline: 3px solid var(--primary, #c33); }
+.badge-row { display: flex; gap: 12px; align-items: center; padding: 6px 0; }
+.badge-icon { font-size: 1.6rem; width: 36px; text-align: center; }
+.accent-tone { color: #e65100; }

@@ -29,6 +29,7 @@ class MainActivity : ComponentActivity() {
                 Reminder.schedule(applicationContext, s.reminderEnabled, s.reminderHour, s.reminderMinute)
             }
             LaunchedEffect(s.ttsRate) { container.speaker.setRate(s.ttsRate) }
+            LaunchedEffect(s.ttsVoice) { container.speaker.setVoice(s.ttsVoice) }
             CompositionLocalProvider(LocalContainer provides container, LocalSettings provides s) {
                 AppTheme(themeMode = s.theme) { AppNav(startOnboarding = startOnboarding) }
             }

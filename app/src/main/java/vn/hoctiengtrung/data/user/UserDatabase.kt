@@ -141,6 +141,9 @@ interface UserDao {
     @Query("SELECT COUNT(*) FROM review_logs WHERE day = :day")
     fun reviewsOnDay(day: String): Flow<Int>
 
+    @Query("SELECT COUNT(*) FROM review_logs")
+    fun logCount(): Flow<Int>
+
     @Query("SELECT COUNT(*) FROM review_logs WHERE day = :day AND stateBefore = 0")
     fun newOnDay(day: String): Flow<Int>
 

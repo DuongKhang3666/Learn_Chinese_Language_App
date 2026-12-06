@@ -1,0 +1,492 @@
+[
+ {
+  "id": 1,
+  "after": 9,
+  "title": "Người bạn tốt của tôi",
+  "titleZh": "我 的 好 朋友",
+  "names": [
+   "小明",
+   "大卫"
+  ],
+  "body": [
+   {
+    "zh": "我 叫 小明|Xiǎo_Míng 。 我 有 一 个 好 朋友 ， 他 叫 大卫|Dàwèi 。",
+    "vi": "Tôi tên là Tiểu Minh. Tôi có một người bạn tốt, cậu ấy tên là David."
+   },
+   {
+    "zh": "大卫 很 高 ， 也 很 爱 说 。 他 现在 也 住 在 这里 。",
+    "vi": "David rất cao, cũng rất thích nói. Bây giờ cậu ấy cũng sống ở đây."
+   },
+   {
+    "zh": "大卫 很 喜欢 吃 东西 ， 也 很 喜欢 买 东西 。",
+    "vi": "David rất thích ăn uống, cũng rất thích mua sắm."
+   },
+   {
+    "zh": "今天 我们 一起 去 买 东西 。 大卫 买 了 很 多 东西 ， 我 没 买 。",
+    "vi": "Hôm nay chúng tôi cùng đi mua sắm. David mua rất nhiều đồ, tôi không mua."
+   },
+   {
+    "zh": "我 问 他 ： “ 你 的 钱 真 多 ！ ” 他 说 ： “ 我 有 工作 。 ”",
+    "vi": "Tôi hỏi cậu ấy: \"Cậu nhiều tiền thật!\" Cậu ấy nói: \"Tớ có việc làm mà.\""
+   }
+  ],
+  "questions": [
+   {
+    "q": "David là gì của Tiểu Minh?",
+    "o": [
+     "Bạn tốt",
+     "Anh trai",
+     "Thầy giáo"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Hôm nay hai người cùng làm gì?",
+    "o": [
+     "Đi mua sắm",
+     "Đi làm",
+     "Đi học"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vì sao David có nhiều tiền?",
+    "o": [
+     "Cậu ấy có việc làm",
+     "Bố mẹ cho",
+     "Cậu ấy vay bạn"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "after": 14,
+  "title": "Tối hôm qua",
+  "titleZh": "昨天 晚上",
+  "body": [
+   {
+    "zh": "昨天 晚上 ， 我 和 妈妈 去 看 电影 。 电影 很 好 ， 妈妈 很 喜欢 。",
+    "vi": "Tối hôm qua, tôi và mẹ đi xem phim. Phim rất hay, mẹ rất thích."
+   },
+   {
+    "zh": "看 了 电影 ， 我们 走 回家 。",
+    "vi": "Xem phim xong, chúng tôi đi bộ về nhà."
+   },
+   {
+    "zh": "路 上 ， 妈妈 问 我 ： “ 明天 你 几 点 去 学校 ？ ”",
+    "vi": "Trên đường, mẹ hỏi tôi: \"Ngày mai mấy giờ con đi học?\""
+   },
+   {
+    "zh": "我 说 ： “ 明天 我 五 点 起来 ， 先 看 书 ， 再 去 学校 。 ”",
+    "vi": "Tôi nói: \"Mai con dậy lúc năm giờ, đọc sách trước rồi mới đến trường.\""
+   },
+   {
+    "zh": "妈妈 笑 了 ： “ 你 真 是 一 个 好 学生 ！ ”",
+    "vi": "Mẹ cười: \"Con đúng là học sinh ngoan!\""
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tối qua \"tôi\" đi đâu cùng mẹ?",
+    "o": [
+     "Xem phim",
+     "Đến bệnh viện",
+     "Đến trường"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Họ về nhà bằng cách nào?",
+    "o": [
+     "Đi bộ",
+     "Đi xe buýt",
+     "Đi taxi"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Sáng mai \"tôi\" làm gì trước khi đến trường?",
+    "o": [
+     "Đọc sách",
+     "Ngủ thêm",
+     "Xem phim"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "after": 18,
+  "title": "Đi khám bệnh",
+  "titleZh": "看 医生",
+  "names": [
+   "小红",
+   "十二"
+  ],
+  "body": [
+   {
+    "sp": "医生",
+    "zh": "你 好 ！ 你 怎么 了 ？",
+    "vi": "Chào cháu! Cháu làm sao thế?"
+   },
+   {
+    "sp": "小红|Xiǎo_Hóng",
+    "zh": "医生 ， 我 身体 不 太 好 。 我 很 冷 ， 也 很 想 睡觉 。",
+    "vi": "Bác sĩ ơi, cháu thấy không khỏe lắm. Cháu thấy rất lạnh, lại rất buồn ngủ."
+   },
+   {
+    "sp": "医生",
+    "zh": "你 昨天 晚上 几 点 睡觉 ？",
+    "vi": "Tối qua mấy giờ cháu đi ngủ?"
+   },
+   {
+    "sp": "小红",
+    "zh": "十二|shí'èr 点 。 我 在 用 电脑 学习 。",
+    "vi": "Mười hai giờ ạ. Cháu học bằng máy tính."
+   },
+   {
+    "sp": "医生",
+    "zh": "你 太 忙 了 。 你 病 了 ， 要 多 喝 水 ， 多 睡觉 。 今天 别 去 学校 了 。",
+    "vi": "Cháu bận quá rồi. Cháu bị ốm rồi, phải uống nhiều nước, ngủ nhiều vào. Hôm nay đừng đi học nữa."
+   },
+   {
+    "sp": "小红",
+    "zh": "好 ， 谢谢 医生 ！",
+    "vi": "Vâng, cảm ơn bác sĩ!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tiểu Hồng thấy thế nào?",
+    "o": [
+     "Lạnh và buồn ngủ",
+     "Đau chân",
+     "Đói bụng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tối qua Tiểu Hồng ngủ lúc mấy giờ?",
+    "o": [
+     "12 giờ",
+     "10 giờ",
+     "6 giờ"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Bác sĩ khuyên Tiểu Hồng điều gì?",
+    "o": [
+     "Uống nhiều nước, ngủ nhiều",
+     "Đi học ngay",
+     "Chạy bộ buổi sáng"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "after": 22,
+  "title": "Sinh nhật chị gái",
+  "titleZh": "姐姐 的 生日",
+  "body": [
+   {
+    "zh": "今天 是 姐姐 的 生日 。 早上 ， 爸爸 妈妈 很 早 就 起来 了 。",
+    "vi": "Hôm nay là sinh nhật chị gái. Buổi sáng, bố mẹ dậy từ rất sớm."
+   },
+   {
+    "zh": "妈妈 做 了 很 多 菜 ， 有 肉 ， 也 有 菜 。",
+    "vi": "Mẹ nấu rất nhiều món, có thịt, cũng có rau."
+   },
+   {
+    "zh": "哥哥 给 姐姐 买 了 新 衣服 ， 我 给 她 唱 歌 。",
+    "vi": "Anh trai mua cho chị quần áo mới, tôi hát tặng chị."
+   },
+   {
+    "zh": "下午 ， 姐姐 的 同学 也 来 我们 家 了 。 我们 一起 吃饭 ， 一起 唱 歌 ， 都 很 高兴 。",
+    "vi": "Buổi chiều, bạn học của chị cũng đến nhà chúng tôi. Chúng tôi cùng ăn cơm, cùng hát, ai cũng rất vui."
+   },
+   {
+    "zh": "姐姐 说 ： “ 今天 是 我 最 高兴 的 一 天 ！ ”",
+    "vi": "Chị nói: \"Hôm nay là ngày vui nhất của chị!\""
+   }
+  ],
+  "questions": [
+   {
+    "q": "Hôm nay là ngày gì?",
+    "o": [
+     "Sinh nhật chị gái",
+     "Sinh nhật mẹ",
+     "Năm mới"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Anh trai tặng chị gái cái gì?",
+    "o": [
+     "Quần áo mới",
+     "Sách",
+     "Điện thoại"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Buổi chiều ai đến nhà?",
+    "o": [
+     "Bạn học của chị",
+     "Thầy giáo",
+     "Ông bà"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "after": 26,
+  "title": "Thứ Bảy đi đâu?",
+  "titleZh": "星期 六 去 哪儿",
+  "names": [
+   "小明",
+   "安娜"
+  ],
+  "body": [
+   {
+    "sp": "小明",
+    "zh": "安娜|Ānnà ， 你 星期 六 干什么 ？",
+    "vi": "Anna, thứ Bảy bạn làm gì?"
+   },
+   {
+    "sp": "安娜|Ānnà",
+    "zh": "我 在家 学习 。 你 呢 ？",
+    "vi": "Mình ở nhà học. Còn bạn?"
+   },
+   {
+    "sp": "小明",
+    "zh": "我 想 去 看 爷爷 奶奶 。 他们 家 在 山 上 ， 那里 很 好看 。 你 想 跟 我 一起 去 吗 ？",
+    "vi": "Mình muốn đi thăm ông bà. Nhà ông bà ở trên núi, chỗ đó rất đẹp. Bạn có muốn đi cùng mình không?"
+   },
+   {
+    "sp": "安娜",
+    "zh": "好 ！ 我们 怎么 去 ？",
+    "vi": "Được! Chúng ta đi bằng gì?"
+   },
+   {
+    "sp": "小明",
+    "zh": "我们 坐 火车 去 ， 一 个 小时 就 到 了 。",
+    "vi": "Chúng ta đi tàu hỏa, một tiếng là tới."
+   },
+   {
+    "sp": "安娜",
+    "zh": "太 好 了 ！ 我们 几 点 见面 ？",
+    "vi": "Tuyệt quá! Mấy giờ chúng ta gặp nhau?"
+   },
+   {
+    "sp": "小明",
+    "zh": "上午 九 点 ， 我 在 你 家 门口 等 你 。",
+    "vi": "Chín giờ sáng, mình đợi bạn ở cửa nhà bạn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tiểu Minh muốn đi thăm ai?",
+    "o": [
+     "Ông bà",
+     "Thầy giáo",
+     "Bạn gái"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Họ đi bằng phương tiện gì?",
+    "o": [
+     "Tàu hỏa",
+     "Máy bay",
+     "Ô tô"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Họ gặp nhau lúc mấy giờ, ở đâu?",
+    "o": [
+     "9 giờ sáng, ở cửa nhà Anna",
+     "9 giờ tối, ở nhà ga",
+     "12 giờ trưa, ở trường"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "after": 30,
+  "title": "Hỏi đường đến thư viện",
+  "titleZh": "图书馆 在 哪儿",
+  "names": [
+   "大卫"
+  ],
+  "body": [
+   {
+    "sp": "大卫",
+    "zh": "请问 ， 图书馆 在 哪儿 ？",
+    "vi": "Xin hỏi, thư viện ở đâu?"
+   },
+   {
+    "sp": "女生",
+    "zh": "图书馆 在 那 个 大 楼 的 左边 。",
+    "vi": "Thư viện ở bên trái tòa nhà lớn kia."
+   },
+   {
+    "sp": "大卫",
+    "zh": "远 不 远 ？",
+    "vi": "Có xa không?"
+   },
+   {
+    "sp": "女生",
+    "zh": "不 远 ， 走路 一会儿 就 到 了 。",
+    "vi": "Không xa, đi bộ một lát là tới."
+   },
+   {
+    "sp": "大卫",
+    "zh": "图书馆 晚上 几 点 关 门 ？",
+    "vi": "Thư viện mấy giờ tối đóng cửa?"
+   },
+   {
+    "sp": "女生",
+    "zh": "十 点 。 今天 下雨 ， 那里 人 不 多 。",
+    "vi": "Mười giờ. Hôm nay trời mưa, ở đó không đông người."
+   },
+   {
+    "sp": "大卫",
+    "zh": "太 好 了 ， 谢谢 你 ！",
+    "vi": "Tốt quá, cảm ơn bạn!"
+   },
+   {
+    "sp": "女生",
+    "zh": "没什么 。",
+    "vi": "Không có gì."
+   },
+   {
+    "zh": "大卫 到 了 图书馆 ， 在 那儿 看 了 两 个 小时 的 书 。",
+    "vi": "David đến thư viện, đọc sách ở đó hai tiếng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "David hỏi đường đến đâu?",
+    "o": [
+     "Thư viện",
+     "Nhà ga",
+     "Bệnh viện"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Thư viện ở đâu?",
+    "o": [
+     "Bên trái tòa nhà lớn",
+     "Bên phải trường học",
+     "Cạnh cửa hàng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Thư viện đóng cửa lúc mấy giờ?",
+    "o": [
+     "10 giờ tối",
+     "8 giờ tối",
+     "12 giờ đêm"
+    ],
+    "a": 0
+   },
+   {
+    "q": "David đọc sách ở thư viện bao lâu?",
+    "o": [
+     "Hai tiếng",
+     "Nửa tiếng",
+     "Cả ngày"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "after": 34,
+  "title": "Tôi học tiếng Trung",
+  "titleZh": "我 学 汉语",
+  "names": [
+   "阿南",
+   "越南",
+   "十五"
+  ],
+  "body": [
+   {
+    "zh": "我 是 越南|Yuènán 人 ， 我 叫 阿南|Ā_Nán 。 今年 我 在 北京 学习 汉语 。",
+    "vi": "Tôi là người Việt Nam, tôi tên là A Nam. Năm nay tôi học tiếng Trung ở Bắc Kinh."
+   },
+   {
+    "zh": "我 学 了 半年 汉语 了 。 我 会 说 一些 汉语 ， 也 会 写 一些 汉字 。",
+    "vi": "Tôi học tiếng Trung được nửa năm rồi. Tôi biết nói một ít tiếng Trung, cũng biết viết một ít chữ Hán."
+   },
+   {
+    "zh": "我们 班 有 十五|shíwǔ 个 学生 ， 他们 是 从 很 多 国家 来 的 。",
+    "vi": "Lớp chúng tôi có mười lăm học sinh, họ đến từ nhiều nước."
+   },
+   {
+    "zh": "我们 的 老师 是 北京 人 。 她 上课 很 认真 ， 也 很 爱 笑 。",
+    "vi": "Cô giáo chúng tôi là người Bắc Kinh. Cô dạy rất nghiêm túc, cũng rất hay cười."
+   },
+   {
+    "zh": "上午 我们 上课 ， 下午 我 常常 去 图书馆 读书 。",
+    "vi": "Buổi sáng chúng tôi lên lớp, buổi chiều tôi thường đến thư viện đọc sách."
+   },
+   {
+    "zh": "汉字 很 难 ， 也 很 好玩儿 。 我 很 喜欢 学 汉语 。",
+    "vi": "Chữ Hán rất khó, nhưng cũng rất thú vị. Tôi rất thích học tiếng Trung."
+   }
+  ],
+  "questions": [
+   {
+    "q": "A Nam là người nước nào?",
+    "o": [
+     "Việt Nam",
+     "Trung Quốc",
+     "Mỹ"
+    ],
+    "a": 0
+   },
+   {
+    "q": "A Nam đã học tiếng Trung bao lâu?",
+    "o": [
+     "Nửa năm",
+     "Một năm",
+     "Hai tháng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Buổi chiều A Nam thường làm gì?",
+    "o": [
+     "Đến thư viện đọc sách",
+     "Đi làm thêm",
+     "Ngủ ở nhà"
+    ],
+    "a": 0
+   },
+   {
+    "q": "A Nam thấy chữ Hán thế nào?",
+    "o": [
+     "Khó nhưng thú vị",
+     "Dễ và chán",
+     "Không khó"
+    ],
+    "a": 0
+   }
+  ]
+ }
+]
