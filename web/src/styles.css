@@ -627,3 +627,18 @@ button.tok.word:active, button.tok.word:hover { background: var(--secondary-c); 
 .badge-row { display: flex; gap: 12px; align-items: center; padding: 6px 0; }
 .badge-icon { font-size: 1.6rem; width: 36px; text-align: center; }
 .accent-tone { color: #e65100; }
+
+/* Ôn tập: gõ pinyin, gợi ý, tách chữ, từ hay quên */
+.col { display: flex; flex-direction: column; }
+.col.center { align-items: center; }
+.gap-s { gap: 8px; }
+.accent-tertiary { color: var(--tertiary); }
+.menu hr { border: 0; border-top: 1px solid var(--outline-v, rgba(127,127,127,.25)); margin: 4px 0; }
+.menu button svg { vertical-align: -3px; }
+.typed-result { margin-bottom: 8px; }
+.char-break { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 4px; }
+.char-break .cb { background: var(--surface-2, rgba(127,127,127,.08)); border-radius: 12px; padding: 6px 12px; max-width: 140px; text-align: center; }
+.char-break .cb-ch { font-family: var(--cjk); font-size: 24px; line-height: 1.2; }
+.char-break .cb-hv { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--tertiary); }
+.char-break .cb-m { font-size: 12px; color: var(--on-surface-v, inherit); opacity: .85; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.link-like { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-align: left; }

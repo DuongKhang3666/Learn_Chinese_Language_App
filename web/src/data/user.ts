@@ -110,6 +110,17 @@ export function addLog(log: ReviewLog) {
   bump()
 }
 
+/** Xoá lần ôn gần nhất của một thẻ (Hoàn tác). */
+export function removeLastLog(key: string) {
+  for (let i = logs.length - 1; i >= 0; i--) {
+    if (logs[i].cardKey !== key) continue
+    const [log] = logs.splice(i, 1)
+    if (log.id !== undefined) write('logs', (s) => s.delete(log.id!))
+    break
+  }
+  bump()
+}
+
 // ---------------------------------------------------------------- từ tự thêm
 
 export function insertCustom(w: Omit<CustomWord, 'id'>): number {

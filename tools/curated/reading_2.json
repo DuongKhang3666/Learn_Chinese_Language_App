@@ -1,5 +1,262 @@
 [
  {
+  "id": 56,
+  "title": "Ngày mưa",
+  "titleZh": "下雨 天",
+  "names": [],
+  "body": [
+   {
+    "zh": "今天 下雨 了 ， 天气 很 冷 。",
+    "vi": "Hôm nay trời mưa, thời tiết rất lạnh."
+   },
+   {
+    "zh": "我 没有 去 学校 ， 在 家 看 书 。",
+    "vi": "Tôi không đi học, ở nhà đọc sách."
+   },
+   {
+    "zh": "中午 ， 妈妈 做 了 很 多 好吃 的 菜 。",
+    "vi": "Buổi trưa mẹ nấu rất nhiều món ngon."
+   },
+   {
+    "zh": "下午 雨 不 下 了 ， 我 和 朋友 出去 玩儿 了 。",
+    "vi": "Buổi chiều tạnh mưa, tôi đi chơi với bạn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Buổi sáng tôi làm gì?",
+    "o": [
+     "Đi chơi",
+     "Đi học",
+     "Ở nhà đọc sách"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Buổi chiều thời tiết thế nào?",
+    "o": [
+     "Mưa to hơn",
+     "Có tuyết",
+     "Tạnh mưa"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 1
+ },
+ {
+  "id": 57,
+  "title": "Ở bệnh viện",
+  "titleZh": "在 医院",
+  "names": [],
+  "body": [
+   {
+    "sp": "医生",
+    "zh": "你 怎么 了 ？",
+    "vi": "Cậu bị sao vậy?"
+   },
+   {
+    "sp": "学生",
+    "zh": "我 身体 不 太 好 ， 很 累 ， 也 不 想 吃 东西 。",
+    "vi": "Em thấy người không khỏe, rất mệt, cũng không muốn ăn gì."
+   },
+   {
+    "sp": "医生",
+    "zh": "你 昨天 睡 得 好 吗 ？",
+    "vi": "Hôm qua em ngủ có ngon không?"
+   },
+   {
+    "sp": "学生",
+    "zh": "不 好 ， 我 晚上 十 二 点 才 睡 。",
+    "vi": "Không ngon ạ, mười hai giờ đêm em mới ngủ."
+   },
+   {
+    "sp": "医生",
+    "zh": "没 什么 ， 你 要 多 休息 ， 多 喝 水 。",
+    "vi": "Không sao, em phải nghỉ ngơi nhiều, uống nhiều nước."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Học sinh ngủ lúc mấy giờ?",
+    "o": [
+     "Mười giờ tối",
+     "Chín giờ tối",
+     "Mười hai giờ đêm"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Bác sĩ khuyên gì?",
+    "o": [
+     "Nghỉ ngơi và uống nhiều nước",
+     "Uống thuốc",
+     "Đi bệnh viện khác"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 2
+ },
+ {
+  "id": 52,
+  "title": "Con mèo nhà tôi",
+  "titleZh": "我 家 的 猫",
+  "names": [],
+  "body": [
+   {
+    "zh": "我 家 有 一 只 小 猫 ， 它 很 漂亮 。",
+    "vi": "Nhà tôi có một con mèo nhỏ, nó rất đẹp."
+   },
+   {
+    "zh": "小 猫 喜欢 睡觉 ， 也 喜欢 吃 鱼 。",
+    "vi": "Mèo con thích ngủ, cũng thích ăn cá."
+   },
+   {
+    "zh": "我 回家 的 时候 ， 小 猫 都 在 门 前 等 我 。",
+    "vi": "Khi tôi về nhà, mèo con đều đợi tôi ở trước cửa."
+   },
+   {
+    "zh": "我 很 爱 它 ， 它 是 我 的 好 朋友 。",
+    "vi": "Tôi rất yêu nó, nó là bạn tốt của tôi."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Mèo con thích ăn gì?",
+    "o": [
+     "Cơm",
+     "Cá",
+     "Thịt"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Khi tôi về nhà, mèo con ở đâu?",
+    "o": [
+     "Trong bếp",
+     "Trước cửa",
+     "Trên giường"
+    ],
+    "a": 1
+   }
+  ],
+  "after": 18
+ },
+ {
+  "id": 54,
+  "title": "Gọi điện thoại",
+  "titleZh": "打 电话",
+  "names": [
+   "王",
+   "李"
+  ],
+  "body": [
+   {
+    "sp": "小 王",
+    "zh": "喂 ， 你 好 ！ 你 现在 在 哪儿 ？",
+    "vi": "Alô, chào cậu! Bây giờ cậu ở đâu?"
+   },
+   {
+    "sp": "小 李",
+    "zh": "我 在 学校 。 你 呢 ？",
+    "vi": "Tớ ở trường. Còn cậu?"
+   },
+   {
+    "sp": "小 王",
+    "zh": "我 在 家 。 下午 我们 去 看 电影 ， 好 吗 ？",
+    "vi": "Tớ ở nhà. Chiều nay chúng mình đi xem phim nhé?"
+   },
+   {
+    "sp": "小 李",
+    "zh": "好 啊 ！ 几 点 ？",
+    "vi": "Được đấy! Mấy giờ?"
+   },
+   {
+    "sp": "小 王",
+    "zh": "三 点 ， 在 电影院 门口 见 。",
+    "vi": "Ba giờ, gặp ở trước rạp chiếu phim."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tiểu Lý đang ở đâu?",
+    "o": [
+     "Ở nhà",
+     "Ở trường",
+     "Ở rạp chiếu phim"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Họ hẹn gặp lúc mấy giờ?",
+    "o": [
+     "Hai giờ",
+     "Bốn giờ",
+     "Ba giờ"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 20
+ },
+ {
+  "id": 53,
+  "title": "Mua quần áo",
+  "titleZh": "买 衣服",
+  "names": [
+   "服务员"
+  ],
+  "body": [
+   {
+    "sp": "顾客",
+    "zh": "你 好 ， 这 件 衣服 多少 钱 ？",
+    "vi": "Chào chị, cái áo này bao nhiêu tiền?"
+   },
+   {
+    "sp": "服务员",
+    "zh": "一 百 块 。",
+    "vi": "Một trăm tệ."
+   },
+   {
+    "sp": "顾客",
+    "zh": "太 贵 了 。 有 没有 便宜 一点儿 的 ？",
+    "vi": "Đắt quá. Có cái nào rẻ hơn một chút không?"
+   },
+   {
+    "sp": "服务员",
+    "zh": "这 件 八 十 块 ， 你 看 看 。",
+    "vi": "Cái này tám mươi tệ, chị xem thử."
+   },
+   {
+    "sp": "顾客",
+    "zh": "好 ， 我 要 这 件 。 谢谢 ！",
+    "vi": "Được, tôi lấy cái này. Cảm ơn!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Chiếc áo đầu tiên giá bao nhiêu?",
+    "o": [
+     "Tám mươi tệ",
+     "Năm mươi tệ",
+     "Một trăm tệ"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Cuối cùng khách mua chiếc áo giá bao nhiêu?",
+    "o": [
+     "Không mua",
+     "Tám mươi tệ",
+     "Một trăm tệ"
+    ],
+    "a": 1
+   }
+  ],
+  "after": 32
+ },
+ {
   "id": 10,
   "title": "Thời tiết hôm nay",
   "titleZh": "今天 的 天气",
@@ -352,6 +609,53 @@
   "after": 46
  },
  {
+  "id": 55,
+  "title": "Bữa sáng",
+  "titleZh": "早饭",
+  "names": [
+   "咖啡"
+  ],
+  "body": [
+   {
+    "zh": "我 早上 七 点 起床 。",
+    "vi": "Buổi sáng tôi dậy lúc bảy giờ."
+   },
+   {
+    "zh": "早饭 我 喜欢 喝 牛奶 ， 吃 鸡蛋 和 面包 。",
+    "vi": "Bữa sáng tôi thích uống sữa, ăn trứng và bánh mì."
+   },
+   {
+    "zh": "妈妈 喜欢 喝 茶 ， 爸爸 喜欢 喝 咖啡 。",
+    "vi": "Mẹ thích uống trà, bố thích uống cà phê."
+   },
+   {
+    "zh": "吃 完 早饭 ， 我 坐 公共汽车 去 学校 。",
+    "vi": "Ăn sáng xong, tôi đi xe buýt đến trường."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tôi dậy lúc mấy giờ?",
+    "o": [
+     "Bảy giờ",
+     "Tám giờ",
+     "Sáu giờ"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Bố thích uống gì?",
+    "o": [
+     "Trà",
+     "Sữa",
+     "Cà phê"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 46
+ },
+ {
   "id": 12,
   "title": "Một ngày của tôi",
   "titleZh": "我 的 一 天",
@@ -545,310 +849,6 @@
      "Đi công viên chơi",
      "Đi làm",
      "Ở nhà xem tivi"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 50
- },
- {
-  "id": 52,
-  "title": "Con mèo nhà tôi",
-  "titleZh": "我 家 的 猫",
-  "names": [],
-  "body": [
-   {
-    "zh": "我 家 有 一 只 小 猫 ， 它 很 漂亮 。",
-    "vi": "Nhà tôi có một con mèo nhỏ, nó rất đẹp."
-   },
-   {
-    "zh": "小 猫 喜欢 睡觉 ， 也 喜欢 吃 鱼 。",
-    "vi": "Mèo con thích ngủ, cũng thích ăn cá."
-   },
-   {
-    "zh": "我 回家 的 时候 ， 小 猫 都 在 门 前 等 我 。",
-    "vi": "Khi tôi về nhà, mèo con đều đợi tôi ở trước cửa."
-   },
-   {
-    "zh": "我 很 爱 它 ， 它 是 我 的 好 朋友 。",
-    "vi": "Tôi rất yêu nó, nó là bạn tốt của tôi."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Mèo con thích ăn gì?",
-    "o": [
-     "Cơm",
-     "Cá",
-     "Thịt"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Khi tôi về nhà, mèo con ở đâu?",
-    "o": [
-     "Trong bếp",
-     "Trước cửa",
-     "Trên giường"
-    ],
-    "a": 1
-   }
-  ],
-  "after": 50
- },
- {
-  "id": 53,
-  "title": "Mua quần áo",
-  "titleZh": "买 衣服",
-  "names": [
-   "服务员"
-  ],
-  "body": [
-   {
-    "sp": "顾客",
-    "zh": "你 好 ， 这 件 衣服 多少 钱 ？",
-    "vi": "Chào chị, cái áo này bao nhiêu tiền?"
-   },
-   {
-    "sp": "服务员",
-    "zh": "一 百 块 。",
-    "vi": "Một trăm tệ."
-   },
-   {
-    "sp": "顾客",
-    "zh": "太 贵 了 。 有 没有 便宜 一点儿 的 ？",
-    "vi": "Đắt quá. Có cái nào rẻ hơn một chút không?"
-   },
-   {
-    "sp": "服务员",
-    "zh": "这 件 八 十 块 ， 你 看 看 。",
-    "vi": "Cái này tám mươi tệ, chị xem thử."
-   },
-   {
-    "sp": "顾客",
-    "zh": "好 ， 我 要 这 件 。 谢谢 ！",
-    "vi": "Được, tôi lấy cái này. Cảm ơn!"
-   }
-  ],
-  "questions": [
-   {
-    "q": "Chiếc áo đầu tiên giá bao nhiêu?",
-    "o": [
-     "Tám mươi tệ",
-     "Năm mươi tệ",
-     "Một trăm tệ"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Cuối cùng khách mua chiếc áo giá bao nhiêu?",
-    "o": [
-     "Không mua",
-     "Tám mươi tệ",
-     "Một trăm tệ"
-    ],
-    "a": 1
-   }
-  ],
-  "after": 50
- },
- {
-  "id": 54,
-  "title": "Gọi điện thoại",
-  "titleZh": "打 电话",
-  "names": [
-   "王",
-   "李"
-  ],
-  "body": [
-   {
-    "sp": "小 王",
-    "zh": "喂 ， 你 好 ！ 你 现在 在 哪儿 ？",
-    "vi": "Alô, chào cậu! Bây giờ cậu ở đâu?"
-   },
-   {
-    "sp": "小 李",
-    "zh": "我 在 学校 。 你 呢 ？",
-    "vi": "Tớ ở trường. Còn cậu?"
-   },
-   {
-    "sp": "小 王",
-    "zh": "我 在 家 。 下午 我们 去 看 电影 ， 好 吗 ？",
-    "vi": "Tớ ở nhà. Chiều nay chúng mình đi xem phim nhé?"
-   },
-   {
-    "sp": "小 李",
-    "zh": "好 啊 ！ 几 点 ？",
-    "vi": "Được đấy! Mấy giờ?"
-   },
-   {
-    "sp": "小 王",
-    "zh": "三 点 ， 在 电影院 门口 见 。",
-    "vi": "Ba giờ, gặp ở trước rạp chiếu phim."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Tiểu Lý đang ở đâu?",
-    "o": [
-     "Ở nhà",
-     "Ở trường",
-     "Ở rạp chiếu phim"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Họ hẹn gặp lúc mấy giờ?",
-    "o": [
-     "Hai giờ",
-     "Bốn giờ",
-     "Ba giờ"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 50
- },
- {
-  "id": 55,
-  "title": "Bữa sáng",
-  "titleZh": "早饭",
-  "names": [
-   "咖啡"
-  ],
-  "body": [
-   {
-    "zh": "我 早上 七 点 起床 。",
-    "vi": "Buổi sáng tôi dậy lúc bảy giờ."
-   },
-   {
-    "zh": "早饭 我 喜欢 喝 牛奶 ， 吃 鸡蛋 和 面包 。",
-    "vi": "Bữa sáng tôi thích uống sữa, ăn trứng và bánh mì."
-   },
-   {
-    "zh": "妈妈 喜欢 喝 茶 ， 爸爸 喜欢 喝 咖啡 。",
-    "vi": "Mẹ thích uống trà, bố thích uống cà phê."
-   },
-   {
-    "zh": "吃 完 早饭 ， 我 坐 公共汽车 去 学校 。",
-    "vi": "Ăn sáng xong, tôi đi xe buýt đến trường."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Tôi dậy lúc mấy giờ?",
-    "o": [
-     "Bảy giờ",
-     "Tám giờ",
-     "Sáu giờ"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Bố thích uống gì?",
-    "o": [
-     "Trà",
-     "Sữa",
-     "Cà phê"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 50
- },
- {
-  "id": 56,
-  "title": "Ngày mưa",
-  "titleZh": "下雨 天",
-  "names": [],
-  "body": [
-   {
-    "zh": "今天 下雨 了 ， 天气 很 冷 。",
-    "vi": "Hôm nay trời mưa, thời tiết rất lạnh."
-   },
-   {
-    "zh": "我 没有 去 学校 ， 在 家 看 书 。",
-    "vi": "Tôi không đi học, ở nhà đọc sách."
-   },
-   {
-    "zh": "中午 ， 妈妈 做 了 很 多 好吃 的 菜 。",
-    "vi": "Buổi trưa mẹ nấu rất nhiều món ngon."
-   },
-   {
-    "zh": "下午 雨 不 下 了 ， 我 和 朋友 出去 玩儿 了 。",
-    "vi": "Buổi chiều tạnh mưa, tôi đi chơi với bạn."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Buổi sáng tôi làm gì?",
-    "o": [
-     "Đi chơi",
-     "Đi học",
-     "Ở nhà đọc sách"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Buổi chiều thời tiết thế nào?",
-    "o": [
-     "Mưa to hơn",
-     "Có tuyết",
-     "Tạnh mưa"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 50
- },
- {
-  "id": 57,
-  "title": "Ở bệnh viện",
-  "titleZh": "在 医院",
-  "names": [],
-  "body": [
-   {
-    "sp": "医生",
-    "zh": "你 怎么 了 ？",
-    "vi": "Cậu bị sao vậy?"
-   },
-   {
-    "sp": "学生",
-    "zh": "我 身体 不 太 好 ， 很 累 ， 也 不 想 吃 东西 。",
-    "vi": "Em thấy người không khỏe, rất mệt, cũng không muốn ăn gì."
-   },
-   {
-    "sp": "医生",
-    "zh": "你 昨天 睡 得 好 吗 ？",
-    "vi": "Hôm qua em ngủ có ngon không?"
-   },
-   {
-    "sp": "学生",
-    "zh": "不 好 ， 我 晚上 十 二 点 才 睡 。",
-    "vi": "Không ngon ạ, mười hai giờ đêm em mới ngủ."
-   },
-   {
-    "sp": "医生",
-    "zh": "没 什么 ， 你 要 多 休息 ， 多 喝 水 。",
-    "vi": "Không sao, em phải nghỉ ngơi nhiều, uống nhiều nước."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Học sinh ngủ lúc mấy giờ?",
-    "o": [
-     "Mười giờ tối",
-     "Chín giờ tối",
-     "Mười hai giờ đêm"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Bác sĩ khuyên gì?",
-    "o": [
-     "Nghỉ ngơi và uống nhiều nước",
-     "Uống thuốc",
-     "Đi bệnh viện khác"
     ],
     "a": 0
    }

@@ -5,7 +5,7 @@ import { speak } from '../data/tts'
 import { userVersion } from '../data/user'
 import { Card, Page, PinyinText, Progress, TopBar, TtsWarning, WordDetails } from '../ui/components'
 import { forget, nav, useKept } from '../ui/router'
-import { buildQuestions, QuestionView, type Question } from './questions'
+import { buildQuestion, buildQuestions, QuestionView, type Question } from './questions'
 
 type Phase = 'overview' | 'learn' | 'quiz' | 'result'
 
@@ -44,7 +44,12 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
     const ok = i === q.answerIndex
     // Chỉ tính lần trả lời đầu tiên cho mỗi từ.
     if (!st.results.has(q.item.key)) st.results.set(q.item.key, ok)
-    set({ chosen: i, wrong: ok ? st.wrong : [...st.wrong, q.item] })
+    if (ok) return set({ chosen: i })
+    // Câu sai được hỏi lại một lần ở cuối bài (đáp án xáo lại).
+    const again = st.wrong.some((w) => w.key === q.item.key)
+      ? st.questions
+      : [...st.questions, buildQuestion(q.item, q.type, [...st.words, ...R.distractors(level, 30)])]
+    set({ chosen: i, wrong: [...st.wrong, q.item], questions: again })
   }
 
   const nextQuestion = () => {

@@ -29,8 +29,8 @@ Hướng dẫn chi tiết ở mục [Cài đặt](#cài-đặt).
 | HSK 4 | 972 | 76 | 32 |
 | HSK 5 | 1.059 | 71 | 31 |
 | HSK 6 | 1.123 | 67 | 28 |
-| HSK 7–9 | 5.606 | 150 | 27 |
-| **Tổng** | **10.969** | **576** | **153** |
+| HSK 7–9 | 5.606 | 150 | 33 |
+| **Tổng** | **10.969** | **576** | **159** |
 
 Ngoài ra có khoảng 19.000 câu ví dụ đã tách từ (mọi từ HSK 4 trở lên có thêm câu ví dụ thứ hai) và gần 3.000 chữ Hán có nét viết.
 
@@ -38,13 +38,17 @@ Ngoài ra có khoảng 19.000 câu ví dụ đã tách từ (mọi từ HSK 4 tr
 
 ### Học
 - **Nhập môn Pinyin**: thanh mẫu, vận mẫu, 4 thanh điệu và quy tắc biến điệu, có phát âm mẫu.
-- **Lộ trình HSK 1 → 7–9**: 733 bài từ vựng. Mỗi từ có nghĩa tiếng Việt, âm Hán Việt, câu ví dụ kèm pinyin và bản dịch, phát âm. Bài ngữ pháp và bài đọc xen giữa các bài từ vựng, đúng chỗ đã học đủ từ cần dùng. Nút **Học tiếp** đưa thẳng đến mục tiếp theo.
+- **Lộ trình HSK 1 → 7–9**: 733 bài từ vựng. Mỗi từ có nghĩa tiếng Việt, âm Hán Việt, **nghĩa từng chữ** (温室 = 温 ÔN ấm + 室 THẤT phòng), câu ví dụ kèm pinyin và bản dịch, phát âm. Bài ngữ pháp và bài đọc xen giữa các bài từ vựng: mỗi bài đọc đặt ở bài từ vựng sớm nhất đã đủ từ để đọc. Nút **Học tiếp** đưa thẳng đến mục tiếp theo.
 - **Ngữ pháp**: đủ các điểm ngữ pháp của đề cương HSK 3.0. Mỗi bài có công thức, giải thích, ví dụ và bài luyện sắp xếp câu.
 - **Bài đọc**: hội thoại nhiều người nói, văn nghị luận, ngụ ngôn, nhân vật, văn hoá. Bài đọc chỉ dùng từ đã học đến vị trí đó. Có pinyin trên từng từ, bản dịch, nghe cả bài (mỗi người nói một giọng), chạm vào từ để tra nghĩa, và câu hỏi đọc hiểu.
 
 ### Luyện tập
 - **Ôn tập ngắt quãng** theo thuật toán **FSRS-5**, có thông báo nhắc ôn mỗi ngày (bản Android).
-- **Trắc nghiệm** nghĩa, pinyin và nghe.
+  - Ba chiều hỏi (Chữ Hán → Nghĩa, Nghĩa → Chữ Hán, Nghe → Nghĩa) hoặc **Trộn** cả ba.
+  - Tùy chọn **gõ pinyin trước khi lật thẻ**: máy chấm cả chữ cái và thanh điệu.
+  - Gợi ý (số chữ, âm Hán Việt) ở chiều Nghĩa → Chữ Hán; nút **Hoàn tác** khi bấm nhầm.
+  - Lịch ôn có độ lệch ngẫu nhiên và xáo thứ tự, để không nhớ theo vị trí trong bài.
+- **Trắc nghiệm** nghĩa, pinyin và nghe. Câu chọn cách đọc dùng cùng âm khác thanh; câu sai trong bài kiểm tra được hỏi lại.
 - **Luyện câu**: sắp xếp câu, điền từ, nghe hiểu, đọc hiểu, nghe từ, chọn theo cấp HSK hoặc theo từ đã học.
 - **Luyện viết chữ Hán** theo thứ tự nét, có hoạt ảnh nét mẫu. Mục lục chữ chia theo bài HSK, số nét, từ đã học.
 - **Luyện nói**: nghe câu mẫu rồi đọc to, máy chấm từng chữ và cả thanh điệu (xanh = đúng, cam = đúng âm sai thanh, đỏ = chưa nghe ra).
@@ -54,13 +58,22 @@ Ngoài ra có khoảng 19.000 câu ví dụ đã tách từ (mọi từ HSK 4 tr
 ### Công cụ
 - **Tra từ** bằng từ điển Trung–Việt CVDICT, tìm theo chữ Hán, pinyin (có dấu hoặc không) hoặc tiếng Việt.
 - **Từ của tôi**: tự thêm từ gặp ngoài đời vào bộ ôn tập.
-- **Thống kê**: chuỗi ngày học, số lượt ôn, **XP và cấp độ** người học, **27 huy hiệu** thành tích.
+- **Thống kê**: chuỗi ngày học, số lượt ôn, **tỉ lệ nhớ thực tế** so với mục tiêu (kèm lời khuyên tăng/giảm số từ mới), **XP và cấp độ** người học, **27 huy hiệu** thành tích.
+- **Từ hay quên**: danh sách từ đã quên từ 3 lần, ôn riêng hoặc tạm ẩn khỏi lịch ôn.
 - **Sao lưu / khôi phục** tiến độ ra file (dùng chung giữa Android và web).
 - **Cài đặt**: số từ mới mỗi ngày, mức ghi nhớ mong muốn, tốc độ đọc, **chọn giọng đọc**, giờ nhắc ôn (Android), giao diện sáng / tối.
 
 Phát âm dùng giọng đọc tiếng Trung (zh-CN) có sẵn trên máy: **Google Text-to-Speech** trên Android, giọng **Tingting** trên iPhone. Nên tải sẵn gói giọng để nghe được khi không có mạng. "Nghe chậm" tách câu theo dấu câu và nghỉ giữa các cụm.
 
 ## Có gì mới
+
+**v1.3**
+- Bài đọc rải đều trên lộ trình (trước đây dồn về cuối mỗi cấp); thêm 6 bài cho phần đầu HSK 7–9 (tổng 159 bài).
+- Thẻ từ hiện nghĩa và âm Hán Việt của từng chữ.
+- Ôn tập: chế độ Trộn, gõ pinyin trước khi lật thẻ, gợi ý chiều Nghĩa → Chữ Hán, nút Hoàn tác.
+- Lịch ôn lệch ngẫu nhiên và xáo trộn thứ tự trong ngày.
+- Bài kiểm tra cuối bài khó hơn: đáp án nhiễu cùng số chữ, chọn thanh điệu đúng, hỏi lại câu sai.
+- Danh sách Từ hay quên (ôn riêng / tạm ẩn); Thống kê có tỉ lệ nhớ thực tế và lời khuyên.
 
 **v1.2**
 - Ngữ pháp tăng lên 576 bài, phủ đủ đề cương HSK 3.0 từ cấp 1 đến 7–9.

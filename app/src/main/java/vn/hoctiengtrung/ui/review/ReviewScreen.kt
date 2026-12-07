@@ -63,6 +63,19 @@ import vn.hoctiengtrung.ui.components.SectionCard
 import vn.hoctiengtrung.ui.components.TtsWarning
 import vn.hoctiengtrung.ui.components.WordDetails
 import vn.hoctiengtrung.ui.quiz.shortMeaning
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import vn.hoctiengtrung.ui.quiz.PinyinVerdict
+import vn.hoctiengtrung.ui.quiz.checkPinyin
+import vn.hoctiengtrung.ui.quiz.effectiveMode
 import vn.hoctiengtrung.ui.theme.LocalRatingColors
 
 class ReviewVM(private val repo: Repository) : ViewModel() {
@@ -74,6 +87,11 @@ class ReviewVM(private val repo: Repository) : ViewModel() {
     var remaining by mutableIntStateOf(0); private set
     var previews by mutableStateOf<List<Long>>(emptyList()); private set
     var next by mutableStateOf<LessonRef?>(null); private set
+    /** Lần đánh giá gần nhất (thẻ trước khi đánh giá) để Hoàn tác. */
+    var lastRated by mutableStateOf<Pair<CardEntity, StudyItem>?>(null); private set
+    /** Kết quả gõ pinyin của thẻ hiện tại (null = chưa gõ). */
+    var typed by mutableStateOf<Pair<String, PinyinVerdict>?>(null)
+    var hint by mutableStateOf(false)
     private var fsrs: Fsrs? = null
 
     init { reload() }
@@ -85,6 +103,7 @@ class ReviewVM(private val repo: Repository) : ViewModel() {
             queue.clear()
             queue.addAll(repo.dueQueue())
             next = repo.nextLesson()
+            lastRated = null
             advance()
             loading = false
         }
@@ -94,6 +113,8 @@ class ReviewVM(private val repo: Repository) : ViewModel() {
         current = queue.removeFirstOrNull()
         remaining = queue.size + if (current != null) 1 else 0
         revealed = false
+        typed = null
+        hint = false
         previews = current?.let { fsrs?.preview(it.first, System.currentTimeMillis()) } ?: emptyList()
     }
 
@@ -101,12 +122,27 @@ class ReviewVM(private val repo: Repository) : ViewModel() {
         val (card, item) = current ?: return
         viewModelScope.launch {
             val updated = repo.rate(card, rating)
+            lastRated = card to item
             doneCount++
             // Thẻ còn trong bước học (vài phút) được hỏi lại ngay trong phiên này.
             if (updated.due - System.currentTimeMillis() < 20 * Fsrs.MIN_MS) {
                 val pos = minOf(queue.size, 3 + (queue.size / 3))
                 queue.add(pos, updated to item)
             }
+            advance()
+        }
+    }
+
+    /** Hoàn tác: trả thẻ về như trước khi đánh giá và hỏi lại thẻ đó. */
+    fun undo() {
+        val (before, item) = lastRated ?: return
+        viewModelScope.launch {
+            repo.undo(before)
+            queue.removeAll { it.first.key == before.key }
+            current?.let { queue.addFirst(it) }
+            queue.addFirst(before to item)
+            lastRated = null
+            doneCount = (doneCount - 1).coerceAtLeast(0)
             advance()
         }
     }
@@ -132,15 +168,31 @@ fun ReviewScreen(nav: Nav) {
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            if (vm.lastRated != null) {
+                IconButton(onClick = { vm.undo() }) { Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = "Hoàn tác") }
+            }
             Box {
                 TextButton(onClick = { modeMenu = true }) { Text(settings.reviewMode.label) }
                 DropdownMenu(expanded = modeMenu, onDismissRequest = { modeMenu = false }) {
                     ReviewMode.entries.forEach { m ->
-                        DropdownMenuItem(text = { Text(m.label) }, onClick = {
-                            modeMenu = false
-                            scope.launch { container.settings.update { it.copy(reviewMode = m) } }
-                        })
+                        DropdownMenuItem(
+                            text = { Text(m.label) },
+                            leadingIcon = { if (m == settings.reviewMode) Icon(Icons.Filled.Check, null) },
+                            onClick = {
+                                modeMenu = false
+                                scope.launch { container.settings.update { it.copy(reviewMode = m) } }
+                            },
+                        )
                     }
+                    HorizontalDivider()
+                    DropdownMenuItem(
+                        text = { Text("Gõ pinyin trước khi xem đáp án") },
+                        leadingIcon = { Checkbox(checked = settings.typePinyin, onCheckedChange = null) },
+                        onClick = {
+                            modeMenu = false
+                            scope.launch { container.settings.update { it.copy(typePinyin = !it.typePinyin) } }
+                        },
+                    )
                 }
             }
         }
@@ -150,10 +202,11 @@ fun ReviewScreen(nav: Nav) {
             vm.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             cur == null -> Finished(vm, nav)
             else -> {
-                val (_, item) = cur
-                LaunchedEffect(item.key, vm.revealed) {
+                val (card, item) = cur
+                val mode = effectiveMode(settings.reviewMode, item.key, card.reps)
+                LaunchedEffect(item.key, card.reps, vm.revealed) {
                     val front = !vm.revealed
-                    val shouldSpeak = when (settings.reviewMode) {
+                    val shouldSpeak = when (mode) {
                         ReviewMode.LISTEN -> front
                         else -> !front && settings.autoPlayAudio
                     }
@@ -161,24 +214,30 @@ fun ReviewScreen(nav: Nav) {
                 }
                 Column(
                     Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
-                        .clickable(remember { MutableInteractionSource() }, null) { vm.revealed = true },
+                        .clickable(remember { MutableInteractionSource() }, null, enabled = !settings.typePinyin) { vm.revealed = true },
                 ) {
                     TtsWarning(Modifier.padding(bottom = 12.dp))
                     SectionCard(Modifier.heightIn(min = 320.dp)) {
                         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                             if (!vm.revealed) {
                                 Spacer(Modifier.height(48.dp))
-                                Front(item, settings.reviewMode) { speaker.speak(item.hanzi) }
+                                Front(item, mode, vm.hint, onHint = { vm.hint = true }) { speaker.speak(item.hanzi) }
                                 Spacer(Modifier.height(48.dp))
-                                Text("Chạm để xem đáp án", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.outline)
+                                if (!settings.typePinyin) Text("Chạm để xem đáp án", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.outline)
                             } else {
+                                vm.typed?.let { TypedResult(it.first, it.second, item.pinyin) }
                                 WordDetails(item, Modifier.fillMaxWidth(), onWrite = { nav.go(Routes.writing(it)) })
                             }
                         }
                     }
                     Spacer(Modifier.height(16.dp))
                 }
-                if (!vm.revealed) {
+                if (!vm.revealed && settings.typePinyin) {
+                    PinyinInput(item.key) { text ->
+                        vm.typed = if (text.isBlank()) null else text to checkPinyin(text, item.pinyin)
+                        vm.revealed = true
+                    }
+                } else if (!vm.revealed) {
                     Button(
                         onClick = { vm.revealed = true },
                         modifier = Modifier.fillMaxWidth().padding(16.dp).height(56.dp),
@@ -192,16 +251,56 @@ fun ReviewScreen(nav: Nav) {
 }
 
 @Composable
-private fun Front(item: StudyItem, mode: ReviewMode, onSpeak: () -> Unit) {
+private fun Front(item: StudyItem, mode: ReviewMode, hint: Boolean, onHint: () -> Unit, onSpeak: () -> Unit) {
     when (mode) {
-        ReviewMode.ZH_TO_VI -> HanziFace(item)
-        ReviewMode.VI_TO_ZH -> Text(
-            shortMeaning(item.meaning), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center,
-        )
+        ReviewMode.VI_TO_ZH -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(shortMeaning(item.meaning), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(8.dp))
+            Text("${item.hanzi.length} chữ", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.outline)
+            if (hint) {
+                Text(
+                    if (item.hanViet.isNotBlank()) "Hán Việt: ${item.hanViet.uppercase()}" else "Bắt đầu bằng: ${item.pinyin.take(1)}…",
+                    style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.tertiary,
+                )
+            } else {
+                TextButton(onClick = onHint) { Text("Gợi ý") }
+            }
+        }
+        ReviewMode.ZH_TO_VI, ReviewMode.MIXED -> HanziFace(item)
         ReviewMode.LISTEN -> FilledTonalIconButton(onClick = onSpeak, modifier = Modifier.size(96.dp)) {
             Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Nghe lại", modifier = Modifier.size(48.dp))
         }
     }
+}
+
+@Composable
+private fun PinyinInput(key: String, onSubmit: (String) -> Unit) {
+    var text by remember(key) { mutableStateOf("") }
+    Column(Modifier.fillMaxWidth().padding(16.dp)) {
+        OutlinedTextField(
+            value = text, onValueChange = { text = it },
+            label = { Text("Gõ pinyin (vd: hao3 hoặc hao)") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { onSubmit(text) }),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(onClick = { onSubmit("") }, modifier = Modifier.weight(1f).height(52.dp)) { Text("Không nhớ") }
+            Button(onClick = { onSubmit(text) }, modifier = Modifier.weight(1f).height(52.dp)) { Text("Kiểm tra") }
+        }
+    }
+}
+
+@Composable
+private fun TypedResult(input: String, verdict: PinyinVerdict, target: String) {
+    val (text, color) = when (verdict) {
+        PinyinVerdict.OK -> "✓ Đúng: $input" to Color(0xFF2E7D32)
+        PinyinVerdict.TONE -> "Đúng âm, sai thanh: $input → $target · nên chọn Khó hoặc Quên" to Color(0xFFE65100)
+        PinyinVerdict.WRONG -> "✗ Bạn gõ: $input → $target · nên chọn Quên" to MaterialTheme.colorScheme.error
+    }
+    Text(text, color = color, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp))
 }
 
 @Composable

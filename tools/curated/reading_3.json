@@ -67,6 +67,56 @@
   "after": 4
  },
  {
+  "id": 60,
+  "title": "Ông tôi thích câu cá",
+  "titleZh": "爷爷 爱 钓鱼",
+  "names": [
+   "河边",
+   "着急",
+   "钓",
+   "钓鱼"
+  ],
+  "body": [
+   {
+    "zh": "我 爷爷 今年 七 十 岁 了 ， 身体 还 很 健康 。",
+    "vi": "Ông tôi năm nay bảy mươi tuổi, sức khỏe vẫn rất tốt."
+   },
+   {
+    "zh": "他 最 大 的 爱好 是 钓鱼 。 每 个 周末 ， 他 都 骑 自行车 去 河边 。",
+    "vi": "Sở thích lớn nhất của ông là câu cá. Cuối tuần nào ông cũng đạp xe ra bờ sông."
+   },
+   {
+    "zh": "有时候 他 一 坐 就是 一 个 上午 ， 一 条 鱼 也 没 钓 到 ， 可是 他 一点儿 也 不 着急 。",
+    "vi": "Có khi ông ngồi cả buổi sáng không câu được con nào, nhưng ông chẳng sốt ruột chút nào."
+   },
+   {
+    "zh": "爷爷 说 ： “ 钓鱼 不 是 为了 鱼 ， 是 为了 让 心 安静 下来 。 ”",
+    "vi": "Ông nói: \"Câu cá không phải vì cá, mà để lòng mình lắng lại.\""
+   }
+  ],
+  "questions": [
+   {
+    "q": "Ông đến bờ sông bằng gì?",
+    "o": [
+     "Xe đạp",
+     "Đi bộ",
+     "Xe buýt"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Theo ông, câu cá để làm gì?",
+    "o": [
+     "Để có cá ăn",
+     "Để bán cá",
+     "Để lòng lắng lại"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 5
+ },
+ {
   "id": 23,
   "title": "Thư gửi bố mẹ",
   "titleZh": "给 父母 的 信",
@@ -319,6 +369,175 @@
   "after": 14
  },
  {
+  "id": 62,
+  "title": "Làm bánh sủi cảo",
+  "titleZh": "包 饺子",
+  "names": [],
+  "body": [
+   {
+    "zh": "春节 的 时候 ， 我们 全 家 一起 包 饺子 。",
+    "vi": "Dịp Tết, cả nhà chúng tôi cùng gói sủi cảo."
+   },
+   {
+    "zh": "妈妈 先 准备 好 肉 和 菜 ， 爸爸 负责 做 饺子 皮 ， 我 和 妹妹 负责 包 。",
+    "vi": "Mẹ chuẩn bị thịt và rau trước, bố lo cán vỏ bánh, tôi và em gái lo gói."
+   },
+   {
+    "zh": "我 包 的 饺子 不 太 好看 ， 有 的 还 破 了 ， 大家 都 笑 了 。",
+    "vi": "Sủi cảo tôi gói không đẹp lắm, có cái còn bị rách, mọi người đều cười."
+   },
+   {
+    "zh": "虽然 很 累 ， 但是 一 家 人 在 一起 ， 非常 快乐 。",
+    "vi": "Tuy mệt nhưng cả nhà ở bên nhau rất vui."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Ai lo cán vỏ bánh?",
+    "o": [
+     "Mẹ",
+     "Em gái",
+     "Bố"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Vì sao mọi người cười?",
+    "o": [
+     "Sủi cảo tôi gói không đẹp, có cái bị rách",
+     "Bố kể chuyện cười",
+     "Em gái làm rơi bánh"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 19
+ },
+ {
+  "id": 58,
+  "title": "Thư viện trường tôi",
+  "titleZh": "我们 学校 的 图书馆",
+  "names": [
+   "学生证",
+   "待"
+  ],
+  "body": [
+   {
+    "zh": "我们 学校 的 图书馆 很 大 ， 一共 有 五 层 。",
+    "vi": "Thư viện trường tôi rất lớn, có tất cả năm tầng."
+   },
+   {
+    "zh": "一 层 是 报纸 和 杂志 ， 二 层 到 四 层 都 是 书 ， 五 层 可以 上网 。",
+    "vi": "Tầng một là báo và tạp chí, tầng hai đến tầng bốn đều là sách, tầng năm có thể lên mạng."
+   },
+   {
+    "zh": "图书馆 里 很 安静 ， 大家 都 在 认真 地 学习 。",
+    "vi": "Trong thư viện rất yên tĩnh, mọi người đều chăm chỉ học bài."
+   },
+   {
+    "zh": "借 书 很 方便 ， 只要 带 上 学生证 就 可以 了 。 一 次 可以 借 五 本 ， 一 个 月 以后 还 。",
+    "vi": "Mượn sách rất tiện, chỉ cần mang thẻ sinh viên là được. Mỗi lần mượn được năm cuốn, một tháng sau trả."
+   },
+   {
+    "zh": "我 最 喜欢 周末 去 图书馆 ， 在 那里 一 待 就是 一 天 。",
+    "vi": "Tôi thích nhất là cuối tuần đến thư viện, ở đó cả ngày."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tầng mấy có thể lên mạng?",
+    "o": [
+     "Tầng ba",
+     "Tầng năm",
+     "Tầng một"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Mỗi lần được mượn mấy cuốn sách?",
+    "o": [
+     "Mười cuốn",
+     "Năm cuốn",
+     "Ba cuốn"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Mượn sách cần mang gì?",
+    "o": [
+     "Tiền",
+     "Hộ chiếu",
+     "Thẻ sinh viên"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 22
+ },
+ {
+  "id": 59,
+  "title": "Một lần đến muộn",
+  "titleZh": "一 次 迟到",
+  "names": [
+   "堵车",
+   "点儿",
+   "迟到",
+   "遇到"
+  ],
+  "body": [
+   {
+    "zh": "上 个 星期 一 ， 我 起床 起 晚 了 。",
+    "vi": "Thứ Hai tuần trước tôi dậy muộn."
+   },
+   {
+    "zh": "我 没 吃 早饭 就 跑 出 了 门 ， 可是 公共汽车 刚 走 。",
+    "vi": "Tôi chưa ăn sáng đã chạy ra khỏi nhà, nhưng xe buýt vừa đi mất."
+   },
+   {
+    "zh": "我 只好 打车 去 学校 ， 路上 又 遇到 堵车 。",
+    "vi": "Tôi đành phải đi taxi đến trường, trên đường lại gặp tắc đường."
+   },
+   {
+    "zh": "到 教室 的 时候 ， 已经 上课 二 十 分钟 了 。 老师 没有 生气 ， 只是 让 我 以后 早 点儿 起床 。",
+    "vi": "Khi đến lớp thì đã vào học được hai mươi phút. Thầy không giận, chỉ bảo tôi sau này dậy sớm hơn."
+   },
+   {
+    "zh": "从 那 以后 ， 我 每 天 晚上 十 一 点 以前 就 睡觉 。",
+    "vi": "Từ đó về sau, tối nào tôi cũng ngủ trước mười một giờ."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao tôi phải đi taxi?",
+    "o": [
+     "Tôi bị ốm",
+     "Xe buýt vừa đi mất",
+     "Trời mưa"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Tôi đến muộn bao lâu?",
+    "o": [
+     "Mười phút",
+     "Hai mươi phút",
+     "Một tiếng"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Thầy giáo phản ứng thế nào?",
+    "o": [
+     "Rất tức giận",
+     "Phạt tôi",
+     "Không giận, bảo tôi dậy sớm hơn"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 40
+ },
+ {
   "id": 16,
   "title": "Chuyển nhà",
   "titleZh": "搬家",
@@ -371,6 +590,56 @@
      "Tặng quà"
     ],
     "a": 0
+   }
+  ],
+  "after": 57
+ },
+ {
+  "id": 63,
+  "title": "Đi siêu thị",
+  "titleZh": "去 超市",
+  "names": [
+   "结账",
+   "蔬菜",
+   "饮料",
+   "饼干"
+  ],
+  "body": [
+   {
+    "zh": "周末 我 和 妈妈 去 超市 买 东西 。",
+    "vi": "Cuối tuần tôi cùng mẹ đi siêu thị mua đồ."
+   },
+   {
+    "zh": "超市 里 人 特别 多 ， 东西 也 很 多 ， 有 水果 、 蔬菜 、 肉 、 饮料 等 等 。",
+    "vi": "Trong siêu thị rất đông người, đồ cũng nhiều, có hoa quả, rau, thịt, đồ uống v.v."
+   },
+   {
+    "zh": "妈妈 买 了 很 多 菜 ， 我 买 了 一些 饼干 和 果汁 。",
+    "vi": "Mẹ mua nhiều rau, tôi mua một ít bánh quy và nước ép."
+   },
+   {
+    "zh": "结账 的 时候 ， 我们 排 了 半 个 小时 的 队 。 下次 我们 打算 在 网上 买 。",
+    "vi": "Lúc thanh toán chúng tôi xếp hàng nửa tiếng. Lần sau chúng tôi định mua trên mạng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tôi đã mua gì?",
+    "o": [
+     "Rau và thịt",
+     "Hoa quả",
+     "Bánh quy và nước ép"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Lần sau họ định làm gì?",
+    "o": [
+     "Đi chợ",
+     "Đi siêu thị khác",
+     "Mua trên mạng"
+    ],
+    "a": 2
    }
   ],
   "after": 57
@@ -434,6 +703,73 @@
    }
   ],
   "after": 59
+ },
+ {
+  "id": 61,
+  "title": "Đặt phòng khách sạn",
+  "titleZh": "订 房间",
+  "names": [
+   "包括",
+   "单人",
+   "双人",
+   "周五",
+   "周日",
+   "宾馆",
+   "服务员"
+  ],
+  "body": [
+   {
+    "sp": "服务员",
+    "zh": "您 好 ， 这里 是 长城 宾馆 。",
+    "vi": "Xin chào, đây là khách sạn Trường Thành."
+   },
+   {
+    "sp": "客人",
+    "zh": "你 好 ， 我 想 订 一 个 房间 ， 下 周五 到 周日 。",
+    "vi": "Chào chị, tôi muốn đặt một phòng, từ thứ Sáu tuần sau đến Chủ nhật."
+   },
+   {
+    "sp": "服务员",
+    "zh": "您 要 单人 间 还是 双人 间 ？",
+    "vi": "Anh muốn phòng đơn hay phòng đôi?"
+   },
+   {
+    "sp": "客人",
+    "zh": "双人 间 ， 一 晚 多少 钱 ？",
+    "vi": "Phòng đôi, một đêm bao nhiêu tiền?"
+   },
+   {
+    "sp": "服务员",
+    "zh": "三 百 八 十 块 ， 包括 早饭 。",
+    "vi": "Ba trăm tám mươi tệ, bao gồm bữa sáng."
+   },
+   {
+    "sp": "客人",
+    "zh": "好 ， 就 订 这 个 吧 。",
+    "vi": "Được, đặt phòng này nhé."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Khách muốn ở mấy đêm?",
+    "o": [
+     "Ba đêm",
+     "Một đêm",
+     "Hai đêm (thứ Sáu đến Chủ nhật)"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Giá phòng đã bao gồm gì?",
+    "o": [
+     "Bữa tối",
+     "Vé tham quan",
+     "Bữa sáng"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 60
  },
  {
   "id": 17,
@@ -514,341 +850,5 @@
   "names": [
    "辣"
   ]
- },
- {
-  "id": 58,
-  "title": "Thư viện trường tôi",
-  "titleZh": "我们 学校 的 图书馆",
-  "names": [
-   "学生证",
-   "待"
-  ],
-  "body": [
-   {
-    "zh": "我们 学校 的 图书馆 很 大 ， 一共 有 五 层 。",
-    "vi": "Thư viện trường tôi rất lớn, có tất cả năm tầng."
-   },
-   {
-    "zh": "一 层 是 报纸 和 杂志 ， 二 层 到 四 层 都 是 书 ， 五 层 可以 上网 。",
-    "vi": "Tầng một là báo và tạp chí, tầng hai đến tầng bốn đều là sách, tầng năm có thể lên mạng."
-   },
-   {
-    "zh": "图书馆 里 很 安静 ， 大家 都 在 认真 地 学习 。",
-    "vi": "Trong thư viện rất yên tĩnh, mọi người đều chăm chỉ học bài."
-   },
-   {
-    "zh": "借 书 很 方便 ， 只要 带 上 学生证 就 可以 了 。 一 次 可以 借 五 本 ， 一 个 月 以后 还 。",
-    "vi": "Mượn sách rất tiện, chỉ cần mang thẻ sinh viên là được. Mỗi lần mượn được năm cuốn, một tháng sau trả."
-   },
-   {
-    "zh": "我 最 喜欢 周末 去 图书馆 ， 在 那里 一 待 就是 一 天 。",
-    "vi": "Tôi thích nhất là cuối tuần đến thư viện, ở đó cả ngày."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Tầng mấy có thể lên mạng?",
-    "o": [
-     "Tầng ba",
-     "Tầng năm",
-     "Tầng một"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Mỗi lần được mượn mấy cuốn sách?",
-    "o": [
-     "Mười cuốn",
-     "Năm cuốn",
-     "Ba cuốn"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Mượn sách cần mang gì?",
-    "o": [
-     "Tiền",
-     "Hộ chiếu",
-     "Thẻ sinh viên"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 64
- },
- {
-  "id": 59,
-  "title": "Một lần đến muộn",
-  "titleZh": "一 次 迟到",
-  "names": [
-   "堵车",
-   "点儿",
-   "迟到",
-   "遇到"
-  ],
-  "body": [
-   {
-    "zh": "上 个 星期 一 ， 我 起床 起 晚 了 。",
-    "vi": "Thứ Hai tuần trước tôi dậy muộn."
-   },
-   {
-    "zh": "我 没 吃 早饭 就 跑 出 了 门 ， 可是 公共汽车 刚 走 。",
-    "vi": "Tôi chưa ăn sáng đã chạy ra khỏi nhà, nhưng xe buýt vừa đi mất."
-   },
-   {
-    "zh": "我 只好 打车 去 学校 ， 路上 又 遇到 堵车 。",
-    "vi": "Tôi đành phải đi taxi đến trường, trên đường lại gặp tắc đường."
-   },
-   {
-    "zh": "到 教室 的 时候 ， 已经 上课 二 十 分钟 了 。 老师 没有 生气 ， 只是 让 我 以后 早 点儿 起床 。",
-    "vi": "Khi đến lớp thì đã vào học được hai mươi phút. Thầy không giận, chỉ bảo tôi sau này dậy sớm hơn."
-   },
-   {
-    "zh": "从 那 以后 ， 我 每 天 晚上 十 一 点 以前 就 睡觉 。",
-    "vi": "Từ đó về sau, tối nào tôi cũng ngủ trước mười một giờ."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Vì sao tôi phải đi taxi?",
-    "o": [
-     "Tôi bị ốm",
-     "Xe buýt vừa đi mất",
-     "Trời mưa"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Tôi đến muộn bao lâu?",
-    "o": [
-     "Mười phút",
-     "Hai mươi phút",
-     "Một tiếng"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Thầy giáo phản ứng thế nào?",
-    "o": [
-     "Rất tức giận",
-     "Phạt tôi",
-     "Không giận, bảo tôi dậy sớm hơn"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 64
- },
- {
-  "id": 60,
-  "title": "Ông tôi thích câu cá",
-  "titleZh": "爷爷 爱 钓鱼",
-  "names": [
-   "河边",
-   "着急",
-   "钓",
-   "钓鱼"
-  ],
-  "body": [
-   {
-    "zh": "我 爷爷 今年 七 十 岁 了 ， 身体 还 很 健康 。",
-    "vi": "Ông tôi năm nay bảy mươi tuổi, sức khỏe vẫn rất tốt."
-   },
-   {
-    "zh": "他 最 大 的 爱好 是 钓鱼 。 每 个 周末 ， 他 都 骑 自行车 去 河边 。",
-    "vi": "Sở thích lớn nhất của ông là câu cá. Cuối tuần nào ông cũng đạp xe ra bờ sông."
-   },
-   {
-    "zh": "有时候 他 一 坐 就是 一 个 上午 ， 一 条 鱼 也 没 钓 到 ， 可是 他 一点儿 也 不 着急 。",
-    "vi": "Có khi ông ngồi cả buổi sáng không câu được con nào, nhưng ông chẳng sốt ruột chút nào."
-   },
-   {
-    "zh": "爷爷 说 ： “ 钓鱼 不 是 为了 鱼 ， 是 为了 让 心 安静 下来 。 ”",
-    "vi": "Ông nói: \"Câu cá không phải vì cá, mà để lòng mình lắng lại.\""
-   }
-  ],
-  "questions": [
-   {
-    "q": "Ông đến bờ sông bằng gì?",
-    "o": [
-     "Xe đạp",
-     "Đi bộ",
-     "Xe buýt"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Theo ông, câu cá để làm gì?",
-    "o": [
-     "Để có cá ăn",
-     "Để bán cá",
-     "Để lòng lắng lại"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 64
- },
- {
-  "id": 61,
-  "title": "Đặt phòng khách sạn",
-  "titleZh": "订 房间",
-  "names": [
-   "包括",
-   "单人",
-   "双人",
-   "周五",
-   "周日",
-   "宾馆",
-   "服务员"
-  ],
-  "body": [
-   {
-    "sp": "服务员",
-    "zh": "您 好 ， 这里 是 长城 宾馆 。",
-    "vi": "Xin chào, đây là khách sạn Trường Thành."
-   },
-   {
-    "sp": "客人",
-    "zh": "你 好 ， 我 想 订 一 个 房间 ， 下 周五 到 周日 。",
-    "vi": "Chào chị, tôi muốn đặt một phòng, từ thứ Sáu tuần sau đến Chủ nhật."
-   },
-   {
-    "sp": "服务员",
-    "zh": "您 要 单人 间 还是 双人 间 ？",
-    "vi": "Anh muốn phòng đơn hay phòng đôi?"
-   },
-   {
-    "sp": "客人",
-    "zh": "双人 间 ， 一 晚 多少 钱 ？",
-    "vi": "Phòng đôi, một đêm bao nhiêu tiền?"
-   },
-   {
-    "sp": "服务员",
-    "zh": "三 百 八 十 块 ， 包括 早饭 。",
-    "vi": "Ba trăm tám mươi tệ, bao gồm bữa sáng."
-   },
-   {
-    "sp": "客人",
-    "zh": "好 ， 就 订 这 个 吧 。",
-    "vi": "Được, đặt phòng này nhé."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Khách muốn ở mấy đêm?",
-    "o": [
-     "Ba đêm",
-     "Một đêm",
-     "Hai đêm (thứ Sáu đến Chủ nhật)"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Giá phòng đã bao gồm gì?",
-    "o": [
-     "Bữa tối",
-     "Vé tham quan",
-     "Bữa sáng"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 64
- },
- {
-  "id": 62,
-  "title": "Làm bánh sủi cảo",
-  "titleZh": "包 饺子",
-  "names": [],
-  "body": [
-   {
-    "zh": "春节 的 时候 ， 我们 全 家 一起 包 饺子 。",
-    "vi": "Dịp Tết, cả nhà chúng tôi cùng gói sủi cảo."
-   },
-   {
-    "zh": "妈妈 先 准备 好 肉 和 菜 ， 爸爸 负责 做 饺子 皮 ， 我 和 妹妹 负责 包 。",
-    "vi": "Mẹ chuẩn bị thịt và rau trước, bố lo cán vỏ bánh, tôi và em gái lo gói."
-   },
-   {
-    "zh": "我 包 的 饺子 不 太 好看 ， 有 的 还 破 了 ， 大家 都 笑 了 。",
-    "vi": "Sủi cảo tôi gói không đẹp lắm, có cái còn bị rách, mọi người đều cười."
-   },
-   {
-    "zh": "虽然 很 累 ， 但是 一 家 人 在 一起 ， 非常 快乐 。",
-    "vi": "Tuy mệt nhưng cả nhà ở bên nhau rất vui."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Ai lo cán vỏ bánh?",
-    "o": [
-     "Mẹ",
-     "Em gái",
-     "Bố"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Vì sao mọi người cười?",
-    "o": [
-     "Sủi cảo tôi gói không đẹp, có cái bị rách",
-     "Bố kể chuyện cười",
-     "Em gái làm rơi bánh"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 64
- },
- {
-  "id": 63,
-  "title": "Đi siêu thị",
-  "titleZh": "去 超市",
-  "names": [
-   "结账",
-   "蔬菜",
-   "饮料",
-   "饼干"
-  ],
-  "body": [
-   {
-    "zh": "周末 我 和 妈妈 去 超市 买 东西 。",
-    "vi": "Cuối tuần tôi cùng mẹ đi siêu thị mua đồ."
-   },
-   {
-    "zh": "超市 里 人 特别 多 ， 东西 也 很 多 ， 有 水果 、 蔬菜 、 肉 、 饮料 等 等 。",
-    "vi": "Trong siêu thị rất đông người, đồ cũng nhiều, có hoa quả, rau, thịt, đồ uống v.v."
-   },
-   {
-    "zh": "妈妈 买 了 很 多 菜 ， 我 买 了 一些 饼干 和 果汁 。",
-    "vi": "Mẹ mua nhiều rau, tôi mua một ít bánh quy và nước ép."
-   },
-   {
-    "zh": "结账 的 时候 ， 我们 排 了 半 个 小时 的 队 。 下次 我们 打算 在 网上 买 。",
-    "vi": "Lúc thanh toán chúng tôi xếp hàng nửa tiếng. Lần sau chúng tôi định mua trên mạng."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Tôi đã mua gì?",
-    "o": [
-     "Rau và thịt",
-     "Hoa quả",
-     "Bánh quy và nước ép"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Lần sau họ định làm gì?",
-    "o": [
-     "Đi chợ",
-     "Đi siêu thị khác",
-     "Mua trên mạng"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 64
  }
 ]

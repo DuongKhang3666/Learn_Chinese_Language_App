@@ -2,8 +2,8 @@ import { signal } from '@preact/signals'
 import type { ComponentChildren, InputHTMLAttributes, TextareaHTMLAttributes } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { ArrowLeft, Volume2 } from 'lucide-preact'
-import { content, type Example } from '../data/content'
-import type { StudyItem } from '../data/repo'
+import { content, type CharInfo, type Example } from '../data/content'
+import { chars as charsOf, type StudyItem } from '../data/repo'
 import { settings } from '../data/settings'
 import { speak, ttsStatus } from '../data/tts'
 import { pinyinParts } from './pinyin'
@@ -183,7 +183,11 @@ export function TtsWarning() {
 /** Toàn bộ thông tin của một từ: pinyin, Hán Việt, nghĩa, ví dụ. */
 export function WordDetails({ item, showHanzi = true, write = true }: { item: StudyItem; showHanzi?: boolean; write?: boolean }) {
   const [examples, setExamples] = useState<Example[]>([])
-  useEffect(() => { setExamples(item.wordId ? content.examples(item.wordId) : []) }, [item.key])
+  const [chars, setChars] = useState<CharInfo[]>([])
+  useEffect(() => {
+    setExamples(item.wordId ? content.examples(item.wordId) : [])
+    setChars([...item.hanzi].length > 1 ? charsOf(item.hanzi) : [])
+  }, [item.key])
   const s = settings.value
   return (
     <div class="word-details">
@@ -195,6 +199,7 @@ export function WordDetails({ item, showHanzi = true, write = true }: { item: St
       {s.showHanViet && item.hanViet && <div class="hanviet">Hán Việt: {item.hanViet.toUpperCase()}</div>}
       <div class="meaning">{item.meaning}</div>
       {item.meaning === item.meaningEn && item.meaningEn && <div class="tiny muted">(nghĩa tiếng Anh)</div>}
+      {chars.length > 1 && <CharBreakdown chars={chars} word={item.hanzi} wordHanViet={item.hanViet} />}
       {write && (
         <button type="button" class="chip" onClick={(e) => { e.stopPropagation(); nav.go(`/writing/${item.hanzi}`) }}>✍️ Luyện viết</button>
       )}
@@ -203,6 +208,26 @@ export function WordDetails({ item, showHanzi = true, write = true }: { item: St
           {examples.map((ex) => <ExampleRow key={ex.id} zh={ex.zh} pinyin={ex.pinyin} vi={ex.translation} italic={ex.lang === 'en'} />)}
         </div>
       )}
+    </div>
+  )
+}
+
+/** Nghĩa từng chữ trong từ: 温室 = 温 ÔN (ấm) + 室 THẤT (phòng). Port từ Android CharBreakdown. */
+export function CharBreakdown({ chars, word, wordHanViet }: { chars: CharInfo[]; word: string; wordHanViet: string }) {
+  const syllables = wordHanViet.split(' ').filter(Boolean)
+  const units = [...word]
+  return (
+    <div class="char-break">
+      {chars.map((c) => {
+        const hv = syllables[units.indexOf(c.ch)] ?? c.hanViet.split(',')[0].trim()
+        return (
+          <div class="cb" key={c.ch}>
+            <div class="cb-ch" lang="zh-CN">{c.ch}</div>
+            {hv && <div class="cb-hv">{hv.toUpperCase()}</div>}
+            {c.meaningVi && <div class="cb-m">{c.meaningVi.split(/[;,]/)[0].trim()}</div>}
+          </div>
+        )
+      })}
     </div>
   )
 }

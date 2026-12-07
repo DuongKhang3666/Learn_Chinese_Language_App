@@ -1,5 +1,5 @@
 import { useRef, useState } from 'preact/hooks'
-import { ChartLine, Bookmark, FileText, ListChecks, Shuffle, Trophy, PenLine, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
+import { ChartLine, Bookmark, TriangleAlert, FileText, ListChecks, Shuffle, Trophy, PenLine, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
 import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
 import { settings, updateSettings } from '../data/settings'
@@ -138,6 +138,7 @@ export function More() {
     <main class="page-body tab-page">
       <h1 class="headline">Thêm</h1>
       <Entry icon={<ChartLine />} title="Thống kê" subtitle="Chuỗi ngày học, số từ đã thuộc, dự báo ôn tập" to="/stats" />
+      <Entry icon={<TriangleAlert />} title="Từ hay quên" subtitle="Từ đã quên nhiều lần: ôn riêng hoặc tạm ẩn" to="/leeches" />
       <Entry icon={<Bookmark />} title="Từ của tôi" subtitle="Những từ bạn tự thêm khi gặp ngoài đời" to="/mywords" />
       <Entry icon={<FileText />} title="Bài đọc" subtitle="Đoạn văn, hội thoại ngắn theo cấp HSK, có câu hỏi đọc hiểu" to="/readings" />
       <Entry icon={<Shuffle />} title="Luyện câu" subtitle="Sắp xếp câu, điền từ, nghe hiểu, đọc hiểu" to="/sentences" />

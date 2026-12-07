@@ -250,7 +250,7 @@ abstract class ContentDatabase : RoomDatabase() {
 
     companion object {
         /** Tăng số này mỗi khi tạo lại assets/content.db để app chép bản mới. */
-        const val VERSION = 9
+        const val VERSION = 10
 
         fun create(context: Context): ContentDatabase =
             Room.databaseBuilder(context, ContentDatabase::class.java, "content.db")

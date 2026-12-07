@@ -1,5 +1,557 @@
 [
  {
+  "id": 164,
+  "title": "Thăm họ hàng dịp Tết",
+  "titleZh": "过年走亲戚",
+  "names": [
+   "不是",
+   "也是",
+   "妈妈",
+   "妈 ， 今年",
+   "小王",
+   "聊聊",
+   "过年走亲戚",
+   "近况",
+   "还要",
+   "问问",
+   "难堪"
+  ],
+  "body": [
+   {
+    "sp": "小王",
+    "zh": "妈 ， 今年 过年 我们 还要 去 那么 多 亲戚 家 吗 ？ 每 次 都 被 问 工作 、 工资 和 婚姻 ， 我 真 有点儿 受不了 。",
+    "vi": "Mẹ, Tết năm nay mình còn phải đi nhiều nhà họ hàng vậy không? Lần nào cũng bị hỏi công việc, lương và hôn nhân, con thật hơi chịu không nổi."
+   },
+   {
+    "sp": "妈妈",
+    "zh": "我 知道 你 不 喜欢 。 可是 亲戚 一 年 才 见 一 次 ， 他们 问 这些 ， 多半 是 关心 你 ， 不是 故意 让 你 难堪 。",
+    "vi": "Mẹ biết con không thích. Nhưng họ hàng một năm mới gặp một lần, họ hỏi những chuyện này phần lớn là quan tâm con, không phải cố ý làm con khó xử."
+   },
+   {
+    "sp": "小王",
+    "zh": "道理 我 都 明白 。 但 有些 问题 太 私人 了 ， 我 宁愿 他们 跟 我 聊聊 别的 。",
+    "vi": "Đạo lý con đều hiểu. Nhưng có câu hỏi quá riêng tư, con thà họ nói chuyện khác với con."
+   },
+   {
+    "sp": "妈妈",
+    "zh": "那 你 可以 换 个 方法 ： 别人 问 你 ， 你 就 简单 回答 一 句 ， 然后 顺便 问问 他们 的 近况 。 大家 都 喜欢 谈论 自己 ， 话题 自然 就 转 开 了 。",
+    "vi": "Vậy con có thể đổi cách: người ta hỏi thì con trả lời ngắn một câu, rồi tiện thể hỏi han tình hình gần đây của họ. Ai cũng thích nói về mình, chủ đề tự nhiên sẽ chuyển đi."
+   },
+   {
+    "sp": "小王",
+    "zh": "哎呀 ， 这 个 办法 不错 ！ 看来 走 亲戚 也是 一 门 学问 。",
+    "vi": "Ồ, cách này hay đấy! Xem ra đi thăm họ hàng cũng là một môn học vấn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao Tiểu Vương ngại đi thăm họ hàng?",
+    "o": [
+     "Không có quà biếu",
+     "Bị hỏi chuyện công việc, lương, hôn nhân",
+     "Đường đi quá xa"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Theo mẹ, họ hàng hỏi như vậy là vì sao?",
+    "o": [
+     "Muốn làm khó",
+     "Phần lớn là quan tâm",
+     "Muốn so bì"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Mẹ khuyên cách gì?",
+    "o": [
+     "Không trả lời",
+     "Ở nhà không đi",
+     "Trả lời ngắn rồi hỏi lại tình hình của họ"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 40
+ },
+ {
+  "id": 165,
+  "title": "Lừa đảo qua điện thoại",
+  "titleZh": "电话诈骗",
+  "names": [
+   "冒充",
+   "十几",
+   "受骗",
+   "听起来",
+   "工作人员",
+   "您好",
+   "电话诈骗",
+   "积蓄",
+   "转账",
+   "近年来"
+  ],
+  "body": [
+   {
+    "zh": "“ 您好 ， 我 是 银行 的 工作人员 ， 您 的 账户 出现 异常 ， 请 马上 把 钱 转 到 安全 账户 。 ” 接到 这样 的 来电 ， 你 会 怎么 做 ？",
+    "vi": "\"Xin chào, tôi là nhân viên ngân hàng, tài khoản của anh/chị có bất thường, vui lòng chuyển tiền ngay vào tài khoản an toàn.\" Nhận cuộc gọi như vậy, bạn sẽ làm gì?"
+   },
+   {
+    "zh": "近年来 ， 电话 诈骗 越来越 常见 。 骗子 常常 冒充 银行 、 警察 或者 快递 公司 ， 利用 人们 的 紧张 和 害怕 ， 让 对方 来不及 思考 就 把 钱 转 出去 。 有的 骗子 甚至 能 说 出 你 的 姓名 和 地址 ， 听起来 一点儿 也 不 虚假 。",
+    "vi": "Mấy năm gần đây lừa đảo qua điện thoại ngày càng phổ biến. Kẻ lừa thường giả danh ngân hàng, công an hoặc công ty chuyển phát, lợi dụng sự căng thẳng và sợ hãi của người ta, khiến đối phương không kịp suy nghĩ đã chuyển tiền đi. Có kẻ thậm chí nói được tên và địa chỉ của bạn, nghe chẳng giả chút nào."
+   },
+   {
+    "zh": "老人 是 最 容易 受骗 的 人群 之一 。 他们 不 太 熟悉 网络 ， 又 容易 相信 别人 。 一 位 外婆 就 曾经 因为 一 个 “ 孙子 出 车祸 ” 的 电话 ， 丢失 了 十几 万 元 的 积蓄 。",
+    "vi": "Người già là một trong những nhóm dễ bị lừa nhất. Họ không quen mạng internet lại dễ tin người. Có một bà ngoại từng vì một cuộc gọi \"cháu bị tai nạn xe\" mà mất hơn một trăm nghìn tệ tiền tiết kiệm."
+   },
+   {
+    "zh": "警察 提醒 大家 ： 凡是 电话 里 要求 转账 的 ， 都 要 提高 警惕 。 遇到 可疑 的 情况 ， 不妨 先 挂 了 电话 ， 再 打 给 家人 或者 银行 确认 。 多 一 分 小心 ， 就 少 一 分 损失 。",
+    "vi": "Công an nhắc mọi người: hễ trong điện thoại yêu cầu chuyển khoản đều phải nâng cao cảnh giác. Gặp tình huống đáng ngờ, chẳng ngại trước hết cúp máy, rồi gọi cho người nhà hoặc ngân hàng xác nhận. Thêm một phần cẩn thận là bớt một phần tổn thất."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Kẻ lừa thường giả danh ai?",
+    "o": [
+     "Giáo viên",
+     "Ngân hàng, công an, công ty chuyển phát",
+     "Bác sĩ"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Vì sao người già dễ bị lừa?",
+    "o": [
+     "Có nhiều tiền",
+     "Không quen mạng và dễ tin người",
+     "Hay nghe điện thoại"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Gặp cuộc gọi đáng ngờ nên làm gì?",
+    "o": [
+     "Chuyển một ít tiền thử",
+     "Cung cấp mật khẩu",
+     "Cúp máy rồi gọi người nhà hoặc ngân hàng xác nhận"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 80
+ },
+ {
+  "id": 169,
+  "title": "Tranh luận: Có nên cho học sinh dùng điện thoại ở trường",
+  "titleZh": "手机该不该进校园",
+  "names": [
+   "主持人",
+   "家长",
+   "急事",
+   "手机该不该进校园",
+   "玩",
+   "班主任",
+   "禁",
+   "陈",
+   "陈老师"
+  ],
+  "body": [
+   {
+    "sp": "主持人",
+    "zh": "最近 ， 有 学校 规定 学生 不 许 带 手机 进 校园 ， 引起 了 不少 分歧 。 陈 老师 ， 您 支持 吗 ？",
+    "vi": "Gần đây có trường quy định học sinh không được mang điện thoại vào trường, gây không ít bất đồng. Thầy Trần, thầy ủng hộ không?"
+   },
+   {
+    "sp": "陈老师",
+    "zh": "我 支持 。 上课 时 玩 手机 的 现象 很 严重 ， 有的 学生 晚上 打 游戏 到 半夜 ， 第二 天 上课 一点儿 精神 都 没有 。 学校 是 学习 的 地方 ， 应该 有 自己 的 准则 。",
+    "vi": "Tôi ủng hộ. Hiện tượng chơi điện thoại trong giờ học rất nghiêm trọng, có học sinh tối chơi game đến nửa đêm, hôm sau lên lớp chẳng có chút tinh thần nào. Trường là nơi học tập, nên có quy tắc riêng."
+   },
+   {
+    "sp": "家长",
+    "zh": "我 理解 老师 的 担心 ， 但 完全 禁止 也 有 问题 。 孩子 放学 要 自己 坐 车 回家 ， 没有 手机 ， 我们 联系 不 上 ， 心里 很 不 安定 。",
+    "vi": "Tôi hiểu nỗi lo của thầy, nhưng cấm hoàn toàn cũng có vấn đề. Con tan học tự đi xe về, không có điện thoại thì chúng tôi không liên lạc được, trong lòng rất không yên."
+   },
+   {
+    "sp": "陈老师",
+    "zh": "这 个 可以 解决 。 学生 早上 把 手机 交 给 班主任 保管 ， 放学 再 拿 回去 ， 有 急事 可以 打 学校 的 电话 。",
+    "vi": "Cái này giải quyết được. Sáng học sinh nộp điện thoại cho giáo viên chủ nhiệm giữ, tan học lấy lại, có việc gấp có thể gọi điện thoại của trường."
+   },
+   {
+    "sp": "主持人",
+    "zh": "看来 ， 关键 不 在于 “ 禁 ” 还是 “ 不 禁 ” ， 而 在于 怎样 教 孩子 合理 地 使用 手机 。",
+    "vi": "Xem ra mấu chốt không ở \"cấm\" hay \"không cấm\" mà ở cách dạy trẻ dùng điện thoại hợp lý."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Thầy Trần lo ngại điều gì?",
+    "o": [
+     "Điện thoại quá đắt",
+     "Học sinh bị mất điện thoại",
+     "Học sinh chơi điện thoại trong giờ, thức khuya chơi game"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Phụ huynh lo điều gì nếu cấm hoàn toàn?",
+    "o": [
+     "Không liên lạc được với con",
+     "Con buồn chán",
+     "Con học kém"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Thầy Trần đề xuất cách gì?",
+    "o": [
+     "Cho dùng tự do",
+     "Sáng nộp điện thoại cho giáo viên chủ nhiệm, chiều lấy lại",
+     "Đuổi học sinh vi phạm"
+    ],
+    "a": 1
+   }
+  ],
+  "after": 100
+ },
+ {
+  "id": 166,
+  "title": "Tin đồn trên mạng",
+  "titleZh": "网络谣言",
+  "names": [
+   "不可",
+   "不必要",
+   "不能",
+   "传播者",
+   "传遍",
+   "听起来",
+   "小看",
+   "无意中",
+   "真假",
+   "网民",
+   "网络谣言",
+   "转发",
+   "顺手"
+  ],
+  "body": [
+   {
+    "zh": "在 互联网 时代 ， 一 条 消息 可以 在 几 分钟 之内 传遍 全国 。 然而 ， 这些 消息 中 有 不少 是 谣言 。 比如 “ 吃 某 种 水果 能 治 百 病 ” 、 “ 某 地 要 发生 大 地震 ” ， 听起来 吓人 ， 却 毫无 根据 。",
+    "vi": "Trong thời đại internet, một tin tức có thể lan khắp cả nước trong vài phút. Nhưng trong những tin đó không ít là tin đồn. Chẳng hạn \"ăn một loại trái cây chữa được trăm bệnh\", \"nơi nào đó sắp có động đất lớn\", nghe đáng sợ nhưng hoàn toàn không có căn cứ."
+   },
+   {
+    "zh": "谣言 为什么 传播 得 这么 快 ？ 一方面 ， 它们 往往 内容 夸张 ， 容易 引起 人们 的 注意 和 情绪 ； 另一方面 ， 很 多 人 看到 消息 后 并 不 核实 ， 顺手 就 转发 给 了 朋友 ， 无意中 成为 了 谣言 的 传播者 。",
+    "vi": "Vì sao tin đồn lan nhanh như vậy? Một mặt nội dung chúng thường phóng đại, dễ gây chú ý và cảm xúc; mặt khác nhiều người thấy tin không kiểm chứng, tiện tay chuyển cho bạn bè, vô tình thành người phát tán tin đồn."
+   },
+   {
+    "zh": "谣言 的 危害 不可 小看 。 它 会 误导 公众 ， 造成 不必要 的 恐慌 ， 有时 还 会 伤害 无辜 的 人 。",
+    "vi": "Tác hại của tin đồn không thể xem nhẹ. Nó gây hiểu lầm cho công chúng, tạo hoảng loạn không cần thiết, có khi còn làm tổn thương người vô tội."
+   },
+   {
+    "zh": "面对 网上 的 消息 ， 我们 应该 多 问 一 句 ： 消息 来自 哪里 ？ 有没有 可靠 的 证据 ？ 在 不能 确定 真假 之前 ， 最好 不要 转发 。 不 让 谣言 从 自己 这里 传 出去 ， 是 每 个 网民 的 责任 。",
+    "vi": "Trước tin tức trên mạng, ta nên hỏi thêm một câu: tin từ đâu ra? Có bằng chứng đáng tin không? Trước khi xác định thật giả, tốt nhất đừng chuyển tiếp. Không để tin đồn truyền đi từ mình là trách nhiệm của mỗi cư dân mạng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao tin đồn lan nhanh?",
+    "o": [
+     "Nội dung phóng đại và người ta chuyển tiếp không kiểm chứng",
+     "Vì tin đồn luôn đúng",
+     "Do chính phủ phát"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tác hại của tin đồn là gì?",
+    "o": [
+     "Giúp mọi người cảnh giác",
+     "Không có tác hại",
+     "Gây hiểu lầm và hoảng loạn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Trước khi xác định thật giả nên làm gì?",
+    "o": [
+     "Bình luận ngay",
+     "Chuyển cho thật nhiều người",
+     "Đừng chuyển tiếp"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 120
+ },
+ {
+  "id": 167,
+  "title": "Đọc sách giấy hay sách điện tử",
+  "titleZh": "纸质书还是电子书",
+  "names": [
+   "一大堆",
+   "免打扰",
+   "几千",
+   "好书",
+   "小林",
+   "来说",
+   "没法",
+   "电子",
+   "电子书",
+   "纸质",
+   "纸质书还是电子书",
+   "老张",
+   "还在",
+   "静下心来"
+  ],
+  "body": [
+   {
+    "sp": "小林",
+    "zh": "老 张 ， 你 怎么 还在 买 纸质 书 ？ 一 个 手机 就 能 装 几千 本 电子书 ， 又 方便 又 便宜 。",
+    "vi": "Lão Trương, sao anh vẫn mua sách giấy? Một chiếc điện thoại chứa được mấy nghìn cuốn sách điện tử, vừa tiện vừa rẻ."
+   },
+   {
+    "sp": "老张",
+    "zh": "这 个 我 承认 。 不过 对 我 来说 ， 读书 不 只是 获取 信息 。 翻 着 纸 页 ， 闻 着 书 的 味道 ， 我 才 能 静下心来 。 在 手机 上 看 书 ， 一会儿 来 个 消息 ， 一会儿 弹 出 个 广告 ， 根本 没法 专心 。",
+    "vi": "Điều đó tôi thừa nhận. Nhưng với tôi đọc sách không chỉ là lấy thông tin. Lật trang giấy, ngửi mùi sách, tôi mới tĩnh tâm được. Đọc trên điện thoại, lúc thì có tin nhắn, lúc thì bật quảng cáo, hoàn toàn không tập trung được."
+   },
+   {
+    "sp": "小林",
+    "zh": "可以 打开 免打扰 模式 啊 。 而且 电子书 能 随时 查 生词 、 做 笔记 ， 出差 的 时候 也 不用 背 一大堆 书 。",
+    "vi": "Có thể bật chế độ không làm phiền mà. Hơn nữa sách điện tử tra từ mới, ghi chú lúc nào cũng được, đi công tác cũng không phải vác một đống sách."
+   },
+   {
+    "sp": "老张",
+    "zh": "你 说 得 也 有 道理 。 有 研究 发现 ， 读 纸质 书 时 ， 人们 对 内容 的 记忆 更 深 ； 读 电子书 速度 快 ， 但 更 容易 只 看 个 大概 。 所以 我 现在 是 两 种 都 用 ： 查 资料 用 电子 的 ， 读 好书 用 纸 的 。",
+    "vi": "Cậu nói cũng có lý. Có nghiên cứu phát hiện khi đọc sách giấy, người ta nhớ nội dung sâu hơn; đọc sách điện tử nhanh hơn nhưng dễ chỉ xem đại khái. Nên giờ tôi dùng cả hai: tra tài liệu dùng sách điện tử, đọc sách hay dùng sách giấy."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Lão Trương thích sách giấy vì sao?",
+    "o": [
+     "Rẻ hơn",
+     "Nhẹ hơn",
+     "Giúp tĩnh tâm, tập trung"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Tiểu Lâm nêu ưu điểm nào của sách điện tử?",
+    "o": [
+     "Nhớ nội dung sâu hơn",
+     "Có mùi sách",
+     "Tra từ mới, ghi chú tiện, không phải mang nhiều sách"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Cuối cùng Lão Trương làm thế nào?",
+    "o": [
+     "Dùng cả hai tùy mục đích",
+     "Bỏ sách giấy",
+     "Bỏ sách điện tử"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 160
+ },
+ {
+  "id": 168,
+  "title": "Bà ngoại và chiếc máy may",
+  "titleZh": "外婆的缝纫机",
+  "names": [
+   "不能",
+   "卖掉",
+   "外婆的缝纫机",
+   "嫁妆",
+   "整整齐齐",
+   "每次",
+   "第一",
+   "缝纫机",
+   "踏板"
+  ],
+  "body": [
+   {
+    "zh": "外婆 家 有 一 台 很 老 的 缝纫机 ， 是 她 结婚 时 的 嫁妆 。 小时候 ， 我 最 喜欢 坐 在 旁边 ， 看 外婆 踩 着 踏板 ， 把 一 块 块 布 变成 衣服 、 书包 和 被子 。",
+    "vi": "Nhà bà ngoại có một chiếc máy may rất cũ, là của hồi môn lúc bà cưới. Hồi nhỏ tôi thích nhất ngồi bên cạnh xem bà đạp bàn đạp, biến từng mảnh vải thành quần áo, cặp sách và chăn."
+   },
+   {
+    "zh": "那 时候 家里 不 富裕 ， 衣服 破 了 舍不得 扔 ， 外婆 总是 把 它们 补 得 整整齐齐 。 她 常 说 ： “ 东西 用 得 久 了 ， 就 有 感情 了 。 ” 我 的 第一 件 新年 衣服 ， 就是 她 在 这 台 缝纫机 上 一 针 一 线 做 出来 的 。",
+    "vi": "Hồi đó nhà không khá giả, quần áo rách không nỡ vứt, bà luôn vá lại ngay ngắn. Bà hay nói: \"Đồ dùng lâu rồi thì có tình cảm.\" Bộ quần áo năm mới đầu tiên của tôi chính là bà làm từng mũi kim sợi chỉ trên chiếc máy may này."
+   },
+   {
+    "zh": "后来 ， 我们 都 搬 进 了 城里 ， 衣服 坏 了 就 买 新 的 ， 缝纫机 渐渐 被 遗忘 在 角落 里 。 去年 外婆 去世 了 ， 家人 商量 着 要 把 它 卖掉 。",
+    "vi": "Về sau chúng tôi đều chuyển vào thành phố, quần áo hỏng thì mua mới, chiếc máy may dần bị lãng quên trong góc. Năm ngoái bà mất, người nhà bàn nhau bán nó đi."
+   },
+   {
+    "zh": "我 坚持 把 它 留 了 下来 。 现在 它 就 放 在 我 的 房间 里 ， 每次 看到 它 ， 脑海 里 就 会 浮现 出 外婆 低 着 头 认真 工作 的 样子 。 有些 东西 的 价值 ， 不能 用 钱 来 衡量 。",
+    "vi": "Tôi kiên quyết giữ nó lại. Giờ nó đặt trong phòng tôi, mỗi lần nhìn thấy, trong đầu lại hiện lên dáng bà cúi đầu chăm chú làm việc. Giá trị của một số thứ không thể đo bằng tiền."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Chiếc máy may có nguồn gốc gì?",
+    "o": [
+     "Bà mua ở thành phố",
+     "Quà của tác giả",
+     "Của hồi môn khi bà cưới"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Vì sao máy may dần bị lãng quên?",
+    "o": [
+     "Máy bị hỏng",
+     "Bà không biết dùng",
+     "Chuyển vào thành phố, quần áo hỏng thì mua mới"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Tác giả đã làm gì với máy may?",
+    "o": [
+     "Kiên quyết giữ lại",
+     "Tặng hàng xóm",
+     "Bán đi"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 200
+ },
+ {
+  "id": 160,
+  "title": "Văn hóa tiêu dùng của người trẻ",
+  "titleZh": "年轻人的消费观",
+  "names": [
+   "一掷千金",
+   "上一代",
+   "不是",
+   "不确定性",
+   "买单",
+   "吝啬",
+   "图景",
+   "奢侈品",
+   "对错",
+   "年轻人",
+   "年轻人的消费观",
+   "开来",
+   "归根结底",
+   "断舍离",
+   "更为",
+   "极简",
+   "渐",
+   "盲盒",
+   "而言",
+   "花钱",
+   "裹挟",
+   "观"
+  ],
+  "body": [
+   {
+    "zh": "如果 说 上一代 人 的 消费 观念 是 “ 能 省 则 省 ” ， 那么 今天 的 年轻人 则 呈现 出 一 幅 更为 复杂 的 图景 。 他们 一边 在 二手 平台 上 为 几 块 钱 讨价还价 ， 一边 又 毫不 吝啬 地 为 演唱会 门票 和 盲盒 一掷千金 。",
+    "vi": "Nếu nói quan niệm tiêu dùng của thế hệ trước là \"tiết kiệm được thì tiết kiệm\", thì giới trẻ ngày nay lại thể hiện một bức tranh phức tạp hơn. Họ vừa mặc cả vài đồng trên nền tảng đồ cũ, vừa không chút tiếc tay vung tiền cho vé buổi hòa nhạc và hộp mù."
+   },
+   {
+    "zh": "这 种 看似 矛盾 的 行为 背后 ， 有 其 内在 的 逻辑 。 对 年轻人 而言 ， 消费 不仅 是 满足 物质 需求 ， 更 是 表达 自我 、 寻求 认同 的 方式 。 他们 愿意 为 情绪 价值 买单 ， 而 对 那些 仅仅 代表 身份 地位 的 奢侈品 则 兴趣 渐 减 。",
+    "vi": "Đằng sau hành vi tưởng như mâu thuẫn này có logic nội tại của nó. Với giới trẻ, tiêu dùng không chỉ thỏa mãn nhu cầu vật chất mà còn là cách thể hiện bản thân, tìm kiếm sự đồng cảm. Họ sẵn lòng trả tiền cho giá trị cảm xúc, còn với hàng xa xỉ chỉ đại diện thân phận địa vị thì hứng thú giảm dần."
+   },
+   {
+    "zh": "与此同时 ， “ 极简 生活 ” 与 “ 理性 消费 ” 也 在 年轻人 中 流行 开来 。 有人 发起 “ 断舍离 ” 挑战 ， 有人 记录 每 一 笔 开支 ， 在 社交 媒体 上 分享 省钱 心得 。 经济 环境 的 不确定性 ， 促使 不少 人 重新 审视 自己 的 欲望 。",
+    "vi": "Đồng thời \"sống tối giản\" và \"tiêu dùng lý trí\" cũng thịnh hành trong giới trẻ. Có người phát động thử thách \"đoạn xả ly\", có người ghi chép từng khoản chi, chia sẻ kinh nghiệm tiết kiệm trên mạng xã hội. Sự bất định của môi trường kinh tế thúc đẩy không ít người nhìn lại ham muốn của mình."
+   },
+   {
+    "zh": "归根结底 ， 消费 观 并 无 绝对 的 对错 之 分 。 重要 的 是 ， 每 一 次 花钱 都 是 出于 真实 的 需要 ， 而 不是 被 广告 和 潮流 裹挟 。",
+    "vi": "Suy cho cùng, quan niệm tiêu dùng không có đúng sai tuyệt đối. Quan trọng là mỗi lần tiêu tiền đều xuất phát từ nhu cầu thật chứ không phải bị quảng cáo và trào lưu cuốn theo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Hành vi \"mâu thuẫn\" của giới trẻ là gì?",
+    "o": [
+     "Kiếm nhiều nhưng không tiêu",
+     "Chỉ mua hàng xa xỉ",
+     "Mặc cả vài đồng nhưng vung tiền cho vé hòa nhạc"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Giới trẻ sẵn lòng trả tiền cho điều gì?",
+    "o": [
+     "Bất động sản",
+     "Giá trị cảm xúc",
+     "Hàng thể hiện địa vị"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Theo tác giả, điều quan trọng khi tiêu tiền là gì?",
+    "o": [
+     "Luôn mua đồ rẻ nhất",
+     "Xuất phát từ nhu cầu thật",
+     "Theo kịp trào lưu"
+    ],
+    "a": 1
+   }
+  ],
+  "after": 226
+ },
+ {
+  "id": 87,
+  "title": "Văn hóa \"nằm thẳng\" và \"cuộn\"",
+  "titleZh": "“ 躺平 ” 与 “ 内卷 ”",
+  "names": [
+   "买房",
+   "买车",
+   "二选一",
+   "倒不如",
+   "内卷",
+   "年轻人",
+   "无声",
+   "笔者",
+   "跟风",
+   "躺平",
+   "轻言"
+  ],
+  "body": [
+   {
+    "zh": "近年来 ， “ 内卷 ” 和 “ 躺平 ” 成为 网络 上 的 热门 词语 。 所谓 “ 内卷 ” ， 是 指 在 资源 有限 的 情况 下 ， 人们 不得不 投入 越来越 多 的 精力 去 竞争 ， 而 回报 却 并 没有 增加 。",
+    "vi": "Những năm gần đây \"cuộn\" và \"nằm thẳng\" trở thành từ hot trên mạng. Cái gọi là \"cuộn\" là chỉ việc trong điều kiện tài nguyên có hạn, người ta buộc phải bỏ ngày càng nhiều sức lực để cạnh tranh mà lợi ích nhận lại không tăng."
+   },
+   {
+    "zh": "面对 激烈 的 竞争 ， 一部分 年轻人 选择 了 “ 躺平 ” ： 不 买房 ， 不 买车 ， 降低 欲望 ， 只 做 最 基本 的 工作 。",
+    "vi": "Trước cạnh tranh khốc liệt, một bộ phận người trẻ chọn \"nằm thẳng\": không mua nhà, không mua xe, giảm bớt ham muốn, chỉ làm công việc cơ bản nhất."
+   },
+   {
+    "zh": "有人 批评 “ 躺平 ” 是 消极 逃避 ， 也 有人 认为 这 是 对 过度 竞争 的 一 种 无声 抗议 。",
+    "vi": "Có người phê phán \"nằm thẳng\" là trốn tránh tiêu cực, cũng có người cho rằng đó là một sự phản kháng thầm lặng đối với cạnh tranh quá mức."
+   },
+   {
+    "zh": "笔者 认为 ， 与其 在 “ 卷 ” 与 “ 躺 ” 之间 二选一 ， 倒不如 找到 适合 自己 的 节奏 ， 既 不 盲目 跟风 ， 也 不 轻言 放弃 。",
+    "vi": "Người viết cho rằng, thay vì chọn một trong hai giữa \"cuộn\" và \"nằm\", chi bằng tìm ra nhịp độ phù hợp với mình, vừa không mù quáng chạy theo đám đông, vừa không dễ dàng nói bỏ cuộc."
+   }
+  ],
+  "questions": [
+   {
+    "q": "\"内卷\" chỉ hiện tượng gì?",
+    "o": [
+     "Cạnh tranh ngày càng tốn sức nhưng lợi ích không tăng",
+     "Lười làm việc",
+     "Cuộn tròn ngủ"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quan điểm của người viết là gì?",
+    "o": [
+     "Nên \"nằm thẳng\"",
+     "Nên cạnh tranh hết sức",
+     "Tìm nhịp độ phù hợp với bản thân"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 241
+ },
+ {
   "id": 51,
   "title": "Bàn về chữ \"lười\"",
   "titleZh": "说 “ 懒 ”",
@@ -57,6 +609,65 @@
    }
   ],
   "after": 261
+ },
+ {
+  "id": 83,
+  "title": "Trí tuệ của Trang Tử",
+  "titleZh": "庄子 的 智慧",
+  "names": [
+   "不是",
+   "庄子",
+   "思想家",
+   "惠子",
+   "游来游去",
+   "这段"
+  ],
+  "body": [
+   {
+    "zh": "庄子 是 中国 古代 著名 的 思想家 。 有 一 次 ， 他 和 朋友 惠子 在 桥 上 散步 ， 看到 河 里 的 鱼 游来游去 。",
+    "vi": "Trang Tử là nhà tư tưởng nổi tiếng thời cổ đại Trung Quốc. Có lần ông cùng bạn là Huệ Tử dạo trên cầu, thấy cá dưới sông bơi qua bơi lại."
+   },
+   {
+    "sp": "庄子",
+    "zh": "你 看 ， 鱼 在 水 里 自由自在 ， 多 快乐 啊 ！",
+    "vi": "Anh xem, cá trong nước tự do tự tại, vui biết bao!"
+   },
+   {
+    "sp": "惠子",
+    "zh": "你 又 不是 鱼 ， 怎么 知道 鱼 快乐 呢 ？",
+    "vi": "Anh đâu phải cá, sao biết cá vui?"
+   },
+   {
+    "sp": "庄子",
+    "zh": "你 又 不是 我 ， 怎么 知道 我 不 知道 鱼 快乐 呢 ？",
+    "vi": "Anh đâu phải tôi, sao biết tôi không biết cá vui?"
+   },
+   {
+    "zh": "这段 对话 流传 了 两 千 多 年 。 它 不仅 体现 了 庄子 的 机智 ， 更 引发 人们 思考 ： 我们 究竟 能否 真正 理解 他人 的 感受 ？",
+    "vi": "Đoạn đối thoại này lưu truyền hơn hai nghìn năm. Nó không chỉ thể hiện sự nhanh trí của Trang Tử mà còn khiến người ta suy ngẫm: rốt cuộc chúng ta có thể thật sự hiểu cảm nhận của người khác không?"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Trang Tử và Huệ Tử đang làm gì?",
+    "o": [
+     "Uống trà",
+     "Dạo trên cầu ngắm cá",
+     "Câu cá"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Đoạn đối thoại khiến người ta suy ngẫm về điều gì?",
+    "o": [
+     "Cá có vui không",
+     "Có thể thật sự hiểu cảm nhận người khác không",
+     "Có nên câu cá không"
+    ],
+    "a": 1
+   }
+  ],
+  "after": 279
  },
  {
   "id": 48,
@@ -132,6 +743,158 @@
   "after": 280
  },
  {
+  "id": 99,
+  "title": "Sức mạnh của thói quen",
+  "titleZh": "习惯的力量",
+  "names": [
+   "不是",
+   "习惯的力量",
+   "俯卧撑",
+   "做过",
+   "吃得",
+   "意志力",
+   "改掉",
+   "放在",
+   "正因为",
+   "洗脸",
+   "玩",
+   "百分之四十",
+   "自动化",
+   "闻到"
+  ],
+  "body": [
+   {
+    "zh": "有人 做过 统计 ， 我们 每 天 的 行为 中 ， 大约 百分之四十 并 不是 经过 思考 作出 的 决定 ， 而是 习惯 的 结果 。 早上 先 刷牙 还是 先 洗脸 ， 走 哪 条 路 去 上班 ， 这些 事情 我们 几乎 不 需要 考虑 。",
+    "vi": "Có người thống kê, trong hành vi hằng ngày của chúng ta, khoảng bốn mươi phần trăm không phải quyết định qua suy nghĩ mà là kết quả của thói quen. Sáng đánh răng trước hay rửa mặt trước, đi đường nào đi làm, những việc này hầu như ta không cần cân nhắc."
+   },
+   {
+    "zh": "科学家 发现 ， 习惯 的 形成 通常 包括 三 个 环节 ： 提示 、 行为 和 奖励 。 比如 ， 闻到 咖啡 的 香味 是 提示 ， 买 一 杯 咖啡 是 行为 ， 喝 完 后 感到 精神 是 奖励 。 这 个 过程 重复 多 次 以后 ， 大脑 就 会 把 它 自动化 。",
+    "vi": "Các nhà khoa học phát hiện việc hình thành thói quen thường gồm ba khâu: tín hiệu, hành vi và phần thưởng. Ví dụ ngửi thấy mùi cà phê là tín hiệu, mua một cốc cà phê là hành vi, uống xong thấy tỉnh táo là phần thưởng. Quá trình này lặp lại nhiều lần thì não sẽ tự động hóa nó."
+   },
+   {
+    "zh": "正因为 如此 ， 坏 习惯 一旦 养成 ， 就 很 难 改掉 。 单纯 依靠 意志力 往往 效果 有限 ， 因为 意志力 就 像 肌肉 一样 ， 用 多 了 也 会 疲劳 。",
+    "vi": "Cũng chính vì vậy, thói quen xấu một khi hình thành thì rất khó bỏ. Chỉ dựa vào ý chí thường hiệu quả có hạn, vì ý chí giống như cơ bắp, dùng nhiều cũng sẽ mỏi."
+   },
+   {
+    "zh": "那么 ， 怎样 才 能 养成 好 习惯 呢 ？ 专家 建议 ， 不妨 从 很 小 的 目标 开始 。 想 坚持 运动 的 人 ， 可以 先 规定 自己 每 天 只 做 五 个 俯卧撑 ； 想 多 读书 的 人 ， 可以 每 天 只 读 一 页 。 目标 小 到 不 可能 失败 ， 才 容易 坚持 下去 。",
+    "vi": "Vậy làm thế nào để hình thành thói quen tốt? Chuyên gia khuyên cứ bắt đầu từ mục tiêu rất nhỏ. Người muốn kiên trì tập thể dục có thể quy định mỗi ngày chỉ hít đất năm cái; người muốn đọc nhiều có thể mỗi ngày chỉ đọc một trang. Mục tiêu nhỏ đến mức không thể thất bại thì mới dễ kiên trì."
+   },
+   {
+    "zh": "此外 ， 改变 环境 也 很 重要 。 把 手机 放在 另 一 个 房间 ， 就 能 减少 玩 手机 的 时间 ； 把 水果 放在 桌子 上 显眼 的 地方 ， 就 会 不知不觉 吃得 更 健康 。",
+    "vi": "Ngoài ra thay đổi môi trường cũng rất quan trọng. Để điện thoại ở phòng khác sẽ giảm được thời gian dùng điện thoại; đặt trái cây ở chỗ dễ thấy trên bàn thì bất giác sẽ ăn uống lành mạnh hơn."
+   },
+   {
+    "zh": "总而言之 ， 习惯 决定 了 我们 生活 的 大部分 。 改变 习惯 ， 就是 改变 人生 。",
+    "vi": "Tóm lại, thói quen quyết định phần lớn cuộc sống của chúng ta. Thay đổi thói quen chính là thay đổi cuộc đời."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Khoảng bao nhiêu phần trăm hành vi hằng ngày là do thói quen?",
+    "o": [
+     "Khoảng 10%",
+     "Khoảng 90%",
+     "Khoảng 40%"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Ba khâu hình thành thói quen là gì?",
+    "o": [
+     "Mục tiêu, kế hoạch, kết quả",
+     "Suy nghĩ, quyết định, hành động",
+     "Tín hiệu, hành vi, phần thưởng"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Vì sao chỉ dựa vào ý chí thường không hiệu quả?",
+    "o": [
+     "Ý chí không tồn tại",
+     "Ý chí chỉ có ở người lớn",
+     "Ý chí như cơ bắp, dùng nhiều sẽ mỏi"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Chuyên gia khuyên bắt đầu thế nào?",
+    "o": [
+     "Từ mục tiêu thật lớn",
+     "Nhờ người khác giám sát",
+     "Từ mục tiêu rất nhỏ"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 281
+ },
+ {
+  "id": 158,
+  "title": "Ảo tưởng kiến thức",
+  "titleZh": "知识的错觉",
+  "names": [
+   "唾手可得",
+   "心理学家",
+   "拉链",
+   "支支吾吾",
+   "无遗",
+   "求知",
+   "知识的错觉",
+   "自以为",
+   "讲给",
+   "试着",
+   "高估"
+  ],
+  "body": [
+   {
+    "zh": "请 你 回答 一 个 问题 ： 你 了解 拉链 是 如何 工作 的 吗 ？ 大多数 人 会 毫不犹豫 地 回答 “ 了解 ” 。 可是 ， 当 被 要求 详细 解释 其中 的 原理 时 ， 绝大多数 人 却 支支吾吾 ， 说 不 清楚 。",
+    "vi": "Hãy trả lời một câu hỏi: bạn có hiểu khóa kéo hoạt động thế nào không? Đa số sẽ không do dự trả lời \"hiểu\". Nhưng khi được yêu cầu giải thích chi tiết nguyên lý, tuyệt đại đa số lại ấp úng, nói không rõ."
+   },
+   {
+    "zh": "心理学家 把 这 种 现象 称为 “ 解释 深度 错觉 ” ： 我们 常常 高估 自己 对 事物 的 理解 程度 。 原因 之一 在于 ， 我们 生活 在 一 个 知识 高度 分工 的 社会 ， 习惯 于 依赖 他人 和 工具 的 知识 ， 并 不知不觉 地 把 它们 当成 了 自己 的 。",
+    "vi": "Các nhà tâm lý học gọi hiện tượng này là \"ảo tưởng về độ sâu giải thích\": chúng ta thường đánh giá quá cao mức độ hiểu biết của mình về sự vật. Một trong các nguyên nhân là ta sống trong xã hội phân công tri thức cao, quen dựa vào tri thức của người khác và công cụ, rồi bất giác coi chúng là của mình."
+   },
+   {
+    "zh": "搜索 引擎 的 普及 进一步 加剧 了 这 种 错觉 。 研究 发现 ， 人们 在 网上 搜索 过 某 个 问题 后 ， 会 认为 自己 对 其他 不 相关 的 问题 也 更加 了解 。 信息 唾手可得 ， 让 我们 误 以为 知识 已经 装 进 了 自己 的 头脑 。",
+    "vi": "Sự phổ biến của công cụ tìm kiếm càng làm trầm trọng ảo tưởng này. Nghiên cứu phát hiện sau khi tìm kiếm một vấn đề trên mạng, người ta sẽ cho rằng mình cũng hiểu rõ hơn về các vấn đề không liên quan khác. Thông tin dễ dàng có được khiến ta lầm tưởng tri thức đã nằm trong đầu mình."
+   },
+   {
+    "zh": "破除 这 一 错觉 的 方法 其实 很 简单 ： 试着 把 你 自以为 懂 的 东西 讲给 别人 听 。 在 解释 的 过程 中 ， 知识 的 漏洞 会 暴露 无遗 。 承认 自己 的 无知 ， 正是 求知 的 起点 。",
+    "vi": "Cách phá bỏ ảo tưởng này thật ra rất đơn giản: thử giảng cho người khác nghe điều bạn tưởng mình hiểu. Trong quá trình giải thích, lỗ hổng kiến thức sẽ lộ ra hết. Thừa nhận sự thiếu hiểu biết của mình chính là điểm khởi đầu của việc cầu tri."
+   }
+  ],
+  "questions": [
+   {
+    "q": "\"Ảo tưởng về độ sâu giải thích\" là gì?",
+    "o": [
+     "Không hiểu gì nhưng biết mình không hiểu",
+     "Giải thích quá chi tiết",
+     "Đánh giá quá cao mức hiểu biết của mình"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Công cụ tìm kiếm ảnh hưởng thế nào?",
+    "o": [
+     "Phá bỏ hoàn toàn ảo tưởng",
+     "Không liên quan",
+     "Làm ảo tưởng trầm trọng hơn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Tác giả đề xuất cách nào để phá bỏ ảo tưởng?",
+    "o": [
+     "Giảng lại cho người khác nghe",
+     "Đọc thật nhanh",
+     "Tìm kiếm trên mạng nhiều hơn"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 284
+ },
+ {
   "id": 49,
   "title": "Hiệu ứng cửa sổ vỡ",
   "titleZh": "破窗效应",
@@ -196,6 +959,754 @@
    }
   ],
   "after": 286
+ },
+ {
+  "id": 155,
+  "title": "Bàn về sự chờ đợi",
+  "titleZh": "论等待",
+  "names": [
+   "世上",
+   "几十",
+   "加载",
+   "即时",
+   "急于求成",
+   "悄然",
+   "成材",
+   "揠苗助长",
+   "播种",
+   "数年",
+   "施肥",
+   "浇水",
+   "现代人",
+   "稀缺",
+   "窖藏",
+   "花开",
+   "论等待",
+   "适得其反",
+   "除草",
+   "静待"
+  ],
+  "body": [
+   {
+    "zh": "现代人 越来越 不 擅长 等待 。 网页 加载 超过 三 秒 ， 我们 就 会 不耐烦 地 关掉 ； 外卖 晚 到 十 分钟 ， 便 忍不住 打 电话 催促 。 技术 的 进步 不断 压缩 着 等待 的 时间 ， 却 也 悄然 削弱 了 我们 等待 的 能力 。",
+    "vi": "Người hiện đại ngày càng không giỏi chờ đợi. Trang web tải quá ba giây là ta sốt ruột đóng đi; đồ ăn đến trễ mười phút là không nhịn được gọi điện giục. Tiến bộ kỹ thuật không ngừng nén thời gian chờ, nhưng cũng lặng lẽ làm suy yếu khả năng chờ đợi của chúng ta."
+   },
+   {
+    "zh": "然而 ， 世上 许多 美好 的 事物 恰恰 需要 等待 。 一 坛 好 酒 需要 数年 的 窖藏 ， 一 棵 树 需要 几十 年 才 能 成材 ， 一 段 深厚 的 感情 更 需要 时间 慢慢 沉淀 。 急于求成 ， 往往 适得其反 ， 正如 古人 所 说 的 “ 揠苗助长 ” 。",
+    "vi": "Tuy nhiên nhiều điều tốt đẹp trên đời lại chính là cần chờ đợi. Một vò rượu ngon cần vài năm ủ hầm, một cái cây cần mấy chục năm mới thành gỗ, một mối tình sâu đậm càng cần thời gian lắng đọng. Nóng vội mong thành công thường phản tác dụng, đúng như người xưa nói \"kéo mạ cho mau lớn\"."
+   },
+   {
+    "zh": "等待 并 不 等于 消极 地 什么 都 不 做 。 农民 播种 之后 ， 仍 要 除草 、 浇水 、 施肥 ， 在 耐心 中 积蓄 力量 。 真正 的 等待 ， 是 在 看 不见 结果 的 日子 里 ， 依然 坚持 做 正确 的 事 。",
+    "vi": "Chờ đợi không bằng với tiêu cực không làm gì. Người nông dân sau khi gieo hạt vẫn phải làm cỏ, tưới nước, bón phân, tích lũy sức mạnh trong kiên nhẫn. Chờ đợi thật sự là trong những ngày chưa thấy kết quả vẫn kiên trì làm điều đúng."
+   },
+   {
+    "zh": "在 一 个 追求 即时 满足 的 时代 ， 学会 等待 ， 或许 是 一 种 稀缺 的 智慧 。 它 让 我们 不再 被 焦虑 牵 着 走 ， 而 能 以 从容 的 心态 ， 静待 花开 。",
+    "vi": "Trong thời đại theo đuổi thỏa mãn tức thì, học cách chờ đợi có lẽ là một trí tuệ hiếm hoi. Nó giúp ta không còn bị lo âu dắt mũi mà có thể với tâm thế thong dong lặng chờ hoa nở."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Theo tác giả, tiến bộ kỹ thuật ảnh hưởng thế nào đến con người?",
+    "o": [
+     "Không ảnh hưởng gì",
+     "Làm suy yếu khả năng chờ đợi",
+     "Giúp con người kiên nhẫn hơn"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Ví dụ người nông dân minh họa điều gì?",
+    "o": [
+     "Nông nghiệp rất vất vả",
+     "Chờ đợi không có nghĩa là không làm gì",
+     "Phải thu hoạch sớm"
+    ],
+    "a": 1
+   },
+   {
+    "q": "\"揠苗助长\" được dùng để nói về điều gì?",
+    "o": [
+     "Chăm chỉ sẽ thành công",
+     "Cây cần nhiều nước",
+     "Nóng vội thường phản tác dụng"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 291
+ },
+ {
+  "id": 156,
+  "title": "Đối thoại: Làm việc từ xa",
+  "titleZh": "远程办公之辩",
+  "names": [
+   "一点",
+   "主持人",
+   "入职",
+   "凝聚力",
+   "刘总",
+   "孙博士",
+   "年轻人",
+   "异",
+   "很大",
+   "很难",
+   "权宜之计",
+   "来说",
+   "满意度",
+   "疫情",
+   "离职率",
+   "管理者",
+   "维系",
+   "编程",
+   "茶水间",
+   "这一",
+   "远程办公之辩",
+   "通勤",
+   "闲聊",
+   "随之",
+   "隔着",
+   "预想"
+  ],
+  "body": [
+   {
+    "sp": "主持人",
+    "zh": "疫情 之后 ， 远程 办公 从 权宜之计 变成 了 许多 企业 的 常态 。 但 最近 ， 一些 公司 又 开始 要求 员工 回到 办公室 。 两 位 如何 看待 这一 变化 ？",
+    "vi": "Sau dịch, làm việc từ xa từ biện pháp tạm thời đã thành trạng thái bình thường của nhiều doanh nghiệp. Nhưng gần đây một số công ty lại bắt đầu yêu cầu nhân viên quay lại văn phòng. Hai vị nhìn nhận thay đổi này thế nào?"
+   },
+   {
+    "sp": "刘总",
+    "zh": "作为 管理者 ， 我 坦率 地 说 ， 远程 办公 在 效率 上 并 没有 我们 预想 的 那么 理想 。 很 多 创新 的 想法 ， 恰恰 诞生 于 茶水间 里 不经意 的 闲聊 。 隔着 屏幕 ， 团队 的 凝聚力 很难 维系 。",
+    "vi": "Là nhà quản lý, tôi thẳng thắn nói làm việc từ xa về hiệu suất không lý tưởng như chúng tôi dự tính. Nhiều ý tưởng sáng tạo lại ra đời từ những câu chuyện phiếm vô tình ở phòng pha trà. Cách nhau qua màn hình, sự gắn kết của đội ngũ rất khó duy trì."
+   },
+   {
+    "sp": "孙博士",
+    "zh": "我 的 研究 数据 显示 ， 情况 因 岗位 而 异 。 对于 需要 高度 专注 的 工作 ， 比如 编程 和 写作 ， 在家 办公 的 效率 反而 更 高 。 况且 ， 员工 节省 了 通勤 时间 ， 工作 满意度 明显 提升 ， 离职率 也 随之 下降 。",
+    "vi": "Dữ liệu nghiên cứu của tôi cho thấy tình hình khác nhau tùy vị trí. Với công việc cần tập trung cao như lập trình và viết lách, làm ở nhà hiệu suất lại cao hơn. Hơn nữa nhân viên tiết kiệm thời gian đi lại, mức hài lòng công việc tăng rõ, tỷ lệ nghỉ việc cũng giảm theo."
+   },
+   {
+    "sp": "刘总",
+    "zh": "这 一点 我 承认 。 但 对 刚 入职 的 年轻人 来说 ， 缺乏 面对面 的 指导 ， 他们 的 成长 速度 会 受到 很大 影响 。",
+    "vi": "Điểm này tôi thừa nhận. Nhưng với người trẻ mới vào làm, thiếu hướng dẫn trực tiếp, tốc độ trưởng thành của họ sẽ bị ảnh hưởng lớn."
+   },
+   {
+    "sp": "孙博士",
+    "zh": "所以 我 认为 ， 未来 的 趋势 是 混合 办公 ： 需要 协作 的 日子 到 办公室 ， 需要 专注 的 日子 在 家 。 关键 不 在于 选择 哪 种 模式 ， 而 在于 管理 方式 能否 从 “ 看 过程 ” 转向 “ 看 结果 ” 。",
+    "vi": "Vì vậy tôi cho rằng xu hướng tương lai là làm việc kết hợp: ngày cần cộng tác thì đến văn phòng, ngày cần tập trung thì ở nhà. Mấu chốt không nằm ở chọn mô hình nào mà ở chỗ cách quản lý có chuyển từ \"nhìn quá trình\" sang \"nhìn kết quả\" được hay không."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Giám đốc Lưu lo ngại điều gì về làm việc từ xa?",
+    "o": [
+     "Khó duy trì sự gắn kết và sáng tạo",
+     "Nhân viên làm quá giờ",
+     "Chi phí thiết bị quá cao"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Theo tiến sĩ Tôn, công việc nào làm ở nhà hiệu quả hơn?",
+    "o": [
+     "Công việc bán hàng",
+     "Công việc cần họp nhiều",
+     "Công việc cần tập trung cao như lập trình"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Tiến sĩ Tôn cho rằng mấu chốt là gì?",
+    "o": [
+     "Cho tất cả làm ở nhà",
+     "Bắt buộc mọi người đến văn phòng",
+     "Quản lý chuyển sang nhìn kết quả"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 294
+ },
+ {
+  "id": 121,
+  "title": "Hội thảo: già hóa dân số",
+  "titleZh": "人口老龄化",
+  "names": [
+   "一点",
+   "不容忽视",
+   "两亿",
+   "主持人",
+   "人口老龄化",
+   "低龄",
+   "加之",
+   "吴主任",
+   "大幅",
+   "年轻人",
+   "延迟",
+   "独生子女",
+   "老年人",
+   "老龄化",
+   "蕴含",
+   "逾",
+   "钱教授",
+   "银发"
+  ],
+  "body": [
+   {
+    "sp": "主持人",
+    "zh": "据 统计 ， 中国 六 十 岁 以上 的 老年人 已 逾 两亿 八 千 万 ， 占 总 人口 的 两 成 左右 。 人口 老龄化 将 给 社会 带来 哪些 挑战 ？",
+    "vi": "Theo thống kê, người già trên sáu mươi tuổi ở Trung Quốc đã vượt 280 triệu, chiếm khoảng hai mươi phần trăm dân số. Già hóa dân số sẽ mang lại những thách thức nào cho xã hội?"
+   },
+   {
+    "sp": "钱教授",
+    "zh": "首先 是 劳动力 减少 。 年轻人 比例 下降 ， 势必 影响 经济 增长 。 其次 ， 养老金 和 医疗 支出 会 大幅 增加 ， 给 财政 带来 巨大 压力 。",
+    "vi": "Trước hết là lao động giảm. Tỷ lệ người trẻ giảm tất sẽ ảnh hưởng tăng trưởng kinh tế. Thứ hai, chi lương hưu và y tế sẽ tăng mạnh, gây áp lực lớn cho tài chính."
+   },
+   {
+    "sp": "吴主任",
+    "zh": "我 想 补充 一点 ， 家庭 层面 的 压力 同样 不容忽视 。 许多 独生子女 夫妻 要 同时 照顾 四 位 老人 ， 加之 工作 繁忙 ， 往往 力不从心 。",
+    "vi": "Tôi muốn bổ sung một điểm, áp lực ở cấp gia đình cũng không thể xem nhẹ. Nhiều cặp vợ chồng con một phải cùng lúc chăm sóc bốn người già, cộng thêm công việc bận rộn, thường lực bất tòng tâm."
+   },
+   {
+    "sp": "主持人",
+    "zh": "面对 这些 挑战 ， 有 哪些 应对 措施 ？",
+    "vi": "Đối mặt với những thách thức này, có những biện pháp ứng phó nào?"
+   },
+   {
+    "sp": "钱教授",
+    "zh": "一方面 ， 可以 考虑 逐步 延迟 退休 年龄 ， 充分 发挥 低龄 老人 的 经验 优势 ； 另一方面 ， 要 大力 发展 “ 银发 经济 ” ， 为 老年人 提供 更 多 的 产品 和 服务 。",
+    "vi": "Một mặt có thể cân nhắc từng bước nâng tuổi nghỉ hưu, phát huy đầy đủ ưu thế kinh nghiệm của người già còn trẻ; mặt khác phải phát triển mạnh \"kinh tế tóc bạc\", cung cấp thêm sản phẩm và dịch vụ cho người già."
+   },
+   {
+    "sp": "吴主任",
+    "zh": "在 社区 层面 ， 我们 正在 尝试 建立 社区 养老 中心 ， 让 老人 白天 在 中心 吃饭 、 活动 ， 晚上 回家 。 这样 既 减轻 了 子女 的 负担 ， 又 让 老人 不 离开 熟悉 的 环境 。",
+    "vi": "Ở cấp cộng đồng, chúng tôi đang thử lập trung tâm dưỡng lão cộng đồng, để người già ban ngày ăn uống, sinh hoạt ở trung tâm, tối về nhà. Như vậy vừa giảm gánh nặng cho con cái, vừa để người già không rời môi trường quen thuộc."
+   },
+   {
+    "sp": "主持人",
+    "zh": "看来 ， 老龄化 既 是 挑战 ， 也 蕴含 着 机遇 。 谢谢 两 位 。",
+    "vi": "Xem ra già hóa vừa là thách thức vừa chứa đựng cơ hội. Cảm ơn hai vị."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Người già trên 60 tuổi chiếm khoảng bao nhiêu dân số?",
+    "o": [
+     "Khoảng 50%",
+     "Khoảng 20%",
+     "Khoảng 5%"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Chủ nhiệm Ngô nhấn mạnh áp lực nào?",
+    "o": [
+     "Áp lực thi cử",
+     "Áp lực gia đình chăm sóc bốn người già",
+     "Áp lực nhà ở"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Mô hình trung tâm dưỡng lão cộng đồng hoạt động thế nào?",
+    "o": [
+     "Người già ở hẳn trung tâm",
+     "Nhân viên đến nhà mỗi tuần",
+     "Ban ngày ở trung tâm, tối về nhà"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Kết luận của chủ tọa là gì?",
+    "o": [
+     "Già hóa vừa là thách thức vừa là cơ hội",
+     "Phải sinh thêm con",
+     "Già hóa không đáng lo"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 296
+ },
+ {
+  "id": 154,
+  "title": "Hiệu ứng Matthew",
+  "titleZh": "马太效应",
+  "names": [
+   "一种",
+   "不可",
+   "便会",
+   "做出",
+   "再分配",
+   "加给",
+   "圣经",
+   "弱者",
+   "强者",
+   "归于",
+   "很难",
+   "微小",
+   "愈",
+   "成名",
+   "无处不在",
+   "有余",
+   "滚雪球",
+   "社会学家",
+   "科学界",
+   "纠偏",
+   "而言",
+   "还要",
+   "这一",
+   "逾越",
+   "马太",
+   "马太效应",
+   "马太福音",
+   "鸿沟",
+   "默顿"
+  ],
+  "body": [
+   {
+    "zh": "“ 凡 有 的 ， 还要 加给 他 ， 叫 他 有余 ； 没有 的 ， 连 他 所 有 的 也 要 夺 过来 。 ” 这 句 话 出自 《 圣经 》 中 的 马太福音 。 一 九 六 八 年 ， 社会学家 默顿 借用 这 句 话 ， 提出 了 “ 马太 效应 ” 这一 概念 ， 用来 描述 强者 愈 强 、 弱者 愈 弱 的 现象 。",
+    "vi": "\"Ai đã có thì sẽ được cho thêm để dư dật; ai không có thì ngay cả cái đang có cũng bị lấy đi.\" Câu này xuất phát từ Phúc âm Matthew trong Kinh Thánh. Năm 1968, nhà xã hội học Merton mượn câu này đưa ra khái niệm \"hiệu ứng Matthew\", dùng để mô tả hiện tượng mạnh càng mạnh, yếu càng yếu."
+   },
+   {
+    "zh": "默顿 最初 关注 的 是 科学界 。 他 发现 ， 一 位 已经 成名 的 科学家 与 一 位 默默无闻 的 年轻 学者 即便 做出 同样 的 贡献 ， 荣誉 也 往往 归于 前者 。 名气 带来 资源 ， 资源 又 带来 更 多 成果 ， 由此 形成 一种 自我 强化 的 循环 。",
+    "vi": "Ban đầu Merton chú ý giới khoa học. Ông phát hiện một nhà khoa học đã thành danh và một học giả trẻ vô danh dù có đóng góp như nhau, vinh dự cũng thường thuộc về người trước. Danh tiếng mang lại nguồn lực, nguồn lực lại mang lại nhiều thành quả hơn, từ đó hình thành một vòng tuần hoàn tự củng cố."
+   },
+   {
+    "zh": "这一 效应 在 经济 、 教育 乃至 互联网 领域 无处不在 。 起跑线 上 的 微小 差距 ， 经过 多年 累积 ， 可能 演变 为 难以 逾越 的 鸿沟 ； 平台 上 粉丝 多 的 账号 更 容易 被 推荐 ， 新人 则 很难 获得 曝光 。",
+    "vi": "Hiệu ứng này có mặt khắp nơi trong kinh tế, giáo dục, thậm chí lĩnh vực internet. Chênh lệch nhỏ ở vạch xuất phát qua nhiều năm tích lũy có thể biến thành hố sâu khó vượt; tài khoản nhiều người theo dõi trên nền tảng dễ được đề xuất hơn, người mới thì rất khó được chú ý."
+   },
+   {
+    "zh": "然而 ， 马太 效应 并非 不可 打破 。 对 社会 而言 ， 合理 的 再分配 和 教育 公平 政策 可以 起到 “ 纠偏 ” 的 作用 ； 对 个人 而言 ， 理解 这一 规律 ， 意味着 应当 尽早 开始 积累 ， 因为 优势 一旦 形成 ， 便会 像 滚雪球 一样 越 滚 越 大 。",
+    "vi": "Tuy nhiên hiệu ứng Matthew không phải không thể phá vỡ. Với xã hội, chính sách tái phân phối hợp lý và công bằng giáo dục có thể đóng vai trò \"chỉnh lệch\"; với cá nhân, hiểu quy luật này nghĩa là nên bắt đầu tích lũy càng sớm càng tốt, vì ưu thế một khi hình thành sẽ như quả cầu tuyết càng lăn càng lớn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Hiệu ứng Matthew mô tả hiện tượng gì?",
+    "o": [
+     "Mọi người dần ngang bằng",
+     "Mạnh càng mạnh, yếu càng yếu",
+     "Người yếu dần mạnh lên"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Ban đầu Merton quan sát hiện tượng này ở đâu?",
+    "o": [
+     "Trường tiểu học",
+     "Giới khoa học",
+     "Thị trường chứng khoán"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Theo tác giả, cá nhân nên làm gì?",
+    "o": [
+     "Chờ chính sách thay đổi",
+     "Tránh cạnh tranh",
+     "Bắt đầu tích lũy càng sớm càng tốt"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 297
+ },
+ {
+  "id": 163,
+  "title": "Bàn về sự thất bại",
+  "titleZh": "论失败",
+  "names": [
+   "上千",
+   "品格",
+   "堆积",
+   "很少",
+   "爱迪生",
+   "眼中",
+   "而言",
+   "论失败",
+   "重蹈覆辙"
+  ],
+  "body": [
+   {
+    "zh": "人们 总是 歌颂 成功 ， 却 很少 认真 地 谈论 失败 。 在 许多 人 眼中 ， 失败 意味着 无能 和 耻辱 ， 应当 尽量 回避 ， 甚至 掩盖 。 然而 ， 纵观 历史 ， 几乎 每 一 项 伟大 的 成就 背后 ， 都 堆积 着 无数 次 的 失败 。",
+    "vi": "Người ta luôn ca ngợi thành công nhưng ít khi nghiêm túc bàn về thất bại. Trong mắt nhiều người, thất bại nghĩa là bất tài và nhục nhã, nên cố tránh, thậm chí che giấu. Thế nhưng nhìn lại lịch sử, đằng sau gần như mỗi thành tựu vĩ đại đều chồng chất vô số lần thất bại."
+   },
+   {
+    "zh": "爱迪生 在 发明 电灯 的 过程 中 ， 试验 了 上千 种 材料 。 有人 嘲笑 他 失败 了 一 千 次 ， 他 却 回答 ： “ 我 没有 失败 ， 我 只是 发现 了 一 千 种 行 不 通 的 方法 。 ” 这 种 态度 揭示 了 失败 的 真正 价值 ： 它 是 通往 成功 必不可少 的 信息 。",
+    "vi": "Edison trong quá trình phát minh đèn điện đã thử hơn một nghìn loại vật liệu. Có người chế giễu ông thất bại một nghìn lần, ông lại đáp: \"Tôi không thất bại, tôi chỉ phát hiện ra một nghìn cách không làm được.\" Thái độ ấy hé lộ giá trị thật của thất bại: nó là thông tin không thể thiếu trên đường đến thành công."
+   },
+   {
+    "zh": "当然 ， 并非 所有 失败 都 有 价值 。 如果 一 个 人 不 加 反思 ， 一再 重蹈覆辙 ， 失败 便 只是 失败 。 关键 在于 ， 能否 从 失败 中 提炼 出 教训 ， 并 据此 调整 方向 。",
+    "vi": "Tất nhiên không phải thất bại nào cũng có giá trị. Nếu một người không suy ngẫm, cứ lặp lại vết xe đổ thì thất bại chỉ là thất bại. Mấu chốt nằm ở chỗ có rút ra được bài học từ thất bại và dựa vào đó điều chỉnh phương hướng hay không."
+   },
+   {
+    "zh": "一 个 宽容 失败 的 社会 ， 才 能 孕育 出 真正 的 创新 。 对 个人 而言 ， 敢于 失败 ， 善于 从 失败 中 学习 ， 或许 比 一帆风顺 更 能 塑造 一 个 人 的 品格 与 智慧 。",
+    "vi": "Một xã hội khoan dung với thất bại mới nuôi dưỡng được sáng tạo thật sự. Với cá nhân, dám thất bại, giỏi học từ thất bại có lẽ còn rèn luyện phẩm cách và trí tuệ hơn là thuận buồm xuôi gió."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Edison trả lời thế nào khi bị chế giễu?",
+    "o": [
+     "Ông sẽ bỏ cuộc",
+     "Ông đổ lỗi cho vật liệu",
+     "Ông chỉ phát hiện một nghìn cách không làm được"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Khi nào thất bại \"chỉ là thất bại\"?",
+    "o": [
+     "Khi thất bại lần đầu",
+     "Khi không suy ngẫm, lặp lại vết xe đổ",
+     "Khi có người chế giễu"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Theo tác giả, xã hội như thế nào mới nuôi dưỡng sáng tạo?",
+    "o": [
+     "Trừng phạt thất bại nặng",
+     "Chỉ khen thưởng thành công",
+     "Khoan dung với thất bại"
+    ],
+    "a": 2
+   }
+  ],
+  "after": 298
+ },
+ {
+  "id": 98,
+  "title": "Hội thảo: bảo tồn phố cổ",
+  "titleZh": "老城改造",
+  "names": [
+   "不是",
+   "不能",
+   "两全其美",
+   "主持人",
+   "住在",
+   "原样",
+   "国内外",
+   "平衡点",
+   "年久失修",
+   "拆掉",
+   "新建",
+   "无异于",
+   "李",
+   "李教授",
+   "老城",
+   "老城改造",
+   "谈谈",
+   "赵局长",
+   "高楼"
+  ],
+  "body": [
+   {
+    "sp": "主持人",
+    "zh": "近年来 ， 不少 城市 在 发展 过程 中 拆除 了 大量 老 建筑 。 老城 究竟 应该 拆 还是 保 ？ 我们 请 两 位 嘉宾 谈谈 看法 。",
+    "vi": "Những năm gần đây, nhiều thành phố trong quá trình phát triển đã phá bỏ nhiều công trình cũ. Rốt cuộc phố cổ nên phá hay giữ? Chúng tôi mời hai vị khách nói quan điểm."
+   },
+   {
+    "sp": "李教授",
+    "zh": "我 认为 ， 老 建筑 是 一 座 城市 的 记忆 。 一旦 拆掉 ， 就 再 也 无法 恢复 。 有些 城市 盖 满 了 一模一样 的 高楼 ， 看 上去 很 现代 ， 却 失去 了 自己 的 特色 ， 这 无异于 丢掉 了 灵魂 。",
+    "vi": "Tôi cho rằng công trình cũ là ký ức của một thành phố. Một khi phá đi thì không thể khôi phục. Có thành phố xây đầy nhà cao tầng giống hệt nhau, trông rất hiện đại nhưng mất đi bản sắc, chẳng khác gì đánh mất linh hồn."
+   },
+   {
+    "sp": "赵局长",
+    "zh": "李 教授 说 得 有 道理 ， 但 我们 也 不能 忽视 现实 。 许多 老 房子 年久失修 ， 没有 独立 的 卫生间 ， 冬天 取暖 也 很 困难 。 住在 里面 的 居民 ， 尤其 是 老人 ， 生活 质量 很 差 。",
+    "vi": "Giáo sư Lý nói có lý, nhưng chúng ta cũng không thể bỏ qua thực tế. Nhiều nhà cũ lâu năm không được tu sửa, không có nhà vệ sinh riêng, mùa đông sưởi ấm cũng khó. Cư dân sống trong đó, nhất là người già, chất lượng sống rất kém."
+   },
+   {
+    "sp": "主持人",
+    "zh": "那么 ， 有 没有 两全其美 的 办法 呢 ？",
+    "vi": "Vậy có cách nào vẹn cả đôi đường không?"
+   },
+   {
+    "sp": "李教授",
+    "zh": "我 觉得 关键 在于 “ 改造 ” 而 不是 “ 拆除 ” 。 外观 保持 原样 ， 内部 加 上 现代 设施 ， 既 保留 了 历史 风貌 ， 又 改善 了 居住 条件 。 国内外 已经 有 不少 成功 的 例子 。",
+    "vi": "Tôi nghĩ mấu chốt nằm ở \"cải tạo\" chứ không phải \"phá bỏ\". Giữ nguyên diện mạo bên ngoài, bên trong thêm tiện nghi hiện đại, vừa giữ được phong vị lịch sử vừa cải thiện điều kiện ở. Trong và ngoài nước đã có không ít ví dụ thành công."
+   },
+   {
+    "sp": "赵局长",
+    "zh": "我 同意 。 不过 改造 的 成本 往往 比 新建 还 高 ， 需要 政府 、 企业 和 居民 共同 参与 。 我们 正在 尝试 让 居民 参与 设计 ， 听取 他们 的 意见 。",
+    "vi": "Tôi đồng ý. Nhưng chi phí cải tạo thường còn cao hơn xây mới, cần chính phủ, doanh nghiệp và cư dân cùng tham gia. Chúng tôi đang thử để cư dân tham gia thiết kế, lắng nghe ý kiến của họ."
+   },
+   {
+    "sp": "主持人",
+    "zh": "看来 ， 保护 与 发展 并 不 矛盾 ， 关键 是 找到 平衡点 。 谢谢 两 位 。",
+    "vi": "Xem ra bảo tồn và phát triển không mâu thuẫn, mấu chốt là tìm điểm cân bằng. Cảm ơn hai vị."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Giáo sư Lý ví việc phá nhà cũ như điều gì?",
+    "o": [
+     "Tiết kiệm chi phí",
+     "Đánh mất linh hồn thành phố",
+     "Xây dựng tương lai"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Cục trưởng Triệu nhấn mạnh vấn đề gì?",
+    "o": [
+     "Thiếu khách du lịch",
+     "Chất lượng sống kém của cư dân trong nhà cũ",
+     "Nhà cũ quá đắt"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Theo hai vị khách, giải pháp là gì?",
+    "o": [
+     "Phá hết xây mới",
+     "Để nguyên không động đến",
+     "Cải tạo: giữ bên ngoài, hiện đại hóa bên trong"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Khó khăn của việc cải tạo là gì?",
+    "o": [
+     "Chi phí thường cao hơn xây mới",
+     "Không có kỹ sư",
+     "Cư dân không đồng ý"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 310
+ },
+ {
+  "id": 157,
+  "title": "Trà và văn hóa Trung Hoa",
+  "titleZh": "茶与中国文化",
+  "names": [
+   "不争",
+   "不可",
+   "不谋而合",
+   "丝绸之路",
+   "中国人",
+   "会友",
+   "作画",
+   "修行",
+   "僧",
+   "儒",
+   "写成",
+   "吟诗",
+   "品味",
+   "品饮",
+   "唐",
+   "唐代",
+   "大行其道",
+   "尊称",
+   "尽信",
+   "年轻人",
+   "或缺",
+   "数千",
+   "时至今日",
+   "海上",
+   "清茶",
+   "百草",
+   "神农",
+   "禅",
+   "第一",
+   "经由",
+   "节制",
+   "茶与中国文化",
+   "茶圣",
+   "茶学",
+   "茶禅一味",
+   "茶经",
+   "遍及",
+   "采摘",
+   "陆羽",
+   "饮品",
+   "饮茶"
+  ],
+  "body": [
+   {
+    "zh": "中国 是 茶 的 故乡 。 相传 神农 尝 百草 ， 日 遇 七 十 二 毒 ， 得 茶 而 解 之 。 传说 虽 不可 尽信 ， 但 中国人 饮茶 的 历史 至少 已 有 数千 年 ， 这 是 不争 的 事实 。",
+    "vi": "Trung Quốc là quê hương của trà. Tương truyền Thần Nông nếm trăm loại cỏ, một ngày gặp bảy mươi hai thứ độc, nhờ trà mà giải. Truyền thuyết tuy không thể tin hết, nhưng lịch sử uống trà của người Trung Quốc ít nhất đã có mấy nghìn năm, đó là sự thật không thể tranh cãi."
+   },
+   {
+    "zh": "唐代 的 陆羽 历时 二 十 余 年 ， 写成 了 世界 上 第一 部 茶学 专著 《 茶经 》 ， 对 茶 的 种植 、 采摘 、 制作 和 品饮 作 了 系统 的 论述 ， 后人 尊称 他 为 “ 茶圣 ” 。 自 唐 以后 ， 饮茶 之 风 遍及 全国 ， 并 经由 丝绸之路 和 海上 贸易 传播 到 世界 各地 。",
+    "vi": "Lục Vũ đời Đường mất hơn hai mươi năm viết thành \"Trà Kinh\", chuyên khảo đầu tiên trên thế giới về trà, luận thuật có hệ thống về trồng, hái, chế biến và thưởng thức trà, đời sau tôn xưng ông là \"Trà Thánh\". Từ đời Đường trở đi, phong tục uống trà lan khắp cả nước, và theo Con đường tơ lụa cùng mậu dịch đường biển truyền đến khắp thế giới."
+   },
+   {
+    "zh": "在 中国 文化 中 ， 茶 早已 超越 了 饮品 的 范畴 。 文人 以 茶 会友 ， 吟诗 作画 ； 禅 僧 以 茶 修行 ， 讲究 “ 茶禅一味 ” 。 茶 所 代表 的 清淡 、 宁静 与 节制 ， 与 儒 、 道 、 佛 的 思想 不谋而合 。",
+    "vi": "Trong văn hóa Trung Hoa, trà từ lâu đã vượt khỏi phạm trù đồ uống. Văn nhân lấy trà kết bạn, ngâm thơ vẽ tranh; thiền tăng lấy trà tu hành, coi trọng \"trà thiền nhất vị\". Sự thanh đạm, tĩnh lặng và tiết chế mà trà đại diện tình cờ trùng hợp với tư tưởng Nho, Đạo, Phật."
+   },
+   {
+    "zh": "时至今日 ， 尽管 咖啡 和 奶茶 在 年轻人 中 大行其道 ， 但 泡 上 一 壶 清茶 、 慢慢 品味 的 习惯 ， 依然 是 许多 中国人 生活 中 不可 或缺 的 一部分 。",
+    "vi": "Đến nay, dù cà phê và trà sữa thịnh hành trong giới trẻ, thói quen pha một ấm trà xanh, chậm rãi thưởng thức vẫn là một phần không thể thiếu trong đời sống của nhiều người Trung Quốc."
+   }
+  ],
+  "questions": [
+   {
+    "q": "\"Trà Kinh\" do ai viết?",
+    "o": [
+     "Thần Nông",
+     "Khổng Tử",
+     "Lục Vũ đời Đường"
+    ],
+    "a": 2
+   },
+   {
+    "q": "\"茶禅一味\" gắn với nhóm người nào?",
+    "o": [
+     "Thương nhân",
+     "Binh lính",
+     "Thiền tăng"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Trà đại diện cho những phẩm chất nào?",
+    "o": [
+     "Thanh đạm, tĩnh lặng, tiết chế",
+     "Mạnh mẽ, nhiệt huyết",
+     "Giàu sang, phô trương"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 321
+ },
+ {
+  "id": 159,
+  "title": "Nhân vật: Viên Long Bình",
+  "titleZh": "袁隆平",
+  "names": [
+   "上世纪",
+   "不育",
+   "乘凉",
+   "二〇二一",
+   "亚洲",
+   "亿万",
+   "关乎",
+   "功成名就",
+   "吃饱",
+   "学术界",
+   "志向",
+   "惨状",
+   "数十",
+   "毕生",
+   "父",
+   "禾",
+   "稻田",
+   "立下",
+   "美洲",
+   "袁隆平",
+   "誉为",
+   "雄性",
+   "非洲",
+   "饥荒"
+  ],
+  "body": [
+   {
+    "zh": "在 中国 ， 几乎 每 个 人 都 知道 袁隆平 的 名字 。 这 位 被 誉为 “ 杂交 水稻 之 父 ” 的 科学家 ， 用 毕生 精力 回答 了 一 个 关乎 亿万 人 生存 的 问题 ： 如何 让 人们 吃饱 饭 。",
+    "vi": "Ở Trung Quốc gần như ai cũng biết tên Viên Long Bình. Nhà khoa học được ca ngợi là \"cha đẻ lúa lai\" này đã dùng cả đời trả lời một câu hỏi liên quan đến sự sống còn của hàng trăm triệu người: làm sao cho mọi người được ăn no."
+   },
+   {
+    "zh": "上世纪 六 十 年代 ， 中国 经历 了 严重 的 粮食 短缺 。 年轻 的 袁隆平 亲眼 目睹 了 饥荒 的 惨状 ， 由此 立下 志向 。 当时 ， 国际 学术界 普遍 认为 水稻 杂交 没有 优势 ， 他 却 不 迷信 权威 ， 在 稻田 里 一 株 一 株 地 寻找 ， 终于 发现 了 天然 的 雄性 不育 株 ， 为 研究 打开 了 突破口 。",
+    "vi": "Thập niên 60 thế kỷ trước, Trung Quốc trải qua thiếu lương thực nghiêm trọng. Viên Long Bình trẻ tuổi tận mắt chứng kiến cảnh nạn đói thê thảm, từ đó lập chí. Lúc đó giới học thuật quốc tế phổ biến cho rằng lai lúa không có ưu thế, ông lại không mê tín quyền uy, trên ruộng lúa tìm từng cây một, cuối cùng phát hiện cây bất dục đực tự nhiên, mở ra đột phá cho nghiên cứu."
+   },
+   {
+    "zh": "经过 近 十 年 的 反复 试验 ， 杂交 水稻 于 一 九 七 六 年 开始 大 面积 推广 ， 产量 比 普通 水稻 提高 了 两 成 左右 。 此后 ， 这 项 技术 被 推广 到 亚洲 、 非洲 和 美洲 的 数十 个 国家 ， 帮助 无数 人 摆脱 了 饥饿 。",
+    "vi": "Qua gần mười năm thí nghiệm lặp đi lặp lại, lúa lai bắt đầu được mở rộng trên diện tích lớn năm 1976, sản lượng cao hơn lúa thường khoảng hai mươi phần trăm. Sau đó kỹ thuật này được phổ biến đến hàng chục nước ở châu Á, châu Phi và châu Mỹ, giúp vô số người thoát khỏi đói."
+   },
+   {
+    "zh": "功成名就 之后 ， 袁隆平 依然 坚持 下 田 ， 直到 九 十 高龄 。 他 曾 说 自己 有 两 个 梦 ： 一 是 “ 禾 下 乘凉 梦 ” ， 梦见 水稻 长 得 比 人 还 高 ； 二 是 杂交 水稻 覆盖 全球 梦 。 二〇二一 年 他 去世 时 ， 无数 民众 自发 前往 送别 。",
+    "vi": "Sau khi thành danh, Viên Long Bình vẫn kiên trì xuống ruộng đến tận chín mươi tuổi. Ông từng nói mình có hai giấc mơ: một là \"giấc mơ hóng mát dưới gốc lúa\", mơ thấy lúa mọc cao hơn người; hai là giấc mơ lúa lai phủ khắp toàn cầu. Năm 2021 khi ông qua đời, vô số người dân tự phát đến tiễn biệt."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Viên Long Bình được gọi là gì?",
+    "o": [
+     "Trà Thánh",
+     "Cha đẻ tàu cao tốc",
+     "Cha đẻ lúa lai"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Điều gì khiến ông lập chí nghiên cứu?",
+    "o": [
+     "Tận mắt chứng kiến nạn đói",
+     "Được nhà nước giao nhiệm vụ",
+     "Muốn đoạt giải thưởng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Lúa lai tăng sản lượng khoảng bao nhiêu?",
+    "o": [
+     "Khoảng 5%",
+     "Khoảng 20%",
+     "Gấp đôi"
+    ],
+    "a": 1
+   }
+  ],
+  "after": 333
+ },
+ {
+  "id": 84,
+  "title": "Sự trỗi dậy của thương mại điện tử nông thôn",
+  "titleZh": "农村 电商 的 兴起",
+  "names": [
+   "上万",
+   "参差不齐",
+   "售后",
+   "地里",
+   "年轻人",
+   "电商",
+   "看着",
+   "眼睁睁",
+   "自家",
+   "返乡",
+   "闭塞"
+  ],
+  "body": [
+   {
+    "zh": "过去 ， 农民 种 出 的 水果 往往 因为 交通 不便 、 信息 闭塞 而 卖 不 出去 ， 只能 眼睁睁 地 看着 它们 烂 在 地里 。",
+    "vi": "Trước đây trái cây nông dân trồng ra thường vì giao thông bất tiện, thông tin bế tắc mà không bán được, chỉ có thể trơ mắt nhìn chúng thối rữa ngoài ruộng."
+   },
+   {
+    "zh": "如今 ， 随着 互联网 和 物流 的 发展 ， 越来越 多 的 农民 通过 网络 直播 销售 自家 的 农产品 ， 有 的 甚至 一 场 直播 就 卖 出 上万 斤 。",
+    "vi": "Ngày nay cùng với sự phát triển của internet và logistics, ngày càng nhiều nông dân bán nông sản nhà mình qua livestream, có người thậm chí một buổi livestream bán được hàng vạn cân."
+   },
+   {
+    "zh": "农村 电商 不仅 拉动 了 农民 增收 ， 还 吸引 了 不少 年轻人 返乡 创业 ， 为 乡村 振兴 注入 了 新 的 活力 。",
+    "vi": "Thương mại điện tử nông thôn không chỉ giúp nông dân tăng thu nhập mà còn thu hút không ít người trẻ về quê khởi nghiệp, tiếp thêm sức sống mới cho chấn hưng nông thôn."
+   },
+   {
+    "zh": "当然 ， 产品 质量 参差不齐 、 售后 服务 跟 不 上 等 问题 也 有待 解决 。",
+    "vi": "Tất nhiên, các vấn đề như chất lượng sản phẩm không đồng đều, dịch vụ hậu mãi chưa theo kịp... vẫn còn chờ giải quyết."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Trước đây vì sao trái cây khó bán?",
+    "o": [
+     "Chất lượng kém",
+     "Giá quá cao",
+     "Giao thông bất tiện, thông tin bế tắc"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Thương mại điện tử nông thôn mang lại lợi ích gì?",
+    "o": [
+     "Tăng thu nhập và thu hút người trẻ về quê",
+     "Giảm số nông dân",
+     "Giảm giá trái cây"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 346
  },
  {
   "id": 46,
@@ -321,69 +1832,6 @@
   "after": 351
  },
  {
-  "id": 50,
-  "title": "Thành phố bọt biển",
-  "titleZh": "海绵 城市",
-  "names": [
-   "海绵城市",
-   "一举两得",
-   "下沉式",
-   "在所难免",
-   "应运而生",
-   "柏油",
-   "究其原因",
-   "蓄水"
-  ],
-  "body": [
-   {
-    "zh": "每逢 暴雨 ， 不少 城市 便 会 出现 “ 看 海 ” 的 尴尬 局面 ： 道路 积 水 ， 交通 瘫痪 ， 给 市民 的 出行 带来 极 大 不便 。",
-    "vi": "Mỗi khi mưa lớn, không ít thành phố lại rơi vào cảnh khó xử \"ngắm biển\": đường ngập nước, giao thông tê liệt, gây bất tiện cực lớn cho việc đi lại của người dân."
-   },
-   {
-    "zh": "究其原因 ， 在于 城市 地面 大多 被 水泥 和 柏油 覆盖 ， 雨水 无法 渗 入 地下 ， 只能 依靠 排 水 管道 ， 一旦 雨 量 超出 其 承载 能力 ， 内 涝 便 在所难免 。",
-    "vi": "Truy tìm nguyên nhân, đó là vì mặt đất đô thị phần lớn bị bê tông và nhựa đường phủ kín, nước mưa không thể thấm xuống đất, chỉ có thể dựa vào đường ống thoát nước; một khi lượng mưa vượt quá khả năng chịu tải, ngập úng là điều khó tránh."
-   },
-   {
-    "zh": "为此 ， “ 海绵城市 ” 的 理念 应运而生 。 所谓 海绵城市 ， 就是 让 城市 像 海绵 一样 ， 下雨 时 吸 水 、 蓄水 ， 需要 时 再 将 储存 的 水 释放 出来 加以 利用 。",
-    "vi": "Vì vậy, khái niệm \"thành phố bọt biển\" ra đời. Cái gọi là thành phố bọt biển là làm cho thành phố giống như miếng bọt biển, khi mưa thì hút nước, trữ nước, khi cần lại giải phóng nước đã trữ ra để sử dụng."
-   },
-   {
-    "zh": "具体 措施 包括 铺 设 透 水 路面 、 建设 下沉式 绿地 和 屋顶 花园 等 。 这 既 缓解 了 内 涝 ， 又 节约 了 水 资源 ， 可谓 一举两得 。",
-    "vi": "Các biện pháp cụ thể gồm lát mặt đường thấm nước, xây dựng thảm xanh trũng và vườn trên mái nhà… Điều này vừa giảm ngập úng, vừa tiết kiệm tài nguyên nước, có thể nói là một công đôi việc."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Vì sao thành phố hay bị ngập khi mưa lớn?",
-    "o": [
-     "Mặt đất bị bê tông phủ kín, nước không thấm được",
-     "Gần biển",
-     "Không có cây"
-    ],
-    "a": 0
-   },
-   {
-    "q": "\"Thành phố bọt biển\" nghĩa là gì?",
-    "o": [
-     "Thành phố hút và trữ nước như bọt biển",
-     "Thành phố xây trên biển",
-     "Thành phố toàn công viên"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Lợi ích của các biện pháp là gì?",
-    "o": [
-     "Giảm ngập và tiết kiệm nước",
-     "Giảm tắc đường",
-     "Tăng giá nhà"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 364
- },
- {
   "id": 82,
   "title": "Bàn về sự cô đơn",
   "titleZh": "论 孤独",
@@ -440,497 +1888,152 @@
     "a": 2
    }
   ],
-  "after": 374
+  "after": 351
  },
  {
-  "id": 83,
-  "title": "Trí tuệ của Trang Tử",
-  "titleZh": "庄子 的 智慧",
+  "id": 107,
+  "title": "Tiêu dùng tối giản",
+  "titleZh": "极简生活",
   "names": [
    "不是",
-   "庄子",
-   "思想家",
-   "惠子",
-   "游来游去",
-   "这段"
+   "与其说",
+   "名为",
+   "奉行",
+   "悄然",
+   "意识到",
+   "杂物",
+   "极简",
+   "极简生活",
+   "等同于",
+   "问问",
+   "闲置"
   ],
   "body": [
    {
-    "zh": "庄子 是 中国 古代 著名 的 思想家 。 有 一 次 ， 他 和 朋友 惠子 在 桥 上 散步 ， 看到 河 里 的 鱼 游来游去 。",
-    "vi": "Trang Tử là nhà tư tưởng nổi tiếng thời cổ đại Trung Quốc. Có lần ông cùng bạn là Huệ Tử dạo trên cầu, thấy cá dưới sông bơi qua bơi lại."
+    "zh": "在 物质 极其 丰富 的 今天 ， 一 种 名为 “ 极简 主义 ” 的 生活 方式 正 悄然 兴起 。 奉行 这 种 理念 的 人 主张 只 保留 真正 需要 和 喜爱 的 物品 ， 把 多余 的 东西 统统 清理 掉 。",
+    "vi": "Thời nay vật chất vô cùng dồi dào, một lối sống tên là \"chủ nghĩa tối giản\" đang lặng lẽ nổi lên. Người theo quan niệm này chủ trương chỉ giữ lại đồ thật sự cần và yêu thích, dọn sạch đồ thừa."
    },
    {
-    "sp": "庄子",
-    "zh": "你 看 ， 鱼 在 水 里 自由自在 ， 多 快乐 啊 ！",
-    "vi": "Anh xem, cá trong nước tự do tự tại, vui biết bao!"
+    "zh": "之所以 有 越来越 多 的 人 选择 极简 ， 一方面 是 因为 过度 消费 带来 的 负担 。 许多 人 冲动 购买 了 大量 商品 ， 结果 大多 闲置 在 家 ， 既 占 空间 ， 又 浪费 金钱 。",
+    "vi": "Sở dĩ ngày càng nhiều người chọn tối giản, một mặt là vì gánh nặng do tiêu dùng quá mức. Nhiều người mua bốc đồng lượng lớn hàng hóa, kết quả phần lớn để không ở nhà, vừa chiếm chỗ vừa phí tiền."
    },
    {
-    "sp": "惠子",
-    "zh": "你 又 不是 鱼 ， 怎么 知道 鱼 快乐 呢 ？",
-    "vi": "Anh đâu phải cá, sao biết cá vui?"
+    "zh": "另一方面 ， 人们 逐渐 意识到 ， 物质 的 增加 并 不 一定 带来 幸福 感 的 提升 。 相反 ， 当 生活 中 的 杂物 减少 了 ， 人们 反而 能 把 更 多 的 时间 和 精力 投入 到 真正 重要 的 事情 上 ， 比如 陪伴 家人 、 培养 爱好 。",
+    "vi": "Mặt khác, người ta dần nhận ra vật chất tăng lên chưa chắc mang lại cảm giác hạnh phúc hơn. Ngược lại, khi đồ lặt vặt trong đời sống giảm đi, người ta lại có thể dành nhiều thời gian và sức lực hơn cho việc thật sự quan trọng, như ở bên gia đình, nuôi dưỡng sở thích."
    },
    {
-    "sp": "庄子",
-    "zh": "你 又 不是 我 ， 怎么 知道 我 不 知道 鱼 快乐 呢 ？",
-    "vi": "Anh đâu phải tôi, sao biết tôi không biết cá vui?"
+    "zh": "不过 ， 极简 并 不 等同于 节俭 ， 更 不是 一味 地 扔 东西 。 有 学者 指出 ， 极简 的 核心 在于 理性 消费 ， 即 在 购买 之前 问问 自己 ： 我 真的 需要 它 吗 ？",
+    "vi": "Tuy nhiên tối giản không đồng nghĩa với tằn tiện, càng không phải cứ một mực vứt đồ. Có học giả chỉ ra cốt lõi của tối giản nằm ở tiêu dùng lý trí, tức là trước khi mua hãy tự hỏi: mình có thật sự cần nó không?"
    },
    {
-    "zh": "这段 对话 流传 了 两 千 多 年 。 它 不仅 体现 了 庄子 的 机智 ， 更 引发 人们 思考 ： 我们 究竟 能否 真正 理解 他人 的 感受 ？",
-    "vi": "Đoạn đối thoại này lưu truyền hơn hai nghìn năm. Nó không chỉ thể hiện sự nhanh trí của Trang Tử mà còn khiến người ta suy ngẫm: rốt cuộc chúng ta có thể thật sự hiểu cảm nhận của người khác không?"
+    "zh": "由此可见 ， 极简 生活 与其说 是 一 种 消费 方式 ， 不如说 是 一 种 人生 态度 ： 减少 对 物质 的 依赖 ， 从而 获得 内心 的 自由 。",
+    "vi": "Từ đó có thể thấy, lối sống tối giản nói là một cách tiêu dùng chẳng bằng nói là một thái độ sống: giảm lệ thuộc vào vật chất, từ đó có được tự do nội tâm."
    }
   ],
   "questions": [
    {
-    "q": "Trang Tử và Huệ Tử đang làm gì?",
+    "q": "Người theo chủ nghĩa tối giản chủ trương gì?",
     "o": [
-     "Uống trà",
-     "Dạo trên cầu ngắm cá",
-     "Câu cá"
+     "Mua thật nhiều đồ rẻ",
+     "Chỉ giữ đồ thật sự cần và yêu thích",
+     "Không mua gì cả"
     ],
     "a": 1
    },
    {
-    "q": "Đoạn đối thoại khiến người ta suy ngẫm về điều gì?",
+    "q": "Theo bài, cốt lõi của tối giản là gì?",
     "o": [
-     "Cá có vui không",
-     "Có thể thật sự hiểu cảm nhận người khác không",
-     "Có nên câu cá không"
-    ],
-    "a": 1
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 84,
-  "title": "Sự trỗi dậy của thương mại điện tử nông thôn",
-  "titleZh": "农村 电商 的 兴起",
-  "names": [
-   "上万",
-   "参差不齐",
-   "售后",
-   "地里",
-   "年轻人",
-   "电商",
-   "看着",
-   "眼睁睁",
-   "自家",
-   "返乡",
-   "闭塞"
-  ],
-  "body": [
-   {
-    "zh": "过去 ， 农民 种 出 的 水果 往往 因为 交通 不便 、 信息 闭塞 而 卖 不 出去 ， 只能 眼睁睁 地 看着 它们 烂 在 地里 。",
-    "vi": "Trước đây trái cây nông dân trồng ra thường vì giao thông bất tiện, thông tin bế tắc mà không bán được, chỉ có thể trơ mắt nhìn chúng thối rữa ngoài ruộng."
-   },
-   {
-    "zh": "如今 ， 随着 互联网 和 物流 的 发展 ， 越来越 多 的 农民 通过 网络 直播 销售 自家 的 农产品 ， 有 的 甚至 一 场 直播 就 卖 出 上万 斤 。",
-    "vi": "Ngày nay cùng với sự phát triển của internet và logistics, ngày càng nhiều nông dân bán nông sản nhà mình qua livestream, có người thậm chí một buổi livestream bán được hàng vạn cân."
-   },
-   {
-    "zh": "农村 电商 不仅 拉动 了 农民 增收 ， 还 吸引 了 不少 年轻人 返乡 创业 ， 为 乡村 振兴 注入 了 新 的 活力 。",
-    "vi": "Thương mại điện tử nông thôn không chỉ giúp nông dân tăng thu nhập mà còn thu hút không ít người trẻ về quê khởi nghiệp, tiếp thêm sức sống mới cho chấn hưng nông thôn."
-   },
-   {
-    "zh": "当然 ， 产品 质量 参差不齐 、 售后 服务 跟 不 上 等 问题 也 有待 解决 。",
-    "vi": "Tất nhiên, các vấn đề như chất lượng sản phẩm không đồng đều, dịch vụ hậu mãi chưa theo kịp... vẫn còn chờ giải quyết."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Trước đây vì sao trái cây khó bán?",
-    "o": [
-     "Chất lượng kém",
-     "Giá quá cao",
-     "Giao thông bất tiện, thông tin bế tắc"
+     "Vứt càng nhiều càng tốt",
+     "Tằn tiện tối đa",
+     "Tiêu dùng lý trí"
     ],
     "a": 2
    },
    {
-    "q": "Thương mại điện tử nông thôn mang lại lợi ích gì?",
+    "q": "Câu kết của bài coi tối giản là gì?",
     "o": [
-     "Tăng thu nhập và thu hút người trẻ về quê",
-     "Giảm số nông dân",
-     "Giảm giá trái cây"
+     "Một thái độ sống",
+     "Một cách kiếm tiền",
+     "Một mốt thời trang"
     ],
     "a": 0
    }
   ],
-  "after": 374
+  "after": 351
  },
  {
-  "id": 85,
-  "title": "Phỏng vấn một nhà khảo cổ",
-  "titleZh": "访谈 考古学家",
+  "id": 123,
+  "title": "Thư pháp trong thời đại số",
+  "titleZh": "数字时代的书法",
   "names": [
-   "几十",
-   "几千",
-   "唯有",
+   "书法家",
+   "二者",
+   "修身养性",
+   "值得一提的是",
+   "写字",
    "年轻人",
-   "无可",
-   "沉得下",
-   "考古",
-   "考古学家",
-   "耐得住",
-   "记者",
-   "谈谈"
+   "快节奏",
+   "拿起",
+   "提笔",
+   "提笔忘字",
+   "数字时代的书法",
+   "数百万",
+   "气韵",
+   "短视频",
+   "结合点",
+   "衰落",
+   "触屏",
+   "走向",
+   "静下心来"
   ],
   "body": [
    {
-    "sp": "记者",
-    "zh": "很 多 人 觉得 考古 工作 很 神秘 ， 您 能 谈谈 您 的 日常 工作 吗 ？",
-    "vi": "Nhiều người thấy công việc khảo cổ rất bí ẩn, ông có thể kể về công việc thường ngày không?"
+    "zh": "在 键盘 和 触屏 普及 的 今天 ， 提笔 写字 的 机会 越来越 少 ， “ 提笔忘字 ” 成 了 许多 人 的 尴尬 。 在 这样 的 背景 下 ， 书法 这 门 古老 的 艺术 是否 还有 存在 的 必要 ？",
+    "vi": "Ngày nay bàn phím và màn hình cảm ứng phổ biến, cơ hội cầm bút viết chữ ngày càng ít, \"cầm bút quên chữ\" trở thành nỗi ngượng của nhiều người. Trong bối cảnh ấy, thư pháp – môn nghệ thuật cổ xưa này – còn cần tồn tại không?"
    },
    {
-    "sp": "考古学家",
-    "zh": "其实 ， 考古 远 没有 电影 里 那么 浪漫 。 我们 大部分 时间 都 在 野外 ， 风餐露宿 ， 一 铲 一 铲 地 挖 ， 一 寸 一 寸 地 找 。",
-    "vi": "Thực ra khảo cổ không lãng mạn như trong phim. Phần lớn thời gian chúng tôi ở ngoài thực địa, ăn gió nằm sương, đào từng xẻng, tìm từng tấc."
+    "zh": "答案 是 肯定 的 。 书法 不仅 是 写字 的 技巧 ， 更 承载 着 中华 文化 的 审美 与 精神 。 一 笔 一 画 之间 ， 讲究 的 是 平衡 、 节奏 与 气韵 ， 写字 的 过程 本身 就是 一 种 修身养性 。",
+    "vi": "Câu trả lời là khẳng định. Thư pháp không chỉ là kỹ thuật viết chữ mà còn chuyên chở thẩm mỹ và tinh thần văn hóa Trung Hoa. Trong từng nét bút chú trọng sự cân bằng, nhịp điệu và khí vận, bản thân quá trình viết chữ đã là một cách tu thân dưỡng tính."
    },
    {
-    "sp": "记者",
-    "zh": "那 您 为什么 能 坚持 几十 年 呢 ？",
-    "vi": "Vậy vì sao ông có thể kiên trì mấy chục năm?"
+    "zh": "值得一提的是 ， 数字 技术 并 没有 让 书法 走向 衰落 ， 反而 为 它 开辟 了 新 的 天地 。 借助 短视频 平台 ， 一些 书法家 的 作品 获得 了 数百万 的 关注 ； 不少 年轻人 通过 网络 课程 拿起 了 毛笔 。",
+    "vi": "Đáng nói là công nghệ số không khiến thư pháp suy tàn, ngược lại còn mở ra chân trời mới. Nhờ nền tảng video ngắn, tác phẩm của một số nhà thư pháp nhận được hàng triệu lượt quan tâm; không ít người trẻ qua khóa học trực tuyến mà cầm bút lông."
    },
    {
-    "sp": "考古学家",
-    "zh": "每 当 一 件 文物 出土 ， 我 就 觉得 是 在 和 几千 年 前 的 人 对话 。 这 种 感觉 是 任何 东西 都 无可 替代 的 。",
-    "vi": "Mỗi khi một cổ vật được khai quật, tôi cảm thấy như đang đối thoại với người mấy nghìn năm trước. Cảm giác này không gì thay thế được."
-   },
-   {
-    "sp": "记者",
-    "zh": "您 对 想 从事 考古 的 年轻人 有 什么 建议 ？",
-    "vi": "Ông có lời khuyên gì cho người trẻ muốn làm khảo cổ?"
-   },
-   {
-    "sp": "考古学家",
-    "zh": "耐得住 寂寞 ， 沉得下 心 。 唯有 如此 ， 才 能 有所 发现 。",
-    "vi": "Chịu được cô quạnh, lắng được lòng. Chỉ có như vậy mới có thể có phát hiện."
+    "zh": "此外 ， 越来越 多 的 学校 将 书法 纳入 课程 ， 旨在 让 学生 在 快节奏 的 生活 中 学会 静下心来 。 由此可见 ， 传统 与 现代 并 不 对立 ， 关键 在于 如何 找到 二者 的 结合点 。",
+    "vi": "Ngoài ra ngày càng nhiều trường đưa thư pháp vào chương trình, nhằm giúp học sinh học cách tĩnh tâm trong nhịp sống nhanh. Từ đó có thể thấy truyền thống và hiện đại không đối lập, mấu chốt là tìm ra điểm kết hợp giữa hai bên."
    }
   ],
   "questions": [
    {
-    "q": "Theo nhà khảo cổ, công việc thực tế thế nào?",
+    "q": "\"提笔忘字\" chỉ hiện tượng gì?",
     "o": [
-     "Rất lãng mạn như phim",
-     "Chủ yếu ngồi văn phòng",
-     "Vất vả ở ngoài thực địa, không lãng mạn"
+     "Không có bút để viết",
+     "Viết chữ quá xấu",
+     "Cầm bút lên thì quên cách viết chữ"
     ],
     "a": 2
    },
    {
-    "q": "Điều gì giúp ông kiên trì mấy chục năm?",
+    "q": "Công nghệ số tác động đến thư pháp thế nào?",
     "o": [
-     "Được nổi tiếng",
-     "Lương cao",
-     "Cảm giác đối thoại với người xưa khi cổ vật xuất thổ"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 86,
-  "title": "Hiệu ứng cánh bướm",
-  "titleZh": "蝴蝶效应",
-  "names": [
-   "初始",
-   "小事",
-   "巴西",
-   "微小",
-   "扇动",
-   "气象学家",
-   "细小",
-   "美国",
-   "而言",
-   "蝴蝶",
-   "蝴蝶效应",
-   "龙卷风"
-  ],
-  "body": [
-   {
-    "zh": "二 十 世纪 六 十 年代 ， 一 位 美国 气象学家 在 用 电脑 模拟 天气 变化 时 发现 ， 初始 数据 哪怕 只 有 极 微小 的 差别 ， 最后 的 结果 也 会 截然不同 。",
-    "vi": "Những năm 60 thế kỷ 20, một nhà khí tượng học người Mỹ khi dùng máy tính mô phỏng biến đổi thời tiết đã phát hiện: dữ liệu ban đầu dù chỉ chênh lệch cực nhỏ thì kết quả cuối cùng cũng khác hẳn."
-   },
-   {
-    "zh": "他 形象 地 比喻 说 ： 一 只 蝴蝶 在 巴西 扇动 翅膀 ， 可能 会 在 美国 引起 一 场 龙卷风 。 这 就是 著名 的 “ 蝴蝶效应 ” 。",
-    "vi": "Ông ví von hình tượng: một con bướm vỗ cánh ở Brazil có thể gây ra một cơn lốc xoáy ở Mỹ. Đó chính là \"hiệu ứng cánh bướm\" nổi tiếng."
-   },
-   {
-    "zh": "蝴蝶效应 告诉 我们 ， 在 一 个 复杂 的 系统 中 ， 细小 的 变化 可能 引发 巨大 的 连锁 反应 。",
-    "vi": "Hiệu ứng cánh bướm cho chúng ta biết, trong một hệ thống phức tạp, thay đổi nhỏ bé có thể gây ra phản ứng dây chuyền to lớn."
-   },
-   {
-    "zh": "对 个人 而言 ， 这 也 意味着 不要 忽视 生活 中 的 小事 。 一 个 好 习惯 、 一 次 善意 的 帮助 ， 都 可能 在 无形中 改变 一 个 人 的 命运 。",
-    "vi": "Đối với cá nhân, điều này cũng có nghĩa là đừng xem nhẹ việc nhỏ trong cuộc sống. Một thói quen tốt, một lần giúp đỡ thiện ý đều có thể vô hình trung thay đổi số phận một con người."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Nhà khí tượng học phát hiện điều gì?",
-    "o": [
-     "Bướm gây ra bão",
-     "Máy tính dự báo sai",
-     "Chênh lệch nhỏ ở dữ liệu ban đầu dẫn đến kết quả khác hẳn"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Bài học cho cá nhân là gì?",
-    "o": [
-     "Phải nghiên cứu thời tiết",
-     "Nên nuôi bướm",
-     "Đừng xem nhẹ việc nhỏ"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 87,
-  "title": "Văn hóa \"nằm thẳng\" và \"cuộn\"",
-  "titleZh": "“ 躺平 ” 与 “ 内卷 ”",
-  "names": [
-   "买房",
-   "买车",
-   "二选一",
-   "倒不如",
-   "内卷",
-   "年轻人",
-   "无声",
-   "笔者",
-   "跟风",
-   "躺平",
-   "轻言"
-  ],
-  "body": [
-   {
-    "zh": "近年来 ， “ 内卷 ” 和 “ 躺平 ” 成为 网络 上 的 热门 词语 。 所谓 “ 内卷 ” ， 是 指 在 资源 有限 的 情况 下 ， 人们 不得不 投入 越来越 多 的 精力 去 竞争 ， 而 回报 却 并 没有 增加 。",
-    "vi": "Những năm gần đây \"cuộn\" và \"nằm thẳng\" trở thành từ hot trên mạng. Cái gọi là \"cuộn\" là chỉ việc trong điều kiện tài nguyên có hạn, người ta buộc phải bỏ ngày càng nhiều sức lực để cạnh tranh mà lợi ích nhận lại không tăng."
-   },
-   {
-    "zh": "面对 激烈 的 竞争 ， 一部分 年轻人 选择 了 “ 躺平 ” ： 不 买房 ， 不 买车 ， 降低 欲望 ， 只 做 最 基本 的 工作 。",
-    "vi": "Trước cạnh tranh khốc liệt, một bộ phận người trẻ chọn \"nằm thẳng\": không mua nhà, không mua xe, giảm bớt ham muốn, chỉ làm công việc cơ bản nhất."
-   },
-   {
-    "zh": "有人 批评 “ 躺平 ” 是 消极 逃避 ， 也 有人 认为 这 是 对 过度 竞争 的 一 种 无声 抗议 。",
-    "vi": "Có người phê phán \"nằm thẳng\" là trốn tránh tiêu cực, cũng có người cho rằng đó là một sự phản kháng thầm lặng đối với cạnh tranh quá mức."
-   },
-   {
-    "zh": "笔者 认为 ， 与其 在 “ 卷 ” 与 “ 躺 ” 之间 二选一 ， 倒不如 找到 适合 自己 的 节奏 ， 既 不 盲目 跟风 ， 也 不 轻言 放弃 。",
-    "vi": "Người viết cho rằng, thay vì chọn một trong hai giữa \"cuộn\" và \"nằm\", chi bằng tìm ra nhịp độ phù hợp với mình, vừa không mù quáng chạy theo đám đông, vừa không dễ dàng nói bỏ cuộc."
-   }
-  ],
-  "questions": [
-   {
-    "q": "\"内卷\" chỉ hiện tượng gì?",
-    "o": [
-     "Cạnh tranh ngày càng tốn sức nhưng lợi ích không tăng",
-     "Lười làm việc",
-     "Cuộn tròn ngủ"
+     "Mở ra chân trời mới, nhiều người trẻ học qua mạng",
+     "Khiến thư pháp biến mất",
+     "Không ảnh hưởng gì"
     ],
     "a": 0
    },
    {
-    "q": "Quan điểm của người viết là gì?",
+    "q": "Các trường đưa thư pháp vào chương trình nhằm mục đích gì?",
     "o": [
-     "Nên \"nằm thẳng\"",
-     "Nên cạnh tranh hết sức",
-     "Tìm nhịp độ phù hợp với bản thân"
+     "Để thi đại học",
+     "Để bán bút lông",
+     "Giúp học sinh học cách tĩnh tâm"
     ],
     "a": 2
    }
   ],
-  "after": 374
- },
- {
-  "id": 98,
-  "title": "Hội thảo: bảo tồn phố cổ",
-  "titleZh": "老城改造",
-  "names": [
-   "不是",
-   "不能",
-   "两全其美",
-   "主持人",
-   "住在",
-   "原样",
-   "国内外",
-   "平衡点",
-   "年久失修",
-   "拆掉",
-   "新建",
-   "无异于",
-   "李",
-   "李教授",
-   "老城",
-   "老城改造",
-   "谈谈",
-   "赵局长",
-   "高楼"
-  ],
-  "body": [
-   {
-    "sp": "主持人",
-    "zh": "近年来 ， 不少 城市 在 发展 过程 中 拆除 了 大量 老 建筑 。 老城 究竟 应该 拆 还是 保 ？ 我们 请 两 位 嘉宾 谈谈 看法 。",
-    "vi": "Những năm gần đây, nhiều thành phố trong quá trình phát triển đã phá bỏ nhiều công trình cũ. Rốt cuộc phố cổ nên phá hay giữ? Chúng tôi mời hai vị khách nói quan điểm."
-   },
-   {
-    "sp": "李教授",
-    "zh": "我 认为 ， 老 建筑 是 一 座 城市 的 记忆 。 一旦 拆掉 ， 就 再 也 无法 恢复 。 有些 城市 盖 满 了 一模一样 的 高楼 ， 看 上去 很 现代 ， 却 失去 了 自己 的 特色 ， 这 无异于 丢掉 了 灵魂 。",
-    "vi": "Tôi cho rằng công trình cũ là ký ức của một thành phố. Một khi phá đi thì không thể khôi phục. Có thành phố xây đầy nhà cao tầng giống hệt nhau, trông rất hiện đại nhưng mất đi bản sắc, chẳng khác gì đánh mất linh hồn."
-   },
-   {
-    "sp": "赵局长",
-    "zh": "李 教授 说 得 有 道理 ， 但 我们 也 不能 忽视 现实 。 许多 老 房子 年久失修 ， 没有 独立 的 卫生间 ， 冬天 取暖 也 很 困难 。 住在 里面 的 居民 ， 尤其 是 老人 ， 生活 质量 很 差 。",
-    "vi": "Giáo sư Lý nói có lý, nhưng chúng ta cũng không thể bỏ qua thực tế. Nhiều nhà cũ lâu năm không được tu sửa, không có nhà vệ sinh riêng, mùa đông sưởi ấm cũng khó. Cư dân sống trong đó, nhất là người già, chất lượng sống rất kém."
-   },
-   {
-    "sp": "主持人",
-    "zh": "那么 ， 有 没有 两全其美 的 办法 呢 ？",
-    "vi": "Vậy có cách nào vẹn cả đôi đường không?"
-   },
-   {
-    "sp": "李教授",
-    "zh": "我 觉得 关键 在于 “ 改造 ” 而 不是 “ 拆除 ” 。 外观 保持 原样 ， 内部 加 上 现代 设施 ， 既 保留 了 历史 风貌 ， 又 改善 了 居住 条件 。 国内外 已经 有 不少 成功 的 例子 。",
-    "vi": "Tôi nghĩ mấu chốt nằm ở \"cải tạo\" chứ không phải \"phá bỏ\". Giữ nguyên diện mạo bên ngoài, bên trong thêm tiện nghi hiện đại, vừa giữ được phong vị lịch sử vừa cải thiện điều kiện ở. Trong và ngoài nước đã có không ít ví dụ thành công."
-   },
-   {
-    "sp": "赵局长",
-    "zh": "我 同意 。 不过 改造 的 成本 往往 比 新建 还 高 ， 需要 政府 、 企业 和 居民 共同 参与 。 我们 正在 尝试 让 居民 参与 设计 ， 听取 他们 的 意见 。",
-    "vi": "Tôi đồng ý. Nhưng chi phí cải tạo thường còn cao hơn xây mới, cần chính phủ, doanh nghiệp và cư dân cùng tham gia. Chúng tôi đang thử để cư dân tham gia thiết kế, lắng nghe ý kiến của họ."
-   },
-   {
-    "sp": "主持人",
-    "zh": "看来 ， 保护 与 发展 并 不 矛盾 ， 关键 是 找到 平衡点 。 谢谢 两 位 。",
-    "vi": "Xem ra bảo tồn và phát triển không mâu thuẫn, mấu chốt là tìm điểm cân bằng. Cảm ơn hai vị."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Giáo sư Lý ví việc phá nhà cũ như điều gì?",
-    "o": [
-     "Tiết kiệm chi phí",
-     "Đánh mất linh hồn thành phố",
-     "Xây dựng tương lai"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Cục trưởng Triệu nhấn mạnh vấn đề gì?",
-    "o": [
-     "Thiếu khách du lịch",
-     "Chất lượng sống kém của cư dân trong nhà cũ",
-     "Nhà cũ quá đắt"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Theo hai vị khách, giải pháp là gì?",
-    "o": [
-     "Phá hết xây mới",
-     "Để nguyên không động đến",
-     "Cải tạo: giữ bên ngoài, hiện đại hóa bên trong"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Khó khăn của việc cải tạo là gì?",
-    "o": [
-     "Chi phí thường cao hơn xây mới",
-     "Không có kỹ sư",
-     "Cư dân không đồng ý"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 99,
-  "title": "Sức mạnh của thói quen",
-  "titleZh": "习惯的力量",
-  "names": [
-   "不是",
-   "习惯的力量",
-   "俯卧撑",
-   "做过",
-   "吃得",
-   "意志力",
-   "改掉",
-   "放在",
-   "正因为",
-   "洗脸",
-   "玩",
-   "百分之四十",
-   "自动化",
-   "闻到"
-  ],
-  "body": [
-   {
-    "zh": "有人 做过 统计 ， 我们 每 天 的 行为 中 ， 大约 百分之四十 并 不是 经过 思考 作出 的 决定 ， 而是 习惯 的 结果 。 早上 先 刷牙 还是 先 洗脸 ， 走 哪 条 路 去 上班 ， 这些 事情 我们 几乎 不 需要 考虑 。",
-    "vi": "Có người thống kê, trong hành vi hằng ngày của chúng ta, khoảng bốn mươi phần trăm không phải quyết định qua suy nghĩ mà là kết quả của thói quen. Sáng đánh răng trước hay rửa mặt trước, đi đường nào đi làm, những việc này hầu như ta không cần cân nhắc."
-   },
-   {
-    "zh": "科学家 发现 ， 习惯 的 形成 通常 包括 三 个 环节 ： 提示 、 行为 和 奖励 。 比如 ， 闻到 咖啡 的 香味 是 提示 ， 买 一 杯 咖啡 是 行为 ， 喝 完 后 感到 精神 是 奖励 。 这 个 过程 重复 多 次 以后 ， 大脑 就 会 把 它 自动化 。",
-    "vi": "Các nhà khoa học phát hiện việc hình thành thói quen thường gồm ba khâu: tín hiệu, hành vi và phần thưởng. Ví dụ ngửi thấy mùi cà phê là tín hiệu, mua một cốc cà phê là hành vi, uống xong thấy tỉnh táo là phần thưởng. Quá trình này lặp lại nhiều lần thì não sẽ tự động hóa nó."
-   },
-   {
-    "zh": "正因为 如此 ， 坏 习惯 一旦 养成 ， 就 很 难 改掉 。 单纯 依靠 意志力 往往 效果 有限 ， 因为 意志力 就 像 肌肉 一样 ， 用 多 了 也 会 疲劳 。",
-    "vi": "Cũng chính vì vậy, thói quen xấu một khi hình thành thì rất khó bỏ. Chỉ dựa vào ý chí thường hiệu quả có hạn, vì ý chí giống như cơ bắp, dùng nhiều cũng sẽ mỏi."
-   },
-   {
-    "zh": "那么 ， 怎样 才 能 养成 好 习惯 呢 ？ 专家 建议 ， 不妨 从 很 小 的 目标 开始 。 想 坚持 运动 的 人 ， 可以 先 规定 自己 每 天 只 做 五 个 俯卧撑 ； 想 多 读书 的 人 ， 可以 每 天 只 读 一 页 。 目标 小 到 不 可能 失败 ， 才 容易 坚持 下去 。",
-    "vi": "Vậy làm thế nào để hình thành thói quen tốt? Chuyên gia khuyên cứ bắt đầu từ mục tiêu rất nhỏ. Người muốn kiên trì tập thể dục có thể quy định mỗi ngày chỉ hít đất năm cái; người muốn đọc nhiều có thể mỗi ngày chỉ đọc một trang. Mục tiêu nhỏ đến mức không thể thất bại thì mới dễ kiên trì."
-   },
-   {
-    "zh": "此外 ， 改变 环境 也 很 重要 。 把 手机 放在 另 一 个 房间 ， 就 能 减少 玩 手机 的 时间 ； 把 水果 放在 桌子 上 显眼 的 地方 ， 就 会 不知不觉 吃得 更 健康 。",
-    "vi": "Ngoài ra thay đổi môi trường cũng rất quan trọng. Để điện thoại ở phòng khác sẽ giảm được thời gian dùng điện thoại; đặt trái cây ở chỗ dễ thấy trên bàn thì bất giác sẽ ăn uống lành mạnh hơn."
-   },
-   {
-    "zh": "总而言之 ， 习惯 决定 了 我们 生活 的 大部分 。 改变 习惯 ， 就是 改变 人生 。",
-    "vi": "Tóm lại, thói quen quyết định phần lớn cuộc sống của chúng ta. Thay đổi thói quen chính là thay đổi cuộc đời."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Khoảng bao nhiêu phần trăm hành vi hằng ngày là do thói quen?",
-    "o": [
-     "Khoảng 10%",
-     "Khoảng 90%",
-     "Khoảng 40%"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Ba khâu hình thành thói quen là gì?",
-    "o": [
-     "Mục tiêu, kế hoạch, kết quả",
-     "Suy nghĩ, quyết định, hành động",
-     "Tín hiệu, hành vi, phần thưởng"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Vì sao chỉ dựa vào ý chí thường không hiệu quả?",
-    "o": [
-     "Ý chí không tồn tại",
-     "Ý chí chỉ có ở người lớn",
-     "Ý chí như cơ bắp, dùng nhiều sẽ mỏi"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Chuyên gia khuyên bắt đầu thế nào?",
-    "o": [
-     "Từ mục tiêu thật lớn",
-     "Nhờ người khác giám sát",
-     "Từ mục tiêu rất nhỏ"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 374
+  "after": 351
  },
  {
   "id": 106,
@@ -1033,820 +2136,199 @@
     "a": 1
    }
   ],
-  "after": 374
+  "after": 355
  },
  {
-  "id": 107,
-  "title": "Tiêu dùng tối giản",
-  "titleZh": "极简生活",
+  "id": 86,
+  "title": "Hiệu ứng cánh bướm",
+  "titleZh": "蝴蝶效应",
   "names": [
-   "不是",
-   "与其说",
-   "名为",
-   "奉行",
-   "悄然",
-   "意识到",
-   "杂物",
-   "极简",
-   "极简生活",
-   "等同于",
-   "问问",
-   "闲置"
-  ],
-  "body": [
-   {
-    "zh": "在 物质 极其 丰富 的 今天 ， 一 种 名为 “ 极简 主义 ” 的 生活 方式 正 悄然 兴起 。 奉行 这 种 理念 的 人 主张 只 保留 真正 需要 和 喜爱 的 物品 ， 把 多余 的 东西 统统 清理 掉 。",
-    "vi": "Thời nay vật chất vô cùng dồi dào, một lối sống tên là \"chủ nghĩa tối giản\" đang lặng lẽ nổi lên. Người theo quan niệm này chủ trương chỉ giữ lại đồ thật sự cần và yêu thích, dọn sạch đồ thừa."
-   },
-   {
-    "zh": "之所以 有 越来越 多 的 人 选择 极简 ， 一方面 是 因为 过度 消费 带来 的 负担 。 许多 人 冲动 购买 了 大量 商品 ， 结果 大多 闲置 在 家 ， 既 占 空间 ， 又 浪费 金钱 。",
-    "vi": "Sở dĩ ngày càng nhiều người chọn tối giản, một mặt là vì gánh nặng do tiêu dùng quá mức. Nhiều người mua bốc đồng lượng lớn hàng hóa, kết quả phần lớn để không ở nhà, vừa chiếm chỗ vừa phí tiền."
-   },
-   {
-    "zh": "另一方面 ， 人们 逐渐 意识到 ， 物质 的 增加 并 不 一定 带来 幸福 感 的 提升 。 相反 ， 当 生活 中 的 杂物 减少 了 ， 人们 反而 能 把 更 多 的 时间 和 精力 投入 到 真正 重要 的 事情 上 ， 比如 陪伴 家人 、 培养 爱好 。",
-    "vi": "Mặt khác, người ta dần nhận ra vật chất tăng lên chưa chắc mang lại cảm giác hạnh phúc hơn. Ngược lại, khi đồ lặt vặt trong đời sống giảm đi, người ta lại có thể dành nhiều thời gian và sức lực hơn cho việc thật sự quan trọng, như ở bên gia đình, nuôi dưỡng sở thích."
-   },
-   {
-    "zh": "不过 ， 极简 并 不 等同于 节俭 ， 更 不是 一味 地 扔 东西 。 有 学者 指出 ， 极简 的 核心 在于 理性 消费 ， 即 在 购买 之前 问问 自己 ： 我 真的 需要 它 吗 ？",
-    "vi": "Tuy nhiên tối giản không đồng nghĩa với tằn tiện, càng không phải cứ một mực vứt đồ. Có học giả chỉ ra cốt lõi của tối giản nằm ở tiêu dùng lý trí, tức là trước khi mua hãy tự hỏi: mình có thật sự cần nó không?"
-   },
-   {
-    "zh": "由此可见 ， 极简 生活 与其说 是 一 种 消费 方式 ， 不如说 是 一 种 人生 态度 ： 减少 对 物质 的 依赖 ， 从而 获得 内心 的 自由 。",
-    "vi": "Từ đó có thể thấy, lối sống tối giản nói là một cách tiêu dùng chẳng bằng nói là một thái độ sống: giảm lệ thuộc vào vật chất, từ đó có được tự do nội tâm."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Người theo chủ nghĩa tối giản chủ trương gì?",
-    "o": [
-     "Mua thật nhiều đồ rẻ",
-     "Chỉ giữ đồ thật sự cần và yêu thích",
-     "Không mua gì cả"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Theo bài, cốt lõi của tối giản là gì?",
-    "o": [
-     "Vứt càng nhiều càng tốt",
-     "Tằn tiện tối đa",
-     "Tiêu dùng lý trí"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Câu kết của bài coi tối giản là gì?",
-    "o": [
-     "Một thái độ sống",
-     "Một cách kiếm tiền",
-     "Một mốt thời trang"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 121,
-  "title": "Hội thảo: già hóa dân số",
-  "titleZh": "人口老龄化",
-  "names": [
-   "一点",
-   "不容忽视",
-   "两亿",
-   "主持人",
-   "人口老龄化",
-   "低龄",
-   "加之",
-   "吴主任",
-   "大幅",
-   "年轻人",
-   "延迟",
-   "独生子女",
-   "老年人",
-   "老龄化",
-   "蕴含",
-   "逾",
-   "钱教授",
-   "银发"
-  ],
-  "body": [
-   {
-    "sp": "主持人",
-    "zh": "据 统计 ， 中国 六 十 岁 以上 的 老年人 已 逾 两亿 八 千 万 ， 占 总 人口 的 两 成 左右 。 人口 老龄化 将 给 社会 带来 哪些 挑战 ？",
-    "vi": "Theo thống kê, người già trên sáu mươi tuổi ở Trung Quốc đã vượt 280 triệu, chiếm khoảng hai mươi phần trăm dân số. Già hóa dân số sẽ mang lại những thách thức nào cho xã hội?"
-   },
-   {
-    "sp": "钱教授",
-    "zh": "首先 是 劳动力 减少 。 年轻人 比例 下降 ， 势必 影响 经济 增长 。 其次 ， 养老金 和 医疗 支出 会 大幅 增加 ， 给 财政 带来 巨大 压力 。",
-    "vi": "Trước hết là lao động giảm. Tỷ lệ người trẻ giảm tất sẽ ảnh hưởng tăng trưởng kinh tế. Thứ hai, chi lương hưu và y tế sẽ tăng mạnh, gây áp lực lớn cho tài chính."
-   },
-   {
-    "sp": "吴主任",
-    "zh": "我 想 补充 一点 ， 家庭 层面 的 压力 同样 不容忽视 。 许多 独生子女 夫妻 要 同时 照顾 四 位 老人 ， 加之 工作 繁忙 ， 往往 力不从心 。",
-    "vi": "Tôi muốn bổ sung một điểm, áp lực ở cấp gia đình cũng không thể xem nhẹ. Nhiều cặp vợ chồng con một phải cùng lúc chăm sóc bốn người già, cộng thêm công việc bận rộn, thường lực bất tòng tâm."
-   },
-   {
-    "sp": "主持人",
-    "zh": "面对 这些 挑战 ， 有 哪些 应对 措施 ？",
-    "vi": "Đối mặt với những thách thức này, có những biện pháp ứng phó nào?"
-   },
-   {
-    "sp": "钱教授",
-    "zh": "一方面 ， 可以 考虑 逐步 延迟 退休 年龄 ， 充分 发挥 低龄 老人 的 经验 优势 ； 另一方面 ， 要 大力 发展 “ 银发 经济 ” ， 为 老年人 提供 更 多 的 产品 和 服务 。",
-    "vi": "Một mặt có thể cân nhắc từng bước nâng tuổi nghỉ hưu, phát huy đầy đủ ưu thế kinh nghiệm của người già còn trẻ; mặt khác phải phát triển mạnh \"kinh tế tóc bạc\", cung cấp thêm sản phẩm và dịch vụ cho người già."
-   },
-   {
-    "sp": "吴主任",
-    "zh": "在 社区 层面 ， 我们 正在 尝试 建立 社区 养老 中心 ， 让 老人 白天 在 中心 吃饭 、 活动 ， 晚上 回家 。 这样 既 减轻 了 子女 的 负担 ， 又 让 老人 不 离开 熟悉 的 环境 。",
-    "vi": "Ở cấp cộng đồng, chúng tôi đang thử lập trung tâm dưỡng lão cộng đồng, để người già ban ngày ăn uống, sinh hoạt ở trung tâm, tối về nhà. Như vậy vừa giảm gánh nặng cho con cái, vừa để người già không rời môi trường quen thuộc."
-   },
-   {
-    "sp": "主持人",
-    "zh": "看来 ， 老龄化 既 是 挑战 ， 也 蕴含 着 机遇 。 谢谢 两 位 。",
-    "vi": "Xem ra già hóa vừa là thách thức vừa chứa đựng cơ hội. Cảm ơn hai vị."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Người già trên 60 tuổi chiếm khoảng bao nhiêu dân số?",
-    "o": [
-     "Khoảng 50%",
-     "Khoảng 20%",
-     "Khoảng 5%"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Chủ nhiệm Ngô nhấn mạnh áp lực nào?",
-    "o": [
-     "Áp lực thi cử",
-     "Áp lực gia đình chăm sóc bốn người già",
-     "Áp lực nhà ở"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Mô hình trung tâm dưỡng lão cộng đồng hoạt động thế nào?",
-    "o": [
-     "Người già ở hẳn trung tâm",
-     "Nhân viên đến nhà mỗi tuần",
-     "Ban ngày ở trung tâm, tối về nhà"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Kết luận của chủ tọa là gì?",
-    "o": [
-     "Già hóa vừa là thách thức vừa là cơ hội",
-     "Phải sinh thêm con",
-     "Già hóa không đáng lo"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 123,
-  "title": "Thư pháp trong thời đại số",
-  "titleZh": "数字时代的书法",
-  "names": [
-   "书法家",
-   "二者",
-   "修身养性",
-   "值得一提的是",
-   "写字",
-   "年轻人",
-   "快节奏",
-   "拿起",
-   "提笔",
-   "提笔忘字",
-   "数字时代的书法",
-   "数百万",
-   "气韵",
-   "短视频",
-   "结合点",
-   "衰落",
-   "触屏",
-   "走向",
-   "静下心来"
-  ],
-  "body": [
-   {
-    "zh": "在 键盘 和 触屏 普及 的 今天 ， 提笔 写字 的 机会 越来越 少 ， “ 提笔忘字 ” 成 了 许多 人 的 尴尬 。 在 这样 的 背景 下 ， 书法 这 门 古老 的 艺术 是否 还有 存在 的 必要 ？",
-    "vi": "Ngày nay bàn phím và màn hình cảm ứng phổ biến, cơ hội cầm bút viết chữ ngày càng ít, \"cầm bút quên chữ\" trở thành nỗi ngượng của nhiều người. Trong bối cảnh ấy, thư pháp – môn nghệ thuật cổ xưa này – còn cần tồn tại không?"
-   },
-   {
-    "zh": "答案 是 肯定 的 。 书法 不仅 是 写字 的 技巧 ， 更 承载 着 中华 文化 的 审美 与 精神 。 一 笔 一 画 之间 ， 讲究 的 是 平衡 、 节奏 与 气韵 ， 写字 的 过程 本身 就是 一 种 修身养性 。",
-    "vi": "Câu trả lời là khẳng định. Thư pháp không chỉ là kỹ thuật viết chữ mà còn chuyên chở thẩm mỹ và tinh thần văn hóa Trung Hoa. Trong từng nét bút chú trọng sự cân bằng, nhịp điệu và khí vận, bản thân quá trình viết chữ đã là một cách tu thân dưỡng tính."
-   },
-   {
-    "zh": "值得一提的是 ， 数字 技术 并 没有 让 书法 走向 衰落 ， 反而 为 它 开辟 了 新 的 天地 。 借助 短视频 平台 ， 一些 书法家 的 作品 获得 了 数百万 的 关注 ； 不少 年轻人 通过 网络 课程 拿起 了 毛笔 。",
-    "vi": "Đáng nói là công nghệ số không khiến thư pháp suy tàn, ngược lại còn mở ra chân trời mới. Nhờ nền tảng video ngắn, tác phẩm của một số nhà thư pháp nhận được hàng triệu lượt quan tâm; không ít người trẻ qua khóa học trực tuyến mà cầm bút lông."
-   },
-   {
-    "zh": "此外 ， 越来越 多 的 学校 将 书法 纳入 课程 ， 旨在 让 学生 在 快节奏 的 生活 中 学会 静下心来 。 由此可见 ， 传统 与 现代 并 不 对立 ， 关键 在于 如何 找到 二者 的 结合点 。",
-    "vi": "Ngoài ra ngày càng nhiều trường đưa thư pháp vào chương trình, nhằm giúp học sinh học cách tĩnh tâm trong nhịp sống nhanh. Từ đó có thể thấy truyền thống và hiện đại không đối lập, mấu chốt là tìm ra điểm kết hợp giữa hai bên."
-   }
-  ],
-  "questions": [
-   {
-    "q": "\"提笔忘字\" chỉ hiện tượng gì?",
-    "o": [
-     "Không có bút để viết",
-     "Viết chữ quá xấu",
-     "Cầm bút lên thì quên cách viết chữ"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Công nghệ số tác động đến thư pháp thế nào?",
-    "o": [
-     "Mở ra chân trời mới, nhiều người trẻ học qua mạng",
-     "Khiến thư pháp biến mất",
-     "Không ảnh hưởng gì"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Các trường đưa thư pháp vào chương trình nhằm mục đích gì?",
-    "o": [
-     "Để thi đại học",
-     "Để bán bút lông",
-     "Giúp học sinh học cách tĩnh tâm"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 154,
-  "title": "Hiệu ứng Matthew",
-  "titleZh": "马太效应",
-  "names": [
-   "一种",
-   "不可",
-   "便会",
-   "做出",
-   "再分配",
-   "加给",
-   "圣经",
-   "弱者",
-   "强者",
-   "归于",
-   "很难",
+   "初始",
+   "小事",
+   "巴西",
    "微小",
-   "愈",
-   "成名",
-   "无处不在",
-   "有余",
-   "滚雪球",
-   "社会学家",
-   "科学界",
-   "纠偏",
+   "扇动",
+   "气象学家",
+   "细小",
+   "美国",
    "而言",
-   "还要",
-   "这一",
-   "逾越",
-   "马太",
-   "马太效应",
-   "马太福音",
-   "鸿沟",
-   "默顿"
+   "蝴蝶",
+   "蝴蝶效应",
+   "龙卷风"
   ],
   "body": [
    {
-    "zh": "“ 凡 有 的 ， 还要 加给 他 ， 叫 他 有余 ； 没有 的 ， 连 他 所 有 的 也 要 夺 过来 。 ” 这 句 话 出自 《 圣经 》 中 的 马太福音 。 一 九 六 八 年 ， 社会学家 默顿 借用 这 句 话 ， 提出 了 “ 马太 效应 ” 这一 概念 ， 用来 描述 强者 愈 强 、 弱者 愈 弱 的 现象 。",
-    "vi": "\"Ai đã có thì sẽ được cho thêm để dư dật; ai không có thì ngay cả cái đang có cũng bị lấy đi.\" Câu này xuất phát từ Phúc âm Matthew trong Kinh Thánh. Năm 1968, nhà xã hội học Merton mượn câu này đưa ra khái niệm \"hiệu ứng Matthew\", dùng để mô tả hiện tượng mạnh càng mạnh, yếu càng yếu."
+    "zh": "二 十 世纪 六 十 年代 ， 一 位 美国 气象学家 在 用 电脑 模拟 天气 变化 时 发现 ， 初始 数据 哪怕 只 有 极 微小 的 差别 ， 最后 的 结果 也 会 截然不同 。",
+    "vi": "Những năm 60 thế kỷ 20, một nhà khí tượng học người Mỹ khi dùng máy tính mô phỏng biến đổi thời tiết đã phát hiện: dữ liệu ban đầu dù chỉ chênh lệch cực nhỏ thì kết quả cuối cùng cũng khác hẳn."
    },
    {
-    "zh": "默顿 最初 关注 的 是 科学界 。 他 发现 ， 一 位 已经 成名 的 科学家 与 一 位 默默无闻 的 年轻 学者 即便 做出 同样 的 贡献 ， 荣誉 也 往往 归于 前者 。 名气 带来 资源 ， 资源 又 带来 更 多 成果 ， 由此 形成 一种 自我 强化 的 循环 。",
-    "vi": "Ban đầu Merton chú ý giới khoa học. Ông phát hiện một nhà khoa học đã thành danh và một học giả trẻ vô danh dù có đóng góp như nhau, vinh dự cũng thường thuộc về người trước. Danh tiếng mang lại nguồn lực, nguồn lực lại mang lại nhiều thành quả hơn, từ đó hình thành một vòng tuần hoàn tự củng cố."
+    "zh": "他 形象 地 比喻 说 ： 一 只 蝴蝶 在 巴西 扇动 翅膀 ， 可能 会 在 美国 引起 一 场 龙卷风 。 这 就是 著名 的 “ 蝴蝶效应 ” 。",
+    "vi": "Ông ví von hình tượng: một con bướm vỗ cánh ở Brazil có thể gây ra một cơn lốc xoáy ở Mỹ. Đó chính là \"hiệu ứng cánh bướm\" nổi tiếng."
    },
    {
-    "zh": "这一 效应 在 经济 、 教育 乃至 互联网 领域 无处不在 。 起跑线 上 的 微小 差距 ， 经过 多年 累积 ， 可能 演变 为 难以 逾越 的 鸿沟 ； 平台 上 粉丝 多 的 账号 更 容易 被 推荐 ， 新人 则 很难 获得 曝光 。",
-    "vi": "Hiệu ứng này có mặt khắp nơi trong kinh tế, giáo dục, thậm chí lĩnh vực internet. Chênh lệch nhỏ ở vạch xuất phát qua nhiều năm tích lũy có thể biến thành hố sâu khó vượt; tài khoản nhiều người theo dõi trên nền tảng dễ được đề xuất hơn, người mới thì rất khó được chú ý."
+    "zh": "蝴蝶效应 告诉 我们 ， 在 一 个 复杂 的 系统 中 ， 细小 的 变化 可能 引发 巨大 的 连锁 反应 。",
+    "vi": "Hiệu ứng cánh bướm cho chúng ta biết, trong một hệ thống phức tạp, thay đổi nhỏ bé có thể gây ra phản ứng dây chuyền to lớn."
    },
    {
-    "zh": "然而 ， 马太 效应 并非 不可 打破 。 对 社会 而言 ， 合理 的 再分配 和 教育 公平 政策 可以 起到 “ 纠偏 ” 的 作用 ； 对 个人 而言 ， 理解 这一 规律 ， 意味着 应当 尽早 开始 积累 ， 因为 优势 一旦 形成 ， 便会 像 滚雪球 一样 越 滚 越 大 。",
-    "vi": "Tuy nhiên hiệu ứng Matthew không phải không thể phá vỡ. Với xã hội, chính sách tái phân phối hợp lý và công bằng giáo dục có thể đóng vai trò \"chỉnh lệch\"; với cá nhân, hiểu quy luật này nghĩa là nên bắt đầu tích lũy càng sớm càng tốt, vì ưu thế một khi hình thành sẽ như quả cầu tuyết càng lăn càng lớn."
+    "zh": "对 个人 而言 ， 这 也 意味着 不要 忽视 生活 中 的 小事 。 一 个 好 习惯 、 一 次 善意 的 帮助 ， 都 可能 在 无形中 改变 一 个 人 的 命运 。",
+    "vi": "Đối với cá nhân, điều này cũng có nghĩa là đừng xem nhẹ việc nhỏ trong cuộc sống. Một thói quen tốt, một lần giúp đỡ thiện ý đều có thể vô hình trung thay đổi số phận một con người."
    }
   ],
   "questions": [
    {
-    "q": "Hiệu ứng Matthew mô tả hiện tượng gì?",
+    "q": "Nhà khí tượng học phát hiện điều gì?",
     "o": [
-     "Mọi người dần ngang bằng",
-     "Mạnh càng mạnh, yếu càng yếu",
-     "Người yếu dần mạnh lên"
+     "Bướm gây ra bão",
+     "Máy tính dự báo sai",
+     "Chênh lệch nhỏ ở dữ liệu ban đầu dẫn đến kết quả khác hẳn"
     ],
-    "a": 1
+    "a": 2
    },
    {
-    "q": "Ban đầu Merton quan sát hiện tượng này ở đâu?",
+    "q": "Bài học cho cá nhân là gì?",
     "o": [
-     "Trường tiểu học",
-     "Giới khoa học",
-     "Thị trường chứng khoán"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Theo tác giả, cá nhân nên làm gì?",
-    "o": [
-     "Chờ chính sách thay đổi",
-     "Tránh cạnh tranh",
-     "Bắt đầu tích lũy càng sớm càng tốt"
+     "Phải nghiên cứu thời tiết",
+     "Nên nuôi bướm",
+     "Đừng xem nhẹ việc nhỏ"
     ],
     "a": 2
    }
   ],
-  "after": 374
+  "after": 356
  },
  {
-  "id": 155,
-  "title": "Bàn về sự chờ đợi",
-  "titleZh": "论等待",
+  "id": 50,
+  "title": "Thành phố bọt biển",
+  "titleZh": "海绵 城市",
   "names": [
-   "世上",
+   "海绵城市",
+   "一举两得",
+   "下沉式",
+   "在所难免",
+   "应运而生",
+   "柏油",
+   "究其原因",
+   "蓄水"
+  ],
+  "body": [
+   {
+    "zh": "每逢 暴雨 ， 不少 城市 便 会 出现 “ 看 海 ” 的 尴尬 局面 ： 道路 积 水 ， 交通 瘫痪 ， 给 市民 的 出行 带来 极 大 不便 。",
+    "vi": "Mỗi khi mưa lớn, không ít thành phố lại rơi vào cảnh khó xử \"ngắm biển\": đường ngập nước, giao thông tê liệt, gây bất tiện cực lớn cho việc đi lại của người dân."
+   },
+   {
+    "zh": "究其原因 ， 在于 城市 地面 大多 被 水泥 和 柏油 覆盖 ， 雨水 无法 渗 入 地下 ， 只能 依靠 排 水 管道 ， 一旦 雨 量 超出 其 承载 能力 ， 内 涝 便 在所难免 。",
+    "vi": "Truy tìm nguyên nhân, đó là vì mặt đất đô thị phần lớn bị bê tông và nhựa đường phủ kín, nước mưa không thể thấm xuống đất, chỉ có thể dựa vào đường ống thoát nước; một khi lượng mưa vượt quá khả năng chịu tải, ngập úng là điều khó tránh."
+   },
+   {
+    "zh": "为此 ， “ 海绵城市 ” 的 理念 应运而生 。 所谓 海绵城市 ， 就是 让 城市 像 海绵 一样 ， 下雨 时 吸 水 、 蓄水 ， 需要 时 再 将 储存 的 水 释放 出来 加以 利用 。",
+    "vi": "Vì vậy, khái niệm \"thành phố bọt biển\" ra đời. Cái gọi là thành phố bọt biển là làm cho thành phố giống như miếng bọt biển, khi mưa thì hút nước, trữ nước, khi cần lại giải phóng nước đã trữ ra để sử dụng."
+   },
+   {
+    "zh": "具体 措施 包括 铺 设 透 水 路面 、 建设 下沉式 绿地 和 屋顶 花园 等 。 这 既 缓解 了 内 涝 ， 又 节约 了 水 资源 ， 可谓 一举两得 。",
+    "vi": "Các biện pháp cụ thể gồm lát mặt đường thấm nước, xây dựng thảm xanh trũng và vườn trên mái nhà… Điều này vừa giảm ngập úng, vừa tiết kiệm tài nguyên nước, có thể nói là một công đôi việc."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao thành phố hay bị ngập khi mưa lớn?",
+    "o": [
+     "Mặt đất bị bê tông phủ kín, nước không thấm được",
+     "Gần biển",
+     "Không có cây"
+    ],
+    "a": 0
+   },
+   {
+    "q": "\"Thành phố bọt biển\" nghĩa là gì?",
+    "o": [
+     "Thành phố hút và trữ nước như bọt biển",
+     "Thành phố xây trên biển",
+     "Thành phố toàn công viên"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Lợi ích của các biện pháp là gì?",
+    "o": [
+     "Giảm ngập và tiết kiệm nước",
+     "Giảm tắc đường",
+     "Tăng giá nhà"
+    ],
+    "a": 0
+   }
+  ],
+  "after": 364
+ },
+ {
+  "id": 85,
+  "title": "Phỏng vấn một nhà khảo cổ",
+  "titleZh": "访谈 考古学家",
+  "names": [
    "几十",
-   "加载",
-   "即时",
-   "急于求成",
-   "悄然",
-   "成材",
-   "揠苗助长",
-   "播种",
-   "数年",
-   "施肥",
-   "浇水",
-   "现代人",
-   "稀缺",
-   "窖藏",
-   "花开",
-   "论等待",
-   "适得其反",
-   "除草",
-   "静待"
-  ],
-  "body": [
-   {
-    "zh": "现代人 越来越 不 擅长 等待 。 网页 加载 超过 三 秒 ， 我们 就 会 不耐烦 地 关掉 ； 外卖 晚 到 十 分钟 ， 便 忍不住 打 电话 催促 。 技术 的 进步 不断 压缩 着 等待 的 时间 ， 却 也 悄然 削弱 了 我们 等待 的 能力 。",
-    "vi": "Người hiện đại ngày càng không giỏi chờ đợi. Trang web tải quá ba giây là ta sốt ruột đóng đi; đồ ăn đến trễ mười phút là không nhịn được gọi điện giục. Tiến bộ kỹ thuật không ngừng nén thời gian chờ, nhưng cũng lặng lẽ làm suy yếu khả năng chờ đợi của chúng ta."
-   },
-   {
-    "zh": "然而 ， 世上 许多 美好 的 事物 恰恰 需要 等待 。 一 坛 好 酒 需要 数年 的 窖藏 ， 一 棵 树 需要 几十 年 才 能 成材 ， 一 段 深厚 的 感情 更 需要 时间 慢慢 沉淀 。 急于求成 ， 往往 适得其反 ， 正如 古人 所 说 的 “ 揠苗助长 ” 。",
-    "vi": "Tuy nhiên nhiều điều tốt đẹp trên đời lại chính là cần chờ đợi. Một vò rượu ngon cần vài năm ủ hầm, một cái cây cần mấy chục năm mới thành gỗ, một mối tình sâu đậm càng cần thời gian lắng đọng. Nóng vội mong thành công thường phản tác dụng, đúng như người xưa nói \"kéo mạ cho mau lớn\"."
-   },
-   {
-    "zh": "等待 并 不 等于 消极 地 什么 都 不 做 。 农民 播种 之后 ， 仍 要 除草 、 浇水 、 施肥 ， 在 耐心 中 积蓄 力量 。 真正 的 等待 ， 是 在 看 不见 结果 的 日子 里 ， 依然 坚持 做 正确 的 事 。",
-    "vi": "Chờ đợi không bằng với tiêu cực không làm gì. Người nông dân sau khi gieo hạt vẫn phải làm cỏ, tưới nước, bón phân, tích lũy sức mạnh trong kiên nhẫn. Chờ đợi thật sự là trong những ngày chưa thấy kết quả vẫn kiên trì làm điều đúng."
-   },
-   {
-    "zh": "在 一 个 追求 即时 满足 的 时代 ， 学会 等待 ， 或许 是 一 种 稀缺 的 智慧 。 它 让 我们 不再 被 焦虑 牵 着 走 ， 而 能 以 从容 的 心态 ， 静待 花开 。",
-    "vi": "Trong thời đại theo đuổi thỏa mãn tức thì, học cách chờ đợi có lẽ là một trí tuệ hiếm hoi. Nó giúp ta không còn bị lo âu dắt mũi mà có thể với tâm thế thong dong lặng chờ hoa nở."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Theo tác giả, tiến bộ kỹ thuật ảnh hưởng thế nào đến con người?",
-    "o": [
-     "Không ảnh hưởng gì",
-     "Làm suy yếu khả năng chờ đợi",
-     "Giúp con người kiên nhẫn hơn"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Ví dụ người nông dân minh họa điều gì?",
-    "o": [
-     "Nông nghiệp rất vất vả",
-     "Chờ đợi không có nghĩa là không làm gì",
-     "Phải thu hoạch sớm"
-    ],
-    "a": 1
-   },
-   {
-    "q": "\"揠苗助长\" được dùng để nói về điều gì?",
-    "o": [
-     "Chăm chỉ sẽ thành công",
-     "Cây cần nhiều nước",
-     "Nóng vội thường phản tác dụng"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 156,
-  "title": "Đối thoại: Làm việc từ xa",
-  "titleZh": "远程办公之辩",
-  "names": [
-   "一点",
-   "主持人",
-   "入职",
-   "凝聚力",
-   "刘总",
-   "孙博士",
+   "几千",
+   "唯有",
    "年轻人",
-   "异",
-   "很大",
-   "很难",
-   "权宜之计",
-   "来说",
-   "满意度",
-   "疫情",
-   "离职率",
-   "管理者",
-   "维系",
-   "编程",
-   "茶水间",
-   "这一",
-   "远程办公之辩",
-   "通勤",
-   "闲聊",
-   "随之",
-   "隔着",
-   "预想"
+   "无可",
+   "沉得下",
+   "考古",
+   "考古学家",
+   "耐得住",
+   "记者",
+   "谈谈"
   ],
   "body": [
    {
-    "sp": "主持人",
-    "zh": "疫情 之后 ， 远程 办公 从 权宜之计 变成 了 许多 企业 的 常态 。 但 最近 ， 一些 公司 又 开始 要求 员工 回到 办公室 。 两 位 如何 看待 这一 变化 ？",
-    "vi": "Sau dịch, làm việc từ xa từ biện pháp tạm thời đã thành trạng thái bình thường của nhiều doanh nghiệp. Nhưng gần đây một số công ty lại bắt đầu yêu cầu nhân viên quay lại văn phòng. Hai vị nhìn nhận thay đổi này thế nào?"
+    "sp": "记者",
+    "zh": "很 多 人 觉得 考古 工作 很 神秘 ， 您 能 谈谈 您 的 日常 工作 吗 ？",
+    "vi": "Nhiều người thấy công việc khảo cổ rất bí ẩn, ông có thể kể về công việc thường ngày không?"
    },
    {
-    "sp": "刘总",
-    "zh": "作为 管理者 ， 我 坦率 地 说 ， 远程 办公 在 效率 上 并 没有 我们 预想 的 那么 理想 。 很 多 创新 的 想法 ， 恰恰 诞生 于 茶水间 里 不经意 的 闲聊 。 隔着 屏幕 ， 团队 的 凝聚力 很难 维系 。",
-    "vi": "Là nhà quản lý, tôi thẳng thắn nói làm việc từ xa về hiệu suất không lý tưởng như chúng tôi dự tính. Nhiều ý tưởng sáng tạo lại ra đời từ những câu chuyện phiếm vô tình ở phòng pha trà. Cách nhau qua màn hình, sự gắn kết của đội ngũ rất khó duy trì."
+    "sp": "考古学家",
+    "zh": "其实 ， 考古 远 没有 电影 里 那么 浪漫 。 我们 大部分 时间 都 在 野外 ， 风餐露宿 ， 一 铲 一 铲 地 挖 ， 一 寸 一 寸 地 找 。",
+    "vi": "Thực ra khảo cổ không lãng mạn như trong phim. Phần lớn thời gian chúng tôi ở ngoài thực địa, ăn gió nằm sương, đào từng xẻng, tìm từng tấc."
    },
    {
-    "sp": "孙博士",
-    "zh": "我 的 研究 数据 显示 ， 情况 因 岗位 而 异 。 对于 需要 高度 专注 的 工作 ， 比如 编程 和 写作 ， 在家 办公 的 效率 反而 更 高 。 况且 ， 员工 节省 了 通勤 时间 ， 工作 满意度 明显 提升 ， 离职率 也 随之 下降 。",
-    "vi": "Dữ liệu nghiên cứu của tôi cho thấy tình hình khác nhau tùy vị trí. Với công việc cần tập trung cao như lập trình và viết lách, làm ở nhà hiệu suất lại cao hơn. Hơn nữa nhân viên tiết kiệm thời gian đi lại, mức hài lòng công việc tăng rõ, tỷ lệ nghỉ việc cũng giảm theo."
+    "sp": "记者",
+    "zh": "那 您 为什么 能 坚持 几十 年 呢 ？",
+    "vi": "Vậy vì sao ông có thể kiên trì mấy chục năm?"
    },
    {
-    "sp": "刘总",
-    "zh": "这 一点 我 承认 。 但 对 刚 入职 的 年轻人 来说 ， 缺乏 面对面 的 指导 ， 他们 的 成长 速度 会 受到 很大 影响 。",
-    "vi": "Điểm này tôi thừa nhận. Nhưng với người trẻ mới vào làm, thiếu hướng dẫn trực tiếp, tốc độ trưởng thành của họ sẽ bị ảnh hưởng lớn."
+    "sp": "考古学家",
+    "zh": "每 当 一 件 文物 出土 ， 我 就 觉得 是 在 和 几千 年 前 的 人 对话 。 这 种 感觉 是 任何 东西 都 无可 替代 的 。",
+    "vi": "Mỗi khi một cổ vật được khai quật, tôi cảm thấy như đang đối thoại với người mấy nghìn năm trước. Cảm giác này không gì thay thế được."
    },
    {
-    "sp": "孙博士",
-    "zh": "所以 我 认为 ， 未来 的 趋势 是 混合 办公 ： 需要 协作 的 日子 到 办公室 ， 需要 专注 的 日子 在 家 。 关键 不 在于 选择 哪 种 模式 ， 而 在于 管理 方式 能否 从 “ 看 过程 ” 转向 “ 看 结果 ” 。",
-    "vi": "Vì vậy tôi cho rằng xu hướng tương lai là làm việc kết hợp: ngày cần cộng tác thì đến văn phòng, ngày cần tập trung thì ở nhà. Mấu chốt không nằm ở chọn mô hình nào mà ở chỗ cách quản lý có chuyển từ \"nhìn quá trình\" sang \"nhìn kết quả\" được hay không."
+    "sp": "记者",
+    "zh": "您 对 想 从事 考古 的 年轻人 有 什么 建议 ？",
+    "vi": "Ông có lời khuyên gì cho người trẻ muốn làm khảo cổ?"
+   },
+   {
+    "sp": "考古学家",
+    "zh": "耐得住 寂寞 ， 沉得下 心 。 唯有 如此 ， 才 能 有所 发现 。",
+    "vi": "Chịu được cô quạnh, lắng được lòng. Chỉ có như vậy mới có thể có phát hiện."
    }
   ],
   "questions": [
    {
-    "q": "Giám đốc Lưu lo ngại điều gì về làm việc từ xa?",
+    "q": "Theo nhà khảo cổ, công việc thực tế thế nào?",
     "o": [
-     "Khó duy trì sự gắn kết và sáng tạo",
-     "Nhân viên làm quá giờ",
-     "Chi phí thiết bị quá cao"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Theo tiến sĩ Tôn, công việc nào làm ở nhà hiệu quả hơn?",
-    "o": [
-     "Công việc bán hàng",
-     "Công việc cần họp nhiều",
-     "Công việc cần tập trung cao như lập trình"
+     "Rất lãng mạn như phim",
+     "Chủ yếu ngồi văn phòng",
+     "Vất vả ở ngoài thực địa, không lãng mạn"
     ],
     "a": 2
    },
    {
-    "q": "Tiến sĩ Tôn cho rằng mấu chốt là gì?",
+    "q": "Điều gì giúp ông kiên trì mấy chục năm?",
     "o": [
-     "Cho tất cả làm ở nhà",
-     "Bắt buộc mọi người đến văn phòng",
-     "Quản lý chuyển sang nhìn kết quả"
+     "Được nổi tiếng",
+     "Lương cao",
+     "Cảm giác đối thoại với người xưa khi cổ vật xuất thổ"
     ],
     "a": 2
    }
   ],
-  "after": 374
- },
- {
-  "id": 157,
-  "title": "Trà và văn hóa Trung Hoa",
-  "titleZh": "茶与中国文化",
-  "names": [
-   "不争",
-   "不可",
-   "不谋而合",
-   "丝绸之路",
-   "中国人",
-   "会友",
-   "作画",
-   "修行",
-   "僧",
-   "儒",
-   "写成",
-   "吟诗",
-   "品味",
-   "品饮",
-   "唐",
-   "唐代",
-   "大行其道",
-   "尊称",
-   "尽信",
-   "年轻人",
-   "或缺",
-   "数千",
-   "时至今日",
-   "海上",
-   "清茶",
-   "百草",
-   "神农",
-   "禅",
-   "第一",
-   "经由",
-   "节制",
-   "茶与中国文化",
-   "茶圣",
-   "茶学",
-   "茶禅一味",
-   "茶经",
-   "遍及",
-   "采摘",
-   "陆羽",
-   "饮品",
-   "饮茶"
-  ],
-  "body": [
-   {
-    "zh": "中国 是 茶 的 故乡 。 相传 神农 尝 百草 ， 日 遇 七 十 二 毒 ， 得 茶 而 解 之 。 传说 虽 不可 尽信 ， 但 中国人 饮茶 的 历史 至少 已 有 数千 年 ， 这 是 不争 的 事实 。",
-    "vi": "Trung Quốc là quê hương của trà. Tương truyền Thần Nông nếm trăm loại cỏ, một ngày gặp bảy mươi hai thứ độc, nhờ trà mà giải. Truyền thuyết tuy không thể tin hết, nhưng lịch sử uống trà của người Trung Quốc ít nhất đã có mấy nghìn năm, đó là sự thật không thể tranh cãi."
-   },
-   {
-    "zh": "唐代 的 陆羽 历时 二 十 余 年 ， 写成 了 世界 上 第一 部 茶学 专著 《 茶经 》 ， 对 茶 的 种植 、 采摘 、 制作 和 品饮 作 了 系统 的 论述 ， 后人 尊称 他 为 “ 茶圣 ” 。 自 唐 以后 ， 饮茶 之 风 遍及 全国 ， 并 经由 丝绸之路 和 海上 贸易 传播 到 世界 各地 。",
-    "vi": "Lục Vũ đời Đường mất hơn hai mươi năm viết thành \"Trà Kinh\", chuyên khảo đầu tiên trên thế giới về trà, luận thuật có hệ thống về trồng, hái, chế biến và thưởng thức trà, đời sau tôn xưng ông là \"Trà Thánh\". Từ đời Đường trở đi, phong tục uống trà lan khắp cả nước, và theo Con đường tơ lụa cùng mậu dịch đường biển truyền đến khắp thế giới."
-   },
-   {
-    "zh": "在 中国 文化 中 ， 茶 早已 超越 了 饮品 的 范畴 。 文人 以 茶 会友 ， 吟诗 作画 ； 禅 僧 以 茶 修行 ， 讲究 “ 茶禅一味 ” 。 茶 所 代表 的 清淡 、 宁静 与 节制 ， 与 儒 、 道 、 佛 的 思想 不谋而合 。",
-    "vi": "Trong văn hóa Trung Hoa, trà từ lâu đã vượt khỏi phạm trù đồ uống. Văn nhân lấy trà kết bạn, ngâm thơ vẽ tranh; thiền tăng lấy trà tu hành, coi trọng \"trà thiền nhất vị\". Sự thanh đạm, tĩnh lặng và tiết chế mà trà đại diện tình cờ trùng hợp với tư tưởng Nho, Đạo, Phật."
-   },
-   {
-    "zh": "时至今日 ， 尽管 咖啡 和 奶茶 在 年轻人 中 大行其道 ， 但 泡 上 一 壶 清茶 、 慢慢 品味 的 习惯 ， 依然 是 许多 中国人 生活 中 不可 或缺 的 一部分 。",
-    "vi": "Đến nay, dù cà phê và trà sữa thịnh hành trong giới trẻ, thói quen pha một ấm trà xanh, chậm rãi thưởng thức vẫn là một phần không thể thiếu trong đời sống của nhiều người Trung Quốc."
-   }
-  ],
-  "questions": [
-   {
-    "q": "\"Trà Kinh\" do ai viết?",
-    "o": [
-     "Thần Nông",
-     "Khổng Tử",
-     "Lục Vũ đời Đường"
-    ],
-    "a": 2
-   },
-   {
-    "q": "\"茶禅一味\" gắn với nhóm người nào?",
-    "o": [
-     "Thương nhân",
-     "Binh lính",
-     "Thiền tăng"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Trà đại diện cho những phẩm chất nào?",
-    "o": [
-     "Thanh đạm, tĩnh lặng, tiết chế",
-     "Mạnh mẽ, nhiệt huyết",
-     "Giàu sang, phô trương"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 158,
-  "title": "Ảo tưởng kiến thức",
-  "titleZh": "知识的错觉",
-  "names": [
-   "唾手可得",
-   "心理学家",
-   "拉链",
-   "支支吾吾",
-   "无遗",
-   "求知",
-   "知识的错觉",
-   "自以为",
-   "讲给",
-   "试着",
-   "高估"
-  ],
-  "body": [
-   {
-    "zh": "请 你 回答 一 个 问题 ： 你 了解 拉链 是 如何 工作 的 吗 ？ 大多数 人 会 毫不犹豫 地 回答 “ 了解 ” 。 可是 ， 当 被 要求 详细 解释 其中 的 原理 时 ， 绝大多数 人 却 支支吾吾 ， 说 不 清楚 。",
-    "vi": "Hãy trả lời một câu hỏi: bạn có hiểu khóa kéo hoạt động thế nào không? Đa số sẽ không do dự trả lời \"hiểu\". Nhưng khi được yêu cầu giải thích chi tiết nguyên lý, tuyệt đại đa số lại ấp úng, nói không rõ."
-   },
-   {
-    "zh": "心理学家 把 这 种 现象 称为 “ 解释 深度 错觉 ” ： 我们 常常 高估 自己 对 事物 的 理解 程度 。 原因 之一 在于 ， 我们 生活 在 一 个 知识 高度 分工 的 社会 ， 习惯 于 依赖 他人 和 工具 的 知识 ， 并 不知不觉 地 把 它们 当成 了 自己 的 。",
-    "vi": "Các nhà tâm lý học gọi hiện tượng này là \"ảo tưởng về độ sâu giải thích\": chúng ta thường đánh giá quá cao mức độ hiểu biết của mình về sự vật. Một trong các nguyên nhân là ta sống trong xã hội phân công tri thức cao, quen dựa vào tri thức của người khác và công cụ, rồi bất giác coi chúng là của mình."
-   },
-   {
-    "zh": "搜索 引擎 的 普及 进一步 加剧 了 这 种 错觉 。 研究 发现 ， 人们 在 网上 搜索 过 某 个 问题 后 ， 会 认为 自己 对 其他 不 相关 的 问题 也 更加 了解 。 信息 唾手可得 ， 让 我们 误 以为 知识 已经 装 进 了 自己 的 头脑 。",
-    "vi": "Sự phổ biến của công cụ tìm kiếm càng làm trầm trọng ảo tưởng này. Nghiên cứu phát hiện sau khi tìm kiếm một vấn đề trên mạng, người ta sẽ cho rằng mình cũng hiểu rõ hơn về các vấn đề không liên quan khác. Thông tin dễ dàng có được khiến ta lầm tưởng tri thức đã nằm trong đầu mình."
-   },
-   {
-    "zh": "破除 这 一 错觉 的 方法 其实 很 简单 ： 试着 把 你 自以为 懂 的 东西 讲给 别人 听 。 在 解释 的 过程 中 ， 知识 的 漏洞 会 暴露 无遗 。 承认 自己 的 无知 ， 正是 求知 的 起点 。",
-    "vi": "Cách phá bỏ ảo tưởng này thật ra rất đơn giản: thử giảng cho người khác nghe điều bạn tưởng mình hiểu. Trong quá trình giải thích, lỗ hổng kiến thức sẽ lộ ra hết. Thừa nhận sự thiếu hiểu biết của mình chính là điểm khởi đầu của việc cầu tri."
-   }
-  ],
-  "questions": [
-   {
-    "q": "\"Ảo tưởng về độ sâu giải thích\" là gì?",
-    "o": [
-     "Không hiểu gì nhưng biết mình không hiểu",
-     "Giải thích quá chi tiết",
-     "Đánh giá quá cao mức hiểu biết của mình"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Công cụ tìm kiếm ảnh hưởng thế nào?",
-    "o": [
-     "Phá bỏ hoàn toàn ảo tưởng",
-     "Không liên quan",
-     "Làm ảo tưởng trầm trọng hơn"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Tác giả đề xuất cách nào để phá bỏ ảo tưởng?",
-    "o": [
-     "Giảng lại cho người khác nghe",
-     "Đọc thật nhanh",
-     "Tìm kiếm trên mạng nhiều hơn"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 159,
-  "title": "Nhân vật: Viên Long Bình",
-  "titleZh": "袁隆平",
-  "names": [
-   "上世纪",
-   "不育",
-   "乘凉",
-   "二〇二一",
-   "亚洲",
-   "亿万",
-   "关乎",
-   "功成名就",
-   "吃饱",
-   "学术界",
-   "志向",
-   "惨状",
-   "数十",
-   "毕生",
-   "父",
-   "禾",
-   "稻田",
-   "立下",
-   "美洲",
-   "袁隆平",
-   "誉为",
-   "雄性",
-   "非洲",
-   "饥荒"
-  ],
-  "body": [
-   {
-    "zh": "在 中国 ， 几乎 每 个 人 都 知道 袁隆平 的 名字 。 这 位 被 誉为 “ 杂交 水稻 之 父 ” 的 科学家 ， 用 毕生 精力 回答 了 一 个 关乎 亿万 人 生存 的 问题 ： 如何 让 人们 吃饱 饭 。",
-    "vi": "Ở Trung Quốc gần như ai cũng biết tên Viên Long Bình. Nhà khoa học được ca ngợi là \"cha đẻ lúa lai\" này đã dùng cả đời trả lời một câu hỏi liên quan đến sự sống còn của hàng trăm triệu người: làm sao cho mọi người được ăn no."
-   },
-   {
-    "zh": "上世纪 六 十 年代 ， 中国 经历 了 严重 的 粮食 短缺 。 年轻 的 袁隆平 亲眼 目睹 了 饥荒 的 惨状 ， 由此 立下 志向 。 当时 ， 国际 学术界 普遍 认为 水稻 杂交 没有 优势 ， 他 却 不 迷信 权威 ， 在 稻田 里 一 株 一 株 地 寻找 ， 终于 发现 了 天然 的 雄性 不育 株 ， 为 研究 打开 了 突破口 。",
-    "vi": "Thập niên 60 thế kỷ trước, Trung Quốc trải qua thiếu lương thực nghiêm trọng. Viên Long Bình trẻ tuổi tận mắt chứng kiến cảnh nạn đói thê thảm, từ đó lập chí. Lúc đó giới học thuật quốc tế phổ biến cho rằng lai lúa không có ưu thế, ông lại không mê tín quyền uy, trên ruộng lúa tìm từng cây một, cuối cùng phát hiện cây bất dục đực tự nhiên, mở ra đột phá cho nghiên cứu."
-   },
-   {
-    "zh": "经过 近 十 年 的 反复 试验 ， 杂交 水稻 于 一 九 七 六 年 开始 大 面积 推广 ， 产量 比 普通 水稻 提高 了 两 成 左右 。 此后 ， 这 项 技术 被 推广 到 亚洲 、 非洲 和 美洲 的 数十 个 国家 ， 帮助 无数 人 摆脱 了 饥饿 。",
-    "vi": "Qua gần mười năm thí nghiệm lặp đi lặp lại, lúa lai bắt đầu được mở rộng trên diện tích lớn năm 1976, sản lượng cao hơn lúa thường khoảng hai mươi phần trăm. Sau đó kỹ thuật này được phổ biến đến hàng chục nước ở châu Á, châu Phi và châu Mỹ, giúp vô số người thoát khỏi đói."
-   },
-   {
-    "zh": "功成名就 之后 ， 袁隆平 依然 坚持 下 田 ， 直到 九 十 高龄 。 他 曾 说 自己 有 两 个 梦 ： 一 是 “ 禾 下 乘凉 梦 ” ， 梦见 水稻 长 得 比 人 还 高 ； 二 是 杂交 水稻 覆盖 全球 梦 。 二〇二一 年 他 去世 时 ， 无数 民众 自发 前往 送别 。",
-    "vi": "Sau khi thành danh, Viên Long Bình vẫn kiên trì xuống ruộng đến tận chín mươi tuổi. Ông từng nói mình có hai giấc mơ: một là \"giấc mơ hóng mát dưới gốc lúa\", mơ thấy lúa mọc cao hơn người; hai là giấc mơ lúa lai phủ khắp toàn cầu. Năm 2021 khi ông qua đời, vô số người dân tự phát đến tiễn biệt."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Viên Long Bình được gọi là gì?",
-    "o": [
-     "Trà Thánh",
-     "Cha đẻ tàu cao tốc",
-     "Cha đẻ lúa lai"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Điều gì khiến ông lập chí nghiên cứu?",
-    "o": [
-     "Tận mắt chứng kiến nạn đói",
-     "Được nhà nước giao nhiệm vụ",
-     "Muốn đoạt giải thưởng"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Lúa lai tăng sản lượng khoảng bao nhiêu?",
-    "o": [
-     "Khoảng 5%",
-     "Khoảng 20%",
-     "Gấp đôi"
-    ],
-    "a": 1
-   }
-  ],
-  "after": 374
- },
- {
-  "id": 160,
-  "title": "Văn hóa tiêu dùng của người trẻ",
-  "titleZh": "年轻人的消费观",
-  "names": [
-   "一掷千金",
-   "上一代",
-   "不是",
-   "不确定性",
-   "买单",
-   "吝啬",
-   "图景",
-   "奢侈品",
-   "对错",
-   "年轻人",
-   "年轻人的消费观",
-   "开来",
-   "归根结底",
-   "断舍离",
-   "更为",
-   "极简",
-   "渐",
-   "盲盒",
-   "而言",
-   "花钱",
-   "裹挟",
-   "观"
-  ],
-  "body": [
-   {
-    "zh": "如果 说 上一代 人 的 消费 观念 是 “ 能 省 则 省 ” ， 那么 今天 的 年轻人 则 呈现 出 一 幅 更为 复杂 的 图景 。 他们 一边 在 二手 平台 上 为 几 块 钱 讨价还价 ， 一边 又 毫不 吝啬 地 为 演唱会 门票 和 盲盒 一掷千金 。",
-    "vi": "Nếu nói quan niệm tiêu dùng của thế hệ trước là \"tiết kiệm được thì tiết kiệm\", thì giới trẻ ngày nay lại thể hiện một bức tranh phức tạp hơn. Họ vừa mặc cả vài đồng trên nền tảng đồ cũ, vừa không chút tiếc tay vung tiền cho vé buổi hòa nhạc và hộp mù."
-   },
-   {
-    "zh": "这 种 看似 矛盾 的 行为 背后 ， 有 其 内在 的 逻辑 。 对 年轻人 而言 ， 消费 不仅 是 满足 物质 需求 ， 更 是 表达 自我 、 寻求 认同 的 方式 。 他们 愿意 为 情绪 价值 买单 ， 而 对 那些 仅仅 代表 身份 地位 的 奢侈品 则 兴趣 渐 减 。",
-    "vi": "Đằng sau hành vi tưởng như mâu thuẫn này có logic nội tại của nó. Với giới trẻ, tiêu dùng không chỉ thỏa mãn nhu cầu vật chất mà còn là cách thể hiện bản thân, tìm kiếm sự đồng cảm. Họ sẵn lòng trả tiền cho giá trị cảm xúc, còn với hàng xa xỉ chỉ đại diện thân phận địa vị thì hứng thú giảm dần."
-   },
-   {
-    "zh": "与此同时 ， “ 极简 生活 ” 与 “ 理性 消费 ” 也 在 年轻人 中 流行 开来 。 有人 发起 “ 断舍离 ” 挑战 ， 有人 记录 每 一 笔 开支 ， 在 社交 媒体 上 分享 省钱 心得 。 经济 环境 的 不确定性 ， 促使 不少 人 重新 审视 自己 的 欲望 。",
-    "vi": "Đồng thời \"sống tối giản\" và \"tiêu dùng lý trí\" cũng thịnh hành trong giới trẻ. Có người phát động thử thách \"đoạn xả ly\", có người ghi chép từng khoản chi, chia sẻ kinh nghiệm tiết kiệm trên mạng xã hội. Sự bất định của môi trường kinh tế thúc đẩy không ít người nhìn lại ham muốn của mình."
-   },
-   {
-    "zh": "归根结底 ， 消费 观 并 无 绝对 的 对错 之 分 。 重要 的 是 ， 每 一 次 花钱 都 是 出于 真实 的 需要 ， 而 不是 被 广告 和 潮流 裹挟 。",
-    "vi": "Suy cho cùng, quan niệm tiêu dùng không có đúng sai tuyệt đối. Quan trọng là mỗi lần tiêu tiền đều xuất phát từ nhu cầu thật chứ không phải bị quảng cáo và trào lưu cuốn theo."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Hành vi \"mâu thuẫn\" của giới trẻ là gì?",
-    "o": [
-     "Kiếm nhiều nhưng không tiêu",
-     "Chỉ mua hàng xa xỉ",
-     "Mặc cả vài đồng nhưng vung tiền cho vé hòa nhạc"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Giới trẻ sẵn lòng trả tiền cho điều gì?",
-    "o": [
-     "Bất động sản",
-     "Giá trị cảm xúc",
-     "Hàng thể hiện địa vị"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Theo tác giả, điều quan trọng khi tiêu tiền là gì?",
-    "o": [
-     "Luôn mua đồ rẻ nhất",
-     "Xuất phát từ nhu cầu thật",
-     "Theo kịp trào lưu"
-    ],
-    "a": 1
-   }
-  ],
-  "after": 374
+  "after": 364
  },
  {
   "id": 161,
@@ -1919,70 +2401,6 @@
     "a": 0
    }
   ],
-  "after": 374
- },
- {
-  "id": 163,
-  "title": "Bàn về sự thất bại",
-  "titleZh": "论失败",
-  "names": [
-   "上千",
-   "品格",
-   "堆积",
-   "很少",
-   "爱迪生",
-   "眼中",
-   "而言",
-   "论失败",
-   "重蹈覆辙"
-  ],
-  "body": [
-   {
-    "zh": "人们 总是 歌颂 成功 ， 却 很少 认真 地 谈论 失败 。 在 许多 人 眼中 ， 失败 意味着 无能 和 耻辱 ， 应当 尽量 回避 ， 甚至 掩盖 。 然而 ， 纵观 历史 ， 几乎 每 一 项 伟大 的 成就 背后 ， 都 堆积 着 无数 次 的 失败 。",
-    "vi": "Người ta luôn ca ngợi thành công nhưng ít khi nghiêm túc bàn về thất bại. Trong mắt nhiều người, thất bại nghĩa là bất tài và nhục nhã, nên cố tránh, thậm chí che giấu. Thế nhưng nhìn lại lịch sử, đằng sau gần như mỗi thành tựu vĩ đại đều chồng chất vô số lần thất bại."
-   },
-   {
-    "zh": "爱迪生 在 发明 电灯 的 过程 中 ， 试验 了 上千 种 材料 。 有人 嘲笑 他 失败 了 一 千 次 ， 他 却 回答 ： “ 我 没有 失败 ， 我 只是 发现 了 一 千 种 行 不 通 的 方法 。 ” 这 种 态度 揭示 了 失败 的 真正 价值 ： 它 是 通往 成功 必不可少 的 信息 。",
-    "vi": "Edison trong quá trình phát minh đèn điện đã thử hơn một nghìn loại vật liệu. Có người chế giễu ông thất bại một nghìn lần, ông lại đáp: \"Tôi không thất bại, tôi chỉ phát hiện ra một nghìn cách không làm được.\" Thái độ ấy hé lộ giá trị thật của thất bại: nó là thông tin không thể thiếu trên đường đến thành công."
-   },
-   {
-    "zh": "当然 ， 并非 所有 失败 都 有 价值 。 如果 一 个 人 不 加 反思 ， 一再 重蹈覆辙 ， 失败 便 只是 失败 。 关键 在于 ， 能否 从 失败 中 提炼 出 教训 ， 并 据此 调整 方向 。",
-    "vi": "Tất nhiên không phải thất bại nào cũng có giá trị. Nếu một người không suy ngẫm, cứ lặp lại vết xe đổ thì thất bại chỉ là thất bại. Mấu chốt nằm ở chỗ có rút ra được bài học từ thất bại và dựa vào đó điều chỉnh phương hướng hay không."
-   },
-   {
-    "zh": "一 个 宽容 失败 的 社会 ， 才 能 孕育 出 真正 的 创新 。 对 个人 而言 ， 敢于 失败 ， 善于 从 失败 中 学习 ， 或许 比 一帆风顺 更 能 塑造 一 个 人 的 品格 与 智慧 。",
-    "vi": "Một xã hội khoan dung với thất bại mới nuôi dưỡng được sáng tạo thật sự. Với cá nhân, dám thất bại, giỏi học từ thất bại có lẽ còn rèn luyện phẩm cách và trí tuệ hơn là thuận buồm xuôi gió."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Edison trả lời thế nào khi bị chế giễu?",
-    "o": [
-     "Ông sẽ bỏ cuộc",
-     "Ông đổ lỗi cho vật liệu",
-     "Ông chỉ phát hiện một nghìn cách không làm được"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Khi nào thất bại \"chỉ là thất bại\"?",
-    "o": [
-     "Khi thất bại lần đầu",
-     "Khi không suy ngẫm, lặp lại vết xe đổ",
-     "Khi có người chế giễu"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Theo tác giả, xã hội như thế nào mới nuôi dưỡng sáng tạo?",
-    "o": [
-     "Trừng phạt thất bại nặng",
-     "Chỉ khen thưởng thành công",
-     "Khoan dung với thất bại"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 374
+  "after": 364
  }
 ]

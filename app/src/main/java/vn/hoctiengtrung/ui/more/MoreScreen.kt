@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -42,6 +43,7 @@ fun MoreScreen(nav: Nav) {
     ) {
         Text("Thêm", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(bottom = 4.dp))
         Entry(Icons.AutoMirrored.Filled.ShowChart, "Thống kê", "Chuỗi ngày học, số từ đã thuộc, dự báo ôn tập") { nav.go(Routes.STATS) }
+        Entry(Icons.Filled.Warning, "Từ hay quên", "Từ đã quên nhiều lần: ôn riêng hoặc tạm ẩn") { nav.go(Routes.LEECHES) }
         Entry(Icons.Filled.Bookmarks, "Từ của tôi", "Những từ bạn tự thêm khi gặp ngoài đời") { nav.go(Routes.MY_WORDS) }
         Entry(Icons.AutoMirrored.Filled.Article, "Bài đọc", "Đoạn văn, hội thoại ngắn theo cấp HSK, có câu hỏi đọc hiểu") { nav.go(Routes.READINGS) }
         Entry(Icons.Filled.Reorder, "Luyện câu", "Sắp xếp câu, điền từ, nghe hiểu, đọc hiểu") { nav.go(Routes.SENTENCES) }

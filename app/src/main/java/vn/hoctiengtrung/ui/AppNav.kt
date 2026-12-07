@@ -75,6 +75,7 @@ object Routes {
     const val EXAM = "exam"
     const val SPEAKING = "speaking"
     const val SENTENCE_WRITING = "sentencewriting"
+    const val LEECHES = "leeches"
 
     fun lesson(level: Int, lesson: Int) = "lesson/$level/$lesson"
     fun grammar(id: Int) = "grammar/$id"
@@ -188,6 +189,7 @@ fun AppNav(startOnboarding: Boolean) {
                 ReadingScreen(nav, e.arguments!!.getInt("id"))
             }
             composable(Routes.READINGS) { ReadingListScreen(nav) }
+            composable(Routes.LEECHES) { vn.hoctiengtrung.ui.review.LeechScreen(nav) }
             composable(Routes.SENTENCES) { vn.hoctiengtrung.ui.practice.SentencePracticeScreen(nav) }
             composable(Routes.EXAM) { vn.hoctiengtrung.ui.practice.ExamScreen(nav) }
             composable(Routes.SPEAKING) { vn.hoctiengtrung.ui.practice.SpeakingScreen(nav) }

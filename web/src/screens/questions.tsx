@@ -1,5 +1,6 @@
 import { useEffect } from 'preact/hooks'
 import { Volume2 } from 'lucide-preact'
+import { toneVariants } from '../data/pinyinCheck'
 import { shuffle, type StudyItem } from '../data/repo'
 import { speak } from '../data/tts'
 import { PinyinText } from '../ui/components'
@@ -16,17 +17,30 @@ export const QTYPES: { id: QType; title: string }[] = [
 export interface Question { item: StudyItem; type: QType; options: StudyItem[]; answerIndex: number }
 
 export function buildQuestions(targets: StudyItem[], pool: StudyItem[], types: QType[] = QTYPES.map((t) => t.id)): Question[] {
-  return targets.map((item, i) => {
-    const type = types[(i + Math.floor(Math.random() * types.length)) % types.length]
-    const seen = new Set<string>()
-    const others = shuffle(
-      pool.filter((p) =>
-        p.hanzi !== item.hanzi && shortMeaning(p.meaning) !== shortMeaning(item.meaning) && p.pinyin !== item.pinyin &&
-        !seen.has(p.hanzi) && !!seen.add(p.hanzi)),
-    ).slice(0, 3)
+  return targets.map((item, i) => buildQuestion(item, types[(i + Math.floor(Math.random() * types.length)) % types.length], pool))
+}
+
+/**
+ * Một câu hỏi. Đáp án nhiễu ưu tiên từ có cùng số chữ (khó đoán hơn); câu chọn cách đọc dùng
+ * cùng âm khác thanh để luyện thanh điệu. Port từ Android buildQuestion.
+ */
+export function buildQuestion(item: StudyItem, type: QType, pool: StudyItem[]): Question {
+  const make = (others: StudyItem[]) => {
     const options = shuffle([...others, item])
     return { item, type, options, answerIndex: options.findIndex((o) => o.key === item.key) }
-  })
+  }
+  if (type === 'HANZI_TO_PINYIN') {
+    const variants = shuffle(toneVariants(item.pinyin)).slice(0, 3)
+    if (variants.length === 3) return make(variants.map((p, k) => ({ ...item, key: `tone:${k}`, pinyin: p })))
+  }
+  const seen = new Set<string>()
+  const len = [...item.hanzi].length
+  const others = shuffle(
+    pool.filter((p) =>
+      p.hanzi !== item.hanzi && shortMeaning(p.meaning) !== shortMeaning(item.meaning) && p.pinyin !== item.pinyin &&
+      !seen.has(p.hanzi) && !!seen.add(p.hanzi)),
+  ).sort((a, b) => Math.abs([...a.hanzi].length - len) - Math.abs([...b.hanzi].length - len)).slice(0, 3)
+  return make(others)
 }
 
 /** Một câu hỏi trắc nghiệm. `chosen` = -1 khi chưa chọn. */

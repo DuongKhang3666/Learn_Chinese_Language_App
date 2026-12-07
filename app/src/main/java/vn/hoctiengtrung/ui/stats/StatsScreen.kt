@@ -49,14 +49,15 @@ fun StatsScreen(nav: Nav) {
     var forecast by remember { mutableStateOf<List<Int>>(emptyList()) }
     LaunchedEffect(Unit) { forecast = repo.forecast(14) }
     val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
+    val ret by remember { repo.retention() }.collectAsState(initial = vn.hoctiengtrung.data.user.RetentionRow(0, 0))
+    val leeches by remember { repo.leeches() }.collectAsState(initial = emptyList())
+    val target = (vn.hoctiengtrung.ui.components.LocalSettings.current.retention * 100).toInt()
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val examPassed = remember { val p = ctx.getSharedPreferences("exam", android.content.Context.MODE_PRIVATE); (1..7).filter { p.getInt("best_$it", -1) >= 60 } }
 
     val total = states.sumOf { it.n }
     val mature = states.filter { it.state == Fsrs.STATE_REVIEW }.sumOf { it.n }
     val learning = states.filter { it.state == Fsrs.STATE_LEARNING || it.state == Fsrs.STATE_RELEARNING }.sumOf { it.n }
-    val reviews30 = days.sumOf { it.total }
-    val correct30 = days.sumOf { it.correct }
 
     Scaffold(topBar = { BackTopBar("Thống kê", onBack = { nav.back() }) }) { padding ->
         Column(
@@ -69,9 +70,16 @@ fun StatsScreen(nav: Nav) {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Tile("$mature", "đã thuộc (ôn tập)", Modifier.weight(1f))
-                Tile(if (reviews30 == 0) "—" else "${correct30 * 100 / reviews30}%", "nhớ đúng (30 ngày)", Modifier.weight(1f))
+                Tile(if (ret.total == 0) "—" else "${ret.passed * 100 / ret.total}%", "tỉ lệ nhớ (30 ngày)", Modifier.weight(1f))
             }
             if (learning > 0) Text("Đang học: $learning từ", style = MaterialTheme.typography.bodySmall)
+            SectionCard {
+                Text(retentionAdvice(ret.total, ret.passed, target), style = MaterialTheme.typography.bodyMedium)
+            }
+            if (leeches.isNotEmpty()) SectionCard(onClick = { nav.go(vn.hoctiengtrung.ui.Routes.LEECHES) }) {
+                Text("⚠️ ${leeches.size} từ hay quên", style = MaterialTheme.typography.titleSmall)
+                Text("Xem danh sách, ôn riêng hoặc tạm ẩn", style = MaterialTheme.typography.bodySmall)
+            }
 
             SectionTitle("Thành tích")
             SectionCard {
@@ -190,3 +198,16 @@ fun achievements(words: Int, mature: Int, streak: Int, grammar: Int, readings: I
         listOf(10, 50, 200).map { Badge("📐", "$it bài ngữ pháp", "Đã xong $grammar/$it", grammar, it) } +
         listOf(5, 20, 50).map { Badge("📖", "$it bài đọc", "Đã xong $readings/$it", readings, it) } +
         (1..7).map { l -> Badge("🏆", "Đậu thi thử ${levelName(l)}", if (l in examPassed) "Đạt từ 60 điểm" else "Chưa đạt", if (l in examPassed) 1 else 0, 1) }
+
+/**
+ * Lời khuyên theo tỉ lệ nhớ thực tế (lượt ôn thẻ đã thuộc không bấm "Quên") so với mức mong muốn.
+ */
+fun retentionAdvice(total: Int, passed: Int, target: Int): String {
+    if (total < 30) return "Tỉ lệ nhớ thực tế: cần ít nhất 30 lượt ôn từ đã thuộc để đánh giá (hiện có $total). Mục tiêu: $target%."
+    val r = passed * 100 / total
+    return "Tỉ lệ nhớ thực tế 30 ngày: $r% (mục tiêu $target%). " + when {
+        r < target - 5 -> "Thấp hơn mục tiêu — nên giảm số từ mới mỗi ngày và ôn đều đặn hơn."
+        r > target + 4 -> "Cao hơn mục tiêu — bạn có thể tăng số từ mới mỗi ngày."
+        else -> "Đúng nhịp, cứ giữ như hiện tại."
+    }
+}

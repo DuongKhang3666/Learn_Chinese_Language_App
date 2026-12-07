@@ -1,5 +1,5 @@
 import { content, type CharInfo, type DictEntry, type Word } from './content'
-import { DAY_MS, Fsrs, MIN_MS, newCard, STATE_NEW, STATE_REVIEW, type Card } from './fsrs'
+import { DAY_MS, Fsrs, MIN_MS, newCard, STATE_LEARNING, STATE_NEW, STATE_RELEARNING, STATE_REVIEW, type Card } from './fsrs'
 import { settings } from './settings'
 import * as U from './user'
 
@@ -157,6 +157,10 @@ export const dueCount = (now = Date.now()) => activeCards().filter((c) => c.due 
 export function dueQueue(limit = 300): { card: Card; item: StudyItem }[] {
   const now = Date.now()
   const due = activeCards().filter((c) => c.due <= now).sort((a, b) => a.due - b.due).slice(0, limit)
+  // Thẻ trong bước học (tính theo phút) đi trước theo giờ; thẻ ôn theo ngày xáo trộn để không nhớ theo thứ tự bài.
+  const learning = due.filter((c) => c.state === STATE_LEARNING || c.state === STATE_RELEARNING)
+  const review = shuffle(due.filter((c) => !(c.state === STATE_LEARNING || c.state === STATE_RELEARNING)))
+  due.splice(0, due.length, ...learning, ...review)
   const items = itemsFor(due.map((c) => c.key))
   return due.flatMap((card) => {
     const it = items.get(card.key)
@@ -169,10 +173,57 @@ export const rate = (card: Card, rating: number) => rateInternal(fsrs(), card, r
 function rateInternal(f: Fsrs, card: Card, rating: number, now: number): Card {
   const res = f.review(card, rating, now)
   let updated = res.card
-  if (updated.state === STATE_REVIEW) updated = { ...updated, due: roundToDayStart(updated.due) }
+  if (updated.state === STATE_REVIEW) updated = { ...updated, due: roundToDayStart(fuzz(updated.due, now)) }
   U.putCard(updated)
   U.addLog({ cardKey: card.key, rating, reviewedAt: now, day: today(), stateBefore: card.state, scheduledDays: res.scheduledDays })
   return updated
+}
+
+/**
+ * Lệch ngẫu nhiên khoảng ôn từ 3 ngày trở lên (±5%, ít nhất ±1 ngày) để các từ học cùng bài
+ * không đến hạn cùng một ngày, giống "fuzz" của Anki.
+ */
+function fuzz(due: number, now: number) {
+  const days = Math.round((due - now) / DAY_MS)
+  if (days < 3) return due
+  const delta = Math.max(1, Math.round(days * 0.05))
+  return due + (Math.floor(Math.random() * (2 * delta + 1)) - delta) * DAY_MS
+}
+
+/** Hoàn tác lần đánh giá vừa rồi: trả thẻ về trạng thái trước và xoá dòng nhật ký. */
+export function undo(before: Card) {
+  U.putCard(before)
+  U.removeLastLog(before.key)
+}
+
+/** Quên từ ngần này lần thì coi là "từ hay quên". */
+export const LEECH_LAPSES = 3
+
+/** Từ hay quên và thẻ đang tạm ẩn. */
+export function leeches(): { card: Card; item: StudyItem }[] {
+  const list = [...U.cards.values()].filter((c) => c.lapses >= LEECH_LAPSES || c.suspended)
+    .sort((a, b) => b.lapses - a.lapses || a.key.localeCompare(b.key))
+  const items = itemsFor(list.map((c) => c.key))
+  return list.flatMap((card) => { const it = items.get(card.key); return it ? [{ card, item: it }] : [] })
+}
+
+export function setSuspended(key: string, suspended: boolean) {
+  const c = U.cards.get(key)
+  if (c) U.putCard({ ...c, suspended })
+}
+
+/** Đưa thẻ vào hàng ôn ngay (và bỏ tạm ẩn). */
+export function reviewNow(key: string) {
+  const c = U.cards.get(key)
+  if (c) U.putCard({ ...c, due: Date.now(), suspended: false })
+}
+
+/** Tỉ lệ nhớ thực tế 30 ngày qua: lượt ôn thẻ đã thuộc, và số lượt không bấm "Quên". */
+export function retention() {
+  const from = new Date(); from.setDate(from.getDate() - 29)
+  const fromDay = dayString(from)
+  const logs = U.logs.filter((l) => l.stateBefore === STATE_REVIEW && l.day >= fromDay)
+  return { total: logs.length, passed: logs.filter((l) => l.rating > 1).length }
 }
 
 /** Thẻ đến hạn ôn tính theo ngày (từ 4 giờ sáng), giống Anki. */

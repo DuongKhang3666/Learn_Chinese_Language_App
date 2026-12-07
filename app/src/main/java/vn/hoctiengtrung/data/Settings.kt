@@ -19,6 +19,7 @@ enum class ReviewMode(val label: String) {
     ZH_TO_VI("Chữ Hán → Nghĩa"),
     VI_TO_ZH("Nghĩa → Chữ Hán"),
     LISTEN("Nghe → Nghĩa"),
+    MIXED("Trộn cả ba chiều"),
 }
 
 data class AppSettings(
@@ -36,6 +37,8 @@ data class AppSettings(
     val toneColors: Boolean = true,
     val reviewMode: ReviewMode = ReviewMode.ZH_TO_VI,
     val retention: Float = 0.9f,
+    /** Ôn tập: gõ pinyin trước khi xem đáp án. */
+    val typePinyin: Boolean = false,
     val onboarded: Boolean = false,
 )
 
@@ -54,6 +57,7 @@ class SettingsRepository(private val context: Context) {
         val reviewMode = stringPreferencesKey("review_mode")
         val retention = floatPreferencesKey("retention")
         val onboarded = booleanPreferencesKey("onboarded")
+        val typePinyin = booleanPreferencesKey("type_pinyin")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p -> p.toSettings() }
@@ -74,6 +78,7 @@ class SettingsRepository(private val context: Context) {
         reviewMode = runCatching { ReviewMode.valueOf(this[K.reviewMode] ?: "") }.getOrDefault(ReviewMode.ZH_TO_VI),
         retention = this[K.retention] ?: 0.9f,
         onboarded = this[K.onboarded] ?: false,
+        typePinyin = this[K.typePinyin] ?: false,
     )
 
     suspend fun update(transform: (AppSettings) -> AppSettings) {
@@ -92,6 +97,7 @@ class SettingsRepository(private val context: Context) {
             p[K.reviewMode] = s.reviewMode.name
             p[K.retention] = s.retention
             p[K.onboarded] = s.onboarded
+            p[K.typePinyin] = s.typePinyin
         }
     }
 }

@@ -74,6 +74,8 @@ data class DayCount(val day: String, val total: Int, val correct: Int)
 
 data class StateCount(val state: Int, val n: Int)
 
+data class RetentionRow(val total: Int, val passed: Int)
+
 @Dao
 interface UserDao {
     // ---- Thẻ ----
@@ -118,6 +120,24 @@ interface UserDao {
 
     @Query("DELETE FROM cards WHERE `key` = :key")
     suspend fun deleteCard(key: String)
+
+    /** Từ hay quên (quên từ [minLapses] lần) và thẻ đang tạm ẩn. */
+    @Query("SELECT * FROM cards WHERE lapses >= :minLapses OR suspended = 1 ORDER BY lapses DESC, `key`")
+    fun leeches(minLapses: Int): Flow<List<CardEntity>>
+
+    @Query("UPDATE cards SET suspended = :suspended WHERE `key` = :key")
+    suspend fun setSuspended(key: String, suspended: Boolean)
+
+    @Query("UPDATE cards SET due = :due, suspended = 0 WHERE `key` = :key")
+    suspend fun setDue(key: String, due: Long)
+
+    /** Xoá lần ôn gần nhất của một thẻ (Hoàn tác). */
+    @Query("DELETE FROM review_logs WHERE id = (SELECT id FROM review_logs WHERE cardKey = :key ORDER BY reviewedAt DESC, id DESC LIMIT 1)")
+    suspend fun deleteLastLog(key: String)
+
+    /** Lượt ôn thẻ đã thuộc (trạng thái ôn tập) từ [fromDay]: tổng và số lần nhớ được. */
+    @Query("SELECT COUNT(*) AS total, COALESCE(SUM(rating > 1), 0) AS passed FROM review_logs WHERE stateBefore = 2 AND day >= :fromDay")
+    fun retention(fromDay: String): Flow<RetentionRow>
 
     @Query("SELECT * FROM cards")
     suspend fun allCards(): List<CardEntity>

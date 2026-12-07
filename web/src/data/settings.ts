@@ -1,10 +1,11 @@
 import { effect, signal } from '@preact/signals'
 
-export type ReviewMode = 'ZH_TO_VI' | 'VI_TO_ZH' | 'LISTEN'
+export type ReviewMode = 'ZH_TO_VI' | 'VI_TO_ZH' | 'LISTEN' | 'MIXED'
 export const REVIEW_MODES: { id: ReviewMode; label: string }[] = [
   { id: 'ZH_TO_VI', label: 'Chữ Hán → Nghĩa' },
   { id: 'VI_TO_ZH', label: 'Nghĩa → Chữ Hán' },
   { id: 'LISTEN', label: 'Nghe → Nghĩa' },
+  { id: 'MIXED', label: 'Trộn cả ba chiều' },
 ]
 
 export interface AppSettings {
@@ -19,6 +20,8 @@ export interface AppSettings {
   toneColors: boolean
   reviewMode: ReviewMode
   retention: number
+  /** Ôn tập: gõ pinyin trước khi xem đáp án. */
+  typePinyin: boolean
   onboarded: boolean
   installHintDismissed: boolean
   /** Lần sao lưu gần nhất (ms), 0 = chưa sao lưu lần nào. */
@@ -37,6 +40,7 @@ const DEFAULTS: AppSettings = {
   toneColors: true,
   reviewMode: 'ZH_TO_VI',
   retention: 0.9,
+  typePinyin: false,
   onboarded: false,
   installHintDismissed: false,
   lastBackupAt: 0,

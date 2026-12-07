@@ -19,6 +19,7 @@ import { SentenceWriting, Speaking } from './screens/Skills'
 import { Review } from './screens/Review'
 import { More, Settings } from './screens/Settings'
 import { Stats } from './screens/Stats'
+import { Leeches } from './screens/Leeches'
 import { Writing } from './screens/Writing'
 
 type Screen = [string, (p: Record<string, string>) => ComponentChildren]
@@ -44,6 +45,7 @@ const SCREENS: Screen[] = [
   ['/pinyin', () => <Pinyin />],
   ['/mywords', () => <MyWords />],
   ['/stats', () => <Stats />],
+  ['/leeches', () => <Leeches />],
   ['/settings', () => <Settings />],
 ]
 

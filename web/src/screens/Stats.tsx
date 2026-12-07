@@ -2,7 +2,9 @@ import { useMemo } from 'preact/hooks'
 import { STATE_LEARNING, STATE_RELEARNING, STATE_REVIEW } from '../data/fsrs'
 import * as R from '../data/repo'
 import { flags, userVersion } from '../data/user'
+import { settings } from '../data/settings'
 import { Card, Page, Progress } from '../ui/components'
+import { nav } from '../ui/router'
 
 interface Badge { icon: string; title: string; desc: string; value: number; goal: number }
 
@@ -19,6 +21,16 @@ function achievements(words: number, mature: number, streak: number, grammar: nu
       return { icon: '🏆', title: `Đậu thi thử ${R.levelName(l)}`, desc: ok ? 'Đạt từ 60 điểm' : 'Chưa đạt', value: ok ? 1 : 0, goal: 1 }
     }),
   ]
+}
+
+/** Lời khuyên theo tỉ lệ nhớ thực tế so với mức mong muốn. Port từ Android retentionAdvice. */
+export function retentionAdvice(total: number, passed: number, target: number) {
+  if (total < 30) return `Tỉ lệ nhớ thực tế: cần ít nhất 30 lượt ôn từ đã thuộc để đánh giá (hiện có ${total}). Mục tiêu: ${target}%.`
+  const r = Math.floor((passed * 100) / total)
+  return `Tỉ lệ nhớ thực tế 30 ngày: ${r}% (mục tiêu ${target}%). ` + (
+    r < target - 5 ? 'Thấp hơn mục tiêu — nên giảm số từ mới mỗi ngày và ôn đều đặn hơn.'
+      : r > target + 4 ? 'Cao hơn mục tiêu — bạn có thể tăng số từ mới mỗi ngày.'
+        : 'Đúng nhịp, cứ giữ như hiện tại.')
 }
 
 function Tile({ value, label }: { value: string; label: string }) {
@@ -42,12 +54,13 @@ export function Stats() {
       const key = R.dayString(d)
       values.push({ day: key, ...(days.get(key) ?? { total: 0, correct: 0 }) })
     }
-    return { states, values, levels: R.levelProgress(), forecast: R.forecast(14), streak: R.streak() }
+    return { states, values, levels: R.levelProgress(), forecast: R.forecast(14), streak: R.streak(), ret: R.retention(), leeches: R.leeches().length }
   }, [v])
 
   const total = data.states.reduce((a, b) => a + b, 0)
   const mature = data.states[STATE_REVIEW]
   const learning = data.states[STATE_LEARNING] + data.states[STATE_RELEARNING]
+  const target = Math.round(settings.value.retention * 100)
   const reviews30 = data.values.reduce((s, d) => s + d.total, 0)
   const correct30 = data.values.reduce((s, d) => s + d.correct, 0)
   const maxDay = Math.max(1, ...data.values.map((d) => d.total))
@@ -59,9 +72,16 @@ export function Stats() {
         <Tile value={`🔥 ${data.streak}`} label="ngày liên tiếp" />
         <Tile value={String(total)} label="từ đã học" />
         <Tile value={String(mature)} label="đã thuộc (ôn tập)" />
-        <Tile value={reviews30 ? `${Math.floor((correct30 * 100) / reviews30)}%` : '—'} label="nhớ đúng (30 ngày)" />
+        <Tile value={data.ret.total ? `${Math.floor((data.ret.passed * 100) / data.ret.total)}%` : '—'} label="tỉ lệ nhớ (30 ngày)" />
       </div>
       {learning > 0 && <div class="small">Đang học: {learning} từ</div>}
+      <Card><div>{retentionAdvice(data.ret.total, data.ret.passed, target)}</div></Card>
+      {data.leeches > 0 && (
+        <Card onClick={() => nav.go('/leeches')}>
+          <div class="title-s">⚠️ {data.leeches} từ hay quên</div>
+          <div class="small">Xem danh sách, ôn riêng hoặc tạm ẩn</div>
+        </Card>
+      )}
 
       <h2 class="section-title">Thành tích</h2>
       {(() => {

@@ -1,5 +1,12 @@
 package vn.hoctiengtrung.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import vn.hoctiengtrung.data.content.CharEntity
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -55,8 +62,10 @@ fun WordDetails(
     val repo = LocalContainer.current.repository
     val settings = LocalSettings.current
     var examples by remember(item.key) { mutableStateOf<List<ExampleEntity>>(emptyList()) }
+    var chars by remember(item.key) { mutableStateOf<List<CharEntity>>(emptyList()) }
     LaunchedEffect(item.key) {
         examples = item.wordId?.let { repo.examples(it) } ?: emptyList()
+        chars = if (item.hanzi.length > 1) repo.chars(item.hanzi) else emptyList()
     }
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         if (showHanzi) HanziFace(item)
@@ -82,6 +91,10 @@ fun WordDetails(
         if (item.meaning == item.meaningEn && item.meaningEn.isNotBlank()) {
             Text("(nghĩa tiếng Anh)", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
         }
+        if (chars.size > 1) {
+            Spacer(Modifier.height(10.dp))
+            CharBreakdown(chars, item.hanzi, item.hanViet)
+        }
         if (onWrite != null) {
             Spacer(Modifier.height(8.dp))
             AssistChip(
@@ -96,6 +109,29 @@ fun WordDetails(
             Spacer(Modifier.height(8.dp))
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 examples.forEach { ExampleView(it) }
+            }
+        }
+    }
+}
+
+/** Nghĩa từng chữ trong từ: 温室 = 温 ÔN (ấm) + 室 THẤT (phòng). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun CharBreakdown(chars: List<CharEntity>, word: String = "", wordHanViet: String = "") {
+    val syllables = wordHanViet.split(' ').filter { it.isNotBlank() }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        chars.forEach { c ->
+            Column(
+                Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 6.dp).widthIn(max = 140.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(c.ch, style = MaterialTheme.typography.headlineSmall)
+                val hv = syllables.getOrNull(word.indexOf(c.ch)) ?: c.hanViet.split(',').first().trim()
+                if (hv.isNotBlank()) Text(hv.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                if (c.meaningVi.isNotBlank()) Text(
+                    c.meaningVi.split(';', ',').first().trim(), style = MaterialTheme.typography.bodySmall,
+                    textAlign = TextAlign.Center, maxLines = 2, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

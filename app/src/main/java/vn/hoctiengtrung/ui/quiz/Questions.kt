@@ -58,12 +58,26 @@ fun buildQuestions(
 ): List<Question> {
     val rnd = kotlin.random.Random(seed)
     return targets.mapIndexed { i, item ->
-        val type = types[(i + rnd.nextInt(types.size)) % types.size]
-        val others = pool.filter {
-            it.hanzi != item.hanzi && shortMeaning(it.meaning) != shortMeaning(item.meaning) && it.pinyin != item.pinyin
-        }.distinctBy { it.hanzi }.shuffled(rnd).take(3)
-        Question(item, type, (others + item).shuffled(rnd))
+        buildQuestion(item, types[(i + rnd.nextInt(types.size)) % types.size], pool, rnd)
     }
+}
+
+/**
+ * Một câu hỏi. Đáp án nhiễu ưu tiên từ có cùng số chữ (khó đoán hơn); câu chọn cách đọc dùng
+ * cùng âm khác thanh để luyện thanh điệu.
+ */
+fun buildQuestion(item: StudyItem, type: QType, pool: List<StudyItem>, rnd: kotlin.random.Random = kotlin.random.Random): Question {
+    if (type == QType.HANZI_TO_PINYIN) {
+        val variants = toneVariants(item.pinyin).shuffled(rnd).take(3)
+        if (variants.size == 3) {
+            val fakes = variants.mapIndexed { k, p -> item.copy(key = "tone:$k", pinyin = p) }
+            return Question(item, type, (fakes + item).shuffled(rnd))
+        }
+    }
+    val others = pool.filter {
+        it.hanzi != item.hanzi && shortMeaning(it.meaning) != shortMeaning(item.meaning) && it.pinyin != item.pinyin
+    }.distinctBy { it.hanzi }.shuffled(rnd).sortedBy { kotlin.math.abs(it.hanzi.length - item.hanzi.length) }.take(3)
+    return Question(item, type, (others + item).shuffled(rnd))
 }
 
 /** Hiển thị một câu hỏi trắc nghiệm. [chosen] = -1 khi chưa chọn. */

@@ -56,6 +56,7 @@ import vn.hoctiengtrung.ui.components.TtsWarning
 import vn.hoctiengtrung.ui.components.WordDetails
 import vn.hoctiengtrung.ui.quiz.Question
 import vn.hoctiengtrung.ui.quiz.QuestionView
+import vn.hoctiengtrung.ui.quiz.buildQuestion
 import vn.hoctiengtrung.ui.quiz.buildQuestions
 
 class LessonVM(private val repo: Repository, val level: Int, val lesson: Int) : ViewModel() {
@@ -72,6 +73,8 @@ class LessonVM(private val repo: Repository, val level: Int, val lesson: Int) : 
     var next by mutableStateOf<PathItem?>(null); private set
     var loading by mutableStateOf(true); private set
     var alreadyDone by mutableStateOf(false); private set
+    private var pool: List<StudyItem> = emptyList()
+    private val requeued = mutableSetOf<String>()
 
     init {
         viewModelScope.launch {
@@ -83,10 +86,10 @@ class LessonVM(private val repo: Repository, val level: Int, val lesson: Int) : 
 
     fun startQuiz() {
         viewModelScope.launch {
-            val pool = words + repo.distractors(level, 30)
+            pool = words + repo.distractors(level, 30)
             questions = buildQuestions(words.shuffled(), pool)
             qIndex = 0; chosen = -1
-            results.clear(); wrong.clear()
+            results.clear(); wrong.clear(); requeued.clear()
             phase = Phase.QUIZ
         }
     }
@@ -97,7 +100,11 @@ class LessonVM(private val repo: Repository, val level: Int, val lesson: Int) : 
         val ok = i == q.answerIndex
         // Lần trả lời đầu tiên cho mỗi từ mới được tính.
         if (q.item.key !in results) results[q.item.key] = ok
-        if (!ok) wrong += q.item
+        if (!ok) {
+            wrong += q.item
+            // Câu sai được hỏi lại một lần ở cuối bài (đáp án xáo lại).
+            if (requeued.add(q.item.key)) questions = questions + buildQuestion(q.item, q.type, pool)
+        }
     }
 
     fun nextQuestion() {

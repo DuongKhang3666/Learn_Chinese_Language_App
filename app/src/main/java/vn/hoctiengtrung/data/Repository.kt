@@ -195,11 +195,37 @@ class Repository(
     fun dueCount(): Flow<Int> = u.dueCount(System.currentTimeMillis())
     suspend fun dueCountNow(): Int = u.dueCountNow(System.currentTimeMillis())
 
+    /**
+     * Hàng đợi ôn: thẻ đang trong bước học (tính theo phút) đi trước theo giờ đến hạn, thẻ ôn theo ngày
+     * được xáo trộn để không nhớ theo thứ tự trong bài.
+     */
     suspend fun dueQueue(limit: Int = 300): List<Pair<CardEntity, StudyItem>> {
-        val cards = u.dueCards(System.currentTimeMillis(), limit)
+        val (learning, review) = u.dueCards(System.currentTimeMillis(), limit).partition { it.state == Fsrs.STATE_LEARNING || it.state == Fsrs.STATE_RELEARNING }
+        val cards = learning + review.shuffled()
         val items = itemsFor(cards.map { it.key })
         return cards.mapNotNull { card -> items[card.key]?.let { card to it } }
     }
+
+    /** Hoàn tác lần đánh giá vừa rồi: trả thẻ về trạng thái trước và xoá dòng nhật ký. */
+    suspend fun undo(before: CardEntity) {
+        u.upsertCard(before)
+        u.deleteLastLog(before.key)
+    }
+
+    // ------------------------------------------------------------------ từ hay quên
+
+    fun leeches(): Flow<List<Pair<CardEntity, StudyItem>>> = u.leeches(LEECH_LAPSES).map { cards ->
+        val items = itemsFor(cards.map { it.key })
+        cards.mapNotNull { c -> items[c.key]?.let { c to it } }
+    }
+
+    suspend fun setSuspended(key: String, suspended: Boolean) = u.setSuspended(key, suspended)
+
+    /** Đưa thẻ vào hàng ôn ngay (và bỏ tạm ẩn). */
+    suspend fun reviewNow(key: String) = u.setDue(key, System.currentTimeMillis())
+
+    /** Tỉ lệ nhớ thực tế 30 ngày qua (lượt ôn thẻ đã thuộc không bấm "Quên"). */
+    fun retention(): Flow<vn.hoctiengtrung.data.user.RetentionRow> = u.retention(LocalDate.now().minusDays(29).toString())
 
     suspend fun card(key: String): CardEntity? = u.card(key)
 
@@ -211,7 +237,7 @@ class Repository(
     private suspend fun rateInternal(fsrs: Fsrs, card: CardEntity, rating: Int, now: Long): CardEntity {
         val result = fsrs.review(card, rating, now)
         var updated = result.card
-        if (updated.state == Fsrs.STATE_REVIEW) updated = updated.copy(due = roundToDayStart(updated.due))
+        if (updated.state == Fsrs.STATE_REVIEW) updated = updated.copy(due = roundToDayStart(fuzz(updated.due, now)))
         u.upsertCard(updated)
         u.insertLog(
             ReviewLogEntity(
@@ -220,6 +246,17 @@ class Repository(
             )
         )
         return updated
+    }
+
+    /**
+     * Lệch ngẫu nhiên khoảng ôn từ 3 ngày trở lên (±5%, ít nhất ±1 ngày) để các từ học cùng bài
+     * không đến hạn cùng một ngày, giống "fuzz" của Anki.
+     */
+    private fun fuzz(due: Long, now: Long): Long {
+        val days = ((due - now) / Fsrs.DAY_MS.toDouble()).let { kotlin.math.round(it).toInt() }
+        if (days < 3) return due
+        val delta = maxOf(1, kotlin.math.round(days * 0.05).toInt())
+        return due + (-delta..delta).random() * Fsrs.DAY_MS
     }
 
     /** Thẻ đến hạn ôn tính theo ngày (từ 4 giờ sáng), giống Anki. */
@@ -417,6 +454,9 @@ class Repository(
     suspend fun setFlag(key: String) = u.setFlag(FlagEntity(key, System.currentTimeMillis()))
 
     companion object {
+        /** Quên từ ngần này lần thì coi là "từ hay quên". */
+        const val LEECH_LAPSES = 3
+
         fun today(): String = LocalDate.now().toString()
 
         fun toPlainPinyin(s: String): String {
