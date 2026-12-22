@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.ui.pinyin
 
+import vn.hoctiengtrung.ui.theme.extraColors
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -16,10 +17,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material3.Button
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Tab
@@ -200,7 +201,7 @@ private fun Intro(text: String) {
 @Composable
 private fun SoundCard(s: Sound) {
     val speaker = LocalContainer.current.speaker
-    SectionCard(onClick = { speaker.speak(s.hanzi, slow = true) }) {
+    SectionCard(onClick = { speaker.speakSyllable(s.example, s.hanzi, slowTts = true) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.widthIn(min = 72.dp)) {
                 PinyinText(s.symbol.substringBefore(" "), style = MaterialTheme.typography.headlineMedium)
@@ -223,13 +224,13 @@ private fun SoundGrid(list: List<Sound>) {
     var selected by remember { mutableStateOf<Sound?>(null) }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         list.forEach { s ->
-            OutlinedButton(onClick = { selected = s; speaker.speak(s.hanzi, slow = true) }) {
+            OutlinedButton(onClick = { selected = s; speaker.speakSyllable(s.example, s.hanzi, slowTts = true) }) {
                 Text(s.symbol, style = MaterialTheme.typography.titleMedium)
             }
         }
     }
     selected?.let { s ->
-        SectionCard(container = MaterialTheme.colorScheme.secondaryContainer, onClick = { speaker.speak(s.hanzi, slow = true) }) {
+        SectionCard(container = extraColors.okContainer, onClick = { speaker.speakSyllable(s.example, s.hanzi, slowTts = true) }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(s.symbol, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.widthIn(min = 72.dp))
                 Column(Modifier.weight(1f)) {
@@ -272,12 +273,12 @@ private fun ToneListening() {
     var total by remember { mutableIntStateOf(0) }
     val set = remember(round) { toneSets.random() }
     val target = remember(round) { (0..3).random() }
-    LaunchedEffect(round) { answer = -1; speaker.speak(set[target].first) }
+    LaunchedEffect(round) { answer = -1; speaker.speakSyllable(set[target].second, set[target].first) }
 
     Intro("Nghe và đoán thanh điệu. Đúng $score/$total.")
     SectionCard {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            OutlinedButton(onClick = { speaker.speak(set[target].first) }) {
+            OutlinedButton(onClick = { speaker.speakSyllable(set[target].second, set[target].first) }) {
                 Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text("Nghe lại")
@@ -309,7 +310,7 @@ private fun ToneListening() {
                 Spacer(Modifier.height(12.dp))
                 Text(
                     if (answer == target) "Chính xác!" else "Chưa đúng — đó là thanh ${target + 1}: ${set[target].first} ${set[target].second}",
-                    color = if (answer == target) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
+                    color = if (answer == target) extraColors.ok else MaterialTheme.colorScheme.error,
                     textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(8.dp))

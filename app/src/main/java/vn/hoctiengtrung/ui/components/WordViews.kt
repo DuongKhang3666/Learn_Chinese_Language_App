@@ -36,17 +36,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import vn.hoctiengtrung.data.StudyItem
 import vn.hoctiengtrung.data.content.ExampleEntity
-import vn.hoctiengtrung.ui.theme.HanziDisplay
 
 /** Mặt trước: chữ Hán lớn. */
 @Composable
 fun HanziFace(item: StudyItem, modifier: Modifier = Modifier, showPinyin: Boolean = false) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            item.hanzi,
-            style = if (item.hanzi.length > 3) HanziDisplay.copy(fontSize = 44.sp, lineHeight = 54.sp) else HanziDisplay,
-            textAlign = TextAlign.Center,
-        )
+        HanziTiles(item.hanzi)
         if (showPinyin) PinyinText(item.pinyin, style = MaterialTheme.typography.headlineSmall)
     }
 }
@@ -69,7 +64,7 @@ fun WordDetails(
     }
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         if (showHanzi) HanziFace(item)
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             PinyinText(item.pinyin, style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.width(12.dp))
             SpeakButton(item.hanzi)
@@ -122,14 +117,14 @@ fun CharBreakdown(chars: List<CharEntity>, word: String = "", wordHanViet: Strin
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         chars.forEach { c ->
             Column(
-                Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 6.dp).widthIn(max = 140.dp),
+                Modifier.background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 6.dp).widthIn(max = 140.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(c.ch, style = MaterialTheme.typography.headlineSmall)
                 val hv = syllables.getOrNull(word.indexOf(c.ch)) ?: c.hanViet.split(',').first().trim()
                 if (hv.isNotBlank()) Text(hv.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
                 if (c.meaningVi.isNotBlank()) Text(
-                    c.meaningVi.split(';', ',').first().trim(), style = MaterialTheme.typography.bodySmall,
+                    c.meaningVi.replace(Regex("\\([^)]*\\)"), "").split(';', ',').first().trim().ifEmpty { c.meaningVi.substringBefore(';') }, style = MaterialTheme.typography.bodySmall,
                     textAlign = TextAlign.Center, maxLines = 2, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -150,6 +145,6 @@ fun ExampleView(ex: ExampleEntity) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        SpeakButton(ex.zh, size = 36.dp)
+        SpeakButton(ex.zh, size = 40.dp)
     }
 }

@@ -3,6 +3,8 @@ package vn.hoctiengtrung.data
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import vn.hoctiengtrung.data.content.CharEntity
 import vn.hoctiengtrung.data.content.ContentDatabase
 import vn.hoctiengtrung.data.content.DictEntity
@@ -45,25 +47,21 @@ data class SearchHit(
     val dictId: Int?,
 )
 
-data class LessonRef(val level: Int, val lesson: Int)
 
 /** Một mục trên lộ trình: bài từ vựng, bài ngữ pháp hoặc bài đọc. */
 sealed interface PathItem {
     val level: Int
 
-    data class Vocab(override val level: Int, val lesson: Int, val wordCount: Int) : PathItem
+    data class Vocab(
+        override val level: Int, val lesson: Int, val wordCount: Int,
+        val title: String = "", val unitNo: Int = 0, val unit: String = "",
+    ) : PathItem
     data class Grammar(override val level: Int, val id: Int, val afterLesson: Int, val title: String) : PathItem
     data class Reading(override val level: Int, val id: Int, val afterLesson: Int, val title: String, val titleZh: String) : PathItem
 }
 
 fun grammarFlag(id: Int) = "g:$id"
 fun readingFlag(id: Int) = "r:$id"
-
-/** Mục chưa học đầu tiên sau mục đã học cuối cùng; nếu phía sau đã học hết thì lấy mục chưa học đầu tiên. */
-fun <T> nextAfterFrontier(path: List<T>, done: (T) -> Boolean): T? {
-    val last = path.indexOfLast(done)
-    return path.drop(last + 1).firstOrNull { !done(it) } ?: path.firstOrNull { !done(it) }
-}
 
 /** Cờ đánh dấu đã tự viết xong một chữ (lưu thời điểm, đi kèm file sao lưu). */
 fun writingFlag(ch: String) = "wr:$ch"
@@ -77,9 +75,13 @@ data class WritingChar(
     val strokes: Int,
     val level: Int,
     val lesson: Int,
+    /** Cấp phải viết tay được theo đề cương (0 = không yêu cầu). */
+    val writeLevel: Int = 0,
 )
 
 data class LevelProgress(val level: Int, val total: Int, val learned: Int)
+
+class TopicStat(val id: Int, val name: String, val total: Int, val learned: Int)
 
 class Repository(
     private val content: ContentDatabase,
@@ -128,11 +130,12 @@ class Repository(
 
     /** Toàn bộ lộ trình: mỗi cấp gồm các bài từ vựng, xen bài ngữ pháp rồi bài đọc theo afterLesson. */
     suspend fun path(): List<PathItem> = pathCache ?: run {
+        migrateLayout()
         val grammar = c.grammarAll().groupBy { it.level to it.afterLesson }
         val readings = c.readingsAll().groupBy { it.level to it.afterLesson }
         val out = ArrayList<PathItem>()
         c.lessons().forEach { l ->
-            out += PathItem.Vocab(l.level, l.lesson, l.wordCount)
+            out += PathItem.Vocab(l.level, l.lesson, l.wordCount, l.title, l.unitNo, l.unit)
             grammar[l.level to l.lesson]?.forEach { g -> out += PathItem.Grammar(g.level, g.id, g.afterLesson, g.title) }
             readings[l.level to l.lesson]?.forEach { r -> out += PathItem.Reading(r.level, r.id, r.afterLesson, r.title, r.titleZh) }
         }
@@ -145,20 +148,72 @@ class Repository(
         is PathItem.Reading -> readingFlag(item.id) in flags
     }
 
-    /**
-     * Mục học tiếp theo: mục chưa học đầu tiên sau mục đã học xa nhất. Bài mới được chèn vào đoạn đã qua
-     * (khi cập nhật nội dung) không kéo người học quay lại; chúng vẫn hiện chưa học trên lộ trình.
-     */
+    /** Mục học tiếp theo, xem [nextAfterFrontier]. */
     suspend fun nextItem(): PathItem? {
-        val done = u.allLessonProgress().map { it.level to it.lesson }.toSet()
-        val flags = u.allFlags().map { it.key }.toSet()
-        return nextAfterFrontier(path()) { isDone(it, done, flags) }
+        val path = path()
+        val lessons = u.allLessonProgress().associate { (it.level to it.lesson) to it.completedAt }
+        val flags = u.allFlags().associate { it.key to it.value }
+        return nextAfterFrontier(path, flags[LAYOUT_FLAG] ?: 0, { it is PathItem.Vocab }) {
+            when (it) {
+                is PathItem.Vocab -> lessons[it.level to it.lesson]
+                is PathItem.Grammar -> flags[grammarFlag(it.id)]
+                is PathItem.Reading -> flags[readingFlag(it.id)]
+            }
+        }
     }
 
-    suspend fun nextLesson(): LessonRef? {
-        val done = u.allLessonProgress().map { it.level to it.lesson }.toSet()
-        return c.lessons().firstOrNull { (it.level to it.lesson) !in done }?.let { LessonRef(it.level, it.lesson) }
+    private val migrateLock = Mutex()
+
+    /**
+     * Tiến độ lưu theo cách xếp bài cũ (bản trước 2.0, hoặc file sao lưu cũ) thì chuyển sang bài mới, một lần duy nhất.
+     * Chạy khi mở lộ trình lần đầu và sau khi khôi phục sao lưu.
+     */
+    suspend fun migrateLayout() = migrateLock.withLock {
+        val flags = u.allFlags().associate { it.key to it.value }
+        if (LAYOUT_FLAG in flags) return@withLock
+        val words = c.wordPositions().groupBy({ it.level to it.lesson }, { it.simplified })
+        val layout = c.lessons().map { LessonWords(it.level, it.lesson, words[it.level to it.lesson].orEmpty()) }
+        val addedAt = u.allCards().filter { it.key.startsWith("w:") && it.state != Fsrs.STATE_NEW }.associate { it.key.substring(2) to it.addedAt }
+        val r = remapLessons(u.allLessonProgress(), addedAt, layout, flags[LESSON_BONUS_FLAG] ?: 0)
+        u.replaceLessons(r.lessons, r.flags + FlagEntity(LAYOUT_FLAG, System.currentTimeMillis()))
     }
+
+    /** Khoá các từ (trong [keys]) đã có thẻ ôn và đã học ít nhất một lần. */
+    suspend fun learnedKeys(keys: List<String>): Set<String> =
+        u.cards(keys).filter { it.state != Fsrs.STATE_NEW }.map { it.key }.toSet()
+
+    /** Số từ của một bài đã học từ trước (ở bài khác, hoặc tự thêm). */
+    suspend fun learnedInLesson(level: Int, lesson: Int): Int = learnedKeys(c.lessonWords(level, lesson).map { wordKey(it.simplified) }).size
+
+    /** Từ chưa học đầu tiên của bài, làm hình đại diện cho bài ở Trang chủ. */
+    suspend fun sampleWord(level: Int, lesson: Int): String {
+        val words = c.lessonWords(level, lesson).map { it.simplified }
+        val learned = learnedKeys(words.map(::wordKey))
+        return (words.firstOrNull { wordKey(it) !in learned } ?: words.firstOrNull()).orEmpty()
+    }
+
+    /** Số từ đã học của từng bài (cấp, bài) → số từ. */
+    suspend fun learnedCounts(): Map<Pair<Int, Int>, Int> {
+        val learned = learnedWordKeys()
+        return c.wordPositions().filter { wordKey(it.simplified) in learned }.groupingBy { it.level to it.lesson }.eachCount()
+    }
+
+    // ---------------------------------------------------------------- Chủ đề và đề thi thử
+
+    /** Chủ đề kèm số từ và số từ đã học. */
+    suspend fun topics(): List<TopicStat> {
+        val learned = learnedWordKeys()
+        val words = c.wordTopics().groupBy { it.topic }
+        return c.topics().map { t ->
+            val ws = words[t.id].orEmpty()
+            TopicStat(t.id, t.name, ws.size, ws.count { wordKey(it.simplified) in learned })
+        }
+    }
+
+    suspend fun topicWords(topic: Int): List<WordEntity> = c.topicWords(topic)
+    suspend fun learnedWordKeys(): Set<String> = u.allCards().filter { it.state != Fsrs.STATE_NEW }.map { it.key }.toSet()
+    suspend fun exams() = c.exams()
+    suspend fun exam(id: Int) = c.exam(id)
 
     suspend fun grammar(id: Int) = c.grammar(id)
 
@@ -167,6 +222,8 @@ class Repository(
     suspend fun reading(id: Int): ReadingEntity? = c.reading(id)
     suspend fun readingsAll(): List<ReadingEntity> = c.readingsAll()
     suspend fun completeReading(id: Int) = setFlag(readingFlag(id))
+
+    suspend fun lessonInfo(level: Int, lesson: Int): LessonInfo? = c.lessons().firstOrNull { it.level == level && it.lesson == lesson }
 
     suspend fun isLessonDone(level: Int, lesson: Int) =
         u.allLessonProgress().any { it.level == level && it.lesson == lesson }
@@ -299,7 +356,7 @@ class Repository(
         val words = u.randomCards(400).map { it.key }.filter { it.startsWith("w:") }.map { it.substring(2) }
         val rows = if (words.isEmpty()) emptyList() else words.chunked(400).flatMap { c.sentencesFor(it, 24, n) }
         return (rows + if (rows.size < n) c.randomSentences(1, 1, 14, n - rows.size) else emptyList())
-            .distinctBy { it.id }.shuffled().take(n)
+            .shuffled().distinctBy { it.zh }.take(n)
     }
 
     fun maxSentenceLen(level: Int) = when (level) { 1 -> 12; 2 -> 14; 3 -> 16; 4 -> 20; else -> 26 }
@@ -318,17 +375,18 @@ class Repository(
         val hasHan = q.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN }
         val plain = toPlainPinyin(q)
         val hits = LinkedHashMap<String, SearchHit>()
-        if (hasHan || plain.isNotEmpty()) {
-            val p = if (hasHan) "\u0001" else plain
-            c.searchWordsPrefix(q, p).forEach { hits.putIfAbsent(it.simplified, it.toHit()) }
-            c.searchDictPrefix(q, p).forEach { hits.putIfAbsent(it.simplified, it.toHit(null)) }
-        }
-        if (!hasHan && q.length >= 2) {
-            c.searchWordsMeaning(q).forEach { hits.putIfAbsent(it.simplified, it.toHit()) }
-            c.searchDictMeaning(q).forEach { hits.putIfAbsent(it.simplified, it.toHit(null)) }
-        }
-        val hsk = hits.values.filter { it.level != null }.associateBy { it.hanzi }
-        return hits.values.map { h -> if (h.level == null) hsk[h.hanzi] ?: h else h }.take(60)
+        // Từ giáo trình đứng trước mục từ điển; gõ có dấu khớp đúng dấu trước, gõ không dấu ("hoc sinh") khớp cột đã bỏ dấu.
+        val p = if (hasHan) "\u0001" else plain
+        val prefix = hasHan || plain.isNotEmpty()
+        val words = if (hasHan || q.length < 2) "" else toSearchText(q)
+        val accented = words.isNotEmpty() && words != q.lowercase()
+        if (prefix) c.searchWordsPrefix(q, p).forEach { hits.putIfAbsent(it.simplified, it.toHit()) }
+        if (accented) c.searchWordsMeaning(q).forEach { hits.putIfAbsent(it.simplified, it.toHit()) }
+        if (words.isNotEmpty()) c.searchWordsPlain(words).forEach { hits.putIfAbsent(it.simplified, it.toHit()) }
+        if (prefix) c.searchDictPrefix(q, p).forEach { hits.putIfAbsent(it.simplified, it.toHit(null)) }
+        if (accented) c.searchDictMeaning(q).forEach { hits.putIfAbsent(it.simplified, it.toHit(null)) }
+        if (words.isNotEmpty()) c.searchDictPlain(words).forEach { hits.putIfAbsent(it.simplified, it.toHit(null)) }
+        return hits.values.take(100)
     }
 
     private fun WordEntity.toHit() = SearchHit(simplified, pinyin, meaningVi.ifBlank { meaningEn }, level, null)
@@ -364,7 +422,7 @@ class Repository(
                 i += Character.charCount(cp)
                 if (ch in out) continue
                 val r = rows[ch] ?: continue
-                out[ch] = WritingChar(ch, r.pinyin, r.hanViet, r.meaningVi, r.strokeCount, w.level, w.lesson)
+                out[ch] = WritingChar(ch, r.pinyin, r.hanViet, r.meaningVi, r.strokeCount, w.level, w.lesson, r.writeLevel)
             }
         }
         return out.values.toList().also { writingIndexCache = it }
@@ -443,8 +501,9 @@ class Repository(
         return combine(u.logCount(), u.reviewsOnDay(today), u.lessonProgress(), u.flags()) { logs, logsToday, lessons, flags ->
             val g = flags.filter { it.key.startsWith("g:") }
             val r = flags.filter { it.key.startsWith("r:") }
+            val bonus = flags.firstOrNull { it.key == LESSON_BONUS_FLAG }?.value?.toInt() ?: 0
             XpInfo(
-                total = Xp.total(logs, lessons.size, g.size, r.size),
+                total = Xp.total(logs, lessons.size + bonus, g.size, r.size),
                 today = Xp.total(logsToday, lessons.count { it.completedAt >= start }, g.count { it.value >= start }, r.count { it.value >= start }),
             )
         }

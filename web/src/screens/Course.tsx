@@ -1,44 +1,75 @@
-import { useState } from 'preact/hooks'
-import { Check, ChevronDown, ChevronUp, Mic } from 'lucide-preact'
+import { useEffect, useMemo, useState } from 'preact/hooks'
+import { BookOpen, Check, ChevronDown, FileText, Mic, Network, Tags } from 'lucide-preact'
 import * as R from '../data/repo'
 import { flags, userVersion } from '../data/user'
-import { Card, Progress } from '../ui/components'
-import { nav } from '../ui/router'
+import { Card, Ring } from '../ui/components'
+import { nav, cameBack } from '../ui/router'
 
 const LEVEL_DESC: Record<number, string> = {
-  1: 'Nhập môn · chào hỏi, số đếm, gia đình, đồ ăn',
-  2: 'Sơ cấp · sinh hoạt hằng ngày, mua sắm, thời gian',
-  3: 'Sơ cấp · học tập, công việc, đi lại',
+  1: 'Nhập môn · chào hỏi, gia đình, giờ giấc, ăn uống, mua sắm',
+  2: 'Sơ cấp · trường học, sức khoẻ, đi lại, vui chơi',
+  3: 'Sơ cấp · nhà cửa, con người, học hành, công việc, du lịch',
   4: 'Trung cấp · trao đổi đa dạng chủ đề',
   5: 'Trung cấp · đọc báo, phim, diễn đạt quan điểm',
   6: 'Trung cao cấp · thảo luận chuyên sâu',
   7: 'Cao cấp (HSK 7–9) · học thuật, chuyên ngành',
+  8: 'Từ thông dụng ngoài đề cương HSK, học thêm nếu thích',
 }
 
-let openLevel: number | null = null
+interface Unit { key: string; no: number; title: string; items: R.PathItem[] }
+
+/** Gom lộ trình của một cấp thành các chặng; bài ngữ pháp / bài đọc theo chặng của bài từ vựng đứng trước. */
+function unitsOf(level: number, items: R.PathItem[]): Unit[] {
+  const out: Unit[] = []
+  for (const p of items) {
+    if (p.kind === 'vocab' && out[out.length - 1]?.no !== p.unitNo) out.push({ key: `${level}-${p.unitNo}`, no: p.unitNo, title: p.unit, items: [] })
+    out[out.length - 1]?.items.push(p)
+  }
+  return out
+}
+
+const lessonRange = (u: Unit) => {
+  const ls = u.items.flatMap((p) => (p.kind === 'vocab' ? [p.lesson] : []))
+  return ls.length > 1 ? `Bài ${ls[0]}–${ls[ls.length - 1]}` : `Bài ${ls[0]}`
+}
+
+// Giữ cấp và chặng đang mở khi vào bài rồi quay lại.
+let openLevel: number | null | undefined
+let openUnit: string | null | undefined
 
 export function Course() {
-  userVersion.value
+  const version = userVersion.value
+  const learned = useMemo(() => R.learnedCounts(), [version])
   const path = R.path()
   const next = R.nextItem()
-  const [expanded, setExpanded] = useState<number | null>(openLevel ?? next?.level ?? 1)
-  const toggle = (level: number) => {
-    const v = expanded === level ? null : level
-    openLevel = v
-    setExpanded(v)
-  }
-  const levels = [...new Set(path.map((p) => p.level))].sort((a, b) => a - b)
-  const vocab = path.filter((p) => p.kind === 'vocab')
-  const words = vocab.reduce((s, p) => s + (p.kind === 'vocab' ? p.wordCount : 0), 0)
+  const [, tick] = useState(0)
+  const [levels] = useState(() => {
+    const m = new Map<number, Unit[]>()
+    for (const level of [...new Set(path.map((p) => p.level))]) m.set(level, unitsOf(level, path.filter((p) => p.level === level)))
+    return m
+  })
+  const nextUnit = next && levels.get(next.level)?.find((u) => u.items.includes(next))
+  const level = openLevel === undefined ? next?.level ?? 1 : openLevel
+  const unit = openUnit === undefined ? nextUnit?.key ?? null : openUnit
+  const setLevel = (v: number | null) => { openLevel = v; tick((t) => t + 1) }
+  const setUnit = (v: string | null) => { openUnit = v; tick((t) => t + 1) }
+
+  // Mở màn hình là thấy ngay chỗ đang học.
+  useEffect(() => { if (!cameBack()) document.querySelector('.path-row.next')?.scrollIntoView({ block: 'center' }) }, [])
+
+  const count = (kind: R.PathItem['kind']) => path.filter((p) => p.kind === kind).length
+  const words = path.reduce((s, p) => s + (p.kind === 'vocab' && p.level < 8 ? p.wordCount : 0), 0)
 
   return (
     <main class="page-body tab-page">
       <h1 class="headline">Lộ trình học</h1>
-      <div class="muted">Chuẩn HSK 3.0 · {words} từ · {vocab.length} bài từ vựng · {path.length - vocab.length} bài ngữ pháp</div>
+      <div class="muted">
+        Theo đề cương HSK mới: {words.toLocaleString('vi-VN')} từ, {count('vocab')} bài từ vựng, {count('grammar')} bài ngữ pháp, {count('reading')} bài đọc
+      </div>
 
       <Card onClick={() => nav.go('/pinyin')}>
         <div class="row gap">
-          <span class="icon-circle tertiary"><Mic size={20} /></span>
+          <span class="icon-circle"><Mic size={20} /></span>
           <div class="grow">
             <div class="title-m">Nhập môn: Pinyin &amp; thanh điệu</div>
             <div class="small">Thanh mẫu, vận mẫu, 4 thanh, quy tắc biến điệu</div>
@@ -46,52 +77,89 @@ export function Course() {
           {flags.has('pinyin_done') && <Check class="accent" aria-label="Đã học" />}
         </div>
       </Card>
+      <Card onClick={() => nav.go('/topics')}>
+        <div class="row gap">
+          <span class="icon-circle"><Tags size={20} /></span>
+          <div class="grow">
+            <div class="title-m">Từ vựng theo chủ đề</div>
+            <div class="small">Xem từ của mọi cấp theo 28 chủ đề: ăn uống, công việc, du lịch…</div>
+          </div>
+        </div>
+      </Card>
 
-      {levels.map((level) => {
-        const items = path.filter((p) => p.level === level)
+      {[...levels].map(([lv, units]) => {
+        const items = units.flatMap((u) => u.items)
         const ls = items.filter((p) => p.kind === 'vocab')
         const gs = items.filter((p) => p.kind === 'grammar')
         const rs = items.filter((p) => p.kind === 'reading')
         const done = ls.filter(R.isDone).length
-        const open = expanded === level
+        const open = level === lv
+        const words = ls.reduce((s, p) => s + (p.kind === 'vocab' ? p.wordCount : 0), 0)
+        const known = ls.reduce((s, p) => s + (p.kind === 'vocab' ? learned.get(`${lv}:${p.lesson}`) ?? 0 : 0), 0)
         return (
-          <section class="card level-card" key={level}>
-            <button type="button" class="level-head" aria-expanded={open} onClick={() => toggle(level)}>
+          <section class="card level-card" key={lv}>
+            <button type="button" class="level-head" aria-expanded={open} onClick={() => setLevel(open ? null : lv)}>
+              <Ring value={words ? known / words : 0} color={known >= words ? 'var(--secondary)' : undefined}>
+                <b class="small">{words ? Math.floor((known * 100) / words) : 0}%</b>
+              </Ring>
               <div class="grow">
-                <div class="level-name">{R.levelName(level)}</div>
-                <div class="small">{LEVEL_DESC[level]}</div>
-                <Progress value={ls.length ? done / ls.length : 0} />
+                <div class="level-name">{R.levelName(lv)}</div>
+                <div class="small">{LEVEL_DESC[lv]}</div>
                 <div class="label">
-                  {done}/{ls.length} bài · {ls.reduce((s, p) => s + (p.kind === 'vocab' ? p.wordCount : 0), 0)} từ · {gs.filter(R.isDone).length}/{gs.length} ngữ pháp · {rs.filter(R.isDone).length}/{rs.length} bài đọc
+                  {known}/{words} từ · {done}/{ls.length} bài
+                  {gs.length > 0 && ` · ${gs.filter(R.isDone).length}/${gs.length} ngữ pháp`}{rs.length > 0 && ` · ${rs.filter(R.isDone).length}/${rs.length} bài đọc`}
                 </div>
               </div>
-              {open ? <ChevronUp /> : <ChevronDown />}
+              <ChevronDown class="chev" />
             </button>
-            {open && (
-              <div class="bubbles">
-                {items.map((p) => {
-                  const isDone = R.isDone(p)
-                  const isNext = next === p
-                  const label = p.kind === 'vocab' ? String(p.lesson) : p.kind === 'grammar' ? '语' : '读'
-                  const name = p.kind === 'vocab' ? `Bài ${p.lesson}` : p.kind === 'grammar' ? `Ngữ pháp: ${p.title}` : `Bài đọc: ${p.title}`
-                  return (
-                    <button
-                      type="button"
-                      key={R.itemKey(p)}
-                      class={`bubble ${isDone ? 'done' : isNext ? 'next' : p.kind === 'vocab' ? '' : p.kind}`}
-                      aria-label={name + (isDone ? ' (đã học)' : '')}
-                      title={p.kind === 'vocab' ? undefined : p.title}
-                      onClick={() => nav.go(R.itemRoute(p))}
-                    >
-                      {isDone ? <Check size={20} /> : label}
-                    </button>
-                  )
-                })}
-              </div>
-            )}
+            {open && <div class="fold"><div><Legend />{units.map((u) => {
+              const doneU = u.items.filter(R.isDone).length
+              const openU = unit === u.key
+              const all = doneU === u.items.length
+              return (
+                <div class="unit" key={u.key}>
+                  <button type="button" class="unit-head" aria-expanded={openU} onClick={() => setUnit(openU ? null : u.key)}>
+                    <span class={`unit-no ${all ? 'done' : u === nextUnit ? 'next' : ''}`}>{all ? <Check size={18} aria-label="Đã xong" /> : u.no}</span>
+                    <span class="grow">
+                      <span class="title-s block">{u.title || `Chặng ${u.no}`}</span>
+                      <span class="tiny muted">{lessonRange(u)} · xong {doneU}/{u.items.length} mục</span>
+                    </span>
+                    <ChevronDown size={20} class="chev" />
+                  </button>
+                  {openU && <div class="fold"><div class="path-list">{u.items.map((p) => <PathRow key={R.itemKey(p)} p={p} isNext={p === next} known={p.kind === 'vocab' ? learned.get(`${lv}:${p.lesson}`) ?? 0 : 0} />)}</div></div>}
+                </div>
+              )
+            })}</div></div>}
           </section>
         )
       })}
     </main>
+  )
+}
+
+/** Chú thích màu các chấm trên lộ trình. */
+const Legend = () => (
+  <div class="legend-row" aria-hidden="true">
+    <span><i style={{ background: 'var(--primary)' }} />Từ vựng</span>
+    <span><i style={{ background: 'var(--gold)' }} />Ngữ pháp</span>
+    <span><i style={{ background: 'var(--plum)' }} />Bài đọc</span>
+    <span><i style={{ background: 'var(--secondary)' }} />Đã xong</span>
+  </div>
+)
+
+function PathRow({ p, isNext, known }: { p: R.PathItem; isNext: boolean; known: number }) {
+  const done = R.isDone(p)
+  const Icon = p.kind === 'vocab' ? BookOpen : p.kind === 'grammar' ? Network : FileText
+  const title = p.kind === 'vocab' ? (p.title || `Bài ${p.lesson}`) : p.title
+  const sub = p.kind === 'vocab' ? `Bài ${p.lesson} · ${p.wordCount} từ${!done && known > 0 ? `, đã biết ${known}` : ''}` : p.kind === 'grammar' ? 'Ngữ pháp' : 'Bài đọc'
+  return (
+    <button type="button" class={`path-row p-${p.kind} ${done ? 'done' : ''} ${isNext ? 'next' : ''}`} onClick={() => nav.go(R.itemRoute(p))}>
+      <span class="path-dot">{done ? <Check size={18} aria-label="Đã học" /> : <Icon size={18} />}</span>
+      <span class="grow">
+        <span class="title-s block">{title}</span>
+        <span class="tiny muted">{sub}</span>
+      </span>
+      {isNext && <span class="badge next">Học tiếp</span>}
+    </button>
   )
 }

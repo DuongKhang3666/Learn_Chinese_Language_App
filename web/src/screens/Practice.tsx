@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks'
 import { content } from '../data/content'
 import * as R from '../data/repo'
 import { Card, Chip, Dialog, Page, Progress } from '../ui/components'
+import { AnswerSheet, Celebrate, CountUp } from '../ui/feedback'
 import { nav, useKept } from '../ui/router'
 import { buildSentenceQuestions, passageQuestions, loadSentenceQuestions, SentenceQuestionView, SKINDS, WrongList, type SKind, type SQuestion } from './sentences'
 
@@ -31,7 +32,7 @@ export function SentencePractice() {
   if (!st.started) {
     return (
       <Page title="Luyện câu" onBack={leave} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu</button>}>
-        <p class="body-l">Luyện dùng từ trong câu: sắp xếp câu, điền từ, nghe hiểu và đọc hiểu — câu lấy từ hơn 8.000 câu ví dụ biên soạn.</p>
+        <p class="body-l">Luyện dùng từ trong câu: sắp xếp câu, điền từ, nghe hiểu và đọc hiểu — câu lấy từ hàng chục nghìn câu ví dụ biên soạn.</p>
         <Card>
           <div class="title-s">Nguồn câu</div>
           <div class="chips">
@@ -56,7 +57,8 @@ export function SentencePractice() {
     return (
       <Page title="Luyện câu" onBack={leave}>
         <div class="result">
-          <div class="display accent-primary">{st.correct}/{total}</div>
+          {total > 0 && <Celebrate seal={st.correct === total ? '满分' : '真棒'} party={st.correct * 10 >= total * 7} />}
+          <div class="display"><CountUp value={st.correct} />/{total}</div>
           <div class="title-m center">
             {total === 0 ? 'Chưa có câu phù hợp — hãy chọn cấp khác.' : st.correct === total ? 'Tuyệt vời! Không sai câu nào.' : st.correct * 10 >= total * 7 ? 'Tốt lắm! Tiếp tục phát huy.' : 'Cần luyện thêm một chút nhé.'}
           </div>
@@ -70,12 +72,9 @@ export function SentencePractice() {
 
   const q = st.questions[st.index]
   return (
-    <Page title="Luyện câu" onBack={leave} footer={st.answered && (
-      <button type="button" class="btn filled block" onClick={() => set({ index: st.index + 1, answered: false, chosen: -1 })}>
-        {st.index + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'}
-      </button>
+    <Page title="Luyện câu" onBack={leave} step={[st.index + 1, st.questions.length]} footer={st.answered && (
+      <AnswerSheet ok={!st.wrong.includes(q)} next={st.index + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'} onNext={() => set({ index: st.index + 1, answered: false, chosen: -1 })} />
     )}>
-      <Progress value={(st.index + 1) / st.questions.length} />
       <SentenceQuestionView key={st.index} q={q} answered={st.answered} chosen={st.chosen} reveal onAnswer={(c, ok) => set({
         answered: true, chosen: c, correct: st.correct + (ok ? 1 : 0), wrong: ok ? st.wrong : [...st.wrong, q],
       })} />
@@ -83,7 +82,7 @@ export function SentencePractice() {
   )
 }
 
-// ====================================================================== Thi thử HSK
+// ====================================================================== Kiểm tra nhanh (đề ngẫu nhiên)
 
 /** Cấu trúc đề theo cấp: (nghe từ, nghe câu, điền từ, đọc hiểu, sắp xếp câu, số đoạn nghe, số đoạn đọc). */
 const examPlan = (level: number) => (level <= 2 ? [5, 5, 5, 5, 3, 1, 1] : level <= 4 ? [5, 8, 10, 5, 5, 2, 2] : [4, 10, 10, 6, 8, 3, 3])
@@ -94,7 +93,7 @@ export const examMinutes = (level: number) => [0, 15, 18, 30, 35, 50, 55][level]
 interface Section { name: string; questions: SQuestion[] }
 interface EState { phase: 'setup' | 'run' | 'result'; level: number; sections: Section[]; flat: [number, SQuestion][]; index: number; answered: boolean; chosen: number; results: boolean[]; endsAt: number }
 
-const best = (l: number) => Number(localStorage.getItem(`exam.best.${l}`) ?? -1)
+const best = (l: number) => Number(localStorage.getItem(`exam.quick.${l}`) ?? -1)
 
 function sectionScores(st: EState) {
   let k = 0
@@ -105,8 +104,8 @@ function sectionScores(st: EState) {
 }
 const totalScore = (st: EState) => { const s = sectionScores(st); return s.length ? Math.floor(s.reduce((a, b) => a + b, 0) / s.length) : 0 }
 
-export function Exam() {
-  const [st, set] = useKept<EState>('exam', () => ({
+export function QuickTest() {
+  const [st, set] = useKept<EState>('quickTest', () => ({
     phase: 'setup', level: 1, sections: [], flat: [], index: 0, answered: false, chosen: -1, results: [], endsAt: 0,
   }))
   const [now, setNow] = useState(Date.now())
@@ -118,7 +117,7 @@ export function Exam() {
     while (results.length < st.flat.length) results.push(false)
     const next = { ...st, results, phase: 'result' as const }
     const sc = totalScore(next)
-    localStorage.setItem(`exam.best.${st.level}`, String(Math.max(best(st.level), sc)))
+    localStorage.setItem(`exam.quick.${st.level}`, String(Math.max(best(st.level), sc)))
     set({ results, phase: 'result' })
   }
 
@@ -168,8 +167,8 @@ export function Exam() {
 
   if (st.phase === 'setup') {
     return (
-      <Page title="Thi thử HSK" onBack={() => nav.back()} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu thi {R.levelName(st.level)}</button>}>
-        <p class="body-l">Đề thi thử gồm 3 phần như bài thi HSK: Nghe, Đọc và Viết (sắp xếp câu). Có tính giờ, không hiện đáp án cho đến khi nộp bài. Đạt từ 60 điểm trở lên là đậu.</p>
+      <Page title="Kiểm tra nhanh" onBack={() => nav.back()} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu kiểm tra {R.levelName(st.level)}</button>}>
+        <p class="body-l">Đề ngắn gồm Nghe, Đọc và sắp xếp câu, câu lấy ngẫu nhiên nên mỗi lần một khác. Có tính giờ, nộp bài xong mới hiện đáp án.</p>
         {[1, 2, 3, 4, 5, 6, 7].map((l) => {
           const p = examPlan(l)
           const b = best(l)
@@ -191,10 +190,11 @@ export function Exam() {
     const sc = totalScore(st)
     const wrong = st.flat.filter((_, i) => st.results[i] === false).map(([, q]) => q)
     return (
-      <Page title={`Thi thử ${R.levelName(st.level)}`} onBack={() => set({ phase: 'setup' })}>
+      <Page title={`Kiểm tra ${R.levelName(st.level)}`} onBack={() => set({ phase: 'setup' })}>
         <div class="result">
+          <Celebrate seal="通过" party={sc >= 60} />
           <div class="display accent-primary">{sc} điểm</div>
-          <div class="title-m center">{sc >= 60 ? `Đậu! Bạn đã sẵn sàng cho ${R.levelName(st.level)}.` : 'Chưa đạt (cần 60). Ôn thêm rồi thử lại nhé.'}</div>
+          <div class="title-m center">{sc >= 60 ? 'Tốt lắm! Bạn nắm chắc từ và câu của cấp này.' : 'Chưa đạt (cần 60). Ôn thêm rồi thử lại nhé.'}</div>
           <Card>
             {st.sections.map((s, i) => {
               const v = sectionScores(st)[i]
@@ -213,7 +213,7 @@ export function Exam() {
   const [si, q] = st.flat[st.index]
   return (
     <Page
-      title={`Thi thử ${R.levelName(st.level)}`}
+      title={`Kiểm tra ${R.levelName(st.level)}`}
       onBack={() => setConfirm(true)}
       right={<span class={`title-m ${left < 60 ? 'accent-error' : ''}`} style={{ paddingRight: '12px' }}>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>}
       footer={<button type="button" class="btn text block" onClick={() => setConfirm(true)}>Nộp bài</button>}

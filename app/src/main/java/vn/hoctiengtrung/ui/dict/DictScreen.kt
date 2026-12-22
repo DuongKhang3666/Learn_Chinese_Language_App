@@ -19,13 +19,13 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -93,7 +93,7 @@ fun DictScreen(nav: Nav) {
         if (query.isBlank()) {
             EmptyState(
                 "Từ điển Trung – Việt",
-                "Hơn 120.000 mục từ, tra được bằng chữ Hán, pinyin không dấu hoặc nghĩa tiếng Việt. Hoạt động hoàn toàn offline.",
+                "Hơn 120.000 mục từ, tra được bằng chữ Hán, pinyin hoặc nghĩa tiếng Việt, gõ có dấu hay không dấu đều được. Hoạt động hoàn toàn offline.",
             )
         } else if (results.isEmpty() && !searching) {
             EmptyState("Không tìm thấy", "Thử gõ pinyin không dấu, ví dụ \"xuexi\" cho 学习.")

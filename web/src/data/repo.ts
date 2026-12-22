@@ -1,5 +1,6 @@
 import { content, type CharInfo, type DictEntry, type Word } from './content'
 import { DAY_MS, Fsrs, MIN_MS, newCard, STATE_LEARNING, STATE_NEW, STATE_RELEARNING, STATE_REVIEW, type Card } from './fsrs'
+import { LAYOUT_FLAG, LESSON_BONUS_FLAG, nextAfterFrontier, remapLessons, toSearchText } from './layout'
 import { settings } from './settings'
 import * as U from './user'
 
@@ -19,11 +20,13 @@ export interface StudyItem {
 export interface SearchHit { hanzi: string; pinyin: string; meaning: string; level: number | null; dictId: number | null }
 
 export type PathItem =
-  | { kind: 'vocab'; level: number; lesson: number; wordCount: number }
+  | { kind: 'vocab'; level: number; lesson: number; wordCount: number; title: string; unitNo: number; unit: string }
   | { kind: 'grammar'; level: number; id: number; afterLesson: number; title: string }
   | { kind: 'reading'; level: number; id: number; afterLesson: number; title: string; titleZh: string }
 
-export const levelName = (level: number) => (level >= 7 ? 'HSK 7–9' : `HSK ${level}`)
+export const levelName = (level: number) => (level === 8 ? 'Mở rộng' : level === 7 ? 'HSK 7–9' : `HSK ${level}`)
+/** Các cấp thi HSK (không gồm cấp 8 = từ mở rộng ngoài đề cương). */
+export const HSK_LEVELS = [1, 2, 3, 4, 5, 6, 7]
 export const grammarFlag = (id: number) => `g:${id}`
 export const readingFlag = (id: number) => `r:${id}`
 export const wordKey = (s: string) => `w:${s}`
@@ -31,7 +34,7 @@ export const customKey = (id: number) => `c:${id}`
 export const itemRoute = (p: PathItem) =>
   p.kind === 'vocab' ? `/lesson/${p.level}/${p.lesson}` : p.kind === 'grammar' ? `/grammar/${p.id}` : `/reading/${p.id}`
 export const itemLabel = (p: PathItem) =>
-  p.kind === 'vocab' ? `${levelName(p.level)} · Bài ${p.lesson}` : p.kind === 'grammar' ? `Ngữ pháp · ${p.title}` : `Bài đọc · ${p.title}`
+  p.kind === 'vocab' ? `${levelName(p.level)} · Bài ${p.lesson}${p.title ? `: ${p.title}` : ''}` : p.kind === 'grammar' ? `Ngữ pháp · ${p.title}` : `Bài đọc · ${p.title}`
 export const itemKey = (p: PathItem) => (p.kind === 'vocab' ? `v${p.level}-${p.lesson}` : `${p.kind[0]}${p.id}`)
 
 /** Ngày địa phương dạng yyyy-MM-dd. */
@@ -101,29 +104,59 @@ export function path(): PathItem[] {
   content.readingsAll().forEach((r) => add({ kind: 'reading', level: r.level, id: r.id, afterLesson: r.afterLesson, title: r.title, titleZh: r.titleZh }))
   const out: PathItem[] = []
   content.lessons().forEach((l) => {
-    out.push({ kind: 'vocab', level: l.level, lesson: l.lesson, wordCount: l.wordCount })
+    out.push({ kind: 'vocab', level: l.level, lesson: l.lesson, wordCount: l.wordCount, title: l.title, unitNo: l.unitNo, unit: l.unit })
     out.push(...(extra.get(`${l.level}:${l.lesson}`) ?? []))
   })
   return (pathCache = out)
 }
+
+export const lessonInfo = (level: number, lesson: number) => content.lessons().find((l) => l.level === level && l.lesson === lesson)
+export const isLessonDone = (level: number, lesson: number) => !!U.getLesson(level, lesson)
 
 export function isDone(p: PathItem) {
   if (p.kind === 'vocab') return !!U.getLesson(p.level, p.lesson)
   return U.flags.has(p.kind === 'grammar' ? grammarFlag(p.id) : readingFlag(p.id))
 }
 
+const doneAt = (p: PathItem): number | null =>
+  (p.kind === 'vocab' ? U.getLesson(p.level, p.lesson)?.completedAt : U.flags.get(p.kind === 'grammar' ? grammarFlag(p.id) : readingFlag(p.id))) ?? null
+
+/** Mục học tiếp theo, xem nextAfterFrontier. */
+export const nextItem = (): PathItem | null =>
+  nextAfterFrontier(path(), U.flags.get(LAYOUT_FLAG) ?? 0, (p) => p.kind === 'vocab', doneAt)
+
 /**
- * Mục học tiếp theo: mục chưa học đầu tiên sau mục đã học xa nhất. Bài mới được chèn vào đoạn đã qua
- * (khi cập nhật nội dung) không kéo người học quay lại; chúng vẫn hiện chưa học trên lộ trình.
+ * Tiến độ lưu theo cách xếp bài cũ (bản trước 2.0, hoặc file sao lưu cũ) thì chuyển sang bài mới, một lần duy nhất.
+ * Gọi khi mở app và sau khi khôi phục sao lưu.
  */
-export function nextItem(): PathItem | null {
-  const p = path()
-  let last = -1
-  p.forEach((x, i) => { if (isDone(x)) last = i })
-  return p.slice(last + 1).find((x) => !isDone(x)) ?? p.find((x) => !isDone(x)) ?? null
+export function migrateLayout() {
+  if (U.flags.has(LAYOUT_FLAG)) return
+  const words = new Map<string, string[]>()
+  content.wordPositions().forEach((w) => {
+    const k = `${w.level}:${w.lesson}`
+    if (!words.has(k)) words.set(k, [])
+    words.get(k)!.push(w.simplified)
+  })
+  const layout = content.lessons().map((l) => ({ level: l.level, lesson: l.lesson, words: words.get(`${l.level}:${l.lesson}`) ?? [] }))
+  const addedAt = new Map([...U.cards.values()].filter((c) => c.key.startsWith('w:') && c.state !== STATE_NEW).map((c) => [c.key.slice(2), c.addedAt]))
+  const { lessons, flags } = remapLessons([...U.lessons.values()], addedAt, layout, U.flags.get(LESSON_BONUS_FLAG) ?? 0)
+  U.replaceLessons(lessons, [...flags, { key: LAYOUT_FLAG, value: Date.now() }])
 }
-export const nextLesson = () =>
-  (path().find((p) => p.kind === 'vocab' && !isDone(p)) as Extract<PathItem, { kind: 'vocab' }> | undefined) ?? null
+
+/** Từ đã có thẻ ôn và đã học ít nhất một lần. */
+export const isLearned = (key: string) => (U.cards.get(key)?.state ?? STATE_NEW) !== STATE_NEW
+
+/** Số từ đã học của từng bài, khoá "cấp:bài" (chỉ các bài có ít nhất một từ đã học). */
+export function learnedCounts(): Map<string, number> {
+  const out = new Map<string, number>()
+  content.wordPositions().forEach((w) => {
+    if (isLearned(wordKey(w.simplified))) out.set(`${w.level}:${w.lesson}`, (out.get(`${w.level}:${w.lesson}`) ?? 0) + 1)
+  })
+  return out
+}
+
+/** Số từ của một bài đã học từ trước (ở bài khác, hoặc tự thêm). */
+export const learnedInLesson = (level: number, lesson: number) => content.lessonWords(level, lesson).filter((w) => isLearned(wordKey(w.simplified))).length
 
 export const lessonWords = (level: number, lesson: number) => content.lessonWords(level, lesson).map(wordToItem)
 
@@ -263,8 +296,8 @@ export function learnedSentences(n: number) {
   const words = shuffle(activeCards()).slice(0, 400).map((c) => c.key).filter((k) => k.startsWith('w:')).map((k) => k.slice(2))
   const rows = words.length ? content.sentencesFor(words, 24, n) : []
   if (rows.length < n) rows.push(...content.randomSentences(1, 1, 14, n - rows.length))
-  const seen = new Set<number>()
-  return shuffle(rows.filter((r) => !seen.has(r.id) && !!seen.add(r.id))).slice(0, n)
+  const seen = new Set<string>()
+  return shuffle(rows).filter((r) => !seen.has(r.zh) && !!seen.add(r.zh)).slice(0, n)
 }
 
 export const levelWords = (level: number, n: number) => content.randomWordsAt(level, n).map(wordToItem)
@@ -282,16 +315,17 @@ export function search(raw: string): SearchHit[] {
   const put = (h: SearchHit) => { if (!hits.has(h.hanzi)) hits.set(h.hanzi, h) }
   const wordHit = (w: Word): SearchHit => ({ hanzi: w.simplified, pinyin: w.pinyin, meaning: w.meaningVi || w.meaningEn, level: w.level, dictId: null })
   const dictHit = (d: DictEntry): SearchHit => ({ hanzi: d.simplified, pinyin: d.pinyin, meaning: d.meaningVi, level: null, dictId: d.id })
-  if (hasHan || plain) {
-    const p = hasHan ? '\u0001' : plain
-    content.searchWordsPrefix(q, p).forEach((w) => put(wordHit(w)))
-    content.searchDictPrefix(q, p).forEach((d) => put(dictHit(d)))
-  }
-  if (!hasHan && q.length >= 2) {
-    content.searchWordsMeaning(q).forEach((w) => put(wordHit(w)))
-    content.searchDictMeaning(q).forEach((d) => put(dictHit(d)))
-  }
-  return [...hits.values()].slice(0, 60)
+  // Từ giáo trình đứng trước mục từ điển; gõ có dấu khớp đúng dấu trước, gõ không dấu ("hoc sinh") khớp cột đã bỏ dấu.
+  const p = hasHan ? '\u0001' : plain
+  const words = hasHan || q.length < 2 ? '' : toSearchText(q)
+  const accented = !!words && words !== q.toLowerCase()
+  if (hasHan || plain) content.searchWordsPrefix(q, p).forEach((w) => put(wordHit(w)))
+  if (accented) content.searchWordsMeaning(q).forEach((w) => put(wordHit(w)))
+  if (words) content.searchWordsPlain(words).forEach((w) => put(wordHit(w)))
+  if (hasHan || plain) content.searchDictPrefix(q, p).forEach((d) => put(dictHit(d)))
+  if (accented) content.searchDictMeaning(q).forEach((d) => put(dictHit(d)))
+  if (words) content.searchDictPlain(words).forEach((d) => put(dictHit(d)))
+  return [...hits.values()].slice(0, 100)
 }
 
 export function suggest(hanzi: string): SearchHit | null {
@@ -316,7 +350,9 @@ export function chars(text: string): CharInfo[] {
 export const writingFlag = (ch: string) => `wr:${ch}`
 
 /** Một chữ trong mục lục luyện viết, xếp theo lần đầu xuất hiện trong lộ trình HSK. */
-export interface WritingChar { ch: string; pinyin: string; hanViet: string; meaning: string; strokes: number; level: number; lesson: number }
+export interface WritingChar { ch: string; pinyin: string; hanViet: string; meaning: string; strokes: number; level: number; lesson: number
+  /** Cấp trong bảng chữ viết tay của đề cương HSK; 0 = không yêu cầu viết tay. */
+  writeLevel: number }
 
 let writingIndexCache: WritingChar[] | null = null
 
@@ -328,7 +364,7 @@ export function writingIndex(): WritingChar[] {
     for (const ch of w.simplified) {
       if (out.has(ch)) continue
       const r = rows.get(ch)
-      if (r) out.set(ch, { ch, pinyin: r.pinyin, hanViet: r.hanViet, meaning: r.meaningVi, strokes: r.strokeCount, level: w.level, lesson: w.lesson })
+      if (r) out.set(ch, { ch, pinyin: r.pinyin, hanViet: r.hanViet, meaning: r.meaningVi, strokes: r.strokeCount, level: w.level, lesson: w.lesson, writeLevel: r.writeLevel })
     }
   }
   return (writingIndexCache = [...out.values()])

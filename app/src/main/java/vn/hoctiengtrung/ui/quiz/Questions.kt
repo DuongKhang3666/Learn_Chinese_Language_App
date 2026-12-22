@@ -1,5 +1,12 @@
 package vn.hoctiengtrung.ui.quiz
 
+import vn.hoctiengtrung.ui.components.PlayIconButton
+import vn.hoctiengtrung.ui.components.HanziTiles
+import vn.hoctiengtrung.ui.components.AnswerOption
+import vn.hoctiengtrung.ui.theme.extraColors
+import vn.hoctiengtrung.ui.components.rememberAnswerHaptic
+import vn.hoctiengtrung.ui.components.answerMotion
+import vn.hoctiengtrung.ui.components.AnswerMark
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,7 +21,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -80,6 +87,10 @@ fun buildQuestion(item: StudyItem, type: QType, pool: List<StudyItem>, rnd: kotl
     return Question(item, type, (others + item).shuffled(rnd))
 }
 
+/** Một dòng "chữ, pinyin, nghĩa" trong bảng báo sai. */
+@Composable
+fun WordLine(item: StudyItem) = Text("${item.hanzi} ${item.pinyin}: ${shortMeaning(item.meaning)}", style = MaterialTheme.typography.bodyLarge)
+
 /** Hiển thị một câu hỏi trắc nghiệm. [chosen] = -1 khi chưa chọn. */
 @Composable
 fun QuestionView(q: Question, chosen: Int, onChoose: (Int) -> Unit, modifier: Modifier = Modifier) {
@@ -87,37 +98,32 @@ fun QuestionView(q: Question, chosen: Int, onChoose: (Int) -> Unit, modifier: Mo
     LaunchedEffect(q) {
         if (q.type == QType.LISTEN_TO_HANZI) speaker.speak(q.item.hanzi)
     }
+    val haptic = rememberAnswerHaptic()
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(q.type.title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        Text(q.type.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(16.dp))
         when (q.type) {
             QType.HANZI_TO_MEANING, QType.HANZI_TO_PINYIN -> {
-                Text(q.item.hanzi, style = HanziDisplay.copy(fontSize = if (q.item.hanzi.length > 3) 44.sp else 60.sp))
+                HanziTiles(q.item.hanzi)
                 if (q.type == QType.HANZI_TO_MEANING && chosen >= 0) PinyinText(q.item.pinyin)
             }
             QType.MEANING_TO_HANZI -> Text(
                 shortMeaning(q.item.meaning), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center,
             )
-            QType.LISTEN_TO_HANZI -> FilledTonalIconButton(onClick = { speaker.speak(q.item.hanzi) }, modifier = Modifier.size(88.dp)) {
-                Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Nghe lại", modifier = Modifier.size(44.dp))
-            }
+            QType.LISTEN_TO_HANZI -> PlayIconButton({ speaker.speak(q.item.hanzi) }, size = 96.dp, label = "Nghe lại")
         }
         Spacer(Modifier.height(24.dp))
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             q.options.forEachIndexed { i, opt ->
-                val cs = MaterialTheme.colorScheme
-                val target = when {
-                    chosen < 0 -> Color.Transparent
-                    i == q.answerIndex -> Color(0xFF2E7D32).copy(alpha = 0.18f)
-                    i == chosen -> cs.error.copy(alpha = 0.18f)
-                    else -> Color.Transparent
-                }
-                val bg by animateColorAsState(target, label = "opt")
-                OutlinedButton(
-                    onClick = { if (chosen < 0) onChoose(i) },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(containerColor = bg, contentColor = cs.onSurface),
+                AnswerOption(
+                    mark = when {
+                        chosen < 0 -> AnswerMark.NONE
+                        i == q.answerIndex -> AnswerMark.CORRECT
+                        i == chosen -> AnswerMark.WRONG
+                        else -> AnswerMark.NONE
+                    },
+                    dim = chosen >= 0 && i != q.answerIndex && i != chosen, enabled = chosen < 0,
+                    onClick = { haptic(i == q.answerIndex); onChoose(i) },
                 ) {
                     when (q.type) {
                         QType.HANZI_TO_MEANING -> Text(shortMeaning(opt.meaning), maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)

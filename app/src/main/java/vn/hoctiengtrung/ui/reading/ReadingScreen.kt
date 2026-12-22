@@ -1,6 +1,13 @@
 package vn.hoctiengtrung.ui.reading
 
-import androidx.compose.foundation.background
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ExperimentalMaterial3Api
+import vn.hoctiengtrung.ui.components.SpeakButton
+import vn.hoctiengtrung.ui.components.HanziTiles
+import vn.hoctiengtrung.ui.components.AnswerOption
+import vn.hoctiengtrung.ui.components.AnswerMark
+import vn.hoctiengtrung.ui.components.Celebrate
+import vn.hoctiengtrung.ui.components.rememberAnswerHaptic
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,18 +26,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
+import vn.hoctiengtrung.ui.components.FilledTonalButton
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -145,7 +148,7 @@ fun ReadingScreen(nav: Nav, id: Int) {
                 val correct = questions.indices.count { answers[it] == questions[it].answer }
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Spacer(Modifier.height(24.dp))
-                    Text("🎉", style = MaterialTheme.typography.displayLarge)
+                    Celebrate()
                     Text("Hoàn thành: ${rd.title}", style = MaterialTheme.typography.titleLarge)
                     if (questions.isNotEmpty()) Text("Trả lời đúng $correct/${questions.size} câu", style = MaterialTheme.typography.titleMedium)
                     next?.let { n ->
@@ -221,7 +224,11 @@ private fun ParagraphView(p: ReadingPara, showPinyin: Boolean, showVi: Boolean, 
             if (p.speaker.isNotEmpty()) {
                 TokenView(ReadingToken(p.speaker.joinToString("") { it.zh } + "：", p.speaker.joinToString(" ") { it.py }), showPinyin, bold = true, onClick = null)
             }
-            p.tokens.forEach { t -> TokenView(t, showPinyin, bold = false, onClick = if (t.isWord) ({ onWord(t) }) else null) }
+            groupTokens(p.tokens).forEach { g ->
+                Row(verticalAlignment = Alignment.Bottom) {
+                    g.forEach { t -> TokenView(t, showPinyin, bold = false, onClick = if (t.isWord) ({ onWord(t) }) else null) }
+                }
+            }
         }
         IconButton(onClick = onSpeak) {
             Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Nghe đoạn này", tint = MaterialTheme.colorScheme.primary)
@@ -233,6 +240,18 @@ private fun ParagraphView(p: ReadingPara, showPinyin: Boolean, showVi: Boolean, 
             modifier = Modifier.padding(top = 4.dp, end = 40.dp),
         )
     }
+}
+
+/** Gộp dấu câu với từ đứng cạnh (ngoặc mở với từ sau) để dấu câu không rơi xuống đầu dòng. */
+private fun groupTokens(tokens: List<ReadingToken>): List<List<ReadingToken>> {
+    val out = ArrayList<MutableList<ReadingToken>>()
+    var open = false
+    tokens.forEach { t ->
+        val opening = !t.isWord && t.zh.firstOrNull()?.let { it in "“‘《（【" } == true
+        if (out.isNotEmpty() && (open || (!t.isWord && !opening))) out.last() += t else out += mutableListOf(t)
+        open = opening
+    }
+    return out
 }
 
 @Composable
@@ -253,32 +272,23 @@ private fun TokenView(t: ReadingToken, showPinyin: Boolean, bold: Boolean, onCli
 
 @Composable
 private fun QuestionCard(index: Int, q: ReadingQuestion, chosen: Int?, onChoose: (Int) -> Unit) {
-    val cs = MaterialTheme.colorScheme
+    val haptic = rememberAnswerHaptic()
     SectionCard {
         Text("${index + 1}. ${q.q}", style = MaterialTheme.typography.titleSmall)
         Spacer(Modifier.height(8.dp))
         q.options.forEachIndexed { oi, opt ->
             val isAnswer = oi == q.answer
-            val bg = when {
-                chosen == null -> cs.surfaceContainer
-                isAnswer -> cs.secondaryContainer
-                oi == chosen -> cs.errorContainer
-                else -> cs.surfaceContainer
-            }
-            Row(
-                Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(12.dp)).background(bg)
-                    .clickable(enabled = chosen == null) { onChoose(oi) }.padding(horizontal = 14.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("${'A' + oi}. $opt", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                if (chosen != null && isAnswer) Icon(Icons.Filled.Check, contentDescription = "Đáp án đúng", tint = cs.secondary)
-                if (chosen == oi && !isAnswer) Icon(Icons.Filled.Close, contentDescription = "Sai", tint = cs.error)
-            }
+            AnswerOption(
+                mark = when { chosen == null -> AnswerMark.NONE; isAnswer -> AnswerMark.CORRECT; oi == chosen -> AnswerMark.WRONG; else -> AnswerMark.NONE },
+                dim = chosen != null && !isAnswer && oi != chosen, enabled = chosen == null, start = true,
+                onClick = { haptic(isAnswer); onChoose(oi) }, modifier = Modifier.padding(vertical = 3.dp),
+            ) { Text("${'A' + oi}. $opt") }
         }
     }
 }
 
 /** Hộp thoại nghĩa của từ được chạm trong bài đọc. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun WordLookupDialog(t: ReadingToken, onOpen: () -> Unit, onDismiss: () -> Unit) {
     val repo = LocalContainer.current.repository
@@ -292,33 +302,32 @@ private fun WordLookupDialog(t: ReadingToken, onOpen: () -> Unit, onDismiss: () 
         hanViet = w?.hanViet.orEmpty()
         loaded = true
     }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(t.zh, style = MaterialTheme.typography.headlineMedium)
-                Spacer(Modifier.width(8.dp))
+                HanziTiles(t.zh, Modifier.weight(1f, fill = false), small = true)
+                Spacer(Modifier.width(14.dp))
+                SpeakButton(t.zh)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                PinyinText(hit?.pinyin ?: t.py, style = MaterialTheme.typography.titleLarge)
                 hit?.level?.let { LevelBadge(it) }
             }
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                PinyinText(hit?.pinyin ?: t.py)
-                if (settings.showHanViet && hanViet.isNotBlank()) {
-                    Text(hanViet.uppercase(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary)
-                }
-                HorizontalDivider(Modifier.padding(vertical = 4.dp))
-                Text(
-                    when {
-                        hit != null -> hit!!.meaning
-                        loaded -> "Không tìm thấy trong từ điển."
-                        else -> "…"
-                    },
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+            if (settings.showHanViet && hanViet.isNotBlank()) {
+                Text("Hán Việt: ${hanViet.uppercase()}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary)
             }
-        },
-        confirmButton = { TextButton(onClick = onOpen) { Text("Chi tiết") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Đóng") } },
-    )
+            Text(
+                when {
+                    hit != null -> hit!!.meaning
+                    loaded -> "Không tìm thấy trong từ điển."
+                    else -> "…"
+                },
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = onOpen) { Text("Chi tiết") }
+                TextButton(onClick = onDismiss) { Text("Đóng") }
+            }
+        }
+    }
 }

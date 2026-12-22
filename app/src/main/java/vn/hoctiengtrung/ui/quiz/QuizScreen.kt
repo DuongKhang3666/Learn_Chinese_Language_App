@@ -1,5 +1,10 @@
 package vn.hoctiengtrung.ui.quiz
 
+import vn.hoctiengtrung.ui.components.countUp
+import vn.hoctiengtrung.ui.components.StepContent
+import vn.hoctiengtrung.ui.components.StudyBar
+import vn.hoctiengtrung.ui.components.AnswerSheet
+import vn.hoctiengtrung.ui.components.Celebrate
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,12 +17,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
+import vn.hoctiengtrung.ui.components.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -82,7 +87,20 @@ fun QuizScreen(nav: Nav) {
     val container = LocalContainer.current
     val vm: QuizVM = viewModel { QuizVM(container.repository) }
 
-    Scaffold(topBar = { BackTopBar("Trắc nghiệm", onBack = { nav.back() }) }) { padding ->
+    val active = vm.started && !vm.loading && vm.index < vm.questions.size
+    Scaffold(
+        topBar = {
+            if (active) StudyBar("Trắc nghiệm", vm.index + 1, vm.questions.size, onBack = { nav.back() })
+            else BackTopBar("Trắc nghiệm", onBack = { nav.back() })
+        },
+        bottomBar = {
+            if (active && vm.chosen >= 0) {
+                val q = vm.questions[vm.index]
+                val ok = vm.chosen == q.answerIndex
+                AnswerSheet(ok, if (vm.index + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả", { vm.next() }, if (ok) null else ({ WordLine(q.item) }))
+            }
+        },
+    ) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
             when {
                 vm.loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
@@ -120,7 +138,9 @@ fun QuizScreen(nav: Nav) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text("${vm.correct}/${vm.questions.size}", style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.primary)
+                    val good = vm.correct * 10 >= vm.questions.size * 7
+                    Celebrate(if (vm.correct == vm.questions.size) "满分" else "真棒", party = good)
+                    Text("${countUp(vm.correct)}/${vm.questions.size}", style = MaterialTheme.typography.displayMedium)
                     Text(
                         when {
                             vm.correct == vm.questions.size -> "Tuyệt vời! Không sai câu nào."
@@ -144,20 +164,8 @@ fun QuizScreen(nav: Nav) {
                     OutlinedButton(onClick = { nav.back() }, modifier = Modifier.fillMaxWidth()) { Text("Xong") }
                 }
                 else -> {
-                    val q = vm.questions[vm.index]
-                    Column(Modifier.fillMaxSize()) {
-                        LinearProgressIndicator(
-                            progress = { (vm.index + 1f) / vm.questions.size },
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                        )
-                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
-                            QuestionView(q, vm.chosen, onChoose = { vm.choose(it) })
-                        }
-                        if (vm.chosen >= 0) {
-                            Button(onClick = { vm.next() }, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
-                                Text(if (vm.index + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả")
-                            }
-                        }
+                    StepContent(vm.index) { i ->
+                        QuestionView(vm.questions[i], if (i == vm.index) vm.chosen else -1, onChoose = { vm.choose(it) })
                     }
                 }
             }

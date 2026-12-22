@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'preact/hooks'
-import { Check, Undo2, Volume2 } from 'lucide-preact'
+import { Check, ChevronDown, Undo2 } from 'lucide-preact'
 import { checkPinyin, effectiveMode, type PinyinVerdict } from '../data/pinyinCheck'
 import { formatInterval, type Card as SrsCard } from '../data/fsrs'
 import * as R from '../data/repo'
 import { REVIEW_MODES, settings, updateSettings, type ReviewMode } from '../data/settings'
 import { speak } from '../data/tts'
-import { Card, Hanzi, TtsWarning, WordDetails } from '../ui/components'
+import { Card, Hanzi, PlayIcon, Progress, TtsWarning, WordDetails } from '../ui/components'
+import { Celebrate, CountUp } from '../ui/feedback'
 import { shortMeaning } from '../ui/pinyin'
 import { nav, useKept } from '../ui/router'
 
@@ -91,12 +92,12 @@ export function Review() {
       <header class="tab-header">
         <div class="grow">
           <h1 class="headline">Ôn tập</h1>
-          {st.loaded && <div class="small muted">Còn {remaining} · Đã ôn {st.done}</div>}
+          {st.loaded && <div class="small muted">Còn {remaining}, đã ôn {st.done}</div>}
         </div>
         {st.last && <button type="button" class="icon-btn" aria-label="Hoàn tác" title="Hoàn tác" onClick={undo}><Undo2 size={22} /></button>}
         <div class="menu-wrap">
           <button type="button" class="btn text" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
-            {REVIEW_MODES.find((m) => m.id === mode)!.label} ▾
+            {REVIEW_MODES.find((m) => m.id === mode)!.label} <ChevronDown size={18} class="chev" />
           </button>
           {menu && (
             <div class="menu" role="menu">
@@ -114,11 +115,13 @@ export function Review() {
         </div>
       </header>
 
+      {cur && st.done > 0 && <div class="review-progress"><Progress value={st.done / (st.done + remaining)} /></div>}
       {!cur ? <Finished done={st.done} onReload={reload} /> : (
         <>
           <main class="page-body">
             <TtsWarning />
-            <Card class={`review-card ${st.revealed ? '' : 'front'}`} onClick={st.revealed || typing ? undefined : () => set({ revealed: true })}>
+            <div class={`deck ${remaining === 1 ? 'last' : remaining === 2 ? 'two' : ''}`}>
+            <Card key={`${cur.item.key}-${cur.card.reps}-${st.revealed}`} class={`review-card ${st.revealed ? 'back' : 'front'}`} onClick={st.revealed || typing ? undefined : () => set({ revealed: true })}>
               {!st.revealed ? (
                 <>
                   <Front item={cur.item} mode={curMode} hint={st.hint} onHint={() => set({ hint: true })} />
@@ -131,6 +134,7 @@ export function Review() {
                 </>
               )}
             </Card>
+            </div>
           </main>
           <div class="page-footer above-nav">
             {!st.revealed && typing ? <PinyinInput key={cur.item.key + cur.card.reps} onSubmit={submitTyped} /> : !st.revealed ? (
@@ -164,9 +168,7 @@ function Front({ item, mode, hint, onHint }: { item: R.StudyItem; mode: ReviewMo
     </div>
   )
   return (
-    <span class="icon-btn tonal xl" role="button" aria-label="Nghe lại" onClick={(e) => { e.stopPropagation(); speak(item.hanzi) }}>
-      <Volume2 size={48} />
-    </span>
+    <PlayIcon class="xl" size={48} label="Nghe lại" onPlay={() => speak(item.hanzi)} />
   )
 }
 
@@ -191,15 +193,15 @@ function TypedResult({ input, verdict, target }: { input: string; verdict: Pinyi
 }
 
 function Finished({ done, onReload }: { done: number; onReload: () => void }) {
-  const next = R.nextLesson()
+  const next = R.nextItem()
   return (
     <main class="page-body result">
-      <div class="emoji">{done > 0 ? '🎉' : '☕'}</div>
-      <div class="title-l center">{done > 0 ? `Xong! Bạn đã ôn ${done} lượt.` : 'Chưa có từ nào cần ôn'}</div>
+      {done > 0 ? <Celebrate seal="完成" /> : <Hanzi text="休息" />}
+      <div class="title-l center">{done > 0 ? <>Xong! Bạn đã ôn <CountUp value={done} /> lượt.</> : 'Chưa có từ nào cần ôn'}</div>
       <p class="muted center">Từ sắp quên sẽ tự xuất hiện ở đây đúng lúc. Trong lúc chờ, hãy học thêm từ mới hoặc luyện tập.</p>
       {next && (
-        <button type="button" class="btn filled block" onClick={() => nav.go(`/lesson/${next.level}/${next.lesson}`)}>
-          Học bài mới: {R.levelName(next.level)} · Bài {next.lesson}
+        <button type="button" class="btn filled block" onClick={() => nav.go(R.itemRoute(next))}>
+          Học tiếp: {R.itemLabel(next)}
         </button>
       )}
       <button type="button" class="btn outlined block" onClick={() => nav.go('/quiz')}>Làm trắc nghiệm</button>

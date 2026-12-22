@@ -5,19 +5,23 @@ Cách dùng:
     python -I tools/build_content.py <thư_mục_dữ_liệu_thô>
 
 Thư mục dữ liệu thô cần có (tải bằng tools/download_data.sh):
-    complete.min.json        drkameleon/complete-hsk-vocabulary (MIT) — từ vựng HSK 3.0 cấp 1–9
+    complete.min.json        drkameleon/complete-hsk-vocabulary (MIT) — pinyin, độ thông dụng, nghĩa tiếng Anh
     CVDICT.u8                ph0ngp/CVDICT (CC BY-SA 4.0) — từ điển Trung–Việt
     unihan/Unihan_*.txt      Unicode Unihan — âm Hán Việt (kVietnamese)
     graphics.txt             skishore/makemeahanzi (Arphic PL) — nét viết
     cmn_sentences.tsv.bz2, vie_sentences.tsv.bz2, eng_sentences.tsv.bz2,
     cmn-vie_links.tsv.bz2, cmn-eng_links.tsv.bz2   Tatoeba (CC BY 2.0 FR) — câu ví dụ
 
-Nội dung biên soạn tay trong tools/curated/: words_*.tsv, examples_*.tsv, grammar_*.json, reading_*.json.
+Cấp HSK của từ, chữ lấy theo đề cương HSK mới (11/2025, thi từ 2026) trong tools/syllabus/ (ofou/hsk, MIT).
+Từ chỉ có trong danh sách HSK 2021 được giữ ở cấp 8 = "Mở rộng" để thẻ ôn cũ không mất nội dung.
+
+Nội dung biên soạn tay trong tools/curated/: lessons.txt (bài theo chủ đề HSK 1–3), words_*.tsv, examples_*.tsv, grammar_*.json, reading_*.json.
 
 Schema bảng lấy từ app/schemas/.../ContentDatabase/<version>.json do Room xuất ra,
 nên file .db luôn khớp đúng với entity Kotlin.
 """
 import bz2
+import csv
 import json
 import os
 import re
@@ -26,11 +30,21 @@ import sys
 import unicodedata
 from collections import defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from audio_pack import pack_audio  # noqa: E402
+from exams import count_items, exam_files, parse_exam  # noqa: E402
+import polyphones
+from topic_lessons import load_topics, topic_lessons  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_DIR = os.path.join(ROOT, "app", "schemas", "vn.hoctiengtrung.data.content.ContentDatabase")
 OUT = os.path.join(ROOT, "app", "src", "main", "assets", "content.db")
 CURATED_DIR = os.path.join(ROOT, "tools", "curated")
-LESSON_SIZE = 15
+SYLLABUS_DIR = os.path.join(ROOT, "tools", "syllabus")
+EXTRA_LEVEL = 8  # từ ngoài đề cương mới
+SYLLABUS_LEVEL = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7}
+POS_CODE = {"名": "n", "动": "v", "形": "a", "副": "d", "代": "r", "量": "q", "介": "p", "连": "c", "助": "u",
+            "叹": "e", "数": "m", "拟声": "o"}
 HAN_RE = re.compile(r"[㐀-鿿豈-﫿]")
 
 # ---------------------------------------------------------------- pinyin
@@ -306,6 +320,11 @@ HANVIET_OVERRIDES.update({
     "捕": "bổ", "铅": "diên", "栏": "lan",
 })
 
+# Từ mới của đề cương 2025
+HANVIET_OVERRIDES.update({
+    "洲": "châu", "椎": "chùy", "侄": "điệt", "蝴": "hồ", "激": "kích", "漱": "thấu", "甥": "sanh", "璨": "xán", "璀": "thôi", "簸": "bá", "矗": "súc", "淳": "thuần", "喷": "phún", "嚏": "đế", "梭": "toa", "钢": "cương", "疙": "ngật", "瘩": "đáp", "耘": "vân", "骼": "cách", "夯": "hãng", "暨": "kỵ", "煎": "tiên", "肴": "hào", "侥": "nghiêu", "湛": "trạm", "抉": "quyết", "莅": "lị", "聆": "linh", "腼": "miễn", "腆": "điến", "茉": "mạt", "莉": "lị", "螃": "bàng", "蟹": "giải", "跷": "khiêu", "惬": "khiếp", "锲": "khiết", "睐": "lãi", "眶": "khuông", "帚": "trửu", "扫": "tảo", "邃": "thúy", "檐": "diêm", "疵": "tì", "轴": "trục", "揠": "yết", "紊": "vặn", "淤": "ứ", "帷": "duy", "幄": "ác", "熨": "uất", "粕": "phách", "蹋": "đạp", "辗": "triển", "蛀": "chú", "茁": "truất", "嚣": "hiêu", "憨": "hàm",
+})
+
 # HSK 7–9: chữ thiếu âm hoặc bị lấy âm Nôm
 HANVIET_OVERRIDES.update({
     "哦": "nga", "哎": "ai", "唉": "ai", "勒": "lặc", "嘿": "hắc", "尴": "giam", "尬": "giới",
@@ -443,11 +462,14 @@ def load_curated_words():
             line = line.rstrip("\n\r")
             if not line.strip() or line.startswith("#"):
                 continue
+            # File sau (words_z_*.tsv) chỉ ghi đè những cột có nội dung.
             cols = (line.split("	") + [""] * 6)[:6]
             k, hv, m, ez, ev, py = (c.strip() for c in cols)
             if ez and not ev:
                 print(f"  CẢNH BÁO {fn}:{ln}: câu ví dụ thiếu bản dịch")
-            out[k] = dict(hanviet=hv, meaning=m, ex_zh=ez, ex_vi=ev, pinyin=py)
+            new = dict(hanviet=hv, meaning=m, ex_zh=ez, ex_vi=ev, pinyin=py)
+            old = out.get(k)
+            out[k] = {f: v or old[f] for f, v in new.items()} if old else new
     return out
 
 
@@ -470,6 +492,43 @@ def load_curated_examples():
                 continue
             out[cols[0]].append((cols[1], cols[2]))
     return out
+
+
+def load_syllabus():
+    """Đề cương mới: {từ: (cấp, thứ tự, pinyin, từ loại)}; từ có nhiều âm / nhiều cấp lấy cấp thấp nhất."""
+    out = {}
+    for x in csv.DictReader(open(os.path.join(SYLLABUS_DIR, "words.csv"), encoding="utf-8-sig")):
+        w = re.sub(r"\d", "", x["词语"])  # 本1, 点2: chữ số đánh dấu nghĩa
+        pos = [POS_CODE[p] for p in re.split("[、（）()]", x["词性"]) if p in POS_CODE]
+        out.setdefault(w, (SYLLABUS_LEVEL[x["级别"][0]], len(out), x["拼音"].split("/")[0], ",".join(pos)))
+    return out
+
+
+def load_char_levels(fn):
+    return {x["汉字"]: SYLLABUS_LEVEL[x["级别"][0]]
+            for x in csv.DictReader(open(os.path.join(SYLLABUS_DIR, fn), encoding="utf-8-sig"))}
+
+
+def load_theme_lessons():
+    """lessons.txt → {cấp: [(tên chặng, tên bài, [từ])]}"""
+    out, level, unit = defaultdict(list), 0, ""
+    for line in open(os.path.join(CURATED_DIR, "lessons.txt"), encoding="utf-8"):
+        line = line.strip()
+        if line.startswith("= "):
+            level = int(line[2:])
+        elif line.startswith("## "):
+            unit = line[3:]
+        elif line and not line.startswith("#"):
+            title, ws = line.split(":", 1)
+            out[level].append((unit, title.strip(), ws.split()))
+    return out
+
+
+def search_text(*parts):
+    """Bỏ dấu tiếng Việt, chữ thường, mỗi từ có dấu cách hai bên: "Học tập" → " hoc tap "."""
+    t = unicodedata.normalize("NFD", " ".join(parts).lower().replace("đ", "d"))
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return " " + " ".join(re.findall(r"[a-z0-9]+", t)) + " "
 
 
 def main(raw):
@@ -509,15 +568,27 @@ def main(raw):
         return best_reading(rs, tone)
 
     print("Đọc HSK…")
+    syllabus = load_syllabus()
     hsk = json.load(open(os.path.join(raw, "complete.min.json"), encoding="utf-8"))
-    words = []
-    seen = set()
+    by_word = {}
     for w in hsk:
-        lv = [int(l[1:]) for l in w.get("l", []) if l.startswith("n")]
-        if not lv or w["s"] in seen:
-            continue
-        seen.add(w["s"])
-        form = pick_form(w, mandarin)
+        by_word.setdefault(w["s"], w)
+    old_list = [w["s"] for w in by_word.values() if any(l.startswith("n") for l in w.get("l", []))]
+    todo = list(syllabus) + [s for s in old_list if s not in syllabus]
+    words = []
+    for simp in todo:
+        syl = syllabus.get(simp)
+        w = by_word.get(simp)
+        if w is None:
+            # Từ mới chưa có trong complete-hsk-vocabulary: lấy từ CVDICT, khớp pinyin đề cương.
+            c = by_simp.get(simp, [])
+            c = [x for x in c if plain(x[1]) == plain(syl[2])] or c
+            low = [x for x in c if x[1][:1].islower()] or c
+            trad, pin = (low[0][0], low[0][1]) if low else (simp, syl[2])
+            form = {"i": {"n": pin, "y": " ".join(numeric_to_marks(x) for x in pin.split())}, "t": trad, "m": []}
+            w = {"s": simp, "f": [form]}
+        else:
+            form = pick_form(w, mandarin)
         num = form["i"]["n"]
         y = form["i"]["y"]
         if re.search(r"\d", y):
@@ -557,19 +628,53 @@ def main(raw):
         words.append(dict(
             simplified=w["s"], traditional=trad, pinyin=y, pinyinPlain=plain(num),
             hanViet=" ".join(hv), meaningVi=meaning_vi,
-            meaningEn="; ".join(form.get("m", [])[:4]), pos=",".join(w.get("p", [])),
-            level=min(lv), freq=w.get("q") or 10**9, num=num,
+            meaningEn="; ".join(form.get("m", [])[:4]), pos=",".join(w.get("p", [])) or (syl[3] if syl else ""),
+            level=syl[0] if syl else EXTRA_LEVEL, freq=w.get("q") or 0, num=num,
         ))
 
-    # Thứ tự giáo trình: theo cấp, trong cấp ưu tiên từ thông dụng trước.
-    words.sort(key=lambda x: (x["level"], x["freq"], len(x["simplified"])))
-    per_level = defaultdict(int)
-    for i, w in enumerate(words, start=1):
-        w["id"] = i
-        n = per_level[w["level"]]
-        per_level[w["level"]] += 1
-        w["orderInLevel"] = n
-        w["lesson"] = n // LESSON_SIZE + 1
+    # Thứ tự giáo trình: HSK 1–3 theo chủ đề (lessons.txt); cấp cao hơn chia vòng và chủ đề (topic_lessons.py).
+    themes = load_theme_lessons()
+    topic_names, topic_of = load_topics()
+    topic_id = {k: i for i, (k, _) in enumerate(topic_names, 1)}
+    lost = [f'{w["simplified"]}({w["level"]})' for w in words if (w["level"], w["simplified"]) not in topic_of]
+    if lost:
+        sys.exit(f"LỖI topics.tsv: chưa có chủ đề cho {lost}")
+    for w in words:
+        w["topic"] = topic_id[topic_of[w["level"], w["simplified"]]]
+    by_level = defaultdict(list)
+    for w in words:
+        by_level[w["level"]].append(w)
+    words, lessons = [], []
+    for level in sorted(by_level):
+        ws = by_level[level]
+        if level in themes:
+            idx = {w["simplified"]: w for w in ws}
+            listed = [x for _, _, group in themes[level] for x in group]
+            if sorted(listed) != sorted(idx):
+                sys.exit(f"LỖI lessons.txt cấp {level}: thiếu {set(idx) - set(listed)}, thừa {set(listed) - set(idx)}, "
+                         f"trùng {[x for x in set(listed) if listed.count(x) > 1]}")
+            groups = [(unit, title, [idx[x] for x in group]) for unit, title, group in themes[level]]
+        else:
+            known = sorted((w for w in ws if w["freq"]), key=lambda x: (x["freq"], len(x["simplified"])))
+            unknown = [w for w in ws if not w["freq"]]
+            # Từ chưa có số liệu độ thông dụng: rải đều trong cấp.
+            step = (len(known) + len(unknown)) / (len(unknown) + 1)
+            for i, w in enumerate(unknown):
+                known.insert(round((i + 1) * step), w)
+            groups = topic_lessons(level, known, lambda w: topic_of[level, w["simplified"]], topic_names)
+        order = 0
+        units = []
+        for ln, (unit, title, group) in enumerate(groups, 1):
+            if unit and unit not in units:
+                units.append(unit)
+            unit_no = units.index(unit) + 1
+            lessons.append(dict(level=level, lesson=ln, unitNo=unit_no, unit=unit, title=title, wordCount=len(group),
+                                words=group))
+            for w in group:
+                words.append(w)
+                w["id"], w["orderInLevel"], w["lesson"] = len(words), order, ln
+                order += 1
+    per_level = {level: len(ws) for level, ws in by_level.items()}
     missing_vi = sum(1 for w in words if not w["meaningVi"])
     print(f"  {len(words)} từ; thiếu nghĩa tiếng Việt: {missing_vi}; theo cấp: {dict(per_level)}")
 
@@ -592,6 +697,9 @@ def main(raw):
             w["num"] = c["pinyin"]
             w["pinyinPlain"] = plain(c["pinyin"])
     print(f"  {len(curated)} từ đã biên soạn tay")
+
+    for w in words:
+        w["searchText"] = search_text(w["hanViet"], w["meaningVi"])
 
     # ---- Phân tách câu để sinh pinyin cho câu ví dụ
     reading = {}
@@ -626,6 +734,7 @@ def main(raw):
 
     def seg_pinyin(s):
         out, i = [], 0
+        toks, at = [], {}  # các từ đã tách; at[vị trí từ] = vị trí pinyin của từ một chữ
         while i < len(s):
             ch = s[i]
             if not HAN_RE.match(ch):
@@ -636,6 +745,7 @@ def main(raw):
                         out[-1] += p
                     else:
                         out.append(p)
+                        toks.append(ch)
                 i += 1
                 continue
             for L in range(min(max_len, len(s) - i), 0, -1):
@@ -658,11 +768,19 @@ def main(raw):
                         out.append(r2)
                     else:
                         out.append(join_syl(r.lower().split()))
+                    if L == 1:
+                        at[len(toks)] = len(out) - 1
+                    toks.append(seg)
                     i += L
                     break
             else:
                 out.append(ch)
+                toks.append(ch)
                 i += 1
+        for k, o in at.items():
+            r = polyphones.fix(toks, k) if len(toks) > 1 else None
+            if r:
+                out[o] = r
         return out
 
     def join_pinyin(parts):
@@ -689,11 +807,15 @@ def main(raw):
     def sentence_pinyin(s):
         return join_pinyin(seg_pinyin(s))
 
-    def token_pinyin(t):
+    def token_pinyin(t, toks=None, k=0):
         """Pinyin của một token (một từ) trong câu biên soạn; `字|pīnyīn` = chỉ định cách đọc."""
         if "|" in t:
             t, py = t.split("|", 1)
             return t, [py.replace("_", " ")]  # `小明|Xiǎo_Míng`: "_" = dấu cách trong pinyin
+        if len(t) == 1 and toks:
+            r = polyphones.fix(toks, k)
+            if r:
+                return t, [r]
         sp = seg_pinyin(t)
         # 儿化: 早点儿 → zǎodiǎnr
         if len(t) > 1 and t.endswith("儿") and len(sp) > 1 and sp[-1] == "ér":
@@ -707,8 +829,9 @@ def main(raw):
         """Câu biên soạn: các từ cách nhau bởi dấu cách, `字|pīnyīn` để chỉ định cách đọc.
         Trả về (câu có dấu cách giữa các từ, pinyin)."""
         toks, parts = [], []
-        for t in raw_zh.split():
-            t, sp = token_pinyin(t)
+        plain_toks = [t.split("|", 1)[0] for t in raw_zh.split()]
+        for k, t in enumerate(raw_zh.split()):
+            t, sp = token_pinyin(t, plain_toks, k)
             parts.extend(sp)
             toks.append(t)
         return " ".join(toks), join_pinyin(parts)
@@ -716,8 +839,9 @@ def main(raw):
     def curated_tokens(raw_zh):
         """[[từ, pinyin], …] cho bài đọc; dấu câu có pinyin rỗng."""
         out = []
-        for t in raw_zh.split():
-            t, sp = token_pinyin(t)
+        plain_toks = [t.split("|", 1)[0] for t in raw_zh.split()]
+        for k, t in enumerate(raw_zh.split()):
+            t, sp = token_pinyin(t, plain_toks, k)
             han = any(HAN_RE.match(c) for c in t)
             out.append([t, " ".join(sp) if han else ""])
         return out
@@ -778,44 +902,75 @@ def main(raw):
     if unknown:
         print(f"  CẢNH BÁO: {len(unknown)} từ trong examples_*.tsv không có trong HSK: {unknown[:20]}")
     print(f"  {sum(len(v) for v in extra_curated.values())} câu ví dụ biên soạn thêm")
-    examples = []
+    # Kho câu biên soạn (đã tách từ): dùng để "mượn" câu cho từ chưa đủ MIN_EXAMPLES câu.
+    MIN_EXAMPLES = 2
+    own = {}
+    pool = defaultdict(dict)  # từ → {câu: dịch}
+    def add_pool(zh, vi):
+        for t in {x.split("|", 1)[0] for x in zh.split()}:
+            if t in word_by_simp:
+                pool[t].setdefault(zh, vi)
     for w in words:
-        cur = curated.get(w["simplified"])
-        if cur and cur["ex_zh"]:
-            zh, py = curated_sentence(cur["ex_zh"])
-            examples.append(dict(id=len(examples) + 1, wordId=w["id"], zh=zh.replace(" ", ""),
-                                 pinyin=py, translation=cur["ex_vi"], lang="vi", seg=zh))
-            for ez, ev in extra_curated.get(w["simplified"], []):
-                zh2, py2 = curated_sentence(ez)
-                examples.append(dict(id=len(examples) + 1, wordId=w["id"], zh=zh2.replace(" ", ""),
-                                     pinyin=py2, translation=ev, lang="vi", seg=zh2))
+        k = w["simplified"]
+        cur = curated.get(k)
+        own[k] = ([(cur["ex_zh"], cur["ex_vi"])] if cur and cur["ex_zh"] else []) + extra_curated.get(k, [])
+        for zh, vi in own[k]:
+            add_pool(zh, vi)
+    for level in range(1, 8):
+        path = os.path.join(CURATED_DIR, f"grammar_{level}.json")
+        for it in json.load(open(path, encoding="utf-8")):
+            for e in it["examples"]:
+                add_pool(e["zh"], e["vi"])
+
+    def sentence_level(zh):
+        lv = [word_by_simp[t]["level"] for t in (x.split("|", 1)[0] for x in zh.split()) if t in word_by_simp]
+        return max(lv, default=9)
+
+    borrowed_use = defaultdict(int)
+    short = []
+    examples = []
+    def add_example(w, zh, py, tr, lang, seg):
+        examples.append(dict(id=len(examples) + 1, wordId=w["id"], zh=zh, pinyin=py, translation=tr, lang=lang, seg=seg))
+
+    for w in words:
+        k, lvl = w["simplified"], w["level"]
+        sents = list(dict(own[k]).items())
+        if len(sents) < MIN_EXAMPLES:
+            have = {z.replace(" ", "") for z, _ in sents}
+            opts = [(z, v) for z, v in pool[k].items() if z.replace(" ", "") not in have and len(z.split()) >= 3
+                    and sentence_level(z) <= max(lvl, 2) + 1]
+            opts.sort(key=lambda o: (max(0, sentence_level(o[0]) - lvl), borrowed_use[o[0]], abs(len(o[0].split()) - 7), o[0]))
+            for z, v in opts[:MIN_EXAMPLES - len(sents)]:
+                borrowed_use[z] += 1
+                sents.append((z, v))
+        for ez, ev in sents:
+            zh, py = curated_sentence(ez)
+            add_example(w, zh.replace(" ", ""), py, ev, "vi", zh)
+        have = {z.replace(" ", "").split("|")[0] for z, _ in sents}
+        cs = [c for c in candidates.get(k, []) if c[0] not in have]
+        if sents:
             # Giữ thêm tối đa 1 câu Tatoeba có bản dịch tiếng Việt, đủ dễ.
-            extra = [c for c in candidates.get(w["simplified"], [])
-                     if c[2] == "vi" and c[3] <= w["level"] + 1 and c[0] != zh.replace(" ", "")]
-            extra.sort(key=lambda c: abs(len(c[0]) - 9))
-            for s, tr, lang, hard in extra[:1]:
-                examples.append(dict(id=len(examples) + 1, wordId=w["id"], zh=s,
-                                     pinyin=sentence_pinyin(s), translation=tr, lang=lang, seg=""))
-            continue
-        cs = candidates.get(w["simplified"], [])
-        lvl = w["level"]
-        cs.sort(key=lambda c: (max(0, c[3] - lvl) > 1, c[2] != "vi", max(0, c[3] - lvl), abs(len(c[0]) - 9)))
-        picked = []
-        for s, tr, lang, hard in cs:
-            if s not in [p[0] for p in picked]:
-                picked.append((s, tr, lang))
-            if len(picked) == 2:
-                break
-        for s, tr, lang in picked:
-            examples.append(dict(id=len(examples) + 1, wordId=w["id"], zh=s,
-                                 pinyin=sentence_pinyin(s), translation=tr, lang=lang, seg=""))
+            cs = sorted((c for c in cs if c[2] == "vi" and c[3] <= lvl + 1), key=lambda c: abs(len(c[0]) - 9))[:1]
+        else:
+            cs.sort(key=lambda c: (max(0, c[3] - lvl) > 1, c[2] != "vi", max(0, c[3] - lvl), abs(len(c[0]) - 9)))
+            cs = list({c[0]: c for c in reversed(cs[:2])}.values())
+        for s, tr, lang, _ in cs:
+            add_example(w, s, sentence_pinyin(s), tr, lang, "")
+        if len(sents) < MIN_EXAMPLES:
+            short.append((lvl, k, len(sents)))
+    if "--short" in sys.argv:
+        for lvl, k, n in short:
+            print("THIẾU", lvl, k, n)
+    print(f"  {len(short)} từ chưa đủ {MIN_EXAMPLES} câu biên soạn: "
+          f"{ {l: sum(1 for x in short if x[0] == l) for l in range(1, 9)} }")
     with_ex = len({e["wordId"] for e in examples})
     print(f"  {len(examples)} câu ví dụ, {with_ex}/{len(words)} từ có ví dụ, "
           f"{sum(1 for e in examples if e['lang'] == 'vi')} câu có bản dịch tiếng Việt")
 
     # ---- Chữ Hán + nét viết
     print("Đọc nét viết…")
-    all_chars = sorted({c for w in words for c in w["simplified"] if HAN_RE.match(c)})
+    char_syllabus, char_writing = load_char_levels("chars.csv"), load_char_levels("chars_writing.csv")
+    all_chars = sorted({c for w in words for c in w["simplified"] if HAN_RE.match(c)} | set(char_syllabus) | set(char_writing))
     want = set(all_chars)
     strokes = {}
     with open(os.path.join(raw, "graphics.txt"), encoding="utf-8") as f:
@@ -832,19 +987,19 @@ def main(raw):
         ordered = ([best] if best else []) + [r for r in rs if r != best]
         chars.append(dict(ch=c, hanViet=", ".join(ordered[:4]),
             pinyin=mandarin.get(c, ""), meaningVi=clean_defs([d for e in cands[:2] for d in e[2]], 3),
-            strokes=strokes.get(c, "")))
+            strokes=strokes.get(c, ""), level=char_syllabus.get(c, 0), writeLevel=char_writing.get(c, 0)))
     print(f"  {len(chars)} chữ, {len(strokes)} có dữ liệu nét viết")
 
     # ---- Từ điển
     dict_rows = []
     for i, (trad, simp, pin, defs) in enumerate(cv, start=1):
         dict_rows.append(dict(id=i, simplified=simp, traditional=trad, pinyin=numeric_to_marks(pin),
-                              pinyinPlain=plain(pin), meaningVi=clean_defs(defs, 6)))
+                              pinyinPlain=plain(pin), meaningVi=(m := clean_defs(defs, 6)), searchText=search_text(m)))
 
     # ---- Ngữ pháp (tools/curated/grammar_*.json)
     lessons_per_level = defaultdict(int)
-    for w in words:
-        lessons_per_level[w["level"]] = max(lessons_per_level[w["level"]], w["lesson"])
+    for l in lessons:
+        lessons_per_level[l["level"]] = l["lesson"]
     # id cố định (ghi trong file) vì tiến độ lưu theo id: g:<id>, r:<id>. Mục mới chưa có id được cấp tiếp.
     def load_items(prefix):
         out = []
@@ -900,10 +1055,26 @@ def main(raw):
                              questions=json.dumps(qs, ensure_ascii=False)))
     print(f"  {len(readings)} bài đọc")
 
-    write_db(words, examples, chars, dict_rows, grammar, readings)
+    topics = [dict(id=topic_id[k], name=n) for k, n in topic_names]
+    # ---- Đề thi thử (tools/curated/exam_*.txt); HSK 1–2 có pinyin trên chữ như đề thật.
+    exams = []
+    for level, no, path in exam_files():
+        def show(t):
+            return curated_tokens(t) if level <= 2 and HAN_RE.search(t) else t
+        sections = parse_exam(path, level * 100 + no, show)
+        exams.append(dict(id=level * 100 + no, level=level, no=no,
+                          data=json.dumps(sections, ensure_ascii=False, separators=(",", ":"))))
+        print(f"  đề HSK {level} số {no}: {count_items(sections)} câu")
+    readings_of = defaultdict(set)
+    for _, simp, pin, _ in cv:
+        if pin[:1].islower():
+            readings_of[simp].add(pin.lower())
+    audio = pack_audio(words, readings_of, os.path.join(raw, "audio-cmn-src"))
+    write_db(words=words, lessons=lessons, examples=examples, chars=chars, dict=dict_rows, grammar=grammar,
+             readings=readings, topics=topics, exams=exams, audio=audio)
 
 
-def write_db(words, examples, chars, dict_rows, grammar, readings):
+def write_db(**tables):
     versions = sorted(int(f[:-5]) for f in os.listdir(SCHEMA_DIR) if f.endswith(".json"))
     schema = json.load(open(os.path.join(SCHEMA_DIR, f"{versions[-1]}.json"), encoding="utf-8"))["database"]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -924,12 +1095,8 @@ def write_db(words, examples, chars, dict_rows, grammar, readings):
         db.executemany(f"INSERT INTO {table} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
                        [[r[c] for c in cols] for r in rows])
 
-    insert("words", words)
-    insert("examples", examples)
-    insert("chars", chars)
-    insert("dict", dict_rows)
-    insert("grammar", grammar)
-    insert("readings", readings)
+    for table, rows in tables.items():
+        insert(table, rows)
     db.commit()
     db.execute("VACUUM")
     db.close()

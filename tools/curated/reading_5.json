@@ -1,1488 +1,245 @@
 [
  {
-  "id": 71,
-  "title": "Thói quen dùng điện thoại",
-  "titleZh": "低头族",
+  "id": 90,
+  "after": 14,
+  "title": "Bảo vệ môi trường từ việc nhỏ",
+  "titleZh": "从小事做起",
   "names": [
-   "低头族",
-   "低着头",
-   "叫做",
-   "学会",
-   "聊天",
-   "脖子",
-   "街上",
-   "长时间"
-  ],
-  "body": [
-   {
-    "zh": "走 在 街上 、 坐 在 地铁 里 ， 你 会 发现 很 多 人 都 低着头 看 手机 ， 人们 把 他们 叫做 “ 低头族 ” 。",
-    "vi": "Đi trên phố, ngồi trên tàu điện ngầm, bạn sẽ thấy rất nhiều người cúi đầu nhìn điện thoại, người ta gọi họ là \"hội cúi đầu\"."
-   },
-   {
-    "zh": "手机 确实 给 我们 的 生活 带来 了 很 多 方便 ， 可以 随时 了解 新闻 、 和 朋友 聊天 、 网上 购物 。",
-    "vi": "Điện thoại quả thực mang lại nhiều tiện lợi: có thể cập nhật tin tức, trò chuyện với bạn bè, mua sắm trực tuyến bất cứ lúc nào."
-   },
-   {
-    "zh": "但是 ， 长时间 看 手机 对 眼睛 和 脖子 都 不 好 。 更 重要 的 是 ， 有 的 家庭 吃饭 时 每 个 人 都 在 看 手机 ， 家人 之间 的 交流 越来越 少 。",
-    "vi": "Nhưng nhìn điện thoại lâu không tốt cho mắt và cổ. Quan trọng hơn, có gia đình lúc ăn cơm ai cũng nhìn điện thoại, giao tiếp giữa người thân ngày càng ít."
-   },
-   {
-    "zh": "因此 ， 我们 应该 学会 合理 地 使用 手机 ， 别 让 它 控制 我们 的 生活 。",
-    "vi": "Vì vậy, chúng ta nên học cách dùng điện thoại hợp lý, đừng để nó điều khiển cuộc sống của mình."
-   }
-  ],
-  "questions": [
-   {
-    "q": "\"Hội cúi đầu\" chỉ ai?",
-    "o": [
-     "Người làm việc chăm chỉ",
-     "Người luôn cúi nhìn điện thoại",
-     "Người hay xấu hổ"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Tác hại nào của việc dùng điện thoại được nhắc đến?",
-    "o": [
-     "Tốn tiền",
-     "Hại mắt, cổ và giảm giao tiếp gia đình",
-     "Mất ngủ"
-    ],
-    "a": 1
-   }
-  ],
-  "after": 1
- },
- {
-  "id": 72,
-  "title": "Thư xin lỗi",
-  "titleZh": "一 封 道歉 信",
-  "names": [
-   "原谅",
-   "林",
-   "道歉"
-  ],
-  "body": [
-   {
-    "zh": "亲爱 的 小 林 ：",
-    "vi": "Lâm thân mến:"
-   },
-   {
-    "zh": "上 周末 你 过 生日 ， 我 答应 一定 去 参加 你 的 聚会 ， 可是 最后 没 去 成 ， 真 对不起 ！",
-    "vi": "Cuối tuần trước là sinh nhật cậu, tớ đã hứa nhất định đến dự tiệc, nhưng cuối cùng không đi được, thật xin lỗi!"
-   },
-   {
-    "zh": "那 天 下午 ， 我 奶奶 突然 生病 住院 了 ， 我 一直 在 医院 照顾 她 ， 手机 也 没 电 了 ， 所以 没 能 及时 通知 你 。",
-    "vi": "Chiều hôm đó bà tớ đột nhiên ốm phải nhập viện, tớ ở bệnh viện chăm bà suốt, điện thoại cũng hết pin nên không báo kịp cho cậu."
-   },
-   {
-    "zh": "现在 奶奶 已经 出院 了 。 这 个 周末 我 想 请 你 吃饭 ， 补 上 你 的 生日 礼物 ， 希望 你 能 原谅 我 。",
-    "vi": "Bây giờ bà đã ra viện. Cuối tuần này tớ muốn mời cậu ăn cơm, bù quà sinh nhật cho cậu, mong cậu tha lỗi cho tớ."
-   },
-   {
-    "zh": "你 的 朋友 ： 小 张",
-    "vi": "Bạn của cậu: Tiểu Trương"
-   }
-  ],
-  "questions": [
-   {
-    "q": "Vì sao người viết không đến dự sinh nhật?",
-    "o": [
-     "Phải đi làm",
-     "Quên mất",
-     "Bà bị ốm phải nhập viện"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Người viết định làm gì để chuộc lỗi?",
-    "o": [
-     "Mời bạn ăn cơm và bù quà",
-     "Gửi hoa",
-     "Gọi điện xin lỗi"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 1
- },
- {
-  "id": 73,
-  "title": "Văn hóa trà Trung Quốc",
-  "titleZh": "功夫茶",
-  "names": [
-   "之所以",
-   "功夫茶",
-   "壶",
-   "来说",
-   "泡",
-   "潮州",
-   "聊",
-   "茶壶",
-   "茶杯",
-   "解渴"
-  ],
-  "body": [
-   {
-    "zh": "在 中国 南方 的 潮州 ， 人们 特别 喜欢 喝 一 种 茶 ， 叫 “ 功夫茶 ” 。",
-    "vi": "Ở Triều Châu miền nam Trung Quốc, người ta đặc biệt thích uống một loại trà gọi là \"trà công phu\"."
-   },
-   {
-    "zh": "之所以 叫 “ 功夫茶 ” ， 是 因为 泡 茶 的 过程 很 讲究 ， 需要 时间 和 技术 。 茶壶 和 茶杯 都 很 小 ， 每 次 只 倒 一点儿 。",
-    "vi": "Sở dĩ gọi là \"trà công phu\" là vì quá trình pha trà rất cầu kỳ, cần thời gian và kỹ thuật. Ấm và chén đều rất nhỏ, mỗi lần chỉ rót một chút."
-   },
-   {
-    "zh": "对 潮州 人 来说 ， 喝 功夫茶 不仅 是 为了 解渴 ， 更 是 一 种 生活 态度 。 朋友 来 了 ， 先 泡 一 壶 茶 ， 一边 喝 一边 聊 ， 不 着急 ， 不 紧张 。",
-    "vi": "Với người Triều Châu, uống trà công phu không chỉ để giải khát mà còn là một thái độ sống. Bạn đến chơi thì pha một ấm trà trước, vừa uống vừa trò chuyện, không vội vàng, không căng thẳng."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Vì sao gọi là \"trà công phu\"?",
-    "o": [
-     "Vì người pha biết võ",
-     "Vì trà rất đắt",
-     "Vì pha trà cầu kỳ, cần thời gian và kỹ thuật"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Với người Triều Châu, uống trà công phu là gì?",
-    "o": [
-     "Một môn thể thao",
-     "Chỉ để giải khát",
-     "Một thái độ sống"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 1
- },
- {
-  "id": 102,
-  "title": "Khám bệnh",
-  "titleZh": "看病",
-  "names": [
-   "一下",
-   "体温",
-   "医生",
-   "发炎",
-   "咳嗽",
-   "嗓子",
-   "张开",
-   "点儿",
-   "病人",
-   "觉"
-  ],
-  "body": [
-   {
-    "sp": "医生",
-    "zh": "你 哪儿 不 舒服 ？",
-    "vi": "Anh thấy khó chịu ở đâu?"
-   },
-   {
-    "sp": "病人",
-    "zh": "我 这 几 天 一直 咳嗽 ， 嗓子 很 疼 ， 晚上 睡 不 好 觉 ， 今天 早上 还 有点儿 发烧 。",
-    "vi": "Mấy hôm nay tôi ho liên tục, cổ họng rất đau, tối ngủ không ngon, sáng nay còn hơi sốt."
-   },
-   {
-    "sp": "医生",
-    "zh": "多 长 时间 了 ？ 量 过 体温 吗 ？",
-    "vi": "Bao lâu rồi? Đã đo nhiệt độ chưa?"
-   },
-   {
-    "sp": "病人",
-    "zh": "大概 三 天 了 。 早上 量 了 一下 ， 三 十 八 度 。",
-    "vi": "Khoảng ba ngày rồi. Sáng nay đo, ba mươi tám độ."
-   },
-   {
-    "sp": "医生",
-    "zh": "我 先 给 你 检查 一下 。 张开 嘴 ， 说 “ 啊 ” …… 嗓子 有点儿 发炎 ， 应该 是 感冒 引起 的 ， 不 太 严重 。",
-    "vi": "Tôi khám cho anh trước. Há miệng, nói \"a\"... Họng hơi viêm, chắc do cảm gây ra, không nghiêm trọng lắm."
-   },
-   {
-    "sp": "病人",
-    "zh": "需要 打针 吗 ？",
-    "vi": "Có cần tiêm không ạ?"
-   },
-   {
-    "sp": "医生",
-    "zh": "不用 。 我 给 你 开 点儿 药 ， 一 天 三 次 ， 饭 后 吃 。 这 几 天 多 喝 水 ， 多 休息 ， 别 吃 辣 的 。 如果 三 天 以后 还 发烧 ， 再 来 医院 。",
-    "vi": "Không cần. Tôi kê cho anh ít thuốc, ngày ba lần, uống sau ăn. Mấy ngày này uống nhiều nước, nghỉ ngơi nhiều, đừng ăn cay. Nếu ba ngày sau còn sốt thì quay lại viện."
-   },
-   {
-    "sp": "病人",
-    "zh": "好 的 ， 谢谢 医生 。",
-    "vi": "Vâng, cảm ơn bác sĩ."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Người bệnh sốt bao nhiêu độ?",
-    "o": [
-     "39 độ",
-     "38 độ",
-     "37 độ"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Bác sĩ cho rằng nguyên nhân là gì?",
-    "o": [
-     "Làm việc quá sức",
-     "Cảm gây viêm họng",
-     "Ăn đồ hỏng"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Thuốc uống thế nào?",
-    "o": [
-     "Ngày một lần trước khi ngủ",
-     "Khi nào đau thì uống",
-     "Ngày ba lần, sau ăn"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Khi nào cần quay lại viện?",
-    "o": [
-     "Một tuần sau",
-     "Nếu ba ngày sau vẫn sốt",
-     "Ngày mai"
-    ],
-    "a": 1
-   }
-  ],
-  "after": 1
- },
- {
-  "id": 34,
-  "title": "Bàn về điện thoại thông minh",
-  "titleZh": "智能 手机 的 利 与 弊",
-  "names": [
-   "智能",
-   "弊",
-   "利",
-   "与",
-   "依赖",
-   "低头",
-   "主持人",
-   "一家人",
-   "付款",
-   "反思",
-   "导航"
-  ],
-  "body": [
-   {
-    "sp": "主持人",
-    "zh": "今天 我们 讨论 的 话题 是 智能|zhìnéng 手机 。 张 教授 ， 您 怎么 看 ？",
-    "vi": "Chủ đề hôm nay chúng ta thảo luận là điện thoại thông minh. Thưa giáo sư Trương, ông nhìn nhận thế nào?"
-   },
-   {
-    "sp": "张 教授",
-    "zh": "手机 确实 给 我们 带来 了 很 大 的 方便 。 付款 、 导航 、 看 新闻 ， 一 部 手机 就 能 解决 。",
-    "vi": "Điện thoại quả thật mang lại cho chúng ta sự tiện lợi rất lớn. Thanh toán, chỉ đường, đọc tin tức — một chiếc điện thoại là giải quyết được."
-   },
-   {
-    "sp": "主持人",
-    "zh": "但是 也 有 人 担心 ， 大家 太 依赖 手机 了 。",
-    "vi": "Nhưng cũng có người lo rằng mọi người quá phụ thuộc vào điện thoại."
-   },
-   {
-    "sp": "张 教授",
-    "zh": "没错 。 现在 一家人 坐 在 一起 吃饭 ， 每 个 人 都 低头 看 手机 ， 谁 也 不 说话 。 这 种 现象 很 值得 我们 反思 。",
-    "vi": "Đúng vậy. Bây giờ cả nhà ngồi ăn cơm cùng nhau, ai cũng cúi đầu xem điện thoại, chẳng ai nói chuyện. Hiện tượng này rất đáng để chúng ta suy ngẫm."
-   },
-   {
-    "sp": "主持人",
-    "zh": "那 您 有 什么 建议 吗 ？",
-    "vi": "Vậy ông có lời khuyên gì không?"
-   },
-   {
-    "sp": "张 教授",
-    "zh": "手机 只是 工具 ， 关键 在于 怎么 使用 它 。 比如 ， 吃饭 和 睡觉 的 时候 可以 把 手机 放 远 一点儿 ， 多 花 些 时间 陪 家人 。",
-    "vi": "Điện thoại chỉ là công cụ, mấu chốt là sử dụng nó thế nào. Ví dụ, lúc ăn cơm và đi ngủ có thể để điện thoại xa ra một chút, dành nhiều thời gian hơn cho gia đình."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Theo giáo sư Trương, điện thoại mang lại gì?",
-    "o": [
-     "Sự tiện lợi rất lớn",
-     "Chỉ toàn tác hại",
-     "Nhiều tiền hơn"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Hiện tượng nào đáng suy ngẫm?",
-    "o": [
-     "Cả nhà ăn cơm nhưng ai cũng xem điện thoại",
-     "Trẻ em không có điện thoại",
-     "Điện thoại quá đắt"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Giáo sư khuyên gì?",
-    "o": [
-     "Để điện thoại xa khi ăn và ngủ, dành thời gian cho gia đình",
-     "Không dùng điện thoại nữa",
-     "Mua điện thoại mới"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 2
- },
- {
-  "id": 138,
-  "title": "Cuộc họp nhóm",
-  "titleZh": "小组会议",
-  "names": [
-   "一下",
-   "不能",
-   "分工",
-   "到场",
-   "到时候",
-   "发布会",
-   "周三",
-   "场地",
-   "小刘",
-   "小组会议",
-   "小陈",
-   "组长",
-   "群里",
-   "预算"
-  ],
-  "body": [
-   {
-    "sp": "组长",
-    "zh": "下 个 月 公司 要 办 一 个 产品 发布会 ， 今天 我们 讨论 一下 怎么 分工 。",
-    "vi": "Tháng sau công ty tổ chức buổi ra mắt sản phẩm, hôm nay chúng ta bàn cách phân công."
-   },
-   {
-    "sp": "小陈",
-    "zh": "我 以前 负责 过 类似 的 活动 ， 场地 和 设备 可以 交给 我 。 不过 预算 有限 ， 我 建议 选 公司 附近 的 酒店 ， 交通 也 方便 。",
-    "vi": "Tôi từng phụ trách hoạt động tương tự, địa điểm và thiết bị có thể giao cho tôi. Nhưng ngân sách có hạn, tôi đề nghị chọn khách sạn gần công ty, đi lại cũng tiện."
-   },
-   {
-    "sp": "小刘",
-    "zh": "我 来 负责 宣传 吧 。 除了 发 邀请 邮件 ， 我们 还 可以 在 网上 直播 ， 这样 不能 到场 的 客户 也 能 看到 。",
-    "vi": "Để tôi phụ trách truyền thông. Ngoài gửi email mời, chúng ta còn có thể livestream, như vậy khách không đến được cũng xem được."
-   },
-   {
-    "sp": "组长",
-    "zh": "直播 这 个 想法 不错 ， 但 要 注意 网络 一定 要 稳定 ， 最好 提前 测试 几 次 。 另外 ， 产品 介绍 的 材料 由 我 来 准备 。",
-    "vi": "Ý livestream hay, nhưng phải chú ý mạng nhất định ổn định, tốt nhất thử trước vài lần. Ngoài ra tài liệu giới thiệu sản phẩm để tôi chuẩn bị."
-   },
-   {
-    "sp": "小陈",
-    "zh": "那 我们 什么 时候 再 碰 一下 ？",
-    "vi": "Vậy khi nào chúng ta họp lại?"
-   },
-   {
-    "sp": "组长",
-    "zh": "下 周三 上午 吧 ， 到时候 每 个 人 汇报 一下 进展 。 有 问题 随时 在 群里 说 。",
-    "vi": "Sáng thứ Tư tuần sau nhé, đến lúc đó mỗi người báo cáo tiến độ. Có vấn đề gì cứ nói trong nhóm."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Tiểu Trần phụ trách việc gì?",
-    "o": [
-     "Truyền thông",
-     "Tài liệu sản phẩm",
-     "Địa điểm và thiết bị"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Trưởng nhóm lưu ý gì về livestream?",
-    "o": [
-     "Không nên livestream",
-     "Phải thuê người nổi tiếng",
-     "Mạng phải ổn định, nên thử trước"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Khi nào họp lại?",
-    "o": [
-     "Sáng thứ Tư tuần sau",
-     "Tháng sau",
-     "Ngày mai"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 4
- },
- {
-  "id": 139,
-  "title": "Người giao hàng",
-  "titleZh": "快递小哥",
-  "names": [
-   "一位",
-   "一天",
-   "分拣",
-   "大汗",
-   "头疼",
-   "好几",
-   "寒风",
-   "小区",
-   "小店",
-   "快递小哥",
-   "想办法",
-   "攒",
-   "李",
-   "淋湿",
-   "满头",
-   "特意",
-   "站点",
-   "纸条",
-   "老奶奶"
-  ],
-  "body": [
-   {
-    "zh": "早上 七 点 ， 当 很 多 人 还 在 睡觉 的 时候 ， 快递 员 小 李 已经 开始 一天 的 工作 了 。 他 先 到 站点 分拣 包裹 ， 然后 骑 着 电动车 ， 把 一 百 多 个 包裹 送 到 不同 的 小区 。",
-    "vi": "Bảy giờ sáng, khi nhiều người còn đang ngủ, shipper Tiểu Lý đã bắt đầu một ngày làm việc. Anh đến trạm phân loại bưu kiện, rồi đi xe máy điện giao hơn trăm gói hàng đến các khu chung cư khác nhau."
-   },
-   {
-    "zh": "这 份 工作 并 不 轻松 。 夏天 顶 着 太阳 ， 冬天 冒 着 寒风 ， 遇到 下雨 天 ， 还 得 想办法 不 让 包裹 被 淋湿 。 最 让 他 头疼 的 是 ， 有时候 打 了 好几 次 电话 ， 顾客 都 不 接 。",
-    "vi": "Công việc này không hề nhẹ nhàng. Mùa hè đội nắng, mùa đông chịu gió lạnh, gặp ngày mưa còn phải tìm cách để gói hàng không bị ướt. Điều làm anh đau đầu nhất là có khi gọi mấy lần khách đều không nghe."
-   },
-   {
-    "zh": "不过 ， 小 李 也 有 感到 温暖 的 时候 。 有 一 次 ， 一位 老奶奶 看 他 满头 大汗 ， 特意 给 他 倒 了 一 杯 水 ； 还 有 顾客 在 门口 贴 了 一 张 纸条 ： “ 辛苦 了 ， 谢谢 你 ！ ”",
-    "vi": "Tuy vậy Tiểu Lý cũng có lúc thấy ấm lòng. Có lần một cụ bà thấy anh mồ hôi đầy đầu, đặc biệt rót cho anh cốc nước; còn có khách dán tờ giấy ở cửa: \"Vất vả rồi, cảm ơn anh!\""
-   },
-   {
-    "zh": "小 李 说 ， 他 的 梦想 是 攒 够 钱 ， 回 老家 开 一 家 自己 的 小店 。 在 那 之前 ， 他 会 认真 送 好 每 一 个 包裹 。",
-    "vi": "Tiểu Lý nói ước mơ của anh là dành đủ tiền về quê mở một cửa hàng nhỏ của riêng mình. Trước lúc đó anh sẽ giao cẩn thận từng gói hàng."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Tiểu Lý mỗi ngày giao khoảng bao nhiêu gói hàng?",
-    "o": [
-     "Khoảng mười",
-     "Hơn một nghìn",
-     "Hơn một trăm"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Điều gì làm Tiểu Lý đau đầu nhất?",
-    "o": [
-     "Gọi nhiều lần khách không nghe",
-     "Xe hỏng",
-     "Lương thấp"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Ước mơ của Tiểu Lý là gì?",
-    "o": [
-     "Làm giám đốc công ty",
-     "Về quê mở cửa hàng nhỏ",
-     "Đi du lịch nước ngoài"
-    ],
-    "a": 1
-   }
-  ],
-  "after": 10
- },
- {
-  "id": 36,
-  "title": "Thất bại là mẹ thành công",
-  "titleZh": "失败 是 成功 之 母",
-  "body": [
-   {
-    "zh": "大学 毕业 那 年 ， 我 和 两 个 同学 一起 开 了 一 家 小 咖啡馆 。 我们 对 未来 充满 了 信心 。",
-    "vi": "Năm tốt nghiệp đại học, tôi cùng hai người bạn mở một quán cà phê nhỏ. Chúng tôi tràn đầy niềm tin vào tương lai."
-   },
-   {
-    "zh": "可是 ， 现实 很 快 给 了 我们 一 个 教训 。 因为 缺乏 经验 ， 店 的 位置 选 得 不 好 ， 顾客 很 少 。 不 到 一 年 ， 咖啡馆 就 关 门 了 ， 我们 还 欠 了 不少 钱 。",
-    "vi": "Nhưng thực tế nhanh chóng cho chúng tôi một bài học. Vì thiếu kinh nghiệm, vị trí quán chọn không tốt, khách rất ít. Chưa đầy một năm quán đã đóng cửa, chúng tôi còn nợ không ít tiền."
-   },
-   {
-    "zh": "那 段 时间 ， 我 非常 失望 ， 甚至 怀疑 自己 的 能力 。 后来 ， 我 慢慢 冷静 下来 ， 开始 总结 失败 的 原因 。",
-    "vi": "Khoảng thời gian đó, tôi vô cùng thất vọng, thậm chí nghi ngờ năng lực của bản thân. Về sau, tôi dần bình tĩnh lại, bắt đầu tổng kết nguyên nhân thất bại."
-   },
-   {
-    "zh": "三 年 后 ， 我 又 开 了 一 家 店 。 这 一 次 ， 我 做 了 充分 的 调查 ， 生意 越来越 好 。 现在 回 头 看 ， 正是 那 次 失败 让 我 成长 了 。",
-    "vi": "Ba năm sau, tôi lại mở một cửa hàng. Lần này tôi khảo sát kỹ lưỡng, việc kinh doanh ngày càng tốt. Giờ nhìn lại, chính lần thất bại đó đã giúp tôi trưởng thành."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Vì sao quán cà phê đầu tiên đóng cửa?",
-    "o": [
-     "Thiếu kinh nghiệm, vị trí không tốt",
-     "Cà phê dở",
-     "Bị bạn lừa"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Sau thất bại, tác giả đã làm gì?",
-    "o": [
-     "Bình tĩnh tổng kết nguyên nhân",
-     "Bỏ cuộc hẳn",
-     "Ra nước ngoài"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Lần thứ hai tác giả thành công nhờ đâu?",
-    "o": [
-     "Khảo sát kỹ lưỡng",
-     "May mắn",
-     "Có nhiều tiền hơn"
-    ],
-    "a": 0
-   }
-  ],
-  "names": [
-   "母",
-   "之",
-   "咖啡馆"
-  ],
-  "after": 11
- },
- {
-  "id": 112,
-  "title": "Đàm phán giá",
-  "titleZh": "讨价还价",
-  "names": [
-   "付款",
-   "哎呀",
-   "手感",
-   "老板",
-   "茶壶",
-   "讨价还价",
-   "讲价",
-   "诚心",
-   "顾客"
-  ],
-  "body": [
-   {
-    "sp": "顾客",
-    "zh": "老板 ， 这 个 茶壶 怎么 卖 ？",
-    "vi": "Ông chủ, cái ấm trà này bán thế nào?"
-   },
-   {
-    "sp": "老板",
-    "zh": "这 可是 手工 做 的 ， 八 百 块 。",
-    "vi": "Đây là đồ làm thủ công đấy, tám trăm tệ."
-   },
-   {
-    "sp": "顾客",
-    "zh": "八 百 ？ 太 贵 了 吧 ！ 我 在 前面 那 家 店 看到 一 个 差不多 的 ， 才 五 百 。",
-    "vi": "Tám trăm? Đắt quá đi! Tôi thấy ở cửa hàng phía trước có cái gần giống chỉ năm trăm."
-   },
-   {
-    "sp": "老板",
-    "zh": "那 不 一样 ， 他们 的 是 机器 做 的 。 你 看 这 个 颜色 和 手感 ， 一般 的 茶壶 比 不 了 。 这样 吧 ， 你 诚心 要 的话 ， 七 百 。",
-    "vi": "Cái đó khác, của họ làm bằng máy. Anh xem màu sắc và cảm giác cầm này, ấm thường không sánh được. Thế này nhé, anh thật lòng muốn mua thì bảy trăm."
-   },
-   {
-    "sp": "顾客",
-    "zh": "六 百 吧 ， 六 百 我 马上 买 ， 再 加 四 个 杯子 。",
-    "vi": "Sáu trăm đi, sáu trăm tôi mua ngay, thêm bốn cái chén nữa."
-   },
-   {
-    "sp": "老板",
-    "zh": "哎呀 ， 你 真 会 讲价 。 六 百 五 ， 杯子 送 你 ， 不 能 再 少 了 。",
-    "vi": "Ôi, anh mặc cả giỏi thật. Sáu trăm rưỡi, tặng chén, không bớt được nữa."
-   },
-   {
-    "sp": "顾客",
-    "zh": "好 吧 ， 成交 ！ 能 用 手机 付款 吗 ？",
-    "vi": "Được rồi, chốt! Trả bằng điện thoại được không?"
-   }
-  ],
-  "questions": [
-   {
-    "q": "Ông chủ lúc đầu đòi bao nhiêu?",
-    "o": [
-     "500 tệ",
-     "800 tệ",
-     "700 tệ"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Vì sao ông chủ nói ấm của mình đắt hơn?",
-    "o": [
-     "Rất cổ",
-     "Làm thủ công",
-     "Hàng nhập khẩu"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Cuối cùng khách mua với giá nào?",
-    "o": [
-     "600 tệ",
-     "700 tệ, không có chén",
-     "650 tệ, được tặng chén"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 13
- },
- {
-  "id": 91,
-  "title": "Bàn về làm việc từ xa",
-  "titleZh": "在家办公",
-  "names": [
-   "不会",
-   "不是",
-   "书房",
-   "做完",
-   "允许",
-   "分心",
-   "刘洋",
-   "办公",
-   "在家办公",
-   "张华",
-   "当面",
-   "玩",
-   "说实话"
-  ],
-  "body": [
-   {
-    "sp": "张华",
-    "zh": "听说 你们 公司 现在 允许 员工 在 家 办公 了 ？",
-    "vi": "Nghe nói công ty các anh giờ cho nhân viên làm việc ở nhà rồi à?"
-   },
-   {
-    "sp": "刘洋",
-    "zh": "是 啊 ， 每 周 可以 在 家 工作 两 天 。 刚 开始 我 特别 高兴 ， 不用 挤 地铁 ， 早上 还 能 多 睡 一会儿 。",
-    "vi": "Đúng vậy, mỗi tuần được làm ở nhà hai ngày. Lúc đầu tôi rất vui, không phải chen tàu điện, sáng còn ngủ thêm được chút."
-   },
-   {
-    "sp": "张华",
-    "zh": "那 不是 挺 好 的 吗 ？ 效率 会 不会 受 影响 ？",
-    "vi": "Thế chẳng phải tốt lắm sao? Hiệu suất có bị ảnh hưởng không?"
-   },
-   {
-    "sp": "刘洋",
-    "zh": "说实话 ， 有 好处 也 有 坏处 。 在 家 容易 分心 ， 孩子 一会儿 叫 我 ， 一会儿 又 想 玩 ， 有时候 一 上午 什么 也 没 做完 。",
-    "vi": "Nói thật là có lợi cũng có hại. Ở nhà dễ phân tâm, con lúc thì gọi, lúc lại đòi chơi, có khi cả buổi sáng chẳng làm xong việc gì."
-   },
-   {
-    "sp": "张华",
-    "zh": "那 你 是 怎么 解决 的 ？",
-    "vi": "Vậy anh giải quyết thế nào?"
-   },
-   {
-    "sp": "刘洋",
-    "zh": "后来 我 在 书房 专门 安排 了 一 个 工作 的 地方 ， 并且 规定 好 上班 时间 。 到 了 时间 就 关上 门 ， 家人 也 慢慢 习惯 了 。",
-    "vi": "Sau đó tôi bố trí riêng một góc làm việc trong phòng sách và quy định giờ làm. Đến giờ thì đóng cửa, người nhà cũng dần quen."
-   },
-   {
-    "sp": "张华",
-    "zh": "看来 关键 还是 要 管理 好 自己 的 时间 。",
-    "vi": "Xem ra mấu chốt vẫn là quản lý tốt thời gian của mình."
-   },
-   {
-    "sp": "刘洋",
-    "zh": "没错 。 而且 我 发现 ， 和 同事 当面 交流 也 很 重要 ， 所以 我 还是 喜欢 一半 在 家 、 一半 在 公司 的 方式 。",
-    "vi": "Đúng vậy. Hơn nữa tôi nhận ra giao tiếp trực tiếp với đồng nghiệp cũng quan trọng, nên tôi vẫn thích cách nửa ở nhà, nửa ở công ty."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Công ty của Lưu Dương cho làm ở nhà mấy ngày một tuần?",
-    "o": [
-     "Cả tuần",
-     "Hai ngày",
-     "Ba ngày"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Khó khăn khi làm ở nhà của Lưu Dương là gì?",
-    "o": [
-     "Không có máy tính",
-     "Dễ phân tâm vì con",
-     "Mạng chậm"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Lưu Dương thích cách làm việc nào?",
-    "o": [
-     "Hoàn toàn ở nhà",
-     "Hoàn toàn ở công ty",
-     "Nửa ở nhà, nửa ở công ty"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 15
- },
- {
-  "id": 114,
-  "title": "Nghề nghiệp mới",
-  "titleZh": "新职业",
-  "names": [
-   "保障",
-   "宠物",
-   "年轻人",
-   "整理师",
-   "新职业",
-   "来说",
-   "节奏"
-  ],
-  "body": [
-   {
-    "zh": "随着 社会 的 发展 ， 出现 了 许多 过去 没有 的 职业 。 比如 ， 有 的 人 专门 帮 别人 整理 房间 ， 叫 “ 整理师 ” ； 有 的 人 在 网上 陪 别人 打 游戏 ； 还 有 的 人 帮 宠物 拍照 、 设计 衣服 。",
-    "vi": "Cùng với sự phát triển của xã hội, xuất hiện nhiều nghề trước đây không có. Ví dụ có người chuyên giúp người khác dọn dẹp phòng, gọi là \"chuyên gia sắp xếp\"; có người chơi game cùng người khác trên mạng; còn có người chụp ảnh, thiết kế quần áo cho thú cưng."
-   },
-   {
-    "zh": "这些 新 职业 的 出现 ， 反映 了 人们 需求 的 变化 。 生活 节奏 越来越 快 ， 很 多 人 没有 时间 做 家务 ， 就 愿意 花 钱 请 专业 的 人 来 帮忙 。",
-    "vi": "Sự xuất hiện của các nghề mới phản ánh sự thay đổi nhu cầu. Nhịp sống ngày càng nhanh, nhiều người không có thời gian làm việc nhà nên sẵn lòng bỏ tiền thuê người chuyên nghiệp giúp."
-   },
-   {
-    "zh": "对 年轻人 来说 ， 新 职业 提供 了 更 多 的 选择 。 他们 可以 把 自己 的 爱好 变成 工作 ， 时间 也 比较 自由 。",
-    "vi": "Với giới trẻ, nghề mới mang đến nhiều lựa chọn hơn. Họ có thể biến sở thích thành công việc, thời gian cũng khá tự do."
-   },
-   {
-    "zh": "不过 ， 这些 职业 往往 收入 不 稳定 ， 也 缺少 保障 。 所以 专家 建议 ， 选择 新 职业 之前 ， 最好 先 了解 清楚 ， 并且 不断 提高 自己 的 专业 能力 。",
-    "vi": "Tuy nhiên những nghề này thường thu nhập không ổn định, cũng thiếu bảo đảm. Vì vậy chuyên gia khuyên trước khi chọn nghề mới nên tìm hiểu rõ và không ngừng nâng cao năng lực chuyên môn."
-   }
-  ],
-  "questions": [
-   {
-    "q": "\"Chuyên gia sắp xếp\" làm gì?",
-    "o": [
-     "Giúp người khác dọn dẹp phòng",
-     "Bán đồ nội thất",
-     "Sắp xếp lịch họp"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Vì sao có nghề mới xuất hiện?",
-    "o": [
-     "Chính phủ yêu cầu",
-     "Lương cao hơn nghề cũ",
-     "Nhu cầu của con người thay đổi"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Nhược điểm của nghề mới là gì?",
-    "o": [
-     "Phải làm ban đêm",
-     "Quá nhàm chán",
-     "Thu nhập không ổn định, thiếu bảo đảm"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 16
- },
- {
-  "id": 113,
-  "title": "Đi tàu cao tốc",
-  "titleZh": "坐高铁",
-  "names": [
-   "上海",
+   "从小事做起",
+   "做起",
    "出行",
-   "十几",
-   "坐高铁",
+   "分类",
+   "小事",
+   "污染",
+   "购物袋",
+   "资源",
+   "尽量",
+   "利用"
+  ],
+  "body": [
+   {
+    "zh": "现在 ， 环境 污染 已经 成为 一 个 严重 的 问题 。 空气 不 干净 ， 河 水 变 脏 ， 很 多 动物 也 失去 了 家 。",
+    "vi": "Hiện nay ô nhiễm môi trường đã trở thành vấn đề nghiêm trọng. Không khí không sạch, nước sông bẩn, nhiều động vật cũng mất nhà."
+   },
+   {
+    "zh": "很 多 人 觉得 保护 环境 是 政府 的 事 ， 跟 自己 没 关系 。 其实 ， 每 个 人 都 可以 从 小事 做起 。",
+    "vi": "Nhiều người cho rằng bảo vệ môi trường là việc của chính phủ, không liên quan đến mình. Thực ra ai cũng có thể bắt đầu từ việc nhỏ."
+   },
+   {
+    "zh": "比如 ， 去 超市 买 东西 时 自己 带 购物袋 ， 少 用 塑料袋 ； 离开 房间 时 记得 关 灯 ； 短 距离 出行 尽量 走路 或者 骑 自行车 。",
+    "vi": "Ví dụ, đi siêu thị tự mang túi, dùng ít túi ni-lông; rời phòng nhớ tắt đèn; đi quãng ngắn cố gắng đi bộ hoặc xe đạp."
+   },
+   {
+    "zh": "另外 ， 我们 还 应该 把 垃圾 分类 。 这样 ， 有些 垃圾 可以 再 利用 ， 既 节约 了 资源 ， 又 减少 了 污染 。",
+    "vi": "Ngoài ra chúng ta còn nên phân loại rác. Như vậy một số rác có thể tái sử dụng, vừa tiết kiệm tài nguyên vừa giảm ô nhiễm."
+   },
+   {
+    "zh": "这些 事情 看 起来 很 小 ， 但是 如果 每 个 人 都 坚持 去 做 ， 我们 的 地球 就 会 变 得 更 美丽 。",
+    "vi": "Những việc này trông có vẻ nhỏ, nhưng nếu ai cũng kiên trì làm, trái đất của chúng ta sẽ đẹp hơn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Theo bài, ai có thể bảo vệ môi trường?",
+    "o": [
+     "Chỉ nhà khoa học",
+     "Mỗi người đều có thể",
+     "Chỉ chính phủ"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Việc nào KHÔNG được nhắc đến trong bài?",
+    "o": [
+     "Phân loại rác",
+     "Tự mang túi đi siêu thị",
+     "Trồng cây trên núi"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Phân loại rác có lợi gì?",
+    "o": [
+     "Tiết kiệm tài nguyên và giảm ô nhiễm",
+     "Làm nhà sạch hơn",
+     "Kiếm được nhiều tiền"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 267,
+  "after": 1,
+  "title": "Bức thư 20 năm (1): Chiếc hộp trong nhà cũ",
+  "titleZh": "二十 年 前 的 信 （ 一 ）",
+  "names": [
+   "林芳",
+   "陈建国",
+   "信封",
+   "邮票",
+   "犹豫",
+   "去世"
+  ],
+  "body": [
+   {
+    "zh": "林芳|Lín_Fāng 的 奶奶 去世 以后 ， 老 房子 要 卖 掉 了 。",
+    "vi": "Sau khi bà nội của Lâm Phương qua đời, ngôi nhà cũ sắp được bán."
+   },
+   {
+    "zh": "周末 ， 她 回去 整理 东西 。 在 奶奶 的 床 下 ， 她 发现 了 一 个 旧 盒子 。",
+    "vi": "Cuối tuần, cô về dọn đồ. Dưới giường của bà, cô phát hiện một chiếc hộp cũ."
+   },
+   {
+    "zh": "盒子 里 有 几 张 照片 和 一 封 信 。 信封 上 写 着 收 信 人 的 名字 “ 陈建国|Chén_Jiànguó ” ， 却 没有 地址 ， 也 没有 邮票 。",
+    "vi": "Trong hộp có mấy tấm ảnh và một bức thư. Trên phong bì ghi tên người nhận “Trần Kiến Quốc”, nhưng không có địa chỉ, cũng không có tem."
+   },
+   {
+    "zh": "信 上 的 时间 是 二十 年 前 。 这 是 一 封 没有 寄 出去 的 信 。",
+    "vi": "Ngày tháng trên thư là hai mươi năm trước. Đây là một bức thư chưa từng gửi đi."
+   },
+   {
+    "zh": "林芳|Lín_Fāng 从来 没有 听 奶奶 提 过 这 个 名字 。 她 犹豫 了 很 久 ， 最后 还是 没有 打开 。",
+    "vi": "Lâm Phương chưa từng nghe bà nhắc đến cái tên này. Cô do dự rất lâu, cuối cùng vẫn không mở ra."
+   },
+   {
+    "zh": "“ 既然 是 奶奶 的 信 ， 我 就 应该 把 它 送 到 。 ”",
+    "vi": "“Đã là thư của bà thì mình nên đưa nó đến nơi.”"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Bức thư có gì đặc biệt?",
+    "o": [
+     "Viết bằng tiếng nước ngoài",
+     "Không có tên người nhận",
+     "Chưa từng được gửi"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Lâm Phương quyết định gì?",
+    "o": [
+     "Đưa thư đến người nhận",
+     "Mở thư đọc",
+     "Vứt đi"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 268,
+  "after": 30,
+  "title": "Bức thư 20 năm (2): Manh mối",
+  "titleZh": "二十 年 前 的 信 （ 二 ）",
+  "names": [
+   "林芳",
+   "陈建国",
+   "南京",
    "当天",
-   "线路"
+   "退休"
   ],
   "body": [
    {
-    "zh": "二 十 年 前 ， 从 北京 到 上海 坐 火车 要 十几 个 小时 ， 很 多 人 只能 在 车上 过 一 夜 。 如今 ， 坐 高铁 只 需要 四 个 多 小时 ， 早上 出发 ， 中午 就 能 到 。",
-    "vi": "Hai mươi năm trước, từ Bắc Kinh đến Thượng Hải đi tàu mất hơn chục tiếng, nhiều người phải qua đêm trên tàu. Ngày nay đi tàu cao tốc chỉ mất hơn bốn tiếng, sáng đi trưa đã tới."
+    "zh": "可是 ， 去 哪儿 找 一 个 不 认识 的 人 呢 ？",
+    "vi": "Nhưng biết đi đâu tìm một người không quen?"
    },
    {
-    "zh": "中国 的 高铁 发展 得 非常 快 ， 线路 已经 连接 了 大部分 城市 。 高铁 不仅 速度 快 ， 而且 准时 、 安全 、 舒适 ， 越来越 多 的 人 出行 时 首先 选择 高铁 。",
-    "vi": "Tàu cao tốc Trung Quốc phát triển rất nhanh, tuyến đường đã nối phần lớn thành phố. Tàu cao tốc không chỉ nhanh mà còn đúng giờ, an toàn, thoải mái, ngày càng nhiều người ưu tiên chọn tàu cao tốc khi đi lại."
+    "zh": "林芳|Lín_Fāng 仔细 看 那些 照片 。 其中 一 张 是 年轻 的 奶奶 和 一 位 男 青年 ， 他们 站 在 一 所 小学 门口 。",
+    "vi": "Lâm Phương xem kỹ những tấm ảnh. Trong đó có một tấm là bà hồi trẻ và một thanh niên, họ đứng trước cổng một trường tiểu học."
    },
    {
-    "zh": "高铁 也 改变 了 人们 的 生活 方式 。 有 的 人 住 在 小 城市 ， 每 天 坐 高铁 到 大 城市 上班 ； 周末 ， 很 多 家庭 坐 高铁 去 附近 的 城市 旅游 ， 当天 就 能 回来 。",
-    "vi": "Tàu cao tốc cũng thay đổi lối sống. Có người sống ở thành phố nhỏ, ngày ngày đi tàu cao tốc lên thành phố lớn làm việc; cuối tuần nhiều gia đình đi tàu đến thành phố gần đó du lịch, trong ngày là về."
+    "zh": "她 把 照片 发 到 网上 ， 没 想到 当天 晚上 就 有 人 回复 ： “ 这 是 我 的 母校 ， 现在 已经 改 名字 了 。 ”",
+    "vi": "Cô đăng ảnh lên mạng, không ngờ ngay tối đó có người trả lời: “Đây là trường cũ của tôi, giờ đã đổi tên rồi.”"
    },
    {
-    "zh": "当然 ， 高铁 的 票价 比 普通 火车 贵 一些 。 不过 考虑 到 节省 的 时间 ， 大多数 人 认为 还是 值得 的 。",
-    "vi": "Đương nhiên giá vé tàu cao tốc đắt hơn tàu thường một chút. Nhưng xét thời gian tiết kiệm được, đa số cho rằng vẫn đáng."
+    "zh": "第二 天 ， 她 给 学校 打 了 电话 。 老师 查 了 半天 ， 告诉 她 ： “ 陈建国|Chén_Jiànguó 是 我们 学校 以前 的 老师 ， 退休 以后 搬 到 南京|Nánjīng 去 了 。 ”",
+    "vi": "Hôm sau, cô gọi điện cho trường. Thầy giáo tra hồi lâu rồi bảo: “Trần Kiến Quốc là giáo viên cũ của trường chúng tôi, nghỉ hưu rồi chuyển đến Nam Kinh.”"
+   },
+   {
+    "zh": "学校 只有 他 十 年 前 的 地址 。 林芳|Lín_Fāng 马上 买 了 去 南京|Nánjīng 的 火车票 。",
+    "vi": "Trường chỉ có địa chỉ mười năm trước của ông. Lâm Phương lập tức mua vé tàu đi Nam Kinh."
    }
   ],
   "questions": [
    {
-    "q": "Hiện nay đi tàu cao tốc Bắc Kinh–Thượng Hải mất bao lâu?",
+    "q": "Manh mối đầu tiên từ đâu?",
     "o": [
-     "Hai tiếng",
-     "Hơn bốn tiếng",
-     "Hơn mười tiếng"
+     "Một người họ hàng",
+     "Nội dung thư",
+     "Tấm ảnh trước cổng trường"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Trần Kiến Quốc từng làm nghề gì?",
+    "o": [
+     "Giáo viên",
+     "Người đưa thư",
+     "Bác sĩ"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 269,
+  "after": 5,
+  "title": "Bức thư 20 năm (3): Người nhận thư",
+  "titleZh": "二十 年 前 的 信 （ 三 ）",
+  "names": [
+   "林芳",
+   "陈建国",
+   "南京",
+   "抖"
+  ],
+  "body": [
+   {
+    "zh": "南京|Nánjīng 的 冬天 很 冷 。 林芳|Lín_Fāng 按照 地址 找到 了 一 座 老 楼 。",
+    "vi": "Mùa đông Nam Kinh rất lạnh. Lâm Phương theo địa chỉ tìm được một tòa nhà cũ."
+   },
+   {
+    "zh": "开门 的 是 一 位 头发 全 白 的 老人 。 听 到 奶奶 的 名字 ， 他 的 手 抖 了 一下 。",
+    "vi": "Mở cửa là một cụ già tóc bạc trắng. Nghe tên bà, tay ông run lên."
+   },
+   {
+    "zh": "“ 我 就是 陈建国|Chén_Jiànguó 。 快 请 进 。 ”",
+    "vi": "“Tôi chính là Trần Kiến Quốc. Mau mời vào.”"
+   },
+   {
+    "zh": "原来 ， 他 和 奶奶 是 同事 ， 一起 在 农村 的 小学 教 了 五 年 书 。 有 一 年 冬天 ， 学校 着火 了 ， 他 为了 救 学生 受 了 重伤 。",
+    "vi": "Thì ra ông và bà là đồng nghiệp, cùng dạy năm năm ở trường tiểu học nông thôn. Một mùa đông nọ, trường bị cháy, ông bị thương nặng vì cứu học sinh."
+   },
+   {
+    "zh": "“ 那时候 ， 是 你 奶奶 每 天 走 十 里 路 来 医院 照顾 我 。 后来 她 突然 搬走 了 ， 我 一直 不 知道 原因 。 ”",
+    "vi": "“Hồi đó, bà cháu ngày nào cũng đi bộ mười dặm đến viện chăm tôi. Về sau bà đột ngột chuyển đi, tôi mãi không biết lý do.”"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Ông bị thương vì sao?",
+    "o": [
+     "Tai nạn xe",
+     "Bị ngã",
+     "Cứu học sinh trong đám cháy"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Bà nội đã làm gì cho ông?",
+    "o": [
+     "Viết thư mỗi tuần",
+     "Ngày nào cũng đến chăm",
+     "Cho ông mượn tiền"
     ],
     "a": 1
-   },
-   {
-    "q": "Tàu cao tốc thay đổi lối sống thế nào?",
-    "o": [
-     "Mọi người không đi du lịch nữa",
-     "Có người sống ở thành phố nhỏ, đi làm ở thành phố lớn",
-     "Mọi người bán ô tô"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Nhược điểm của tàu cao tốc được nhắc đến là gì?",
-    "o": [
-     "Hay trễ giờ",
-     "Không an toàn",
-     "Giá vé đắt hơn tàu thường"
-    ],
-    "a": 2
    }
-  ],
-  "after": 19
- },
- {
-  "id": 38,
-  "title": "Sức mạnh của đọc sách",
-  "titleZh": "阅读 的 力量",
-  "body": [
-   {
-    "zh": "有人 说 ： “ 读书 是 最 便宜 的 旅行 。 ” 一 本 好 书 可以 带 我们 去 从来 没有 去 过 的 地方 ， 认识 各种各样 的 人 。",
-    "vi": "Có người nói: \"Đọc sách là chuyến du lịch rẻ nhất.\" Một cuốn sách hay có thể đưa ta đến những nơi chưa từng đến, quen biết đủ loại người."
-   },
-   {
-    "zh": "然而 ， 在 这 个 信息 爆炸 的 时代 ， 愿意 安静 地 读 完 一 本 书 的 人 越来越 少 了 。 大家 更 习惯 在 手机 上 看 短 文章 、 短 视频 。",
-    "vi": "Tuy nhiên, trong thời đại bùng nổ thông tin này, người chịu yên lặng đọc hết một cuốn sách ngày càng ít. Mọi người quen đọc bài ngắn, xem video ngắn trên điện thoại hơn."
-   },
-   {
-    "zh": "这些 碎片化 的 内容 虽然 有趣 ， 却 很 难 让 人 进行 深入 的 思考 。 而 读 一 本 完整 的 书 ， 能 培养 我们 的 耐心 和 独立 思考 的 能力 。",
-    "vi": "Những nội dung vụn vặt này tuy thú vị nhưng khó khiến người ta suy nghĩ sâu sắc. Còn đọc trọn một cuốn sách có thể rèn luyện sự kiên nhẫn và khả năng tư duy độc lập."
-   },
-   {
-    "zh": "所以 ， 不妨 每 天 抽 出 半 个 小时 ， 放下 手机 ， 拿 起 一 本 书 。",
-    "vi": "Vì vậy, chi bằng mỗi ngày dành ra nửa tiếng, bỏ điện thoại xuống, cầm lên một cuốn sách."
-   }
-  ],
-  "names": [
-   "爆炸",
-   "碎片化",
-   "不妨",
-   "各种各样"
-  ],
-  "questions": [
-   {
-    "q": "Vì sao đọc sách được gọi là \"chuyến du lịch rẻ nhất\"?",
-    "o": [
-     "Đưa ta đến nơi chưa từng đến",
-     "Sách rất rẻ",
-     "Có thể đọc khi đi du lịch"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Nhược điểm của nội dung vụn vặt là gì?",
-    "o": [
-     "Khó khiến người ta suy nghĩ sâu",
-     "Không thú vị",
-     "Quá dài"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Tác giả đề nghị gì?",
-    "o": [
-     "Mỗi ngày dành nửa tiếng đọc sách",
-     "Bỏ hẳn điện thoại",
-     "Chỉ xem video ngắn"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 23
- },
- {
-  "id": 75,
-  "title": "Một chuyến đi Vân Nam",
-  "titleZh": "云南 之 旅",
-  "names": [
-   "丽江",
-   "之",
-   "云南",
-   "古城",
-   "大理",
-   "旅",
-   "沿着",
-   "湖边"
-  ],
-  "body": [
-   {
-    "zh": "去年 暑假 ， 我 和 两 个 同学 去 云南 旅行 了 十 天 。",
-    "vi": "Kỳ nghỉ hè năm ngoái, tôi cùng hai bạn học đi du lịch Vân Nam mười ngày."
-   },
-   {
-    "zh": "我们 先 到 了 大理 。 那里 天 很 蓝 ， 空气 很 新鲜 ， 我们 租 了 自行车 ， 沿着 湖边 骑 了 一 整 天 。",
-    "vi": "Chúng tôi đến Đại Lý trước. Ở đó trời rất xanh, không khí trong lành, chúng tôi thuê xe đạp đi dọc bờ hồ cả ngày."
-   },
-   {
-    "zh": "然后 我们 去 了 丽江 古城 。 古城 里 的 房子 都 很 有 特色 ， 晚上 到处 都 是 音乐 和 游客 ， 热闹 极了 。",
-    "vi": "Sau đó chúng tôi đến cổ trấn Lệ Giang. Nhà cửa trong cổ trấn rất đặc sắc, buổi tối đâu đâu cũng có âm nhạc và du khách, náo nhiệt vô cùng."
-   },
-   {
-    "zh": "这 次 旅行 让 我 认识 了 很 多 少数 民族 的 文化 ， 也 让 我 和 同学 的 友谊 更 深 了 。",
-    "vi": "Chuyến đi này giúp tôi biết thêm văn hóa nhiều dân tộc thiểu số, cũng làm tình bạn của tôi với các bạn sâu đậm hơn."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Ở Đại Lý họ đã làm gì?",
-    "o": [
-     "Thuê xe đạp đi dọc bờ hồ",
-     "Leo núi",
-     "Đi thuyền"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Buổi tối ở cổ trấn Lệ Giang thế nào?",
-    "o": [
-     "Rất yên tĩnh",
-     "Không có ai",
-     "Rất náo nhiệt"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 23
- },
- {
-  "id": 39,
-  "title": "Thành phố và nông thôn",
-  "titleZh": "城市 还是 农村",
-  "names": [
-   "老赵",
-   "小赵",
-   "好不容易"
-  ],
-  "body": [
-   {
-    "sp": "小赵|Xiǎo_Zhào",
-    "zh": "爸 ， 我 想 辞职 ， 回 老家 种 水果 。",
-    "vi": "Bố, con muốn nghỉ việc, về quê trồng hoa quả."
-   },
-   {
-    "sp": "老赵|Lǎo_Zhào",
-    "zh": "什么 ？ 你 好不容易 在 大 城市 找到 了 工作 ， 怎么 又 要 回来 ？",
-    "vi": "Cái gì? Con khó khăn lắm mới tìm được việc ở thành phố lớn, sao lại muốn về?"
-   },
-   {
-    "sp": "小赵",
-    "zh": "城市 里 压力 太 大 了 ， 房租 又 贵 ， 每 天 加班 到 很 晚 。 而且 现在 农村 的 条件 越来越 好 ， 可以 通过 网络 把 水果 卖 到 全国 。",
-    "vi": "Ở thành phố áp lực lớn quá, tiền thuê nhà lại đắt, ngày nào cũng tăng ca đến khuya. Hơn nữa giờ điều kiện nông thôn ngày càng tốt, có thể bán hoa quả qua mạng ra cả nước."
-   },
-   {
-    "sp": "老赵",
-    "zh": "种 水果 可 没 你 想 的 那么 容易 ， 天气 不 好 的话 ， 一 年 的 辛苦 就 白 费 了 。",
-    "vi": "Trồng hoa quả không dễ như con nghĩ đâu, thời tiết không tốt thì vất vả một năm coi như đổ sông đổ biển."
-   },
-   {
-    "sp": "小赵",
-    "zh": "这些 我 都 考虑 过 了 。 我 打算 先 跟 您 学 一 年 ， 再 慢慢 扩大 规模 。",
-    "vi": "Những điều này con đều cân nhắc rồi. Con định học bố một năm trước, rồi từ từ mở rộng quy mô."
-   },
-   {
-    "sp": "老赵",
-    "zh": "既然 你 已经 决定 了 ， 那 我 支持 你 。",
-    "vi": "Nếu con đã quyết định rồi thì bố ủng hộ con."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Tiểu Triệu muốn làm gì?",
-    "o": [
-     "Về quê trồng hoa quả",
-     "Đổi công ty",
-     "Đi du học"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Vì sao Tiểu Triệu không muốn ở thành phố?",
-    "o": [
-     "Áp lực lớn, tiền nhà đắt, tăng ca",
-     "Không tìm được việc",
-     "Không có bạn"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Cuối cùng người bố phản ứng thế nào?",
-    "o": [
-     "Ủng hộ",
-     "Kiên quyết phản đối",
-     "Không nói gì"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 24
- },
- {
-  "id": 33,
-  "title": "Câu chuyện người thợ gốm",
-  "titleZh": "老 陶匠 的 故事",
-  "names": [
-   "陶匠",
-   "精美",
-   "泥",
-   "师父",
-   "裂",
-   "不再",
-   "拜",
-   "师",
-   "闻名"
-  ],
-  "body": [
-   {
-    "zh": "从前 ， 有 一 位 老 陶匠|táojiàng ， 他 做 的 碗 非常 精美 ， 远 近 闻名 。",
-    "vi": "Ngày xưa có một người thợ gốm già, những chiếc bát ông làm vô cùng tinh xảo, xa gần đều biết tiếng."
-   },
-   {
-    "zh": "一 天 ， 一 个 年轻 人 来 拜 他 为 师 。 老 陶匠 让 他 每 天 只 做 一 件 事 ： 和 泥 。 三 个 月 过去 了 ， 年轻 人 终于 忍不住 问 ： “ 师父 ， 我 什么 时候 才 能 学 做 碗 ？ ”",
-    "vi": "Một hôm, một chàng trai trẻ đến xin bái ông làm thầy. Người thợ gốm già bảo cậu mỗi ngày chỉ làm một việc: nhào đất. Ba tháng trôi qua, chàng trai cuối cùng không nhịn được hỏi: \"Thưa thầy, bao giờ con mới được học làm bát?\""
-   },
-   {
-    "zh": "老 陶匠 笑 着 说 ： “ 泥 和 不 好 ， 做 出来 的 碗 一 烧 就 会 裂 。 基础 打 得 越 好 ， 以后 的 路 才 走 得 越 远 。 ”",
-    "vi": "Người thợ gốm cười nói: \"Đất nhào không tốt thì bát làm ra đem nung là nứt. Nền móng càng vững, đường sau này mới đi được càng xa.\""
-   },
-   {
-    "zh": "年轻 人 听 了 ， 不再 抱怨 ， 认真 地 练习 。 几 年 以后 ， 他 也 成为 了 一 位 有名 的 陶匠 。",
-    "vi": "Chàng trai nghe xong, không còn than phiền nữa, chăm chỉ luyện tập. Mấy năm sau, cậu cũng trở thành một thợ gốm nổi tiếng."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Ba tháng đầu chàng trai phải làm gì?",
-    "o": [
-     "Chỉ nhào đất",
-     "Làm bát",
-     "Nung gốm"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Vì sao người thầy bắt nhào đất lâu như vậy?",
-    "o": [
-     "Nền tảng tốt thì mới đi xa được",
-     "Để thử lòng kiên nhẫn của học trò",
-     "Vì thiếu người làm"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Bài học của câu chuyện là gì?",
-    "o": [
-     "Phải xây nền tảng vững chắc",
-     "Nên đổi thầy nếu học chậm",
-     "Làm gốm rất dễ"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 26
- },
- {
-  "id": 103,
-  "title": "Mua sắm qua livestream",
-  "titleZh": "直播带货",
-  "names": [
-   "一下",
-   "主播",
-   "夸大",
-   "带货",
-   "气氛",
-   "田里",
-   "直播带货"
-  ],
-  "body": [
-   {
-    "zh": "最近 几 年 ， “ 直播 带货 ” 在 中国 非常 流行 。 主播 一边 在 手机 镜头 前 介绍 商品 ， 一边 回答 观众 的 问题 ， 观众 看到 喜欢 的 东西 ， 点 一下 就 能 购买 。",
-    "vi": "Mấy năm gần đây \"livestream bán hàng\" rất thịnh hành ở Trung Quốc. Người dẫn vừa giới thiệu hàng trước ống kính điện thoại vừa trả lời câu hỏi của khán giả, khán giả thấy món thích chỉ cần bấm là mua được."
-   },
-   {
-    "zh": "和 传统 的 网上 购物 相比 ， 直播 更 直接 、 更 有趣 。 顾客 可以 看到 商品 的 真实 样子 ， 还 能 马上 提问 。 有些 有名 的 主播 ， 一 场 直播 就 能 卖 出 上 亿 元 的 商品 。",
-    "vi": "So với mua sắm trực tuyến truyền thống, livestream trực tiếp và thú vị hơn. Khách thấy được hình dáng thật của hàng, còn hỏi ngay được. Có người dẫn nổi tiếng, một buổi live bán được hàng trăm triệu tệ."
-   },
-   {
-    "zh": "直播 也 给 农民 带来 了 新 的 机会 。 不少 农民 拿 起 手机 ， 在 田里 直接 卖 自己 种 的 水果 和 蔬菜 ， 收入 比 以前 提高 了 很 多 。",
-    "vi": "Livestream cũng mang đến cơ hội mới cho nông dân. Không ít nông dân cầm điện thoại, bán trực tiếp hoa quả rau củ mình trồng ngay ngoài ruộng, thu nhập tăng nhiều so với trước."
-   },
-   {
-    "zh": "不过 ， 直播 带货 也 存在 一些 问题 。 有的 主播 夸大 商品 的 效果 ， 有的 商品 质量 跟 介绍 的 不 一样 。 所以 ， 专家 提醒 大家 ， 购物 时 要 保持 冷静 ， 不要 因为 气氛 热闹 就 冲动 消费 。",
-    "vi": "Tuy nhiên livestream bán hàng cũng tồn tại vấn đề. Có người dẫn thổi phồng công dụng sản phẩm, có hàng chất lượng khác với giới thiệu. Vì vậy chuyên gia nhắc mọi người khi mua sắm phải bình tĩnh, đừng vì không khí sôi động mà tiêu dùng bốc đồng."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Ưu điểm của livestream so với mua sắm trực tuyến truyền thống là gì?",
-    "o": [
-     "Hàng luôn rẻ hơn",
-     "Thấy hàng thật và hỏi ngay được",
-     "Giao hàng nhanh hơn"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Livestream giúp nông dân thế nào?",
-    "o": [
-     "Học trồng cây mới",
-     "Vay tiền dễ hơn",
-     "Bán trực tiếp nông sản, tăng thu nhập"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Chuyên gia khuyên điều gì?",
-    "o": [
-     "Giữ bình tĩnh, đừng mua bốc đồng",
-     "Chỉ mua hàng đắt",
-     "Không bao giờ mua qua live"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 26
- },
- {
-  "id": 137,
-  "title": "Ngụ ngôn: Ếch ngồi đáy giếng",
-  "titleZh": "井底之蛙",
-  "names": [
-   "不到",
-   "东海",
-   "井",
-   "井底",
-   "井底之蛙",
-   "井边",
-   "卡住",
-   "右脚",
-   "左脚",
-   "废弃",
-   "海龟",
-   "狭窄",
-   "玩",
-   "看看",
-   "眼界",
-   "自以为是",
-   "路过",
-   "青蛙",
-   "骄傲"
-  ],
-  "body": [
-   {
-    "zh": "从前 ， 有 一 只 青蛙 住 在 一 口 废弃 的 井 里 。 它 每 天 在 井底 跳 来 跳 去 ， 觉得 自己 的 生活 快乐 极了 。",
-    "vi": "Ngày xưa có một con ếch sống trong một cái giếng bỏ hoang. Ngày nào nó cũng nhảy tới nhảy lui dưới đáy giếng, thấy cuộc sống của mình vui cực kỳ."
-   },
-   {
-    "zh": "有 一 天 ， 一 只 从 东海 来 的 大 海龟 路过 井边 。 青蛙 骄傲 地 对 它 说 ： “ 你 看 ， 我 住 的 地方 多 好 啊 ！ 我 是 这里 的 主人 ， 想 怎么 玩 就 怎么 玩 。 你 为什么 不 下来 看看 呢 ？ ”",
-    "vi": "Một hôm, một con rùa biển lớn từ biển Đông đi ngang miệng giếng. Ếch kiêu ngạo nói: \"Anh xem, chỗ tôi ở tốt biết bao! Tôi là chủ ở đây, muốn chơi sao thì chơi. Sao anh không xuống xem?\""
-   },
-   {
-    "zh": "海龟 想 进去 ， 可是 它 的 左脚 还 没 伸 进去 ， 右脚 就 被 卡住 了 。 于是 它 退 了 回来 ， 对 青蛙 说 ： “ 你 见过 大海 吗 ？ 大海 宽 得 看 不到 边 ， 深 得 看 不到 底 。 住 在 大海 里 ， 那 才 是 真正 的 快乐 。 ”",
-    "vi": "Rùa muốn xuống, nhưng chân trái chưa thò vào thì chân phải đã bị kẹt. Nó lùi lại nói với ếch: \"Cậu đã thấy biển chưa? Biển rộng không thấy bờ, sâu không thấy đáy. Sống ở biển mới là vui thật sự.\""
-   },
-   {
-    "zh": "青蛙 听 了 ， 吃惊 得 说 不 出 话 来 。 它 这 才 知道 ， 原来 外面 的 世界 那么 大 。 后来 ， 人们 用 “ 井底之蛙 ” 来 形容 那些 眼界 狭窄 、 自以为是 的 人 。",
-    "vi": "Ếch nghe xong kinh ngạc không nói nên lời. Lúc này nó mới biết hóa ra thế giới bên ngoài rộng lớn như vậy. Về sau người ta dùng \"ếch ngồi đáy giếng\" để chỉ những người tầm nhìn hạn hẹp, tự cho mình là đúng."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Ếch nghĩ gì về cuộc sống của mình?",
-    "o": [
-     "Rất buồn",
-     "Rất nguy hiểm",
-     "Rất vui"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Vì sao rùa không xuống giếng được?",
-    "o": [
-     "Giếng không có nước",
-     "Rùa sợ ếch",
-     "Chân bị kẹt"
-    ],
-    "a": 2
-   },
-   {
-    "q": "\"井底之蛙\" dùng để chỉ ai?",
-    "o": [
-     "Người tầm nhìn hạn hẹp, tự cho là đúng",
-     "Người thích sống một mình",
-     "Người thích bơi lội"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 28
- },
- {
-  "id": 136,
-  "title": "Cuộc gọi lừa đảo",
-  "titleZh": "电话诈骗",
-  "names": [
-   "不会",
-   "公安局",
-   "冒充",
-   "凡是",
-   "可疑",
-   "吓坏",
-   "声称",
-   "大奖",
-   "幸亏",
-   "拦住",
-   "洗钱",
-   "涉嫌",
-   "电话诈骗",
-   "老年人",
-   "自称",
-   "警惕",
-   "诈骗",
-   "账户",
-   "转账",
-   "近年来",
-   "陌生",
-   "验证码"
-  ],
-  "body": [
-   {
-    "zh": "上 个 星期 ， 我 奶奶 接到 一 个 陌生 电话 。 对方 自称 是 “ 公安局 ” 的 ， 说 奶奶 的 银行卡 涉嫌 洗钱 ， 要求 她 马上 把 钱 转 到 一 个 “ 安全 账户 ” 。",
-    "vi": "Tuần trước bà tôi nhận một cuộc gọi lạ. Đối phương tự xưng là \"công an\", nói thẻ ngân hàng của bà bị nghi rửa tiền, yêu cầu bà lập tức chuyển tiền vào một \"tài khoản an toàn\"."
-   },
-   {
-    "zh": "奶奶 吓坏 了 ， 正 准备 去 银行 ， 幸亏 被 邻居 王 阿姨 拦住 了 。 王 阿姨 告诉 她 ， 真正 的 警察 绝对 不会 在 电话 里 要求 转账 ， 这 是 典型 的 诈骗 。",
-    "vi": "Bà sợ hết hồn, đang định đi ngân hàng thì may được dì Vương hàng xóm ngăn lại. Dì Vương bảo bà cảnh sát thật tuyệt đối không yêu cầu chuyển khoản qua điện thoại, đây là lừa đảo điển hình."
-   },
-   {
-    "zh": "近年来 ， 电话 诈骗 的 手段 越来越 多 ： 有 的 冒充 快递 员 说 包裹 丢 了 要 赔偿 ， 有 的 冒充 孩子 的 老师 要 交 学费 ， 还 有 的 声称 你 中 了 大奖 。 老年人 由于 不 太 了解 新 情况 ， 往往 成为 骗子 的 主要 目标 。",
-    "vi": "Những năm gần đây thủ đoạn lừa đảo qua điện thoại ngày càng nhiều: có kẻ giả làm shipper nói gói hàng mất cần bồi thường, có kẻ giả làm giáo viên của con đòi đóng học phí, còn có kẻ tuyên bố bạn trúng giải lớn. Người già vì không hiểu tình hình mới nên thường thành mục tiêu chính."
-   },
-   {
-    "zh": "警察 提醒 大家 ： 凡是 要求 转账 、 提供 验证码 的 陌生 电话 ， 都 要 提高 警惕 。 遇到 可疑 情况 ， 应 先 挂 断 电话 ， 再 和 家人 商量 或者 直接 报警 。",
-    "vi": "Cảnh sát nhắc mọi người: hễ cuộc gọi lạ yêu cầu chuyển khoản, cung cấp mã xác minh đều phải cảnh giác. Gặp tình huống đáng ngờ nên cúp máy trước, rồi bàn với người nhà hoặc báo cảnh sát luôn."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Kẻ lừa đảo tự xưng là ai?",
-    "o": [
-     "Công an",
-     "Cháu của bà",
-     "Nhân viên ngân hàng"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Ai đã ngăn bà lại?",
-    "o": [
-     "Cảnh sát",
-     "Người viết",
-     "Dì Vương hàng xóm"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Cảnh sát khuyên gì khi gặp cuộc gọi đáng ngờ?",
-    "o": [
-     "Cung cấp mã xác minh",
-     "Chuyển ít tiền để thử",
-     "Cúp máy, bàn với người nhà hoặc báo cảnh sát"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 29
- },
- {
-  "id": 35,
-  "title": "Trà và người Trung Quốc",
-  "titleZh": "中国 人 与 茶",
-  "body": [
-   {
-    "zh": "中国 是 茶 的 故乡 ， 中国 人 喝 茶 的 历史 已经 有 几千 年 了 。",
-    "vi": "Trung Quốc là quê hương của trà, người Trung Quốc uống trà đã có lịch sử mấy nghìn năm."
-   },
-   {
-    "zh": "茶 的 种类 很 多 ， 主要 有 绿茶 、 红茶 、 花 茶 等 。 不同 地区 的 人 喜欢 喝 的 茶 也 不 一样 ： 南方 人 多 喝 绿茶 ， 北方 人 则 更 喜欢 花 茶 。",
-    "vi": "Trà có nhiều loại, chủ yếu có trà xanh, hồng trà, trà hoa… Người ở các vùng khác nhau thích các loại trà khác nhau: người miền Nam phần nhiều uống trà xanh, còn người miền Bắc thích trà hoa hơn."
-   },
-   {
-    "zh": "在 中国 ， 茶 不仅 是 一 种 饮料 ， 更 是 一 种 文化 。 客人 来 了 ， 主人 一定 会 先 倒 一 杯 茶 ， 表示 欢迎 和 尊重 。",
-    "vi": "Ở Trung Quốc, trà không chỉ là một thứ đồ uống mà còn là một nét văn hóa. Khách đến, chủ nhà nhất định sẽ rót một chén trà trước để thể hiện sự chào đón và tôn trọng."
-   },
-   {
-    "zh": "另外 ， 喝 茶 对 健康 也 有 好处 ， 但是 晚上 最好 别 喝 太 浓 的 茶 ， 否则 会 影响 睡眠 。",
-    "vi": "Ngoài ra, uống trà cũng tốt cho sức khỏe, nhưng buổi tối tốt nhất đừng uống trà quá đặc, nếu không sẽ ảnh hưởng giấc ngủ."
-   }
-  ],
-  "names": [
-   "几千",
-   "与",
-   "则",
-   "表示"
-  ],
-  "questions": [
-   {
-    "q": "Người miền Bắc Trung Quốc thích loại trà nào hơn?",
-    "o": [
-     "Trà hoa",
-     "Trà xanh",
-     "Hồng trà"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Khi khách đến, chủ nhà rót trà để thể hiện điều gì?",
-    "o": [
-     "Chào đón và tôn trọng",
-     "Mời khách về",
-     "Muốn bán trà"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Vì sao buổi tối không nên uống trà đặc?",
-    "o": [
-     "Ảnh hưởng giấc ngủ",
-     "Đau bụng",
-     "Đắt tiền"
-    ],
-    "a": 0
-   }
-  ],
-  "after": 32
- },
- {
-  "id": 32,
-  "title": "Làm việc tại nhà",
-  "titleZh": "在家 办公",
-  "body": [
-   {
-    "zh": "这 几 年 ， 在家 办公 成为 了 一 种 新 的 工作 方式 。 很 多 公司 允许 员工 每 周 有 几 天 在家 工作 。",
-    "vi": "Mấy năm nay, làm việc tại nhà đã trở thành một cách làm việc mới. Nhiều công ty cho phép nhân viên mỗi tuần có vài ngày làm ở nhà."
-   },
-   {
-    "zh": "支持 的 人 认为 ， 在家 办公 可以 节省 上 下班 的 时间 ， 工作 起来 也 更 自由 ， 效率 反而 提高 了 。",
-    "vi": "Người ủng hộ cho rằng làm việc ở nhà tiết kiệm được thời gian đi lại, làm việc cũng tự do hơn, hiệu suất ngược lại còn tăng lên."
-   },
-   {
-    "zh": "反对 的 人 则 指出 ， 在家 很 难 把 工作 和 生活 分开 ， 容易 受到 家人 的 打扰 ； 而且 长期 不 和 同事 见面 ， 交流 会 变 少 ， 人 也 会 感到 孤独 。",
-    "vi": "Người phản đối thì chỉ ra rằng ở nhà rất khó tách công việc khỏi cuộc sống, dễ bị người nhà làm phiền; hơn nữa lâu ngày không gặp đồng nghiệp, giao tiếp sẽ ít đi, con người cũng thấy cô đơn."
-   },
-   {
-    "zh": "看来 ， 在家 办公 并 不 适合 每 一 个 人 。 关键 是 要 根据 工作 的 性质 和 个人 的 情况 ， 找到 一 种 平衡 。",
-    "vi": "Xem ra, làm việc tại nhà không hẳn phù hợp với tất cả mọi người. Mấu chốt là phải dựa vào tính chất công việc và hoàn cảnh cá nhân để tìm ra sự cân bằng."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Người ủng hộ cho rằng làm việc ở nhà có lợi gì?",
-    "o": [
-     "Tiết kiệm thời gian đi lại, tự do hơn",
-     "Lương cao hơn",
-     "Được gặp đồng nghiệp nhiều hơn"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Theo người phản đối, nhược điểm là gì?",
-    "o": [
-     "Khó tách công việc với cuộc sống, cô đơn",
-     "Tốn tiền điện",
-     "Máy tính chậm"
-    ],
-    "a": 0
-   },
-   {
-    "q": "Kết luận của bài là gì?",
-    "o": [
-     "Tùy công việc và hoàn cảnh để tìm sự cân bằng",
-     "Ai cũng nên làm ở nhà",
-     "Không ai nên làm ở nhà"
-    ],
-    "a": 0
-   }
-  ],
-  "names": [
-   "办公",
-   "允许",
-   "孤独",
-   "平衡",
-   "则"
-  ],
-  "after": 33
- },
- {
-  "id": 74,
-  "title": "Có nên cho trẻ học thêm?",
-  "titleZh": "孩子 该 不 该 上 补习班 ？",
-  "names": [
-   "则",
-   "数学",
-   "画画儿",
-   "盲目",
-   "补习班"
-  ],
-  "body": [
-   {
-    "zh": "现在 ， 很 多 父母 周末 都 送 孩子 去 上 各种 补习班 ： 英语 、 数学 、 钢琴 、 画画儿 …… 孩子 比 大人 还 忙 。",
-    "vi": "Bây giờ nhiều phụ huynh cuối tuần đưa con đi đủ loại lớp học thêm: tiếng Anh, toán, piano, vẽ... trẻ còn bận hơn người lớn."
-   },
-   {
-    "zh": "支持 的 人 认为 ， 竞争 这么 激烈 ， 如果 别人 的 孩子 都 学 ， 自己 的 孩子 不 学 ， 就 会 落后 。",
-    "vi": "Người ủng hộ cho rằng cạnh tranh gay gắt như vậy, nếu con người khác đều học mà con mình không học thì sẽ tụt hậu."
-   },
-   {
-    "zh": "反对 的 人 则 认为 ， 童年 只有 一 次 ， 孩子 需要 时间 玩儿 、 休息 ， 太 大 的 压力 反而 会 让 孩子 失去 学习 的 兴趣 。",
-    "vi": "Người phản đối lại cho rằng tuổi thơ chỉ có một lần, trẻ cần thời gian chơi và nghỉ ngơi, áp lực quá lớn ngược lại khiến trẻ mất hứng thú học tập."
-   },
-   {
-    "zh": "我 认为 ， 关键 是 要 尊重 孩子 自己 的 兴趣 ， 而 不 是 盲目 地 跟 别人 比 。",
-    "vi": "Tôi cho rằng mấu chốt là phải tôn trọng sở thích của chính đứa trẻ, chứ không phải mù quáng so bì với người khác."
-   }
-  ],
-  "questions": [
-   {
-    "q": "Người ủng hộ học thêm lo điều gì?",
-    "o": [
-     "Con không có bạn",
-     "Tốn tiền",
-     "Con mình sẽ tụt hậu"
-    ],
-    "a": 2
-   },
-   {
-    "q": "Quan điểm của tác giả là gì?",
-    "o": [
-     "Nên học thật nhiều",
-     "Không bao giờ nên học thêm",
-     "Tôn trọng sở thích của trẻ"
-    ],
-    "a": 2
-   }
-  ],
-  "after": 33
+  ]
  },
  {
   "id": 134,
+  "after": 21,
   "title": "Gọi điện báo sửa chữa",
   "titleZh": "报修",
   "names": [
@@ -1494,7 +251,9 @@
    "物业",
    "管道",
    "老化",
-   "阀门"
+   "阀门",
+   "单元",
+   "维修"
   ],
   "body": [
    {
@@ -1532,9 +291,9 @@
    {
     "q": "Ban quản lý bảo cư dân làm gì trước tiên?",
     "o": [
-     "Lau khô sàn",
+     "Gọi cứu hỏa",
      "Khóa van tổng",
-     "Gọi cứu hỏa"
+     "Lau khô sàn"
     ],
     "a": 1
    },
@@ -1542,10 +301,10 @@
     "q": "Bao lâu thợ sửa đến?",
     "o": [
      "Hai tiếng",
-     "Khoảng nửa tiếng",
-     "Ngày mai"
+     "Ngày mai",
+     "Khoảng nửa tiếng"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "q": "Trường hợp nào cư dân phải tự trả tiền?",
@@ -1556,81 +315,958 @@
     ],
     "a": 2
    }
-  ],
-  "after": 33
+  ]
  },
  {
-  "id": 70,
-  "title": "Ngụ ngôn: Đẽo cày chờ thỏ",
-  "titleZh": "守株待兔",
+  "id": 66,
+  "after": 11,
+  "title": "Phỏng vấn một vận động viên",
+  "titleZh": "采访 运动员",
   "names": [
-   "不再",
-   "兔子",
-   "古时候",
-   "地里",
-   "守株待兔",
-   "宋国",
-   "干活",
-   "庄稼",
-   "当作",
-   "种地",
-   "飞快"
+   "冠军",
+   "差点儿",
+   "恭喜",
+   "放弃",
+   "记者",
+   "运动员",
+   "鼓励",
+   "整整",
+   "轻易",
+   "采访"
   ],
   "body": [
    {
-    "zh": "古时候 ， 宋国 有 一 个 农民 ， 每 天 都 在 地里 辛苦 地 干活 。",
-    "vi": "Ngày xưa, nước Tống có một người nông dân ngày nào cũng vất vả làm việc ngoài ruộng."
+    "sp": "记者",
+    "zh": "恭喜 你 获得 了 冠军 ！ 你 现在 的 心情 怎么样 ？",
+    "vi": "Chúc mừng anh giành chức vô địch! Tâm trạng anh bây giờ thế nào?"
    },
    {
-    "zh": "有 一 天 ， 一 只 兔子 飞快 地 跑 过来 ， 不 小心 撞 在 一 棵 树 上 ， 死 了 。 农民 没 花 一点儿 力气 就 得到 了 一 只 兔子 ， 高兴 极了 。",
-    "vi": "Một hôm, một con thỏ chạy vụt tới, không cẩn thận đâm vào gốc cây mà chết. Người nông dân chẳng tốn chút sức nào đã có được con thỏ, vui vô cùng."
+    "sp": "运动员",
+    "zh": "非常 激动 。 为了 这 一 天 ， 我 准备 了 整整 四 年 。",
+    "vi": "Rất xúc động. Vì ngày hôm nay, tôi đã chuẩn bị suốt bốn năm."
    },
    {
-    "zh": "从此 ， 他 不再 种地 了 ， 每 天 坐 在 那 棵 树 下 ， 等 着 兔子 再 撞 过来 。",
-    "vi": "Từ đó ông không làm ruộng nữa, ngày ngày ngồi dưới gốc cây đó chờ thỏ lại đâm vào."
+    "sp": "记者",
+    "zh": "训练 的 时候 遇到 过 什么 困难 吗 ？",
+    "vi": "Khi tập luyện anh có gặp khó khăn gì không?"
    },
    {
-    "zh": "结果 ， 他 再 也 没有 等到 兔子 ， 地里 的 庄稼 却 全 死 了 。",
-    "vi": "Kết quả là ông không bao giờ đợi được thỏ nữa, còn hoa màu ngoài ruộng thì chết hết."
+    "sp": "运动员",
+    "zh": "前年 我 受 了 伤 ， 差点儿 放弃 。 是 家人 和 教练 一直 鼓励 我 。",
+    "vi": "Năm kia tôi bị chấn thương, suýt bỏ cuộc. Chính gia đình và huấn luyện viên luôn động viên tôi."
    },
    {
-    "zh": "这 个 故事 告诉 我们 ： 不 能 把 偶然 的 运气 当作 必然 ， 只有 靠 自己 的 努力 才 能 有 收获 。",
-    "vi": "Câu chuyện cho chúng ta biết: không thể coi may mắn ngẫu nhiên là tất yếu, chỉ dựa vào nỗ lực của bản thân mới có thu hoạch."
+    "sp": "记者",
+    "zh": "你 想 对 年轻 的 运动员 说 什么 ？",
+    "vi": "Anh muốn nói gì với các vận động viên trẻ?"
+   },
+   {
+    "sp": "运动员",
+    "zh": "不管 遇到 什么 困难 ， 都 不要 轻易 放弃 。",
+    "vi": "Dù gặp khó khăn gì cũng đừng dễ dàng bỏ cuộc."
    }
   ],
   "questions": [
    {
-    "q": "Con thỏ chết vì sao?",
+    "q": "Vận động viên đã chuẩn bị bao lâu?",
     "o": [
-     "Bị chó đuổi",
-     "Đâm vào gốc cây",
-     "Bị người nông dân đánh"
+     "Hai năm",
+     "Một năm",
+     "Bốn năm"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Ai đã động viên anh ấy khi bị thương?",
+    "o": [
+     "Người hâm mộ",
+     "Gia đình và huấn luyện viên",
+     "Bạn bè"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "after": 29,
+  "title": "Gọi điện khiếu nại",
+  "titleZh": "投诉 电话",
+  "names": [
+   "抱歉",
+   "客服",
+   "订单",
+   "投诉",
+   "更换",
+   "尽快"
+  ],
+  "body": [
+   {
+    "sp": "客服",
+    "zh": "您 好 ， 这里 是 客户 服务 中心 ， 请问 有 什么 可以 帮 您 ？",
+    "vi": "Xin chào, đây là trung tâm chăm sóc khách hàng, xin hỏi tôi có thể giúp gì cho anh?"
+   },
+   {
+    "sp": "顾客",
+    "zh": "我 上 周 在 你们 网站 买 了 一 台 洗衣机 ， 用 了 两 天 就 坏 了 ， 一 开 就 响 个 不停 。",
+    "vi": "Tuần trước tôi mua một chiếc máy giặt trên trang web của các anh, dùng được hai ngày đã hỏng, cứ bật lên là kêu không ngừng."
+   },
+   {
+    "sp": "客服",
+    "zh": "非常 抱歉 给 您 带来 麻烦 。 请 您 提供 一 下 订单 号码 ， 我 帮 您 查 一 下 。",
+    "vi": "Thành thật xin lỗi đã gây phiền phức cho anh. Anh vui lòng cung cấp mã đơn hàng, tôi kiểm tra giúp anh."
+   },
+   {
+    "sp": "顾客",
+    "zh": "号码 是 我 刚才 发 给 你们 的 那 个 。 我 希望 你们 尽快 给 我 换 一 台 新 的 。",
+    "vi": "Mã là cái tôi vừa gửi cho các anh. Tôi mong các anh đổi cho tôi một chiếc mới càng sớm càng tốt."
+   },
+   {
+    "sp": "客服",
+    "zh": "好 的 ， 已经 查 到 了 。 按照 规定 ， 七 天 之内 出现 质量 问题 可以 免费 更换 。 明天 上午 我们 会 派 师傅 上门 。",
+    "vi": "Vâng, đã tìm thấy rồi. Theo quy định, trong bảy ngày nếu có vấn đề chất lượng thì được đổi miễn phí. Sáng mai chúng tôi sẽ cử thợ đến tận nhà."
+   },
+   {
+    "sp": "顾客",
+    "zh": "那 太 好 了 ， 谢谢 你 。",
+    "vi": "Vậy thì tốt quá, cảm ơn anh."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Máy giặt bị làm sao?",
+    "o": [
+     "Bị rò nước",
+     "Không có điện",
+     "Bật lên là kêu không ngừng"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Khách hàng yêu cầu gì?",
+    "o": [
+     "Đổi máy mới",
+     "Sửa miễn phí",
+     "Trả lại tiền"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Theo quy định, trong bao lâu được đổi miễn phí?",
+    "o": [
+     "3 ngày",
+     "7 ngày",
+     "1 tháng"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 133,
+  "after": 24,
+  "title": "Điện thoại và trẻ em",
+  "titleZh": "孩子与手机",
+  "names": [
+   "关键",
+   "学到",
+   "孩子与手机",
+   "屏幕",
+   "控制",
+   "榜样",
+   "注意力",
+   "玩",
+   "睡眠",
+   "聊天",
+   "长时间",
+   "陪",
+   "情景",
+   "闹"
+  ],
+  "body": [
+   {
+    "zh": "现在 ， 很 多 孩子 从 很 小 就 开始 玩 手机 。 在 饭店 里 ， 常常 可以 看到 这样 的 情景 ： 父母 在 聊天 ， 孩子 在 一边 低 着 头 看 动画片 。",
+    "vi": "Bây giờ nhiều trẻ em chơi điện thoại từ rất nhỏ. Trong nhà hàng thường thấy cảnh: bố mẹ trò chuyện, con ngồi một bên cúi đầu xem phim hoạt hình."
+   },
+   {
+    "zh": "有些 父母 觉得 ， 给 孩子 手机 很 方便 ， 孩子 不 哭 也 不 闹 ， 还 能 学到 一些 知识 。 但是 医生 提醒 ， 孩子 长时间 看 屏幕 ， 对 眼睛 的 伤害 很 大 ， 还 会 影响 他们 的 睡眠 和 注意力 。",
+    "vi": "Có cha mẹ thấy đưa điện thoại cho con rất tiện, con không khóc không quấy, còn học được chút kiến thức. Nhưng bác sĩ nhắc trẻ nhìn màn hình lâu hại mắt rất nhiều, còn ảnh hưởng giấc ngủ và sự tập trung."
+   },
+   {
+    "zh": "那么 ， 应该 完全 不 让 孩子 用 手机 吗 ？ 专家 认为 ， 这 也 不 现实 。 关键 是 要 控制 时间 ， 比如 每 天 不 超过 一 个 小时 ， 而且 父母 最好 陪 着 孩子 一起 看 。",
+    "vi": "Vậy có nên hoàn toàn không cho trẻ dùng điện thoại? Chuyên gia cho rằng điều đó cũng không thực tế. Mấu chốt là kiểm soát thời gian, ví dụ mỗi ngày không quá một tiếng, và cha mẹ tốt nhất nên ngồi xem cùng con."
+   },
+   {
+    "zh": "另外 ， 父母 自己 也 要 做 好 榜样 。 如果 父母 回到 家 就 一直 玩 手机 ， 却 要求 孩子 不 玩 ， 这 是 很 难 做到 的 。",
+    "vi": "Ngoài ra cha mẹ cũng phải làm gương. Nếu cha mẹ về nhà cứ chơi điện thoại mà lại yêu cầu con không chơi thì rất khó làm được."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Bác sĩ nhắc tác hại nào?",
+    "o": [
+     "Hại mắt, ảnh hưởng giấc ngủ và sự tập trung",
+     "Làm trẻ nói nhiều",
+     "Làm trẻ béo phì"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Chuyên gia khuyên mỗi ngày dùng bao lâu?",
+    "o": [
+     "Không quá một tiếng",
+     "Không quá ba tiếng",
+     "Hoàn toàn không dùng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vì sao cha mẹ cần làm gương?",
+    "o": [
+     "Vì con thích bắt chước bạn bè",
+     "Cha mẹ cứ chơi điện thoại thì khó yêu cầu con không chơi",
+     "Vì điện thoại rất đắt"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 89,
+  "after": 14,
+  "title": "Một chuyến du lịch không như ý",
+  "titleZh": "不顺利的旅行",
+  "names": [
+   "不顺利的旅行",
+   "另",
+   "大雪",
+   "幸好",
+   "海南",
+   "玩",
+   "糟糕",
+   "海鲜",
+   "反而"
+  ],
+  "body": [
+   {
+    "zh": "去年 寒假 ， 我 和 两 个 朋友 决定 去 海南 旅游 。 我们 提前 一 个 月 就 订 好 了 机票 和 酒店 ， 心里 非常 期待 。",
+    "vi": "Kỳ nghỉ đông năm ngoái, tôi và hai người bạn quyết định đi du lịch Hải Nam. Chúng tôi đặt vé máy bay và khách sạn trước một tháng, trong lòng vô cùng mong đợi."
+   },
+   {
+    "zh": "没想到 ， 出发 那 天 早上 下 起 了 大雪 ， 飞机 推迟 了 五 个 小时 。 我们 只好 在 机场 一边 等 一边 玩 手机 。",
+    "vi": "Không ngờ, sáng hôm xuất phát tuyết rơi dày, máy bay hoãn năm tiếng. Chúng tôi đành vừa đợi ở sân bay vừa chơi điện thoại."
+   },
+   {
+    "zh": "到 了 海南 ， 已经 是 晚上 十 一 点 了 。 更 糟糕 的 是 ， 酒店 说 我们 的 房间 没 有 了 ， 因为 系统 出 了 问题 。",
+    "vi": "Đến Hải Nam đã là mười một giờ đêm. Tệ hơn nữa, khách sạn nói phòng của chúng tôi không còn vì hệ thống gặp trục trặc."
+   },
+   {
+    "zh": "我们 又 累 又 饿 ， 心情 坏 极了 。 幸好 服务员 很 热情 ， 帮 我们 在 附近 找到 了 另 一 家 酒店 ， 还 送 了 我们 一 顿 早饭 。",
+    "vi": "Chúng tôi vừa mệt vừa đói, tâm trạng tồi tệ vô cùng. May mà nhân viên rất nhiệt tình, giúp chúng tôi tìm được khách sạn khác gần đó, còn tặng một bữa sáng."
+   },
+   {
+    "zh": "第二 天 ， 天气 特别 好 。 我们 去 海边 游泳 、 吃 海鲜 ， 还 认识 了 几 个 当地 的 朋友 。",
+    "vi": "Hôm sau, thời tiết đặc biệt đẹp. Chúng tôi ra biển bơi, ăn hải sản, còn quen được mấy người bạn địa phương."
+   },
+   {
+    "zh": "现在 想起 这 次 旅行 ， 我 觉得 那些 不 顺利 的 事情 反而 让 旅行 变 得 更 有 意思 了 。",
+    "vi": "Giờ nghĩ lại chuyến đi này, tôi thấy những chuyện không suôn sẻ ấy ngược lại khiến chuyến đi thú vị hơn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao máy bay bị hoãn?",
+    "o": [
+     "Tuyết rơi dày",
+     "Thiếu phi công",
+     "Máy bay hỏng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Chuyện gì xảy ra ở khách sạn?",
+    "o": [
+     "Họ quên đặt phòng",
+     "Khách sạn đóng cửa",
+     "Phòng không còn vì lỗi hệ thống"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Người viết nghĩ gì về chuyến đi?",
+    "o": [
+     "Không bao giờ đi Hải Nam nữa",
+     "Nên đi một mình",
+     "Những chuyện không suôn sẻ làm chuyến đi thú vị hơn"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "after": 1,
+  "title": "Tiết kiệm hay tiêu xài?",
+  "titleZh": "省钱 还是 花 钱",
+  "names": [
+   "年龄",
+   "剩下",
+   "省钱",
+   "赚",
+   "大多",
+   "道理",
+   "万一"
+  ],
+  "body": [
+   {
+    "zh": "关于 钱 ， 不同 年龄 的 人 有 不同 的 看法 。",
+    "vi": "Về chuyện tiền bạc, người ở các độ tuổi khác nhau có cách nhìn khác nhau."
+   },
+   {
+    "zh": "老 一 代 人 大多 认为 ， 钱 应该 存 起来 ， 以后 万一 有 什么 事情 ， 手 里 有 钱 才 不 会 着急 。",
+    "vi": "Thế hệ trước phần lớn cho rằng tiền nên để dành, sau này lỡ có chuyện gì thì trong tay có tiền mới không lo."
+   },
+   {
+    "zh": "而 很 多 年轻 人 觉得 ， 赚 钱 就是 为了 让 生活 更 好 ， 所以 应该 把 钱 花 在 旅游 、 学习 这些 让 自己 快乐 的 事情 上 。",
+    "vi": "Còn nhiều người trẻ cho rằng kiếm tiền là để cuộc sống tốt hơn, nên phải tiêu tiền vào du lịch, học tập — những việc khiến mình vui."
+   },
+   {
+    "zh": "我 认为 两 种 看法 都 有 道理 。 最 好 的 办法 是 每 个 月 先 存 一部分 钱 ， 剩下 的 再 按照 计划 来 花 。",
+    "vi": "Tôi thấy cả hai cách nhìn đều có lý. Cách tốt nhất là mỗi tháng để dành một phần tiền trước, phần còn lại thì tiêu theo kế hoạch."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Thế hệ trước nghĩ gì về tiền?",
+    "o": [
+     "Nên tiêu hết",
+     "Nên để dành phòng khi có việc",
+     "Nên đầu tư cổ phiếu"
     ],
     "a": 1
    },
    {
-    "q": "Sau đó người nông dân làm gì?",
+    "q": "Người trẻ muốn tiêu tiền vào việc gì?",
     "o": [
-     "Đi săn thỏ",
-     "Ngồi dưới gốc cây chờ thỏ",
-     "Chăm chỉ làm ruộng hơn"
+     "Du lịch, học tập",
+     "Gửi ngân hàng",
+     "Mua nhà"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tác giả đề xuất cách nào?",
+    "o": [
+     "Để dành một phần trước, phần còn lại tiêu theo kế hoạch",
+     "Không tiêu gì cả",
+     "Vay tiền để tiêu"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "after": 10,
+  "title": "Thành phố và nông thôn",
+  "titleZh": "城市 还是 农村",
+  "names": [
+   "老赵",
+   "小赵",
+   "好不容易",
+   "规模",
+   "辞职",
+   "扩大"
+  ],
+  "body": [
+   {
+    "sp": "小赵|Xiǎo_Zhào",
+    "zh": "爸 ， 我 想 辞职 ， 回 老家 种 水果 。",
+    "vi": "Bố, con muốn nghỉ việc, về quê trồng hoa quả."
+   },
+   {
+    "sp": "老赵|Lǎo_Zhào",
+    "zh": "什么 ？ 你 好不容易 在 大 城市 找到 了 工作 ， 怎么 又 要 回来 ？",
+    "vi": "Cái gì? Con khó khăn lắm mới tìm được việc ở thành phố lớn, sao lại muốn về?"
+   },
+   {
+    "sp": "小赵",
+    "zh": "城市 里 压力 太 大 了 ， 房租 又 贵 ， 每 天 加班 到 很 晚 。 而且 现在 农村 的 条件 越来越 好 ， 可以 通过 网络 把 水果 卖 到 全国 。",
+    "vi": "Ở thành phố áp lực lớn quá, tiền thuê nhà lại đắt, ngày nào cũng tăng ca đến khuya. Hơn nữa giờ điều kiện nông thôn ngày càng tốt, có thể bán hoa quả qua mạng ra cả nước."
+   },
+   {
+    "sp": "老赵",
+    "zh": "种 水果 可 没 你 想 的 那么 容易 ， 天气 不 好 的话 ， 一 年 的 辛苦 就 白 费 了 。",
+    "vi": "Trồng hoa quả không dễ như con nghĩ đâu, thời tiết không tốt thì vất vả một năm coi như đổ sông đổ biển."
+   },
+   {
+    "sp": "小赵",
+    "zh": "这些 我 都 考虑 过 了 。 我 打算 先 跟 您 学 一 年 ， 再 慢慢 扩大 规模 。",
+    "vi": "Những điều này con đều cân nhắc rồi. Con định học bố một năm trước, rồi từ từ mở rộng quy mô."
+   },
+   {
+    "sp": "老赵",
+    "zh": "既然 你 已经 决定 了 ， 那 我 支持 你 。",
+    "vi": "Nếu con đã quyết định rồi thì bố ủng hộ con."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tiểu Triệu muốn làm gì?",
+    "o": [
+     "Đổi công ty",
+     "Về quê trồng hoa quả",
+     "Đi du học"
     ],
     "a": 1
+   },
+   {
+    "q": "Vì sao Tiểu Triệu không muốn ở thành phố?",
+    "o": [
+     "Không có bạn",
+     "Không tìm được việc",
+     "Áp lực lớn, tiền nhà đắt, tăng ca"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Cuối cùng người bố phản ứng thế nào?",
+    "o": [
+     "Ủng hộ",
+     "Không nói gì",
+     "Kiên quyết phản đối"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "after": 6,
+  "title": "Câu chuyện người thợ gốm",
+  "titleZh": "老 陶匠 的 故事",
+  "names": [
+   "陶匠",
+   "精美",
+   "泥",
+   "师父",
+   "裂",
+   "不再",
+   "拜",
+   "师",
+   "闻名",
+   "从前",
+   "抱怨",
+   "忍不住"
+  ],
+  "body": [
+   {
+    "zh": "从前 ， 有 一 位 老 陶匠|táojiàng ， 他 做 的 碗 非常 精美 ， 远 近 闻名 。",
+    "vi": "Ngày xưa có một người thợ gốm già, những chiếc bát ông làm vô cùng tinh xảo, xa gần đều biết tiếng."
+   },
+   {
+    "zh": "一 天 ， 一 个 年轻 人 来 拜 他 为 师 。 老 陶匠 让 他 每 天 只 做 一 件 事 ： 和 泥 。 三 个 月 过去 了 ， 年轻 人 终于 忍不住 问 ： “ 师父 ， 我 什么 时候 才 能 学 做 碗 ？ ”",
+    "vi": "Một hôm, một chàng trai trẻ đến xin bái ông làm thầy. Người thợ gốm già bảo cậu mỗi ngày chỉ làm một việc: nhào đất. Ba tháng trôi qua, chàng trai cuối cùng không nhịn được hỏi: \"Thưa thầy, bao giờ con mới được học làm bát?\""
+   },
+   {
+    "zh": "老 陶匠 笑 着 说 ： “ 泥 和 不 好 ， 做 出来 的 碗 一 烧 就 会 裂 。 基础 打 得 越 好 ， 以后 的 路 才 走 得 越 远 。 ”",
+    "vi": "Người thợ gốm cười nói: \"Đất nhào không tốt thì bát làm ra đem nung là nứt. Nền móng càng vững, đường sau này mới đi được càng xa.\""
+   },
+   {
+    "zh": "年轻 人 听 了 ， 不再 抱怨 ， 认真 地 练习 。 几 年 以后 ， 他 也 成为 了 一 位 有名 的 陶匠 。",
+    "vi": "Chàng trai nghe xong, không còn than phiền nữa, chăm chỉ luyện tập. Mấy năm sau, cậu cũng trở thành một thợ gốm nổi tiếng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Ba tháng đầu chàng trai phải làm gì?",
+    "o": [
+     "Chỉ nhào đất",
+     "Nung gốm",
+     "Làm bát"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vì sao người thầy bắt nhào đất lâu như vậy?",
+    "o": [
+     "Vì thiếu người làm",
+     "Để thử lòng kiên nhẫn của học trò",
+     "Nền tảng tốt thì mới đi xa được"
+    ],
+    "a": 2
    },
    {
     "q": "Bài học của câu chuyện là gì?",
     "o": [
-     "Phải chăm chỉ săn bắn",
-     "Nên trồng nhiều cây",
-     "Không thể coi may mắn ngẫu nhiên là tất yếu"
+     "Nên đổi thầy nếu học chậm",
+     "Làm gốm rất dễ",
+     "Phải xây nền tảng vững chắc"
     ],
     "a": 2
    }
+  ]
+ },
+ {
+  "id": 114,
+  "after": 22,
+  "title": "Nghề nghiệp mới",
+  "titleZh": "新职业",
+  "names": [
+   "保障",
+   "宠物",
+   "年轻人",
+   "整理师",
+   "新职业",
+   "来说",
+   "节奏",
+   "家务",
+   "反映",
+   "需求"
   ],
-  "after": 36
+  "body": [
+   {
+    "zh": "随着 社会 的 发展 ， 出现 了 许多 过去 没有 的 职业 。 比如 ， 有 的 人 专门 帮 别人 整理 房间 ， 叫 “ 整理师 ” ； 有 的 人 在 网上 陪 别人 打 游戏 ； 还 有 的 人 帮 宠物 拍照 、 设计 衣服 。",
+    "vi": "Cùng với sự phát triển của xã hội, xuất hiện nhiều nghề trước đây không có. Ví dụ có người chuyên giúp người khác dọn dẹp phòng, gọi là \"chuyên gia sắp xếp\"; có người chơi game cùng người khác trên mạng; còn có người chụp ảnh, thiết kế quần áo cho thú cưng."
+   },
+   {
+    "zh": "这些 新 职业 的 出现 ， 反映 了 人们 需求 的 变化 。 生活 节奏 越来越 快 ， 很 多 人 没有 时间 做 家务 ， 就 愿意 花 钱 请 专业 的 人 来 帮忙 。",
+    "vi": "Sự xuất hiện của các nghề mới phản ánh sự thay đổi nhu cầu. Nhịp sống ngày càng nhanh, nhiều người không có thời gian làm việc nhà nên sẵn lòng bỏ tiền thuê người chuyên nghiệp giúp."
+   },
+   {
+    "zh": "对 年轻人 来说 ， 新 职业 提供 了 更 多 的 选择 。 他们 可以 把 自己 的 爱好 变成 工作 ， 时间 也 比较 自由 。",
+    "vi": "Với giới trẻ, nghề mới mang đến nhiều lựa chọn hơn. Họ có thể biến sở thích thành công việc, thời gian cũng khá tự do."
+   },
+   {
+    "zh": "不过 ， 这些 职业 往往 收入 不 稳定 ， 也 缺少 保障 。 所以 专家 建议 ， 选择 新 职业 之前 ， 最好 先 了解 清楚 ， 并且 不断 提高 自己 的 专业 能力 。",
+    "vi": "Tuy nhiên những nghề này thường thu nhập không ổn định, cũng thiếu bảo đảm. Vì vậy chuyên gia khuyên trước khi chọn nghề mới nên tìm hiểu rõ và không ngừng nâng cao năng lực chuyên môn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "\"Chuyên gia sắp xếp\" làm gì?",
+    "o": [
+     "Giúp người khác dọn dẹp phòng",
+     "Sắp xếp lịch họp",
+     "Bán đồ nội thất"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vì sao có nghề mới xuất hiện?",
+    "o": [
+     "Nhu cầu của con người thay đổi",
+     "Lương cao hơn nghề cũ",
+     "Chính phủ yêu cầu"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Nhược điểm của nghề mới là gì?",
+    "o": [
+     "Phải làm ban đêm",
+     "Thu nhập không ổn định, thiếu bảo đảm",
+     "Quá nhàm chán"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "after": 23,
+  "title": "Bàn về điện thoại thông minh",
+  "titleZh": "智能 手机 的 利 与 弊",
+  "names": [
+   "智能",
+   "弊",
+   "利",
+   "与",
+   "依赖",
+   "低头",
+   "主持人",
+   "一家人",
+   "付款",
+   "反思",
+   "导航",
+   "话题",
+   "现象"
+  ],
+  "body": [
+   {
+    "sp": "主持人",
+    "zh": "今天 我们 讨论 的 话题 是 智能|zhìnéng 手机 。 张 教授 ， 您 怎么 看 ？",
+    "vi": "Chủ đề hôm nay chúng ta thảo luận là điện thoại thông minh. Thưa giáo sư Trương, ông nhìn nhận thế nào?"
+   },
+   {
+    "sp": "张 教授",
+    "zh": "手机 确实 给 我们 带来 了 很 大 的 方便 。 付款 、 导航 、 看 新闻 ， 一 部 手机 就 能 解决 。",
+    "vi": "Điện thoại quả thật mang lại cho chúng ta sự tiện lợi rất lớn. Thanh toán, chỉ đường, đọc tin tức — một chiếc điện thoại là giải quyết được."
+   },
+   {
+    "sp": "主持人",
+    "zh": "但是 也 有 人 担心 ， 大家 太 依赖 手机 了 。",
+    "vi": "Nhưng cũng có người lo rằng mọi người quá phụ thuộc vào điện thoại."
+   },
+   {
+    "sp": "张 教授",
+    "zh": "没错 。 现在 一家人 坐 在 一起 吃饭 ， 每 个 人 都 低头 看 手机 ， 谁 也 不 说话 。 这 种 现象 很 值得 我们 反思 。",
+    "vi": "Đúng vậy. Bây giờ cả nhà ngồi ăn cơm cùng nhau, ai cũng cúi đầu xem điện thoại, chẳng ai nói chuyện. Hiện tượng này rất đáng để chúng ta suy ngẫm."
+   },
+   {
+    "sp": "主持人",
+    "zh": "那 您 有 什么 建议 吗 ？",
+    "vi": "Vậy ông có lời khuyên gì không?"
+   },
+   {
+    "sp": "张 教授",
+    "zh": "手机 只是 工具 ， 关键 在于 怎么 使用 它 。 比如 ， 吃饭 和 睡觉 的 时候 可以 把 手机 放 远 一点儿 ， 多 花 些 时间 陪 家人 。",
+    "vi": "Điện thoại chỉ là công cụ, mấu chốt là sử dụng nó thế nào. Ví dụ, lúc ăn cơm và đi ngủ có thể để điện thoại xa ra một chút, dành nhiều thời gian hơn cho gia đình."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Theo giáo sư Trương, điện thoại mang lại gì?",
+    "o": [
+     "Chỉ toàn tác hại",
+     "Nhiều tiền hơn",
+     "Sự tiện lợi rất lớn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Hiện tượng nào đáng suy ngẫm?",
+    "o": [
+     "Trẻ em không có điện thoại",
+     "Điện thoại quá đắt",
+     "Cả nhà ăn cơm nhưng ai cũng xem điện thoại"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Giáo sư khuyên gì?",
+    "o": [
+     "Không dùng điện thoại nữa",
+     "Mua điện thoại mới",
+     "Để điện thoại xa khi ăn và ngủ, dành thời gian cho gia đình"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 129,
+  "after": 2,
+  "title": "Học bơi",
+  "titleZh": "学游泳",
+  "names": [
+   "一动",
+   "不是",
+   "学游泳",
+   "本身",
+   "每次",
+   "水里",
+   "沙滩",
+   "玩",
+   "第一",
+   "耐心",
+   "迈出",
+   "报",
+   "决心",
+   "道理"
+  ],
+  "body": [
+   {
+    "zh": "我 小时候 很 怕 水 ， 一直 不 会 游泳 。 每次 和 朋友 去 海边 ， 别人 在 水里 玩 得 很 开心 ， 我 只能 坐 在 沙滩 上 看 着 。",
+    "vi": "Hồi nhỏ tôi rất sợ nước, mãi không biết bơi. Mỗi lần cùng bạn ra biển, người khác chơi dưới nước vui vẻ, tôi chỉ ngồi trên bãi cát nhìn."
+   },
+   {
+    "zh": "今年 夏天 ， 我 终于 下 决心 报 了 一 个 游泳 班 。 第一 节 课 ， 我 站 在 水里 ， 紧张 得 一动 也 不 敢 动 。 教练 很 有 耐心 ， 先 教 我 在 水里 呼吸 ， 让 我 慢慢 不 怕 水 。",
+    "vi": "Hè năm nay cuối cùng tôi quyết tâm đăng ký lớp bơi. Buổi đầu tôi đứng dưới nước căng thẳng không dám động đậy. Huấn luyện viên rất kiên nhẫn, trước hết dạy tôi thở dưới nước để tôi dần không sợ nước."
+   },
+   {
+    "zh": "练 了 两 个 星期 以后 ， 我 能 游 十 米 了 。 一 个 月 后 ， 我 已经 能 轻松 地 游 完 一 百 米 。 那 天 我 高兴 极了 ， 马上 给 妈妈 打 了 电话 。",
+    "vi": "Tập hai tuần, tôi bơi được mười mét. Một tháng sau tôi đã có thể bơi nhẹ nhàng hết một trăm mét. Hôm đó tôi vui cực kỳ, gọi ngay cho mẹ."
+   },
+   {
+    "zh": "通过 学 游泳 ， 我 明白 了 一 个 道理 ： 很 多 时候 ， 让 我们 害怕 的 不是 事情 本身 ， 而是 我们 自己 的 想法 。 只要 勇敢 地 迈出 第一 步 ， 就 没有 学 不 会 的 东西 。",
+    "vi": "Qua học bơi tôi hiểu một đạo lý: nhiều khi điều làm ta sợ không phải bản thân sự việc mà là suy nghĩ của chính mình. Chỉ cần dũng cảm bước bước đầu tiên thì không có gì không học được."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Huấn luyện viên dạy gì trước tiên?",
+    "o": [
+     "Thở dưới nước",
+     "Bơi ếch",
+     "Nhảy cầu"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Sau một tháng người viết bơi được bao xa?",
+    "o": [
+     "100 mét",
+     "1.000 mét",
+     "10 mét"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Người viết rút ra đạo lý gì?",
+    "o": [
+     "Nên học bơi từ nhỏ",
+     "Bơi rất nguy hiểm",
+     "Điều làm ta sợ thường là suy nghĩ của mình"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "after": 60,
+  "title": "Thất bại là mẹ thành công",
+  "titleZh": "失败 是 成功 之 母",
+  "names": [
+   "母",
+   "之",
+   "咖啡馆",
+   "教训",
+   "缺乏"
+  ],
+  "body": [
+   {
+    "zh": "大学 毕业 那 年 ， 我 和 两 个 同学 一起 开 了 一 家 小 咖啡馆 。 我们 对 未来 充满 了 信心 。",
+    "vi": "Năm tốt nghiệp đại học, tôi cùng hai người bạn mở một quán cà phê nhỏ. Chúng tôi tràn đầy niềm tin vào tương lai."
+   },
+   {
+    "zh": "可是 ， 现实 很 快 给 了 我们 一 个 教训 。 因为 缺乏 经验 ， 店 的 位置 选 得 不 好 ， 顾客 很 少 。 不 到 一 年 ， 咖啡馆 就 关 门 了 ， 我们 还 欠 了 不少 钱 。",
+    "vi": "Nhưng thực tế nhanh chóng cho chúng tôi một bài học. Vì thiếu kinh nghiệm, vị trí quán chọn không tốt, khách rất ít. Chưa đầy một năm quán đã đóng cửa, chúng tôi còn nợ không ít tiền."
+   },
+   {
+    "zh": "那 段 时间 ， 我 非常 失望 ， 甚至 怀疑 自己 的 能力 。 后来 ， 我 慢慢 冷静 下来 ， 开始 总结 失败 的 原因 。",
+    "vi": "Khoảng thời gian đó, tôi vô cùng thất vọng, thậm chí nghi ngờ năng lực của bản thân. Về sau, tôi dần bình tĩnh lại, bắt đầu tổng kết nguyên nhân thất bại."
+   },
+   {
+    "zh": "三 年 后 ， 我 又 开 了 一 家 店 。 这 一 次 ， 我 做 了 充分 的 调查 ， 生意 越来越 好 。 现在 回 头 看 ， 正是 那 次 失败 让 我 成长 了 。",
+    "vi": "Ba năm sau, tôi lại mở một cửa hàng. Lần này tôi khảo sát kỹ lưỡng, việc kinh doanh ngày càng tốt. Giờ nhìn lại, chính lần thất bại đó đã giúp tôi trưởng thành."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao quán cà phê đầu tiên đóng cửa?",
+    "o": [
+     "Thiếu kinh nghiệm, vị trí không tốt",
+     "Cà phê dở",
+     "Bị bạn lừa"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Sau thất bại, tác giả đã làm gì?",
+    "o": [
+     "Ra nước ngoài",
+     "Bình tĩnh tổng kết nguyên nhân",
+     "Bỏ cuộc hẳn"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Lần thứ hai tác giả thành công nhờ đâu?",
+    "o": [
+     "May mắn",
+     "Có nhiều tiền hơn",
+     "Khảo sát kỹ lưỡng"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 286,
+  "after": 51,
+  "title": "Quảng cáo và bạn",
+  "titleZh": "广告 的 秘密",
+  "names": [
+   "清单",
+   "则",
+   "消费者",
+   "优惠",
+   "商家"
+  ],
+  "body": [
+   {
+    "zh": "为什么 超市 总是 把 牛奶 放 在 最 里面 ？ 答案 很 简单 ： 为了 让 你 经过 更 多 的 商品 。",
+    "vi": "Vì sao siêu thị luôn để sữa ở trong cùng? Câu trả lời rất đơn giản: để bạn đi qua nhiều hàng hóa hơn."
+   },
+   {
+    "zh": "商家 对 消费者 的 心理 非常 了解 。 例如 ， 把 价格 定 为 九十九 元 ， 而 不 是 一百 元 ， 虽然 只 差 一 块 ， 却 让 人 觉得 便宜 很 多 。",
+    "vi": "Người bán rất hiểu tâm lý người tiêu dùng. Ví dụ, định giá chín mươi chín tệ chứ không phải một trăm, tuy chỉ kém một tệ nhưng khiến người ta thấy rẻ hơn nhiều."
+   },
+   {
+    "zh": "“ 限时 优惠 ” 则 利用 了 人们 害怕 错过 的 心情 。",
+    "vi": "“Ưu đãi có hạn” thì lợi dụng tâm lý sợ bỏ lỡ của mọi người."
+   },
+   {
+    "zh": "那么 ， 怎样 才 能 避免 浪费 ？ 专家 建议 ： 购物 前 列出 清单 ； 看到 想 买 的 东西 ， 先 等 二十四 小时 再 决定 。",
+    "vi": "Vậy làm sao tránh lãng phí? Chuyên gia khuyên: lập danh sách trước khi mua; thấy thứ muốn mua thì đợi hai mươi tư tiếng rồi hãy quyết định."
+   },
+   {
+    "zh": "你 会 发现 ， 很 多 东西 其实 并 不 需要 。",
+    "vi": "Bạn sẽ phát hiện nhiều thứ thật ra không cần."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao sữa để trong cùng?",
+    "o": [
+     "Vì ít người mua",
+     "Để giữ lạnh",
+     "Để khách đi qua nhiều hàng hơn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Chuyên gia khuyên gì?",
+    "o": [
+     "Mua khi giảm giá",
+     "Mua số lượng lớn",
+     "Đợi 24 giờ rồi mới quyết định"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "after": 60,
+  "title": "Sức mạnh của đọc sách",
+  "titleZh": "阅读 的 力量",
+  "names": [
+   "爆炸",
+   "碎片化",
+   "不妨",
+   "各种各样",
+   "培养",
+   "深入"
+  ],
+  "body": [
+   {
+    "zh": "有人 说 ： “ 读书 是 最 便宜 的 旅行 。 ” 一 本 好 书 可以 带 我们 去 从来 没有 去 过 的 地方 ， 认识 各种各样 的 人 。",
+    "vi": "Có người nói: \"Đọc sách là chuyến du lịch rẻ nhất.\" Một cuốn sách hay có thể đưa ta đến những nơi chưa từng đến, quen biết đủ loại người."
+   },
+   {
+    "zh": "然而 ， 在 这 个 信息 爆炸 的 时代 ， 愿意 安静 地 读 完 一 本 书 的 人 越来越 少 了 。 大家 更 习惯 在 手机 上 看 短 文章 、 短 视频 。",
+    "vi": "Tuy nhiên, trong thời đại bùng nổ thông tin này, người chịu yên lặng đọc hết một cuốn sách ngày càng ít. Mọi người quen đọc bài ngắn, xem video ngắn trên điện thoại hơn."
+   },
+   {
+    "zh": "这些 碎片化 的 内容 虽然 有趣 ， 却 很 难 让 人 进行 深入 的 思考 。 而 读 一 本 完整 的 书 ， 能 培养 我们 的 耐心 和 独立 思考 的 能力 。",
+    "vi": "Những nội dung vụn vặt này tuy thú vị nhưng khó khiến người ta suy nghĩ sâu sắc. Còn đọc trọn một cuốn sách có thể rèn luyện sự kiên nhẫn và khả năng tư duy độc lập."
+   },
+   {
+    "zh": "所以 ， 不妨 每 天 抽 出 半 个 小时 ， 放下 手机 ， 拿 起 一 本 书 。",
+    "vi": "Vì vậy, chi bằng mỗi ngày dành ra nửa tiếng, bỏ điện thoại xuống, cầm lên một cuốn sách."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao đọc sách được gọi là \"chuyến du lịch rẻ nhất\"?",
+    "o": [
+     "Đưa ta đến nơi chưa từng đến",
+     "Sách rất rẻ",
+     "Có thể đọc khi đi du lịch"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Nhược điểm của nội dung vụn vặt là gì?",
+    "o": [
+     "Không thú vị",
+     "Khó khiến người ta suy nghĩ sâu",
+     "Quá dài"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Tác giả đề nghị gì?",
+    "o": [
+     "Mỗi ngày dành nửa tiếng đọc sách",
+     "Chỉ xem video ngắn",
+     "Bỏ hẳn điện thoại"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 287,
+  "after": 57,
+  "title": "Học một mình hay có thầy?",
+  "titleZh": "自学 还是 上 培训班",
+  "names": [
+   "中断",
+   "纠正",
+   "录音",
+   "对比",
+   "培训班"
+  ],
+  "body": [
+   {
+    "sp": "男",
+    "zh": "我 想 提高 汉语 水平 ， 你 觉得 自学 好 还是 上 培训班 好 ？",
+    "vi": "Mình muốn nâng cao tiếng Trung, bạn thấy tự học hay đi học thêm tốt hơn?"
+   },
+   {
+    "sp": "女",
+    "zh": "各 有 各 的 优势 。 自学 时间 自由 ， 而且 省钱 。",
+    "vi": "Mỗi cách có ưu thế riêng. Tự học thì tự do thời gian, lại tiết kiệm."
+   },
+   {
+    "sp": "男",
+    "zh": "可是 我 缺乏 耐心 ， 往往 坚持 不 了 多久 。",
+    "vi": "Nhưng mình thiếu kiên nhẫn, thường không duy trì được lâu."
+   },
+   {
+    "sp": "女",
+    "zh": "那 就 给 自己 定 一 个 小 目标 ， 比如 每 天 只 学 十五 分钟 ， 但是 绝对 不 能 中断 。",
+    "vi": "Vậy đặt cho mình mục tiêu nhỏ, ví dụ mỗi ngày chỉ học mười lăm phút, nhưng tuyệt đối không được gián đoạn."
+   },
+   {
+    "sp": "男",
+    "zh": "发音 怎么 办 呢 ？ 没有 人 纠正 我 。",
+    "vi": "Còn phát âm thì sao? Không có ai sửa cho mình."
+   },
+   {
+    "sp": "女",
+    "zh": "你 可以 把 自己 的 声音 录 下来 ， 跟 标准 录音 对比 。 关键 是 要 多 开口 。",
+    "vi": "Bạn có thể ghi âm giọng mình rồi so với bản ghi chuẩn. Mấu chốt là phải mở miệng nhiều."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Bạn nữ khuyên tự học thế nào?",
+    "o": [
+     "Bỏ tự học",
+     "Mỗi ngày 15 phút, không gián đoạn",
+     "Học 3 tiếng cuối tuần"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Sửa phát âm bằng cách nào?",
+    "o": [
+     "Đọc thầm",
+     "Nhờ bạn sửa",
+     "Ghi âm rồi so với bản chuẩn"
+    ],
+    "a": 2
+   }
+  ]
  },
  {
   "id": 143,
+  "after": 61,
   "title": "Lần đầu phát biểu",
   "titleZh": "第一次当众讲话",
   "names": [
@@ -1649,7 +1285,10 @@
    "第三",
    "觉",
    "走上",
-   "面孔"
+   "面孔",
+   "鼓",
+   "发言",
+   "反而"
   ],
   "body": [
    {
@@ -1697,11 +1336,75 @@
     ],
     "a": 2
    }
+  ]
+ },
+ {
+  "id": 113,
+  "after": 62,
+  "title": "Đi tàu cao tốc",
+  "titleZh": "坐高铁",
+  "names": [
+   "上海",
+   "出行",
+   "十几",
+   "坐高铁",
+   "当天",
+   "线路",
+   "节省",
+   "舒适",
+   "连接"
   ],
-  "after": 38
+  "body": [
+   {
+    "zh": "二 十 年 前 ， 从 北京 到 上海 坐 火车 要 十几 个 小时 ， 很 多 人 只能 在 车上 过 一 夜 。 如今 ， 坐 高铁 只 需要 四 个 多 小时 ， 早上 出发 ， 中午 就 能 到 。",
+    "vi": "Hai mươi năm trước, từ Bắc Kinh đến Thượng Hải đi tàu mất hơn chục tiếng, nhiều người phải qua đêm trên tàu. Ngày nay đi tàu cao tốc chỉ mất hơn bốn tiếng, sáng đi trưa đã tới."
+   },
+   {
+    "zh": "中国 的 高铁 发展 得 非常 快 ， 线路 已经 连接 了 大部分 城市 。 高铁 不仅 速度 快 ， 而且 准时 、 安全 、 舒适 ， 越来越 多 的 人 出行 时 首先 选择 高铁 。",
+    "vi": "Tàu cao tốc Trung Quốc phát triển rất nhanh, tuyến đường đã nối phần lớn thành phố. Tàu cao tốc không chỉ nhanh mà còn đúng giờ, an toàn, thoải mái, ngày càng nhiều người ưu tiên chọn tàu cao tốc khi đi lại."
+   },
+   {
+    "zh": "高铁 也 改变 了 人们 的 生活 方式 。 有 的 人 住 在 小 城市 ， 每 天 坐 高铁 到 大 城市 上班 ； 周末 ， 很 多 家庭 坐 高铁 去 附近 的 城市 旅游 ， 当天 就 能 回来 。",
+    "vi": "Tàu cao tốc cũng thay đổi lối sống. Có người sống ở thành phố nhỏ, ngày ngày đi tàu cao tốc lên thành phố lớn làm việc; cuối tuần nhiều gia đình đi tàu đến thành phố gần đó du lịch, trong ngày là về."
+   },
+   {
+    "zh": "当然 ， 高铁 的 票价 比 普通 火车 贵 一些 。 不过 考虑 到 节省 的 时间 ， 大多数 人 认为 还是 值得 的 。",
+    "vi": "Đương nhiên giá vé tàu cao tốc đắt hơn tàu thường một chút. Nhưng xét thời gian tiết kiệm được, đa số cho rằng vẫn đáng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Hiện nay đi tàu cao tốc Bắc Kinh–Thượng Hải mất bao lâu?",
+    "o": [
+     "Hai tiếng",
+     "Hơn mười tiếng",
+     "Hơn bốn tiếng"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Tàu cao tốc thay đổi lối sống thế nào?",
+    "o": [
+     "Có người sống ở thành phố nhỏ, đi làm ở thành phố lớn",
+     "Mọi người không đi du lịch nữa",
+     "Mọi người bán ô tô"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Nhược điểm của tàu cao tốc được nhắc đến là gì?",
+    "o": [
+     "Hay trễ giờ",
+     "Không an toàn",
+     "Giá vé đắt hơn tàu thường"
+    ],
+    "a": 2
+   }
+  ]
  },
  {
   "id": 140,
+  "after": 54,
   "title": "Ăn uống lành mạnh",
   "titleZh": "健康饮食",
   "names": [
@@ -1716,7 +1419,10 @@
    "肠胃",
    "肥胖",
    "谷物",
-   "餐"
+   "餐",
+   "饮食",
+   "营养",
+   "蔬菜"
   ],
   "body": [
    {
@@ -1741,181 +1447,1404 @@
     "q": "Rau và trái cây nên chiếm bao nhiêu trong khẩu phần?",
     "o": [
      "Khoảng một phần mười",
-     "Toàn bộ",
-     "Khoảng một nửa"
+     "Khoảng một nửa",
+     "Toàn bộ"
     ],
-    "a": 2
+    "a": 1
    },
    {
     "q": "Thói quen xấu của nhiều người đi làm là gì?",
     "o": [
+     "Ăn quá nhiều rau",
      "Uống quá nhiều nước",
-     "Bỏ bữa sáng, tối ăn rất nhiều",
-     "Ăn quá nhiều rau"
+     "Bỏ bữa sáng, tối ăn rất nhiều"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "q": "Câu tục ngữ khuyên bữa tối thế nào?",
     "o": [
-     "Ăn no",
+     "Ăn ngon nhất",
      "Ăn ít",
-     "Ăn ngon nhất"
+     "Ăn no"
     ],
     "a": 1
    }
-  ],
-  "after": 39
+  ]
  },
  {
-  "id": 135,
-  "title": "Văn hóa tặng quà",
-  "titleZh": "送礼的学问",
+  "id": 139,
+  "after": 37,
+  "title": "Người giao hàng",
+  "titleZh": "快递小哥",
   "names": [
-   "一门",
-   "不会",
-   "不能",
-   "与",
-   "中国人",
-   "习俗",
-   "双数",
-   "发音",
-   "坏事",
-   "好心",
-   "当着",
-   "情侣",
-   "成双",
-   "死亡",
-   "相近",
-   "送礼",
-   "送礼的学问",
-   "送终",
-   "送钟",
-   "避开"
+   "一位",
+   "一天",
+   "分拣",
+   "大汗",
+   "头疼",
+   "好几",
+   "寒风",
+   "小区",
+   "小店",
+   "快递小哥",
+   "想办法",
+   "攒",
+   "李",
+   "淋湿",
+   "满头",
+   "特意",
+   "站点",
+   "纸条",
+   "老奶奶",
+   "冒",
+   "顶",
+   "包裹"
   ],
   "body": [
    {
-    "zh": "在 中国 ， 送礼 是 一门 学问 。 送 什么 、 怎么 送 ， 都 有 不少 讲究 ， 稍 不 注意 ， 就 可能 好心 办 坏事 。",
-    "vi": "Ở Trung Quốc tặng quà là cả một môn học. Tặng gì, tặng thế nào đều có nhiều phép tắc, sơ ý một chút có thể làm hỏng việc dù có ý tốt."
+    "zh": "早上 七 点 ， 当 很 多 人 还 在 睡觉 的 时候 ， 快递 员 小 李 已经 开始 一天 的 工作 了 。 他 先 到 站点 分拣 包裹 ， 然后 骑 着 电动车 ， 把 一 百 多 个 包裹 送 到 不同 的 小区 。",
+    "vi": "Bảy giờ sáng, khi nhiều người còn đang ngủ, shipper Tiểu Lý đã bắt đầu một ngày làm việc. Anh đến trạm phân loại bưu kiện, rồi đi xe máy điện giao hơn trăm gói hàng đến các khu chung cư khác nhau."
    },
    {
-    "zh": "比如 ， 一般 不能 送 钟 ， 因为 “ 送钟 ” 和 “ 送终 ” 发音 相同 ， 让 人 联想 到 死亡 。 同样 ， 情侣 之间 最好 不 送 伞 ， 因为 “ 伞 ” 和 “ 散 ” 听 起来 很 像 。",
-    "vi": "Ví dụ thường không tặng đồng hồ, vì \"tặng đồng hồ\" phát âm giống \"đưa tang\", khiến người ta liên tưởng đến cái chết. Tương tự, người yêu tốt nhất không tặng ô vì \"ô\" nghe giống \"tan\"."
+    "zh": "这 份 工作 并 不 轻松 。 夏天 顶 着 太阳 ， 冬天 冒 着 寒风 ， 遇到 下雨 天 ， 还 得 想办法 不 让 包裹 被 淋湿 。 最 让 他 头疼 的 是 ， 有时候 打 了 好几 次 电话 ， 顾客 都 不 接 。",
+    "vi": "Công việc này không hề nhẹ nhàng. Mùa hè đội nắng, mùa đông chịu gió lạnh, gặp ngày mưa còn phải tìm cách để gói hàng không bị ướt. Điều làm anh đau đầu nhất là có khi gọi mấy lần khách đều không nghe."
    },
    {
-    "zh": "数字 也 很 重要 。 人们 喜欢 双数 ， 认为 “ 好事 成双 ” ， 送 礼物 常常 送 两 个 或 一 对 。 而 “ 四 ” 因为 和 “ 死 ” 发音 相近 ， 一般 会 避开 。",
-    "vi": "Con số cũng rất quan trọng. Người ta thích số chẵn, cho rằng \"việc tốt đi đôi\", tặng quà thường tặng hai cái hoặc một đôi. Còn số \"bốn\" vì phát âm gần \"chết\" nên thường tránh."
+    "zh": "不过 ， 小 李 也 有 感到 温暖 的 时候 。 有 一 次 ， 一位 老奶奶 看 他 满头 大汗 ， 特意 给 他 倒 了 一 杯 水 ； 还 有 顾客 在 门口 贴 了 一 张 纸条 ： “ 辛苦 了 ， 谢谢 你 ！ ”",
+    "vi": "Tuy vậy Tiểu Lý cũng có lúc thấy ấm lòng. Có lần một cụ bà thấy anh mồ hôi đầy đầu, đặc biệt rót cho anh cốc nước; còn có khách dán tờ giấy ở cửa: \"Vất vả rồi, cảm ơn anh!\""
    },
    {
-    "zh": "另外 ， 收到 礼物 时 ， 中国人 一般 不会 当着 客人 的 面 打开 ， 这 和 西方 的 习惯 正好 相反 。 了解 这些 习俗 ， 能 帮助 我们 更 好 地 与 中国 朋友 交往 。",
-    "vi": "Ngoài ra khi nhận quà, người Trung Quốc thường không mở trước mặt khách, ngược hẳn với thói quen phương Tây. Hiểu những phong tục này giúp chúng ta giao tiếp với bạn Trung Quốc tốt hơn."
+    "zh": "小 李 说 ， 他 的 梦想 是 攒 够 钱 ， 回 老家 开 一 家 自己 的 小店 。 在 那 之前 ， 他 会 认真 送 好 每 一 个 包裹 。",
+    "vi": "Tiểu Lý nói ước mơ của anh là dành đủ tiền về quê mở một cửa hàng nhỏ của riêng mình. Trước lúc đó anh sẽ giao cẩn thận từng gói hàng."
    }
   ],
   "questions": [
    {
-    "q": "Vì sao không nên tặng đồng hồ treo tường?",
+    "q": "Tiểu Lý mỗi ngày giao khoảng bao nhiêu gói hàng?",
     "o": [
-     "Đồng hồ dễ hỏng",
-     "Phát âm giống \"đưa tang\"",
-     "Đồng hồ quá đắt"
+     "Hơn một trăm",
+     "Khoảng mười",
+     "Hơn một nghìn"
     ],
-    "a": 1
+    "a": 0
    },
    {
-    "q": "Người Trung Quốc thích tặng quà theo số lượng nào?",
+    "q": "Điều gì làm Tiểu Lý đau đầu nhất?",
     "o": [
-     "Số bốn",
-     "Số chẵn, một đôi",
-     "Số lẻ"
+     "Gọi nhiều lần khách không nghe",
+     "Lương thấp",
+     "Xe hỏng"
     ],
-    "a": 1
+    "a": 0
    },
    {
-    "q": "Người Trung Quốc thường làm gì khi nhận quà?",
+    "q": "Ước mơ của Tiểu Lý là gì?",
     "o": [
-     "Mở ngay",
-     "Trả lại quà",
-     "Không mở trước mặt khách"
+     "Đi du lịch nước ngoài",
+     "Làm giám đốc công ty",
+     "Về quê mở cửa hàng nhỏ"
     ],
     "a": 2
    }
-  ],
-  "after": 47
+  ]
  },
  {
-  "id": 37,
-  "title": "Gọi điện khiếu nại",
-  "titleZh": "投诉 电话",
+  "id": 270,
+  "after": 62,
+  "title": "Bức thư 20 năm (4): Lời cảm ơn muộn",
+  "titleZh": "二十 年 前 的 信 （ 四 ）",
+  "names": [
+   "林芳",
+   "陈建国",
+   "南京",
+   "一辈子",
+   "告别"
+  ],
   "body": [
    {
-    "sp": "客服",
-    "zh": "您 好 ， 这里 是 客户 服务 中心 ， 请问 有 什么 可以 帮 您 ？",
-    "vi": "Xin chào, đây là trung tâm chăm sóc khách hàng, xin hỏi tôi có thể giúp gì cho anh?"
+    "zh": "老人 戴 上 眼镜 ， 慢慢 地 打开 了 信 。",
+    "vi": "Ông đeo kính, từ từ mở thư."
    },
    {
-    "sp": "顾客",
-    "zh": "我 上 周 在 你们 网站 买 了 一 台 洗衣机 ， 用 了 两 天 就 坏 了 ， 一 开 就 响 个 不停 。",
-    "vi": "Tuần trước tôi mua một chiếc máy giặt trên trang web của các anh, dùng được hai ngày đã hỏng, cứ bật lên là kêu không ngừng."
+    "zh": "“ 建国 ， 当年 我 没有 告别 就 走 了 ， 是 因为 父亲 病 得 很 重 。 等 我 回来 ， 你 已经 离开 了 。",
+    "vi": "“Kiến Quốc, năm đó tôi ra đi không lời từ biệt vì cha tôi bệnh nặng. Khi tôi quay lại, ông đã đi rồi."
    },
    {
-    "sp": "客服",
-    "zh": "非常 抱歉 给 您 带来 麻烦 。 请 您 提供 一 下 订单 号码 ， 我 帮 您 查 一 下 。",
-    "vi": "Thành thật xin lỗi đã gây phiền phức cho anh. Anh vui lòng cung cấp mã đơn hàng, tôi kiểm tra giúp anh."
+    "zh": "“ 这 封 信 我 写 了 很 多 次 ， 可是 始终 没有 勇气 寄 出去 。 我 只 想 告诉 你 ： 你 救 的 那 三 个 孩子 里 ， 有 一 个 是 我 的 弟弟 。 谢谢 你 。 ”",
+    "vi": "“Bức thư này tôi viết rất nhiều lần, nhưng mãi không đủ can đảm gửi đi. Tôi chỉ muốn nói với ông: trong ba đứa trẻ ông cứu có một đứa là em trai tôi. Cảm ơn ông.”"
    },
    {
-    "sp": "顾客",
-    "zh": "号码 是 我 刚才 发 给 你们 的 那 个 。 我 希望 你们 尽快 给 我 换 一 台 新 的 。",
-    "vi": "Mã là cái tôi vừa gửi cho các anh. Tôi mong các anh đổi cho tôi một chiếc mới càng sớm càng tốt."
+    "zh": "读 完 信 ， 老人 沉默 了 很 久 。",
+    "vi": "Đọc xong thư, ông lặng im rất lâu."
    },
    {
-    "sp": "客服",
-    "zh": "好 的 ， 已经 查 到 了 。 按照 规定 ， 七 天 之内 出现 质量 问题 可以 免费 更换 。 明天 上午 我们 会 派 师傅 上门 。",
-    "vi": "Vâng, đã tìm thấy rồi. Theo quy định, trong bảy ngày nếu có vấn đề chất lượng thì được đổi miễn phí. Sáng mai chúng tôi sẽ cử thợ đến tận nhà."
+    "zh": "“ 我 等 这 封 信 ， 等 了 一辈子 。 ” 他 笑 着 擦 掉 了 眼泪 。",
+    "vi": "“Tôi đợi bức thư này cả đời.” ông cười, lau nước mắt."
    },
    {
-    "sp": "顾客",
-    "zh": "那 太 好 了 ， 谢谢 你 。",
-    "vi": "Vậy thì tốt quá, cảm ơn anh."
+    "zh": "回家 的 火车 上 ， 林芳|Lín_Fāng 给 妈妈 发 了 一 条 短信 ： “ 有些 话 ， 不 要 等 。 妈妈 ， 我 爱 你 。 ”",
+    "vi": "Trên chuyến tàu về, Lâm Phương nhắn cho mẹ: “Có những lời đừng đợi. Mẹ ơi, con yêu mẹ.”"
    }
   ],
   "questions": [
    {
-    "q": "Máy giặt bị làm sao?",
+    "q": "Vì sao bà ra đi không từ biệt?",
     "o": [
-     "Bật lên là kêu không ngừng",
-     "Không có điện",
-     "Bị rò nước"
+     "Cha bà bệnh nặng",
+     "Bà giận ông",
+     "Bà đi lấy chồng"
     ],
     "a": 0
    },
    {
-    "q": "Khách hàng yêu cầu gì?",
+    "q": "Lâm Phương rút ra điều gì?",
     "o": [
-     "Đổi máy mới",
-     "Trả lại tiền",
-     "Sửa miễn phí"
+     "Nên về quê",
+     "Đừng viết thư",
+     "Đừng đợi mới nói lời yêu thương"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 104,
+  "after": 64,
+  "title": "Phỏng vấn nhà văn trẻ",
+  "titleZh": "作家访谈",
+  "names": [
+   "不会",
+   "作家",
+   "作家访谈",
+   "几十",
+   "山村",
+   "年轻人",
+   "捷径",
+   "村里",
+   "灵感",
+   "纸质",
+   "聊天",
+   "记者",
+   "谈谈",
+   "起因",
+   "一辈子",
+   "写作"
+  ],
+  "body": [
+   {
+    "sp": "记者",
+    "zh": "您 的 新 小说 出版 后 很 受 欢迎 。 能 谈谈 创作 这 部 作品 的 起因 吗 ？",
+    "vi": "Tiểu thuyết mới của anh ra mắt rất được đón nhận. Anh có thể nói về nguyên do sáng tác tác phẩm này không?"
+   },
+   {
+    "sp": "作家",
+    "zh": "其实 灵感 来自 我 的 奶奶 。 她 一辈子 生活 在 一 个 小 山村 ， 经历 了 很 多 变化 。 我 想 通过 她 的 故事 ， 记录 下 农村 这 几十 年 的 发展 。",
+    "vi": "Thật ra cảm hứng đến từ bà tôi. Bà sống cả đời ở một làng núi nhỏ, trải qua nhiều đổi thay. Tôi muốn qua câu chuyện của bà ghi lại sự phát triển của nông thôn mấy chục năm qua."
+   },
+   {
+    "sp": "记者",
+    "zh": "写作 过程 中 遇到 的 最 大 困难 是 什么 ？",
+    "vi": "Khó khăn lớn nhất trong quá trình viết là gì?"
+   },
+   {
+    "sp": "作家",
+    "zh": "最 难 的 是 如何 把 真实 的 生活 变成 吸引 人 的 故事 。 为了 写 好 细节 ， 我 回 老家 住 了 半年 ， 跟 村里 的 老人 聊天 ， 收集 了 大量 材料 。",
+    "vi": "Khó nhất là làm sao biến đời sống thật thành câu chuyện hấp dẫn. Để viết tốt các chi tiết, tôi về quê ở nửa năm, trò chuyện với người già trong làng, thu thập rất nhiều tư liệu."
+   },
+   {
+    "sp": "记者",
+    "zh": "现在 年轻人 读 纸质 书 的 越来越 少 ， 您 怎么 看 这 个 现象 ？",
+    "vi": "Giờ người trẻ đọc sách giấy ngày càng ít, anh nhìn hiện tượng này thế nào?"
+   },
+   {
+    "sp": "作家",
+    "zh": "阅读 的 方式 在 变 ， 但 人们 对 好 故事 的 需要 不会 变 。 不管 是 在 手机 上 看 还是 读 纸质 书 ， 只要 愿意 阅读 ， 就是 好 事 。",
+    "vi": "Cách đọc đang thay đổi, nhưng nhu cầu của con người với câu chuyện hay sẽ không đổi. Dù đọc trên điện thoại hay sách giấy, chỉ cần chịu đọc là điều tốt."
+   },
+   {
+    "sp": "记者",
+    "zh": "最后 ， 对 想 当 作家 的 年轻人 ， 您 有 什么 建议 ？",
+    "vi": "Cuối cùng, anh có lời khuyên gì cho người trẻ muốn làm nhà văn?"
+   },
+   {
+    "sp": "作家",
+    "zh": "多 读 ， 多 写 ， 多 观察 生活 。 写作 没有 捷径 ， 坚持 才 是 最 重要 的 。",
+    "vi": "Đọc nhiều, viết nhiều, quan sát cuộc sống nhiều. Viết lách không có đường tắt, kiên trì mới là quan trọng nhất."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Cảm hứng cuốn tiểu thuyết đến từ đâu?",
+    "o": [
+     "Bà của nhà văn",
+     "Một bộ phim",
+     "Một chuyến du lịch"
     ],
     "a": 0
    },
    {
-    "q": "Theo quy định, trong bao lâu được đổi miễn phí?",
+    "q": "Nhà văn làm gì để viết tốt chi tiết?",
     "o": [
-     "7 ngày",
-     "3 ngày",
-     "1 tháng"
+     "Thuê người viết hộ",
+     "Về quê ở nửa năm, trò chuyện với người già",
+     "Đọc sách lịch sử"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Nhà văn nghĩ gì về việc ít người đọc sách giấy?",
+    "o": [
+     "Rất đáng lo",
+     "Cách đọc thay đổi nhưng nhu cầu câu chuyện hay không đổi",
+     "Sách giấy sẽ biến mất"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 74,
+  "after": 63,
+  "title": "Có nên cho trẻ học thêm?",
+  "titleZh": "孩子 该 不 该 上 补习班 ？",
+  "names": [
+   "则",
+   "数学",
+   "画画儿",
+   "盲目",
+   "补习班",
+   "落后",
+   "英语"
+  ],
+  "body": [
+   {
+    "zh": "现在 ， 很 多 父母 周末 都 送 孩子 去 上 各种 补习班 ： 英语 、 数学 、 钢琴 、 画画儿 …… 孩子 比 大人 还 忙 。",
+    "vi": "Bây giờ nhiều phụ huynh cuối tuần đưa con đi đủ loại lớp học thêm: tiếng Anh, toán, piano, vẽ... trẻ còn bận hơn người lớn."
+   },
+   {
+    "zh": "支持 的 人 认为 ， 竞争 这么 激烈 ， 如果 别人 的 孩子 都 学 ， 自己 的 孩子 不 学 ， 就 会 落后 。",
+    "vi": "Người ủng hộ cho rằng cạnh tranh gay gắt như vậy, nếu con người khác đều học mà con mình không học thì sẽ tụt hậu."
+   },
+   {
+    "zh": "反对 的 人 则 认为 ， 童年 只有 一 次 ， 孩子 需要 时间 玩儿 、 休息 ， 太 大 的 压力 反而 会 让 孩子 失去 学习 的 兴趣 。",
+    "vi": "Người phản đối lại cho rằng tuổi thơ chỉ có một lần, trẻ cần thời gian chơi và nghỉ ngơi, áp lực quá lớn ngược lại khiến trẻ mất hứng thú học tập."
+   },
+   {
+    "zh": "我 认为 ， 关键 是 要 尊重 孩子 自己 的 兴趣 ， 而 不 是 盲目 地 跟 别人 比 。",
+    "vi": "Tôi cho rằng mấu chốt là phải tôn trọng sở thích của chính đứa trẻ, chứ không phải mù quáng so bì với người khác."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Người ủng hộ học thêm lo điều gì?",
+    "o": [
+     "Con mình sẽ tụt hậu",
+     "Tốn tiền",
+     "Con không có bạn"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Quan điểm của tác giả là gì?",
+    "o": [
+     "Nên học thật nhiều",
+     "Tôn trọng sở thích của trẻ",
+     "Không bao giờ nên học thêm"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 288,
+  "after": 39,
+  "title": "Bảo tàng của những thứ thất bại",
+  "titleZh": "失败 博物馆",
+  "names": [
+   "哭笑不得",
+   "谈论",
+   "展出",
+   "创新",
+   "博物馆"
+  ],
+  "body": [
+   {
+    "zh": "在 欧洲 有 一 家 特别 的 博物馆 ， 里面 展出 的 全部 都 是 失败 的 产品 。",
+    "vi": "Ở châu Âu có một bảo tàng đặc biệt, bên trong trưng bày toàn sản phẩm thất bại."
+   },
+   {
+    "zh": "有 不 受 欢迎 的 饮料 ， 有 没 人 会 用 的 电子 产品 ， 还 有 一些 让 人 哭笑不得 的 设计 。",
+    "vi": "Có đồ uống không được ưa chuộng, có đồ điện tử không ai biết dùng, còn có những thiết kế khiến người ta dở khóc dở cười."
+   },
+   {
+    "zh": "馆 长 说 ： “ 我们 平时 只 谈论 成功 ， 但是 大部分 创新 都 是 从 失败 开始 的 。 ”",
+    "vi": "Giám đốc bảo tàng nói: “Bình thường ta chỉ bàn về thành công, nhưng phần lớn đổi mới đều bắt đầu từ thất bại.”"
+   },
+   {
+    "zh": "许多 企业家 参观 后 表示 ， 这里 比 成功 学 的 课程 更 有 价值 。",
+    "vi": "Nhiều doanh nhân tham quan xong bày tỏ, nơi đây có giá trị hơn cả các khóa học thành công."
+   },
+   {
+    "zh": "承认 失败 需要 勇气 ， 分析 失败 需要 智慧 。",
+    "vi": "Thừa nhận thất bại cần dũng khí, phân tích thất bại cần trí tuệ."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Bảo tàng trưng bày gì?",
+    "o": [
+     "Tranh nổi tiếng",
+     "Sản phẩm thất bại",
+     "Đồ cổ"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Thông điệp của giám đốc là gì?",
+    "o": [
+     "Đổi mới thường bắt đầu từ thất bại",
+     "Nên tránh thất bại",
+     "Thành công là may mắn"
     ],
     "a": 0
    }
-  ],
+  ]
+ },
+ {
+  "id": 79,
+  "after": 57,
+  "title": "Câu chuyện về sự kiên trì",
+  "titleZh": "水滴石穿",
   "names": [
-   "抱歉",
-   "客服",
-   "订单"
+   "坚硬",
+   "年复一年",
+   "微不足道",
+   "懈",
+   "日复一日",
+   "水滴",
+   "水滴石穿",
+   "落下",
+   "滴",
+   "情景"
   ],
-  "after": 49
+  "body": [
+   {
+    "zh": "在 山 里 ， 人们 常常 能 看到 这样 的 情景 ： 坚硬 的 石头 上 有 一 个 个 小 洞 。 这些 洞 是 怎么 来 的 呢 ？",
+    "vi": "Trong núi người ta thường thấy cảnh này: trên tảng đá cứng có từng cái lỗ nhỏ. Những cái lỗ này từ đâu mà có?"
+   },
+   {
+    "zh": "原来 ， 是 从 上面 落下 的 水滴 ， 一 滴 一 滴 ， 日复一日 ， 年复一年 ， 终于 把 石头 打 穿 了 。",
+    "vi": "Hóa ra là những giọt nước nhỏ từ trên rơi xuống, từng giọt từng giọt, ngày này qua ngày khác, năm này qua năm khác, cuối cùng xuyên thủng tảng đá."
+   },
+   {
+    "zh": "一 滴 水 的 力量 是 微不足道 的 ， 可是 只要 坚持 不 懈 ， 就 能 做 到 看起来 不 可能 的 事 。",
+    "vi": "Sức mạnh của một giọt nước là nhỏ bé không đáng kể, nhưng chỉ cần kiên trì không ngừng thì có thể làm được việc tưởng như không thể."
+   },
+   {
+    "zh": "学习 也 是 如此 。 每 天 多 记 几 个 词 ， 多 读 几 句 话 ， 看起来 进步 很 慢 ， 但 积累 下来 ， 便 是 巨大 的 收获 。",
+    "vi": "Học tập cũng vậy. Mỗi ngày nhớ thêm vài từ, đọc thêm vài câu, trông thì tiến bộ chậm, nhưng tích lũy lại sẽ là thu hoạch to lớn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Những cái lỗ trên đá do đâu mà có?",
+    "o": [
+     "Giọt nước rơi lâu ngày",
+     "Động vật đào",
+     "Con người đục"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tác giả liên hệ câu chuyện với điều gì?",
+    "o": [
+     "Học tập cần tích lũy mỗi ngày",
+     "Leo núi",
+     "Bảo vệ môi trường"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 138,
+  "after": 88,
+  "title": "Cuộc họp nhóm",
+  "titleZh": "小组会议",
+  "names": [
+   "一下",
+   "不能",
+   "分工",
+   "到场",
+   "到时候",
+   "发布会",
+   "周三",
+   "场地",
+   "小刘",
+   "小组会议",
+   "小陈",
+   "组长",
+   "群里",
+   "预算",
+   "汇报",
+   "进展"
+  ],
+  "body": [
+   {
+    "sp": "组长",
+    "zh": "下 个 月 公司 要 办 一 个 产品 发布会 ， 今天 我们 讨论 一下 怎么 分工 。",
+    "vi": "Tháng sau công ty tổ chức buổi ra mắt sản phẩm, hôm nay chúng ta bàn cách phân công."
+   },
+   {
+    "sp": "小陈",
+    "zh": "我 以前 负责 过 类似 的 活动 ， 场地 和 设备 可以 交给 我 。 不过 预算 有限 ， 我 建议 选 公司 附近 的 酒店 ， 交通 也 方便 。",
+    "vi": "Tôi từng phụ trách hoạt động tương tự, địa điểm và thiết bị có thể giao cho tôi. Nhưng ngân sách có hạn, tôi đề nghị chọn khách sạn gần công ty, đi lại cũng tiện."
+   },
+   {
+    "sp": "小刘",
+    "zh": "我 来 负责 宣传 吧 。 除了 发 邀请 邮件 ， 我们 还 可以 在 网上 直播 ， 这样 不能 到场 的 客户 也 能 看到 。",
+    "vi": "Để tôi phụ trách truyền thông. Ngoài gửi email mời, chúng ta còn có thể livestream, như vậy khách không đến được cũng xem được."
+   },
+   {
+    "sp": "组长",
+    "zh": "直播 这 个 想法 不错 ， 但 要 注意 网络 一定 要 稳定 ， 最好 提前 测试 几 次 。 另外 ， 产品 介绍 的 材料 由 我 来 准备 。",
+    "vi": "Ý livestream hay, nhưng phải chú ý mạng nhất định ổn định, tốt nhất thử trước vài lần. Ngoài ra tài liệu giới thiệu sản phẩm để tôi chuẩn bị."
+   },
+   {
+    "sp": "小陈",
+    "zh": "那 我们 什么 时候 再 碰 一下 ？",
+    "vi": "Vậy khi nào chúng ta họp lại?"
+   },
+   {
+    "sp": "组长",
+    "zh": "下 周三 上午 吧 ， 到时候 每 个 人 汇报 一下 进展 。 有 问题 随时 在 群里 说 。",
+    "vi": "Sáng thứ Tư tuần sau nhé, đến lúc đó mỗi người báo cáo tiến độ. Có vấn đề gì cứ nói trong nhóm."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tiểu Trần phụ trách việc gì?",
+    "o": [
+     "Địa điểm và thiết bị",
+     "Tài liệu sản phẩm",
+     "Truyền thông"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Trưởng nhóm lưu ý gì về livestream?",
+    "o": [
+     "Phải thuê người nổi tiếng",
+     "Mạng phải ổn định, nên thử trước",
+     "Không nên livestream"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Khi nào họp lại?",
+    "o": [
+     "Sáng thứ Tư tuần sau",
+     "Tháng sau",
+     "Ngày mai"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 137,
+  "after": 84,
+  "title": "Ngụ ngôn: Ếch ngồi đáy giếng",
+  "titleZh": "井底之蛙",
+  "names": [
+   "不到",
+   "东海",
+   "井",
+   "井底",
+   "井底之蛙",
+   "井边",
+   "卡住",
+   "右脚",
+   "左脚",
+   "废弃",
+   "海龟",
+   "狭窄",
+   "玩",
+   "看看",
+   "眼界",
+   "自以为是",
+   "路过",
+   "青蛙",
+   "骄傲",
+   "从前"
+  ],
+  "body": [
+   {
+    "zh": "从前 ， 有 一 只 青蛙 住 在 一 口 废弃 的 井 里 。 它 每 天 在 井底 跳 来 跳 去 ， 觉得 自己 的 生活 快乐 极了 。",
+    "vi": "Ngày xưa có một con ếch sống trong một cái giếng bỏ hoang. Ngày nào nó cũng nhảy tới nhảy lui dưới đáy giếng, thấy cuộc sống của mình vui cực kỳ."
+   },
+   {
+    "zh": "有 一 天 ， 一 只 从 东海 来 的 大 海龟 路过 井边 。 青蛙 骄傲 地 对 它 说 ： “ 你 看 ， 我 住 的 地方 多 好 啊 ！ 我 是 这里 的 主人 ， 想 怎么 玩 就 怎么 玩 。 你 为什么 不 下来 看看 呢 ？ ”",
+    "vi": "Một hôm, một con rùa biển lớn từ biển Đông đi ngang miệng giếng. Ếch kiêu ngạo nói: \"Anh xem, chỗ tôi ở tốt biết bao! Tôi là chủ ở đây, muốn chơi sao thì chơi. Sao anh không xuống xem?\""
+   },
+   {
+    "zh": "海龟 想 进去 ， 可是 它 的 左脚 还 没 伸 进去 ， 右脚 就 被 卡住 了 。 于是 它 退 了 回来 ， 对 青蛙 说 ： “ 你 见过 大海 吗 ？ 大海 宽 得 看 不到 边 ， 深 得 看 不到 底 。 住 在 大海 里 ， 那 才 是 真正 的 快乐 。 ”",
+    "vi": "Rùa muốn xuống, nhưng chân trái chưa thò vào thì chân phải đã bị kẹt. Nó lùi lại nói với ếch: \"Cậu đã thấy biển chưa? Biển rộng không thấy bờ, sâu không thấy đáy. Sống ở biển mới là vui thật sự.\""
+   },
+   {
+    "zh": "青蛙 听 了 ， 吃惊 得 说 不 出 话 来 。 它 这 才 知道 ， 原来 外面 的 世界 那么 大 。 后来 ， 人们 用 “ 井底之蛙 ” 来 形容 那些 眼界 狭窄 、 自以为是 的 人 。",
+    "vi": "Ếch nghe xong kinh ngạc không nói nên lời. Lúc này nó mới biết hóa ra thế giới bên ngoài rộng lớn như vậy. Về sau người ta dùng \"ếch ngồi đáy giếng\" để chỉ những người tầm nhìn hạn hẹp, tự cho mình là đúng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Ếch nghĩ gì về cuộc sống của mình?",
+    "o": [
+     "Rất buồn",
+     "Rất vui",
+     "Rất nguy hiểm"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Vì sao rùa không xuống giếng được?",
+    "o": [
+     "Giếng không có nước",
+     "Chân bị kẹt",
+     "Rùa sợ ếch"
+    ],
+    "a": 1
+   },
+   {
+    "q": "\"井底之蛙\" dùng để chỉ ai?",
+    "o": [
+     "Người thích bơi lội",
+     "Người thích sống một mình",
+     "Người tầm nhìn hạn hẹp, tự cho là đúng"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "after": 45,
+  "title": "Người hàng xóm lạ lùng",
+  "titleZh": "奇怪 的 邻居",
+  "names": [
+   "小区",
+   "进出",
+   "打招呼",
+   "古怪",
+   "深夜",
+   "浑身",
+   "无力",
+   "体温",
+   "二话不说",
+   "出乎意料",
+   "发高烧",
+   "有一天",
+   "硬着头皮",
+   "孤独",
+   "熟练",
+   "看望"
+  ],
+  "body": [
+   {
+    "zh": "我 刚 搬 到 这 个 小区 的 时候 ， 就 注意 到 了 对 门 的 那 位 老 先生 。 他 总是 一 个人 进出 ， 很 少 和 别人 打招呼 ， 邻居 们 都 说 他 性格 古怪 。",
+    "vi": "Khi tôi mới chuyển đến khu này, đã để ý đến ông cụ nhà đối diện. Ông luôn ra vào một mình, hiếm khi chào hỏi ai, hàng xóm đều nói tính ông kỳ quặc."
+   },
+   {
+    "zh": "有一天 深夜 ， 我 突然 发高烧 ， 浑身 无力 。 家里 没有 药 ， 我 只好 硬着头皮 去 敲 他 的 门 。",
+    "vi": "Một đêm khuya, tôi đột nhiên sốt cao, người rã rời. Trong nhà không có thuốc, tôi đành liều gõ cửa nhà ông."
+   },
+   {
+    "zh": "出乎意料 的 是 ， 老 先生 二话不说 ， 拿出 药 箱 ， 熟练 地 给 我 量 了 体温 ， 又 倒 了 一 杯 热水 让 我 把 药 吃 了 。 原来 ， 他 退休 前 是 一 名 医生 。",
+    "vi": "Không ngờ ông cụ không nói hai lời, lấy hộp thuốc ra, thành thạo đo nhiệt độ cho tôi, lại rót một cốc nước nóng để tôi uống thuốc. Hóa ra trước khi nghỉ hưu ông là bác sĩ."
+   },
+   {
+    "zh": "从 那 以后 ， 我 常常 去 看望 他 ， 才 知道 他 的 妻子 几 年 前 去世 了 ， 孩子 又 在 国外 。 他 不 是 古怪 ， 只是 孤独 。",
+    "vi": "Từ đó, tôi thường sang thăm ông, mới biết vợ ông mất mấy năm trước, con cái lại ở nước ngoài. Ông không kỳ quặc, chỉ là cô đơn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Lúc đầu hàng xóm nhận xét ông cụ thế nào?",
+    "o": [
+     "Rất nhiệt tình",
+     "Rất giàu",
+     "Tính tình kỳ quặc"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Vì sao tác giả gõ cửa nhà ông cụ?",
+    "o": [
+     "Bị sốt cao mà nhà không có thuốc",
+     "Mượn đồ",
+     "Mất chìa khóa"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Trước khi nghỉ hưu ông cụ làm nghề gì?",
+    "o": [
+     "Giáo viên",
+     "Bác sĩ",
+     "Kỹ sư"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 81,
+  "after": 66,
+  "title": "Lễ Thanh minh",
+  "titleZh": "清明节",
+  "names": [
+   "五日",
+   "亲近",
+   "公历",
+   "四月",
+   "扫墓",
+   "每年",
+   "草木",
+   "踏青",
+   "郊外",
+   "风筝",
+   "暖",
+   "怀念"
+  ],
+  "body": [
+   {
+    "zh": "清明节 是 中国 的 传统 节日 ， 一般 在 每年 公历 四月 五日 前后 。",
+    "vi": "Tết Thanh minh là ngày lễ truyền thống của Trung Quốc, thường vào khoảng ngày 5 tháng 4 dương lịch hằng năm."
+   },
+   {
+    "zh": "这 一 天 ， 人们 会 回到 家乡 ， 给 去世 的 亲人 扫墓 ， 表达 对 他们 的 怀念 。",
+    "vi": "Ngày này mọi người về quê tảo mộ người thân đã khuất, bày tỏ lòng tưởng nhớ."
+   },
+   {
+    "zh": "清明节 前后 正 是 春天 ， 天气 变 暖 ， 草木 变 绿 ， 所以 人们 也 喜欢 去 郊外 踏青 、 放 风筝 。",
+    "vi": "Thời điểm Thanh minh đúng vào mùa xuân, trời ấm lên, cây cỏ xanh tươi, nên mọi người cũng thích ra ngoại ô dạo chơi, thả diều."
+   },
+   {
+    "zh": "可以 说 ， 清明节 既 是 一 个 怀念 亲人 的 日子 ， 也 是 一 个 亲近 大自然 的 节日 。",
+    "vi": "Có thể nói Thanh minh vừa là ngày tưởng nhớ người thân, vừa là ngày lễ gần gũi thiên nhiên."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vào Tết Thanh minh người ta thường làm gì?",
+    "o": [
+     "Tảo mộ người thân",
+     "Ăn bánh trung thu",
+     "Đốt pháo"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vì sao người ta thích đi dạo ngoại ô dịp này?",
+    "o": [
+     "Vì có lễ hội",
+     "Vì được nghỉ dài",
+     "Vì là mùa xuân, trời ấm, cây cỏ xanh"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "after": 63,
+  "title": "Làm việc tại nhà",
+  "titleZh": "在家 办公",
+  "names": [
+   "办公",
+   "允许",
+   "孤独",
+   "平衡",
+   "则",
+   "节省",
+   "性质",
+   "效率"
+  ],
+  "body": [
+   {
+    "zh": "这 几 年 ， 在家 办公 成为 了 一 种 新 的 工作 方式 。 很 多 公司 允许 员工 每 周 有 几 天 在家 工作 。",
+    "vi": "Mấy năm nay, làm việc tại nhà đã trở thành một cách làm việc mới. Nhiều công ty cho phép nhân viên mỗi tuần có vài ngày làm ở nhà."
+   },
+   {
+    "zh": "支持 的 人 认为 ， 在家 办公 可以 节省 上 下班 的 时间 ， 工作 起来 也 更 自由 ， 效率 反而 提高 了 。",
+    "vi": "Người ủng hộ cho rằng làm việc ở nhà tiết kiệm được thời gian đi lại, làm việc cũng tự do hơn, hiệu suất ngược lại còn tăng lên."
+   },
+   {
+    "zh": "反对 的 人 则 指出 ， 在家 很 难 把 工作 和 生活 分开 ， 容易 受到 家人 的 打扰 ； 而且 长期 不 和 同事 见面 ， 交流 会 变 少 ， 人 也 会 感到 孤独 。",
+    "vi": "Người phản đối thì chỉ ra rằng ở nhà rất khó tách công việc khỏi cuộc sống, dễ bị người nhà làm phiền; hơn nữa lâu ngày không gặp đồng nghiệp, giao tiếp sẽ ít đi, con người cũng thấy cô đơn."
+   },
+   {
+    "zh": "看来 ， 在家 办公 并 不 适合 每 一 个 人 。 关键 是 要 根据 工作 的 性质 和 个人 的 情况 ， 找到 一 种 平衡 。",
+    "vi": "Xem ra, làm việc tại nhà không hẳn phù hợp với tất cả mọi người. Mấu chốt là phải dựa vào tính chất công việc và hoàn cảnh cá nhân để tìm ra sự cân bằng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Người ủng hộ cho rằng làm việc ở nhà có lợi gì?",
+    "o": [
+     "Được gặp đồng nghiệp nhiều hơn",
+     "Lương cao hơn",
+     "Tiết kiệm thời gian đi lại, tự do hơn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Theo người phản đối, nhược điểm là gì?",
+    "o": [
+     "Tốn tiền điện",
+     "Máy tính chậm",
+     "Khó tách công việc với cuộc sống, cô đơn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Kết luận của bài là gì?",
+    "o": [
+     "Không ai nên làm ở nhà",
+     "Ai cũng nên làm ở nhà",
+     "Tùy công việc và hoàn cảnh để tìm sự cân bằng"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 77,
+  "after": 89,
+  "title": "Ngụ ngôn: Vẽ rắn thêm chân",
+  "titleZh": "画蛇添足",
+  "names": [
+   "不是",
+   "古时候",
+   "多余",
+   "很快",
+   "楚国",
+   "比喻",
+   "画蛇添足",
+   "祖先",
+   "祭祀",
+   "说完",
+   "壶",
+   "归"
+  ],
+  "body": [
+   {
+    "zh": "古时候 ， 楚国 有 一 家 人 祭祀 祖先 以后 ， 把 一 壶 酒 送给 帮忙 的 人 喝 。",
+    "vi": "Ngày xưa ở nước Sở, có một nhà sau khi cúng tổ tiên đem một bình rượu cho những người giúp việc uống."
+   },
+   {
+    "zh": "可是 人 多 酒 少 ， 大家 商量 ： 每 人 在 地上 画 一 条 蛇 ， 谁 先 画 完 ， 酒 就 归 谁 。",
+    "vi": "Nhưng người nhiều rượu ít, mọi người bàn: mỗi người vẽ một con rắn trên đất, ai vẽ xong trước thì rượu thuộc về người đó."
+   },
+   {
+    "zh": "有 一 个 人 很快 就 画 好 了 ， 他 看 别人 还 没 画 完 ， 便 得意 地 说 ： “ 我 还 能 给 蛇 画 上 脚 呢 ！ ”",
+    "vi": "Có một người vẽ xong rất nhanh, thấy người khác chưa vẽ xong bèn đắc ý nói: \"Tôi còn vẽ thêm chân cho rắn được đấy!\""
+   },
+   {
+    "zh": "就 在 他 画 脚 的 时候 ， 另 一 个 人 画 完 了 ， 拿 过 酒 说 ： “ 蛇 本来 就 没有 脚 ， 你 画 的 不是 蛇 ！ ” 说完 便 把 酒 喝 了 。",
+    "vi": "Đúng lúc anh ta vẽ chân thì người khác vẽ xong, cầm lấy rượu nói: \"Rắn vốn không có chân, anh vẽ đâu phải rắn!\" Nói xong uống luôn rượu."
+   },
+   {
+    "zh": "后来 ， 人们 用 “ 画蛇添足 ” 比喻 做 多余 的 事 ， 反而 把 事情 弄 糟 了 。",
+    "vi": "Về sau người ta dùng \"vẽ rắn thêm chân\" để ví làm việc thừa thãi, ngược lại làm hỏng việc."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao người vẽ xong đầu tiên không được uống rượu?",
+    "o": [
+     "Vì vẽ thêm chân cho rắn",
+     "Vì vẽ quá xấu",
+     "Vì đến muộn"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Thành ngữ \"画蛇添足\" ví với điều gì?",
+    "o": [
+     "Vẽ đẹp",
+     "Làm việc thừa thãi, ngược lại hỏng việc",
+     "Làm việc nhanh"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 152,
+  "after": 85,
+  "title": "Đổi nghề tuổi 35",
+  "titleZh": "三十五岁转行",
+  "names": [
+   "一批",
+   "一群",
+   "三十五岁转行",
+   "不敢",
+   "冷清",
+   "出头",
+   "小店",
+   "年轻人",
+   "忠实",
+   "烤",
+   "积蓄",
+   "第一",
+   "羡慕",
+   "花光",
+   "转行",
+   "配方",
+   "长队"
+  ],
+  "body": [
+   {
+    "zh": "老 周 今年 三 十 五 岁 ， 在 一 家 银行 工作 了 十 年 ， 收入 稳定 ， 让 不少 人 羡慕 。 可是 去年 ， 他 做 出 了 一 个 让 所有 人 都 吃惊 的 决定 ： 辞职 ， 去 学 做 面包 。",
+    "vi": "Lão Chu năm nay ba mươi lăm tuổi, làm ngân hàng mười năm, thu nhập ổn định khiến nhiều người ngưỡng mộ. Nhưng năm ngoái anh đưa ra một quyết định khiến ai cũng kinh ngạc: nghỉ việc đi học làm bánh mì."
+   },
+   {
+    "zh": "“ 每 天 面对 数字 ， 我 觉得 自己 像 一 台 机器 。 ” 老 周 说 ， “ 只有 周末 在 家 烤 面包 的 时候 ， 我 才 觉得 是 在 为 自己 活 着 。 ”",
+    "vi": "\"Ngày nào cũng đối mặt với con số, tôi thấy mình như một cỗ máy.\" Lão Chu nói, \"Chỉ khi cuối tuần ở nhà nướng bánh mì tôi mới thấy mình đang sống cho bản thân.\""
+   },
+   {
+    "zh": "转行 的 过程 并 不 容易 。 他 花 了 半年 时间 在 培训 学校 学习 ， 和 一群 二 十 岁 出头 的 年轻人 一起 上课 。 开 店 的 第一 年 ， 生意 冷清 ， 他 几乎 把 积蓄 都 花光 了 ， 家人 也 劝 他 回 银行 。",
+    "vi": "Quá trình đổi nghề không hề dễ. Anh mất nửa năm học ở trường đào tạo, học cùng một nhóm thanh niên mới ngoài hai mươi. Năm đầu mở tiệm, buôn bán ế ẩm, anh gần như tiêu hết tiền tiết kiệm, gia đình cũng khuyên anh quay lại ngân hàng."
+   },
+   {
+    "zh": "但 老 周 没有 放弃 。 他 不断 改进 配方 ， 在 网上 分享 做 面包 的 视频 ， 慢慢 有 了 一批 忠实 的 顾客 。 如今 ， 他 的 小店 每 天 早上 都 排 着 长队 。 他 说 ： “ 人生 没有 太 晚 的 开始 ， 只有 不敢 开始 的 自己 。 ”",
+    "vi": "Nhưng Lão Chu không bỏ cuộc. Anh không ngừng cải tiến công thức, chia sẻ video làm bánh trên mạng, dần có một lượng khách trung thành. Giờ tiệm nhỏ của anh sáng nào cũng xếp hàng dài. Anh nói: \"Cuộc đời không có khởi đầu nào quá muộn, chỉ có bản thân không dám bắt đầu.\""
+   }
+  ],
+  "questions": [
+   {
+    "q": "Lão Chu làm nghề gì trước khi đổi nghề?",
+    "o": [
+     "Làm giáo viên",
+     "Làm ngân hàng",
+     "Làm đầu bếp"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Năm đầu mở tiệm thế nào?",
+    "o": [
+     "Rất đông khách",
+     "Được chính phủ hỗ trợ",
+     "Ế ẩm, gần tiêu hết tiền tiết kiệm"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Câu nói cuối của Lão Chu có ý gì?",
+    "o": [
+     "Làm bánh rất khó",
+     "Không có khởi đầu nào quá muộn",
+     "Nên đổi nghề trước 30 tuổi"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 70,
+  "after": 93,
+  "title": "Ngụ ngôn: Đẽo cày chờ thỏ",
+  "titleZh": "守株待兔",
+  "names": [
+   "不再",
+   "兔子",
+   "古时候",
+   "地里",
+   "守株待兔",
+   "宋国",
+   "干活",
+   "庄稼",
+   "当作",
+   "种地",
+   "飞快"
+  ],
+  "body": [
+   {
+    "zh": "古时候 ， 宋国 有 一 个 农民 ， 每 天 都 在 地里 辛苦 地 干活 。",
+    "vi": "Ngày xưa, nước Tống có một người nông dân ngày nào cũng vất vả làm việc ngoài ruộng."
+   },
+   {
+    "zh": "有 一 天 ， 一 只 兔子 飞快 地 跑 过来 ， 不 小心 撞 在 一 棵 树 上 ， 死 了 。 农民 没 花 一点儿 力气 就 得到 了 一 只 兔子 ， 高兴 极了 。",
+    "vi": "Một hôm, một con thỏ chạy vụt tới, không cẩn thận đâm vào gốc cây mà chết. Người nông dân chẳng tốn chút sức nào đã có được con thỏ, vui vô cùng."
+   },
+   {
+    "zh": "从此 ， 他 不再 种地 了 ， 每 天 坐 在 那 棵 树 下 ， 等 着 兔子 再 撞 过来 。",
+    "vi": "Từ đó ông không làm ruộng nữa, ngày ngày ngồi dưới gốc cây đó chờ thỏ lại đâm vào."
+   },
+   {
+    "zh": "结果 ， 他 再 也 没有 等到 兔子 ， 地里 的 庄稼 却 全 死 了 。",
+    "vi": "Kết quả là ông không bao giờ đợi được thỏ nữa, còn hoa màu ngoài ruộng thì chết hết."
+   },
+   {
+    "zh": "这 个 故事 告诉 我们 ： 不 能 把 偶然 的 运气 当作 必然 ， 只有 靠 自己 的 努力 才 能 有 收获 。",
+    "vi": "Câu chuyện cho chúng ta biết: không thể coi may mắn ngẫu nhiên là tất yếu, chỉ dựa vào nỗ lực của bản thân mới có thu hoạch."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Con thỏ chết vì sao?",
+    "o": [
+     "Bị chó đuổi",
+     "Bị người nông dân đánh",
+     "Đâm vào gốc cây"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Sau đó người nông dân làm gì?",
+    "o": [
+     "Chăm chỉ làm ruộng hơn",
+     "Ngồi dưới gốc cây chờ thỏ",
+     "Đi săn thỏ"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Bài học của câu chuyện là gì?",
+    "o": [
+     "Nên trồng nhiều cây",
+     "Phải chăm chỉ săn bắn",
+     "Không thể coi may mắn ngẫu nhiên là tất yếu"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 96,
+  "after": 82,
+  "title": "Học cách nói \"không\"",
+  "titleZh": "学会说“不”",
+  "names": [
+   "一味",
+   "不是",
+   "做好",
+   "出了名",
+   "同事们",
+   "好意思",
+   "学会说“不”",
+   "心理学家",
+   "换来",
+   "理所当然",
+   "疏远",
+   "自私",
+   "试着",
+   "王",
+   "学会"
+  ],
+  "body": [
+   {
+    "zh": "小 王 是 公司 里 出了名 的 “ 好 人 ” 。 同事 让 他 帮忙 复印 材料 ， 他 答应 ； 朋友 周末 找 他 搬家 ， 他 也 答应 ； 就 连 不 太 熟 的 人 向 他 借 钱 ， 他 都 不 好意思 拒绝 。",
+    "vi": "Tiểu Vương là \"người tốt\" nổi tiếng trong công ty. Đồng nghiệp nhờ photo tài liệu, anh đồng ý; bạn bè cuối tuần nhờ chuyển nhà, anh cũng đồng ý; ngay cả người không mấy thân hỏi vay tiền, anh cũng ngại từ chối."
+   },
+   {
+    "zh": "时间 长 了 ， 小 王 发现 自己 越来越 累 。 他 每 天 忙 着 帮 别人 ， 自己 的 工作 却 常常 完成 不 了 ， 只好 晚上 加班 。 更 让 他 难过 的 是 ， 有些 人 把 他 的 帮助 当成 了 理所当然 。",
+    "vi": "Lâu dần, Tiểu Vương thấy mình ngày càng mệt. Ngày nào anh cũng bận giúp người khác, còn việc của mình thường không xong, đành tăng ca buổi tối. Điều khiến anh buồn hơn là có người coi sự giúp đỡ của anh là đương nhiên."
+   },
+   {
+    "zh": "心理学家 指出 ， 不 会 拒绝 的 人 往往 害怕 别人 对 自己 失望 ， 担心 拒绝 会 影响 关系 。 但 事实上 ， 一味 地 满足 别人 ， 不仅 会 让 自己 压力 很 大 ， 也 不 一定 能 换来 别人 的 尊重 。",
+    "vi": "Nhà tâm lý học chỉ ra rằng người không biết từ chối thường sợ người khác thất vọng về mình, lo từ chối sẽ ảnh hưởng quan hệ. Nhưng thực tế, một mực đáp ứng người khác không chỉ khiến mình áp lực lớn mà cũng chưa chắc đổi được sự tôn trọng."
+   },
+   {
+    "zh": "学会 说 “ 不 ” ， 并 不是 自私 ， 而是 对 自己 负责 。 拒绝 的 时候 ， 态度 要 真诚 ， 可以 说明 原因 ， 也 可以 提出 别的 建议 ， 这样 对方 一般 都 能 理解 。",
+    "vi": "Học cách nói \"không\" không phải là ích kỷ mà là chịu trách nhiệm với bản thân. Khi từ chối, thái độ phải chân thành, có thể nói rõ lý do, cũng có thể đưa ra gợi ý khác, như vậy đối phương thường đều hiểu."
+   },
+   {
+    "zh": "后来 ， 小 王 开始 试着 拒绝 一些 不 合理 的 要求 。 让 他 意外 的 是 ， 同事们 并 没有 因此 疏远 他 ， 他 反而 有 了 更 多 时间 做好 自己 的 事情 。",
+    "vi": "Sau đó Tiểu Vương bắt đầu thử từ chối một số yêu cầu không hợp lý. Điều khiến anh bất ngờ là đồng nghiệp không vì thế mà xa lánh anh, ngược lại anh có nhiều thời gian hơn để làm tốt việc của mình."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao Tiểu Vương phải tăng ca buổi tối?",
+    "o": [
+     "Bận giúp người khác nên việc mình không xong",
+     "Lương thấp",
+     "Sếp bắt buộc"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Theo nhà tâm lý học, người không biết từ chối thường sợ gì?",
+    "o": [
+     "Người khác thất vọng về mình",
+     "Mất việc",
+     "Bị phạt tiền"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Sau khi biết từ chối, Tiểu Vương thế nào?",
+    "o": [
+     "Bị đồng nghiệp xa lánh",
+     "Phải nghỉ việc",
+     "Có nhiều thời gian làm tốt việc mình hơn"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 92,
+  "after": 91,
+  "title": "Câu chuyện về chiếc đồng hồ",
+  "titleZh": "爷爷的手表",
+  "names": [
+   "亮亮",
+   "来说",
+   "爷爷的手表",
+   "生活费",
+   "留给",
+   "第一",
+   "舍不得"
+  ],
+  "body": [
+   {
+    "zh": "我 有 一 块 旧 手表 ， 已经 用 了 五 十 多 年 了 。 它 本来 是 爷爷 的 ， 是 他 年轻 时 用 第一 个 月 的 工资 买 的 。",
+    "vi": "Tôi có một chiếc đồng hồ cũ đã dùng hơn năm mươi năm. Vốn là của ông nội, ông mua bằng tháng lương đầu tiên khi còn trẻ."
+   },
+   {
+    "zh": "那 时候 ， 爷爷 家里 很 穷 ， 一 块 手表 差不多 要 花 掉 他 三 个 月 的 生活费 。 奶奶 说 ， 为了 买 这 块 表 ， 爷爷 整整 一 个 冬天 没有 买 新 衣服 。",
+    "vi": "Thời đó nhà ông rất nghèo, một chiếc đồng hồ gần bằng ba tháng sinh hoạt phí. Bà nói, để mua chiếc đồng hồ này, ông cả mùa đông không sắm quần áo mới."
+   },
+   {
+    "zh": "爷爷 特别 珍惜 这 块 表 ， 每 天 都 把 它 擦 得 亮亮 的 。 他 常常 对 我 说 ： “ 时间 比 什么 都 宝贵 ， 浪费 时间 就是 浪费 生命 。 ”",
+    "vi": "Ông đặc biệt quý chiếc đồng hồ, ngày nào cũng lau bóng loáng. Ông thường nói với tôi: \"Thời gian quý hơn mọi thứ, lãng phí thời gian là lãng phí sinh mệnh.\""
+   },
+   {
+    "zh": "我 上 大学 那 年 ， 爷爷 把 手表 送给 了 我 。 他 说 ： “ 希望 你 看到 它 ， 就 能 想起 要 珍惜 时间 。 ”",
+    "vi": "Năm tôi vào đại học, ông tặng tôi chiếc đồng hồ. Ông nói: \"Mong cháu nhìn thấy nó sẽ nhớ phải quý trọng thời gian.\""
+   },
+   {
+    "zh": "现在 爷爷 已经 去世 了 ， 这 块 表 也 常常 走 得 不 准 ， 但 我 一直 舍不得 换 。 对 我 来说 ， 它 不 只是 一 块 表 ， 更 是 爷爷 留给 我 的 一 份 爱 。",
+    "vi": "Giờ ông đã mất, chiếc đồng hồ cũng hay chạy không chính xác, nhưng tôi mãi không nỡ đổi. Với tôi, nó không chỉ là chiếc đồng hồ mà còn là tình yêu ông để lại."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Ông nội mua đồng hồ bằng tiền gì?",
+    "o": [
+     "Tháng lương đầu tiên",
+     "Tiền thưởng cuối năm",
+     "Tiền vay bạn"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Ông thường dặn cháu điều gì?",
+    "o": [
+     "Phải quý trọng thời gian",
+     "Phải học giỏi toán",
+     "Phải tiết kiệm tiền"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vì sao người viết không đổi đồng hồ?",
+    "o": [
+     "Vì nó là tình yêu ông để lại",
+     "Vì nó vẫn chạy rất chuẩn",
+     "Vì không có tiền"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 103,
+  "after": 75,
+  "title": "Mua sắm qua livestream",
+  "titleZh": "直播带货",
+  "names": [
+   "一下",
+   "主播",
+   "夸大",
+   "带货",
+   "气氛",
+   "田里",
+   "直播带货",
+   "冲动",
+   "镜头"
+  ],
+  "body": [
+   {
+    "zh": "最近 几 年 ， “ 直播 带货 ” 在 中国 非常 流行 。 主播 一边 在 手机 镜头 前 介绍 商品 ， 一边 回答 观众 的 问题 ， 观众 看到 喜欢 的 东西 ， 点 一下 就 能 购买 。",
+    "vi": "Mấy năm gần đây \"livestream bán hàng\" rất thịnh hành ở Trung Quốc. Người dẫn vừa giới thiệu hàng trước ống kính điện thoại vừa trả lời câu hỏi của khán giả, khán giả thấy món thích chỉ cần bấm là mua được."
+   },
+   {
+    "zh": "和 传统 的 网上 购物 相比 ， 直播 更 直接 、 更 有趣 。 顾客 可以 看到 商品 的 真实 样子 ， 还 能 马上 提问 。 有些 有名 的 主播 ， 一 场 直播 就 能 卖 出 上 亿 元 的 商品 。",
+    "vi": "So với mua sắm trực tuyến truyền thống, livestream trực tiếp và thú vị hơn. Khách thấy được hình dáng thật của hàng, còn hỏi ngay được. Có người dẫn nổi tiếng, một buổi live bán được hàng trăm triệu tệ."
+   },
+   {
+    "zh": "直播 也 给 农民 带来 了 新 的 机会 。 不少 农民 拿 起 手机 ， 在 田里 直接 卖 自己 种 的 水果 和 蔬菜 ， 收入 比 以前 提高 了 很 多 。",
+    "vi": "Livestream cũng mang đến cơ hội mới cho nông dân. Không ít nông dân cầm điện thoại, bán trực tiếp hoa quả rau củ mình trồng ngay ngoài ruộng, thu nhập tăng nhiều so với trước."
+   },
+   {
+    "zh": "不过 ， 直播 带货 也 存在 一些 问题 。 有的 主播 夸大 商品 的 效果 ， 有的 商品 质量 跟 介绍 的 不 一样 。 所以 ， 专家 提醒 大家 ， 购物 时 要 保持 冷静 ， 不要 因为 气氛 热闹 就 冲动 消费 。",
+    "vi": "Tuy nhiên livestream bán hàng cũng tồn tại vấn đề. Có người dẫn thổi phồng công dụng sản phẩm, có hàng chất lượng khác với giới thiệu. Vì vậy chuyên gia nhắc mọi người khi mua sắm phải bình tĩnh, đừng vì không khí sôi động mà tiêu dùng bốc đồng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Ưu điểm của livestream so với mua sắm trực tuyến truyền thống là gì?",
+    "o": [
+     "Giao hàng nhanh hơn",
+     "Thấy hàng thật và hỏi ngay được",
+     "Hàng luôn rẻ hơn"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Livestream giúp nông dân thế nào?",
+    "o": [
+     "Bán trực tiếp nông sản, tăng thu nhập",
+     "Vay tiền dễ hơn",
+     "Học trồng cây mới"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Chuyên gia khuyên điều gì?",
+    "o": [
+     "Giữ bình tĩnh, đừng mua bốc đồng",
+     "Không bao giờ mua qua live",
+     "Chỉ mua hàng đắt"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "after": 71,
+  "title": "Trà và người Trung Quốc",
+  "titleZh": "中国 人 与 茶",
+  "names": [
+   "几千",
+   "与",
+   "则",
+   "表示",
+   "故乡",
+   "种类"
+  ],
+  "body": [
+   {
+    "zh": "中国 是 茶 的 故乡 ， 中国 人 喝 茶 的 历史 已经 有 几千 年 了 。",
+    "vi": "Trung Quốc là quê hương của trà, người Trung Quốc uống trà đã có lịch sử mấy nghìn năm."
+   },
+   {
+    "zh": "茶 的 种类 很 多 ， 主要 有 绿茶 、 红茶 、 花 茶 等 。 不同 地区 的 人 喜欢 喝 的 茶 也 不 一样 ： 南方 人 多 喝 绿茶 ， 北方 人 则 更 喜欢 花 茶 。",
+    "vi": "Trà có nhiều loại, chủ yếu có trà xanh, hồng trà, trà hoa… Người ở các vùng khác nhau thích các loại trà khác nhau: người miền Nam phần nhiều uống trà xanh, còn người miền Bắc thích trà hoa hơn."
+   },
+   {
+    "zh": "在 中国 ， 茶 不仅 是 一 种 饮料 ， 更 是 一 种 文化 。 客人 来 了 ， 主人 一定 会 先 倒 一 杯 茶 ， 表示 欢迎 和 尊重 。",
+    "vi": "Ở Trung Quốc, trà không chỉ là một thứ đồ uống mà còn là một nét văn hóa. Khách đến, chủ nhà nhất định sẽ rót một chén trà trước để thể hiện sự chào đón và tôn trọng."
+   },
+   {
+    "zh": "另外 ， 喝 茶 对 健康 也 有 好处 ， 但是 晚上 最好 别 喝 太 浓 的 茶 ， 否则 会 影响 睡眠 。",
+    "vi": "Ngoài ra, uống trà cũng tốt cho sức khỏe, nhưng buổi tối tốt nhất đừng uống trà quá đặc, nếu không sẽ ảnh hưởng giấc ngủ."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Người miền Bắc Trung Quốc thích loại trà nào hơn?",
+    "o": [
+     "Trà hoa",
+     "Trà xanh",
+     "Hồng trà"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Khi khách đến, chủ nhà rót trà để thể hiện điều gì?",
+    "o": [
+     "Chào đón và tôn trọng",
+     "Mời khách về",
+     "Muốn bán trà"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vì sao buổi tối không nên uống trà đặc?",
+    "o": [
+     "Đau bụng",
+     "Đắt tiền",
+     "Ảnh hưởng giấc ngủ"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 105,
+  "after": 91,
+  "title": "Giấc ngủ và sức khỏe",
+  "titleZh": "睡眠与健康",
+  "names": [
+   "一系列",
+   "三分之一",
+   "不是",
+   "以",
+   "入手",
+   "则",
+   "年轻人",
+   "快节奏",
+   "成年人",
+   "来看",
+   "注意力",
+   "浓茶",
+   "熬夜",
+   "睡眠与健康",
+   "肥胖",
+   "记忆力",
+   "成",
+   "充电"
+  ],
+  "body": [
+   {
+    "zh": "人 的 一生 中 大约 有 三分之一 的 时间 是 在 睡眠 中 度过 的 。 然而 ， 在 快节奏 的 现代 生活 中 ， 越来越 多 的 人 睡眠 不足 ， 熬夜 几乎 成 了 年轻人 的 习惯 。",
+    "vi": "Đời người khoảng một phần ba thời gian trôi qua trong giấc ngủ. Tuy nhiên trong nhịp sống hiện đại nhanh, ngày càng nhiều người ngủ không đủ, thức khuya gần như thành thói quen của giới trẻ."
+   },
+   {
+    "zh": "研究 表明 ， 长期 睡眠 不足 会 带来 一系列 问题 。 短期 来看 ， 人 会 注意力 不 集中 、 记忆力 下降 、 情绪 不 稳定 ； 长期 来看 ， 还 可能 导致 肥胖 、 心脏病 等 疾病 。",
+    "vi": "Nghiên cứu cho thấy thiếu ngủ lâu dài gây ra hàng loạt vấn đề. Trước mắt, người ta sẽ mất tập trung, giảm trí nhớ, cảm xúc bất ổn; về lâu dài còn có thể dẫn đến béo phì, bệnh tim..."
+   },
+   {
+    "zh": "那么 ， 每 天 睡 多 长 时间 才 合适 呢 ？ 专家 认为 ， 成年人 一般 需要 七 到 九 个 小时 ， 青少年 则 需要 更 多 。 当然 ， 睡眠 质量 和 时间 一样 重要 。",
+    "vi": "Vậy mỗi ngày ngủ bao lâu mới hợp lý? Chuyên gia cho rằng người lớn thường cần bảy đến chín tiếng, thanh thiếu niên cần nhiều hơn. Đương nhiên chất lượng giấc ngủ quan trọng như thời lượng."
+   },
+   {
+    "zh": "想 提高 睡眠 质量 ， 可以 从 以下 几 个 方面 入手 ： 每 天 按时 睡觉 和 起床 ； 睡 前 一 个 小时 不 看 手机 ； 晚上 不 喝 咖啡 和 浓茶 ； 白天 适当 运动 。",
+    "vi": "Muốn nâng cao chất lượng giấc ngủ có thể bắt đầu từ mấy mặt sau: ngày nào cũng ngủ và dậy đúng giờ; một tiếng trước khi ngủ không xem điện thoại; buổi tối không uống cà phê và trà đặc; ban ngày vận động vừa phải."
+   },
+   {
+    "zh": "总之 ， 睡眠 不是 浪费 时间 ， 而是 为 第二 天 充电 。 只有 睡 好 了 ， 才 能 以 最 好 的 状态 面对 学习 和 工作 。",
+    "vi": "Tóm lại, ngủ không phải lãng phí thời gian mà là nạp năng lượng cho ngày hôm sau. Chỉ khi ngủ ngon mới có thể đối mặt với học tập và công việc bằng trạng thái tốt nhất."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Người lớn nên ngủ bao lâu mỗi ngày?",
+    "o": [
+     "7 đến 9 tiếng",
+     "5 đến 6 tiếng",
+     "10 đến 12 tiếng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tác hại trước mắt của thiếu ngủ là gì?",
+    "o": [
+     "Béo phì",
+     "Bệnh tim",
+     "Mất tập trung, giảm trí nhớ"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Lời khuyên nào có trong bài?",
+    "o": [
+     "Ngủ trưa thật lâu",
+     "Một tiếng trước khi ngủ không xem điện thoại",
+     "Uống cà phê buổi tối"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 118,
+  "after": 77,
+  "title": "Mạng xã hội và áp lực so sánh",
+  "titleZh": "社交媒体与比较",
+  "names": [
+   "一面",
+   "不是",
+   "不由得",
+   "加薪",
+   "升职",
+   "平淡无奇",
+   "年轻人",
+   "度假",
+   "心理学家",
+   "有意识",
+   "朋友圈",
+   "焦虑",
+   "社交",
+   "社交媒体与比较",
+   "精心",
+   "自卑",
+   "负面",
+   "这种",
+   "高光",
+   "节奏",
+   "孤独",
+   "本身"
+  ],
+  "body": [
+   {
+    "zh": "打开 手机 ， 朋友圈 里 总是 充满 了 别人 的 精彩 生活 ： 有人 在 国外 度假 ， 有人 升职 加薪 ， 有人 晒 出 了 新 买 的 车 。 看 着 这些 ， 很 多 人 不由得 觉得 自己 的 生活 平淡无奇 。",
+    "vi": "Mở điện thoại, vòng bạn bè luôn đầy cuộc sống đặc sắc của người khác: người đi nghỉ ở nước ngoài, người thăng chức tăng lương, người khoe xe mới. Nhìn những thứ đó, nhiều người bất giác thấy cuộc sống mình nhạt nhẽo."
+   },
+   {
+    "zh": "心理学家 指出 ， 人们 在 社交 媒体 上 展示 的 ， 往往 只是 生活 中 最 好 的 一面 。 拿 自己 的 普通 日常 去 跟 别人 精心 挑选 的 “ 高光 时刻 ” 比较 ， 本身 就 是 不 公平 的 。",
+    "vi": "Nhà tâm lý học chỉ ra rằng những gì người ta thể hiện trên mạng xã hội thường chỉ là mặt tốt nhất của cuộc sống. Đem đời thường bình thường của mình so với \"khoảnh khắc nổi bật\" mà người khác chọn lọc kỹ, bản thân việc đó đã không công bằng."
+   },
+   {
+    "zh": "长期 处于 这种 比较 之中 ， 容易 产生 焦虑 、 自卑 等 负面 情绪 。 有 调查 显示 ， 每 天 使用 社交 媒体 超过 三 个 小时 的 年轻人 ， 感到 孤独 的 比例 明显 更 高 。",
+    "vi": "Lâu dài ở trong sự so sánh này dễ sinh ra lo âu, tự ti và các cảm xúc tiêu cực. Có khảo sát cho thấy giới trẻ dùng mạng xã hội hơn ba tiếng mỗi ngày có tỷ lệ cảm thấy cô đơn cao hơn rõ rệt."
+   },
+   {
+    "zh": "那么 该 怎么 办 呢 ？ 专家 建议 ， 可以 有意识 地 减少 刷 手机 的 时间 ， 多 关注 自己 的 进步 ， 而 不是 别人 的 成就 。 毕竟 ， 每 个 人 都 有 自己 的 节奏 ， 生活 不是 比赛 。",
+    "vi": "Vậy nên làm gì? Chuyên gia khuyên có thể có ý thức giảm thời gian lướt điện thoại, chú ý nhiều hơn đến tiến bộ của mình thay vì thành tựu của người khác. Dù sao mỗi người có nhịp riêng, cuộc sống không phải cuộc thi."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao so sánh trên mạng xã hội là không công bằng?",
+    "o": [
+     "Ảnh bị chỉnh sửa màu",
+     "Người ta thường chỉ thể hiện mặt tốt nhất",
+     "Mạng xã hội có quảng cáo"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Khảo sát cho thấy điều gì?",
+    "o": [
+     "Mạng xã hội giúp bớt cô đơn",
+     "Người già dùng mạng xã hội nhiều nhất",
+     "Dùng mạng xã hội hơn 3 tiếng/ngày dễ cô đơn hơn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Chuyên gia khuyên gì?",
+    "o": [
+     "Chú ý tiến bộ của bản thân, giảm lướt điện thoại",
+     "Xóa hết mạng xã hội",
+     "Đăng nhiều ảnh hơn"
+    ],
+    "a": 0
+   }
+  ]
  },
  {
   "id": 141,
+  "after": 92,
   "title": "Bảo tàng về đêm",
   "titleZh": "夜游博物馆",
   "names": [
@@ -1936,7 +2865,9 @@
    "比起",
    "第一",
    "讲解员",
-   "长远"
+   "长远",
+   "格外",
+   "不得了"
   ],
   "body": [
    {
@@ -1969,91 +2900,337 @@
    {
     "q": "Hướng dẫn viên tổ chức hoạt động gì?",
     "o": [
+     "Bán đồ lưu niệm",
      "Hòa nhạc",
-     "Trò chơi tìm cổ vật và trả lời câu hỏi",
-     "Bán đồ lưu niệm"
+     "Trò chơi tìm cổ vật và trả lời câu hỏi"
     ],
-    "a": 1
+    "a": 2
    },
    {
     "q": "Nhược điểm của mở cửa đêm là gì?",
     "o": [
+     "Ít người đến",
      "Tăng chi phí nhân viên và bảo vệ",
-     "Cổ vật bị hỏng",
-     "Ít người đến"
+     "Cổ vật bị hỏng"
     ],
-    "a": 0
+    "a": 1
    }
-  ],
-  "after": 55
+  ]
  },
  {
-  "id": 92,
-  "title": "Câu chuyện về chiếc đồng hồ",
-  "titleZh": "爷爷的手表",
+  "id": 43,
+  "after": 113,
+  "title": "Tết Trung thu",
+  "titleZh": "中秋节",
   "names": [
-   "亮亮",
-   "来说",
-   "爷爷的手表",
-   "生活费",
-   "留给",
-   "第一"
+   "嫦娥",
+   "农历",
+   "团圆",
+   "奔",
+   "想方设法",
+   "团聚",
+   "一家人",
+   "望",
+   "寄托",
+   "思念",
+   "——",
+   "中秋",
+   "其乐融融",
+   "明月",
+   "民间"
   ],
   "body": [
    {
-    "zh": "我 有 一 块 旧 手表 ， 已经 用 了 五 十 多 年 了 。 它 本来 是 爷爷 的 ， 是 他 年轻 时 用 第一 个 月 的 工资 买 的 。",
-    "vi": "Tôi có một chiếc đồng hồ cũ đã dùng hơn năm mươi năm. Vốn là của ông nội, ông mua bằng tháng lương đầu tiên khi còn trẻ."
+    "zh": "农历 八 月 十 五 是 中国 的 传统 节日 —— 中秋节 。 这 一 天 的 月亮 又 圆 又 亮 ， 象征 着 团圆 ， 因此 中秋节 又 被 称为 “ 团圆 节 ” 。",
+    "vi": "Rằm tháng Tám âm lịch là ngày lễ truyền thống của Trung Quốc — Tết Trung thu. Trăng ngày này vừa tròn vừa sáng, tượng trưng cho sự đoàn viên, vì thế Trung thu còn được gọi là \"Tết đoàn viên\"."
    },
    {
-    "zh": "那 时候 ， 爷爷 家里 很 穷 ， 一 块 手表 差不多 要 花 掉 他 三 个 月 的 生活费 。 奶奶 说 ， 为了 买 这 块 表 ， 爷爷 整整 一 个 冬天 没有 买 新 衣服 。",
-    "vi": "Thời đó nhà ông rất nghèo, một chiếc đồng hồ gần bằng ba tháng sinh hoạt phí. Bà nói, để mua chiếc đồng hồ này, ông cả mùa đông không sắm quần áo mới."
+    "zh": "关于 中秋节 ， 民间 流传 着 许多 美丽 的 传说 ， 其中 最 有名 的 是 “ 嫦娥|Cháng'é 奔 月 ” 的 故事 。",
+    "vi": "Về Trung thu, dân gian lưu truyền nhiều truyền thuyết đẹp, trong đó nổi tiếng nhất là câu chuyện \"Hằng Nga bay lên cung trăng\"."
    },
    {
-    "zh": "爷爷 特别 珍惜 这 块 表 ， 每 天 都 把 它 擦 得 亮亮 的 。 他 常常 对 我 说 ： “ 时间 比 什么 都 宝贵 ， 浪费 时间 就是 浪费 生命 。 ”",
-    "vi": "Ông đặc biệt quý chiếc đồng hồ, ngày nào cũng lau bóng loáng. Ông thường nói với tôi: \"Thời gian quý hơn mọi thứ, lãng phí thời gian là lãng phí sinh mệnh.\""
+    "zh": "每 到 中秋 ， 无论 离 家 多 远 ， 人们 都 会 想方设法 回家 和 亲人 团聚 。 一家人 围 坐 在 一起 ， 一边 赏 月 ， 一边 吃 月饼 ， 其乐融融 。",
+    "vi": "Mỗi dịp Trung thu, dù xa nhà bao nhiêu, người ta đều tìm mọi cách về nhà sum họp với người thân. Cả nhà quây quần bên nhau, vừa ngắm trăng vừa ăn bánh trung thu, vui vẻ đầm ấm."
    },
    {
-    "zh": "我 上 大学 那 年 ， 爷爷 把 手表 送给 了 我 。 他 说 ： “ 希望 你 看到 它 ， 就 能 想起 要 珍惜 时间 。 ”",
-    "vi": "Năm tôi vào đại học, ông tặng tôi chiếc đồng hồ. Ông nói: \"Mong cháu nhìn thấy nó sẽ nhớ phải quý trọng thời gian.\""
-   },
-   {
-    "zh": "现在 爷爷 已经 去世 了 ， 这 块 表 也 常常 走 得 不 准 ， 但 我 一直 舍不得 换 。 对 我 来说 ， 它 不 只是 一 块 表 ， 更 是 爷爷 留给 我 的 一 份 爱 。",
-    "vi": "Giờ ông đã mất, chiếc đồng hồ cũng hay chạy không chính xác, nhưng tôi mãi không nỡ đổi. Với tôi, nó không chỉ là chiếc đồng hồ mà còn là tình yêu ông để lại."
+    "zh": "对于 那些 无法 回家 的 人 来 说 ， 抬头 望 一 望 天上 的 明月 ， 也 能 寄托 对 家乡 的 思念 。",
+    "vi": "Với những người không thể về nhà, ngẩng đầu nhìn vầng trăng sáng trên trời cũng có thể gửi gắm nỗi nhớ quê hương."
    }
   ],
   "questions": [
    {
-    "q": "Ông nội mua đồng hồ bằng tiền gì?",
+    "q": "Trung thu tượng trưng cho điều gì?",
     "o": [
-     "Tiền vay bạn",
-     "Tháng lương đầu tiên",
-     "Tiền thưởng cuối năm"
+     "Sự đoàn viên",
+     "Năm mới",
+     "Mùa màng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Truyền thuyết nổi tiếng nhất về Trung thu là gì?",
+    "o": [
+     "Hằng Nga bay lên cung trăng",
+     "Ngưu Lang Chức Nữ",
+     "Khắc thuyền tìm kiếm"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Người không về được nhà làm gì để gửi nỗi nhớ?",
+    "o": [
+     "Gọi điện cả đêm",
+     "Ngắm trăng",
+     "Viết thư"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 115,
+  "after": 119,
+  "title": "Phỏng vấn tình nguyện viên",
+  "titleZh": "志愿者",
+  "names": [
+   "一刻",
+   "不在于",
+   "云南",
+   "孩子们",
+   "小周",
+   "想过",
+   "支教",
+   "每次",
+   "而在于",
+   "记者",
+   "闪着",
+   "暖气",
+   "渴望",
+   "山区"
+  ],
+  "body": [
+   {
+    "sp": "记者",
+    "zh": "听说 你 大学 毕业 后 没有 马上 工作 ， 而是 去 山区 支教 了 一 年 ？",
+    "vi": "Nghe nói bạn tốt nghiệp xong không đi làm ngay mà lên vùng núi dạy học tình nguyện một năm?"
+   },
+   {
+    "sp": "小周",
+    "zh": "对 。 我 去 的 是 云南 的 一 所 小学 ， 学校 只有 六 位 老师 ， 却 有 两 百 多 个 学生 。",
+    "vi": "Đúng vậy. Tôi đến một trường tiểu học ở Vân Nam, trường chỉ có sáu giáo viên mà có hơn hai trăm học sinh."
+   },
+   {
+    "sp": "记者",
+    "zh": "那里 的 条件 怎么样 ？",
+    "vi": "Điều kiện ở đó thế nào?"
+   },
+   {
+    "sp": "小周",
+    "zh": "条件 确实 比较 艰苦 ， 冬天 教室 里 没有 暖气 ， 网络 也 时 有 时 无 。 刚 去 的 时候 我 很 不 适应 ， 甚至 想过 放弃 。",
+    "vi": "Điều kiện quả thực khá gian khổ, mùa đông lớp không có sưởi, mạng lúc có lúc không. Lúc mới đến tôi rất không quen, thậm chí từng nghĩ bỏ cuộc."
+   },
+   {
+    "sp": "记者",
+    "zh": "后来 是 什么 让 你 坚持 下来 的 ？",
+    "vi": "Sau đó điều gì giúp bạn trụ lại?"
+   },
+   {
+    "sp": "小周",
+    "zh": "是 孩子们 。 他们 对 知识 特别 渴望 ， 每次 我 给 他们 讲 外面 的 世界 ， 他们 的 眼睛 都 闪着 光 。 有 个 学生 跟 我 说 ， 长大 以后 也 想 当 老师 ， 回来 教 家乡 的 孩子 。 那 一刻 ， 我 觉得 一切 都 值得 。",
+    "vi": "Là bọn trẻ. Chúng đặc biệt khao khát tri thức, mỗi lần tôi kể về thế giới bên ngoài, mắt chúng đều sáng lên. Có em nói với tôi lớn lên cũng muốn làm giáo viên, về dạy trẻ em quê nhà. Khoảnh khắc ấy tôi thấy mọi thứ đều đáng."
+   },
+   {
+    "sp": "记者",
+    "zh": "这 段 经历 对 你 有 什么 影响 ？",
+    "vi": "Trải nghiệm này ảnh hưởng gì đến bạn?"
+   },
+   {
+    "sp": "小周",
+    "zh": "它 让 我 明白 ， 幸福 不在于 拥有 多少 ， 而在于 能 为 别人 做 些 什么 。",
+    "vi": "Nó giúp tôi hiểu hạnh phúc không nằm ở có bao nhiêu mà ở làm được gì cho người khác."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Trường tiểu học có bao nhiêu giáo viên?",
+    "o": [
+     "Hai trăm",
+     "Sáu",
+     "Hai mươi"
     ],
     "a": 1
    },
    {
-    "q": "Ông thường dặn cháu điều gì?",
+    "q": "Điều gì giúp Tiểu Chu trụ lại?",
     "o": [
-     "Phải tiết kiệm tiền",
-     "Phải quý trọng thời gian",
-     "Phải học giỏi toán"
+     "Lũ trẻ khao khát tri thức",
+     "Lương cao",
+     "Bạn bè động viên"
     ],
-    "a": 1
+    "a": 0
    },
    {
-    "q": "Vì sao người viết không đổi đồng hồ?",
+    "q": "Tiểu Chu rút ra điều gì?",
     "o": [
-     "Vì không có tiền",
-     "Vì nó vẫn chạy rất chuẩn",
-     "Vì nó là tình yêu ông để lại"
+     "Không nên lên vùng núi",
+     "Phải kiếm nhiều tiền",
+     "Hạnh phúc nằm ở làm được gì cho người khác"
     ],
     "a": 2
    }
+  ]
+ },
+ {
+  "id": 78,
+  "after": 96,
+  "title": "Người già và mạng internet",
+  "titleZh": "老年人 与 互联网",
+  "names": [
+   "不妨",
+   "与此同时",
+   "付款",
+   "变得",
+   "多彩",
+   "挂号",
+   "更多",
+   "点儿",
+   "老年人",
+   "聊天",
+   "诈骗",
+   "远方",
+   "普及"
   ],
-  "after": 56
+  "body": [
+   {
+    "zh": "随着 智能 手机 的 普及 ， 越来越 多 的 老年人 也 开始 上网 。",
+    "vi": "Cùng với sự phổ cập của điện thoại thông minh, ngày càng nhiều người già cũng bắt đầu lên mạng."
+   },
+   {
+    "zh": "他们 用 手机 和 远方 的 子女 视频 聊天 ， 在 网上 看 新闻 、 学 做 菜 ， 生活 变得 丰富 多彩 。",
+    "vi": "Họ dùng điện thoại gọi video với con cái ở xa, đọc tin tức, học nấu ăn trên mạng, cuộc sống trở nên phong phú."
+   },
+   {
+    "zh": "但 与此同时 ， 不少 老年人 也 面临 新 的 困难 ： 不 会 用 手机 付款 、 挂号 、 打车 ， 甚至 成为 网络 诈骗 的 对象 。",
+    "vi": "Nhưng đồng thời không ít người già cũng gặp khó khăn mới: không biết dùng điện thoại để thanh toán, đặt khám, gọi xe, thậm chí trở thành mục tiêu lừa đảo trên mạng."
+   },
+   {
+    "zh": "因此 ， 社会 应该 给 老年人 更多 的 耐心 和 帮助 。 作为 子女 ， 我们 也 不妨 多 花 点儿 时间 ， 教 父母 使用 这些 新 技术 。",
+    "vi": "Vì vậy xã hội nên dành cho người già nhiều kiên nhẫn và giúp đỡ hơn. Là con cái, chúng ta cũng nên dành thêm thời gian dạy cha mẹ dùng những công nghệ mới này."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Người già dùng mạng để làm gì?",
+    "o": [
+     "Làm việc",
+     "Chơi game",
+     "Gọi video với con, đọc tin, học nấu ăn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Khó khăn nào người già gặp phải?",
+    "o": [
+     "Mắt kém không nhìn thấy",
+     "Không có tiền mua điện thoại",
+     "Không biết thanh toán, đặt khám, gọi xe bằng điện thoại"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 146,
+  "after": 111,
+  "title": "Tranh luận: Có nên nuôi thú cưng?",
+  "titleZh": "该不该养宠物",
+  "names": [
+   "一个人",
+   "不能",
+   "主持人",
+   "夜晚",
+   "大小便",
+   "宠",
+   "小区",
+   "拴",
+   "来说",
+   "林女士",
+   "疫苗",
+   "绳",
+   "该不该养宠物",
+   "负责任",
+   "遛狗",
+   "随地",
+   "高先生",
+   "争议",
+   "文明",
+   "孤独"
+  ],
+  "body": [
+   {
+    "sp": "主持人",
+    "zh": "现在 城市 里 养 宠物 的 家庭 越来越 多 ， 但 也 引起 了 不少 争议 。 两 位 怎么 看 ？",
+    "vi": "Hiện nay ở thành phố gia đình nuôi thú cưng ngày càng nhiều, nhưng cũng gây không ít tranh cãi. Hai vị nghĩ sao?"
+   },
+   {
+    "sp": "林女士",
+    "zh": "我 养 了 一 只 狗 ， 已经 八 年 了 。 对 我 来说 ， 它 不 只是 宠物 ， 更 是 家人 。 尤其 是 一个人 在 外地 工作 的 时候 ， 是 它 陪 我 度过 了 很 多 孤独 的 夜晚 。",
+    "vi": "Tôi nuôi một con chó đã tám năm. Với tôi nó không chỉ là thú cưng mà còn là người nhà. Nhất là lúc một mình làm việc xa nhà, chính nó đã cùng tôi qua nhiều đêm cô đơn."
+   },
+   {
+    "sp": "高先生",
+    "zh": "我 理解 养 宠物 的 好处 ， 但 问题 是 ， 有些 主人 太 不 负责任 了 。 遛狗 不 拴 绳 ， 狗 在 小区 里 随地 大小便 ， 半夜 叫 个 不停 ， 严重 影响 了 邻居 的 生活 。",
+    "vi": "Tôi hiểu lợi ích của nuôi thú cưng, nhưng vấn đề là một số chủ quá vô trách nhiệm. Dắt chó không đeo dây, chó phóng uế bừa bãi trong khu, nửa đêm sủa không ngừng, ảnh hưởng nghiêm trọng đến cuộc sống hàng xóm."
+   },
+   {
+    "sp": "林女士",
+    "zh": "这 确实 是 事实 ， 但 不能 因为 少数 人 的 行为 就 否定 所有 养 宠物 的 人 。 关键 在于 主人 要 文明 养 宠 。",
+    "vi": "Điều đó quả là thật, nhưng không thể vì hành vi của số ít mà phủ định tất cả người nuôi thú cưng. Mấu chốt là chủ phải nuôi có văn hóa."
+   },
+   {
+    "sp": "高先生",
+    "zh": "我 同意 。 我 建议 小区 制定 明确 的 规定 ， 比如 必须 给 狗 打 疫苗 、 办 证 ， 出门 必须 拴 绳 ， 违反 的 要 罚款 。",
+    "vi": "Tôi đồng ý. Tôi đề nghị khu chung cư đặt quy định rõ ràng, như chó bắt buộc tiêm vắc xin, làm giấy phép, ra ngoài phải đeo dây, vi phạm thì phạt tiền."
+   },
+   {
+    "sp": "主持人",
+    "zh": "看来 ， 养 不 养 宠物 是 个人 的 选择 ， 但 文明 养 宠 是 每 个 主人 的 责任 。",
+    "vi": "Xem ra nuôi hay không là lựa chọn cá nhân, nhưng nuôi có văn hóa là trách nhiệm của mỗi người chủ."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Với chị Lâm, con chó có ý nghĩa gì?",
+    "o": [
+     "Chỉ để giữ nhà",
+     "Một món đồ chơi",
+     "Như người nhà"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Anh Cao phàn nàn điều gì?",
+    "o": [
+     "Một số chủ nuôi vô trách nhiệm làm phiền hàng xóm",
+     "Thú cưng quá đắt",
+     "Chó rất nguy hiểm"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Anh Cao đề nghị gì?",
+    "o": [
+     "Cấm nuôi chó",
+     "Xây công viên cho chó",
+     "Khu chung cư đặt quy định rõ và phạt vi phạm"
+    ],
+    "a": 2
+   }
+  ]
  },
  {
   "id": 142,
+  "after": 109,
   "title": "Trồng rau trên sân thượng",
   "titleZh": "阳台种菜",
   "names": [
@@ -2092,11 +3269,11 @@
    {
     "q": "Mẹ trồng rau ở đâu?",
     "o": [
-     "Ban công",
      "Ngoại ô",
-     "Sân sau"
+     "Sân sau",
+     "Ban công"
     ],
-    "a": 0
+    "a": 2
    },
    {
     "q": "Vì sao lúc đầu có cây chết?",
@@ -2111,12 +3288,328 @@
     "q": "Mẹ học cách trồng rau bằng cách nào?",
     "o": [
      "Xem video và hỏi hàng xóm",
-     "Đọc sách giáo khoa",
-     "Đi học lớp nông nghiệp"
+     "Đi học lớp nông nghiệp",
+     "Đọc sách giáo khoa"
     ],
     "a": 0
    }
+  ]
+ },
+ {
+  "id": 144,
+  "after": 110,
+  "title": "Phỏng vấn đầu bếp",
+  "titleZh": "厨师访谈",
+  "names": [
+   "一味",
+   "一点",
+   "关门",
+   "凌晨",
+   "厨师",
+   "厨师访谈",
+   "家常菜",
+   "新奇",
+   "灵感",
+   "秘诀",
+   "第一",
+   "记者",
+   "重现",
+   "食材",
+   "当天",
+   "成"
   ],
-  "after": 60
+  "body": [
+   {
+    "sp": "记者",
+    "zh": "您 的 餐厅 开业 才 三 年 ， 就 成 了 城里 最 难 订 位 的 餐厅 之一 。 您 觉得 成功 的 秘诀 是 什么 ？",
+    "vi": "Nhà hàng của anh mới mở ba năm đã thành một trong những nơi khó đặt chỗ nhất thành phố. Anh thấy bí quyết thành công là gì?"
+   },
+   {
+    "sp": "厨师",
+    "zh": "说 不 上 有 什么 秘诀 。 我 只 坚持 一点 ： 食材 一定 要 新鲜 。 每 天 凌晨 四 点 ， 我 都 亲自 去 市场 挑选 当天 的 蔬菜 和 海鲜 。",
+    "vi": "Không hẳn có bí quyết gì. Tôi chỉ kiên trì một điều: nguyên liệu nhất định phải tươi. Bốn giờ sáng mỗi ngày tôi đều tự đi chợ chọn rau và hải sản trong ngày."
+   },
+   {
+    "sp": "记者",
+    "zh": "您 的 菜 既 有 传统 味道 ， 又 有 很 多 新 想法 ， 灵感 从 哪里 来 ？",
+    "vi": "Món của anh vừa có hương vị truyền thống vừa có nhiều ý tưởng mới, cảm hứng từ đâu?"
+   },
+   {
+    "sp": "厨师",
+    "zh": "主要 来自 我 奶奶 。 小时候 她 做 的 家常菜 ， 是 我 心中 最 好 的 味道 。 我 做 的 ， 其实 就是 用 现代 的 方法 去 重现 那些 记忆 中 的 味道 。",
+    "vi": "Chủ yếu từ bà tôi. Món ăn gia đình bà nấu hồi nhỏ là hương vị ngon nhất trong lòng tôi. Cái tôi làm thật ra là dùng phương pháp hiện đại tái hiện những hương vị trong ký ức ấy."
+   },
+   {
+    "sp": "记者",
+    "zh": "听说 您 曾经 失败 过 一 次 ？",
+    "vi": "Nghe nói anh từng thất bại một lần?"
+   },
+   {
+    "sp": "厨师",
+    "zh": "是 的 ， 我 的 第一 家 餐厅 只 开 了 八 个 月 就 关门 了 。 当时 我 一味 地 追求 新奇 ， 忽视 了 顾客 真正 的 需求 。 那 次 失败 让 我 明白 ， 好 的 菜 不 一定 要 复杂 ， 而是 要 让 人 吃 了 觉得 温暖 。",
+    "vi": "Đúng, nhà hàng đầu tiên của tôi chỉ mở tám tháng đã đóng cửa. Lúc đó tôi một mực chạy theo cái lạ, bỏ qua nhu cầu thật của khách. Thất bại ấy giúp tôi hiểu món ngon không nhất thiết phức tạp mà phải khiến người ăn thấy ấm lòng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Đầu bếp kiên trì điều gì?",
+    "o": [
+     "Giá phải rẻ",
+     "Nguyên liệu phải tươi",
+     "Món phải thật cay"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Cảm hứng của đầu bếp chủ yếu từ đâu?",
+    "o": [
+     "Các cuộc thi nấu ăn",
+     "Sách nấu ăn nước ngoài",
+     "Món ăn gia đình của bà"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Vì sao nhà hàng đầu tiên thất bại?",
+    "o": [
+     "Địa điểm xấu",
+     "Chạy theo cái lạ, bỏ qua nhu cầu khách",
+     "Thiếu tiền"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 119,
+  "after": 116,
+  "title": "Ẩm thực tám vùng",
+  "titleZh": "中国八大菜系",
+  "names": [
+   "东辣",
+   "中国八大菜系",
+   "也是",
+   "以",
+   "俗话",
+   "八大",
+   "则",
+   "北咸",
+   "南甜",
+   "即",
+   "原汁原味",
+   "口味",
+   "各异",
+   "品尝",
+   "四川",
+   "地域",
+   "多样性",
+   "宫保鸡丁",
+   "川菜",
+   "广东",
+   "徽菜",
+   "早茶",
+   "浙菜",
+   "清淡",
+   "湘菜",
+   "湿气",
+   "点心",
+   "物产",
+   "粤菜",
+   "苏菜",
+   "菜系",
+   "著称",
+   "西酸",
+   "辣椒",
+   "辽阔",
+   "闽菜",
+   "食材",
+   "鲁菜",
+   "麻",
+   "麻婆豆腐",
+   "潮湿",
+   "壶",
+   "样"
+  ],
+  "body": [
+   {
+    "zh": "中国 地域 辽阔 ， 各地 的 气候 、 物产 和 生活 习惯 差别 很 大 ， 因此 形成 了 风格 各异 的 地方 菜 。 其中 最 有名 的 是 “ 八大 菜系 ” ， 即 鲁菜 、 川菜 、 粤菜 、 苏菜 、 闽菜 、 浙菜 、 湘菜 和 徽菜 。",
+    "vi": "Trung Quốc lãnh thổ rộng lớn, khí hậu, sản vật và thói quen sinh hoạt các nơi khác biệt lớn, vì thế hình thành các món ăn địa phương phong cách khác nhau. Nổi tiếng nhất là \"tám hệ ẩm thực\", tức Sơn Đông, Tứ Xuyên, Quảng Đông, Giang Tô, Phúc Kiến, Chiết Giang, Hồ Nam và An Huy."
+   },
+   {
+    "zh": "川菜 以 麻 和 辣 著称 ， 代表 菜 有 麻婆豆腐 、 宫保鸡丁 。 四川 气候 潮湿 ， 人们 认为 吃 辣 可以 去 湿气 ， 这 或许 是 川菜 爱 用 辣椒 的 原因 之一 。",
+    "vi": "Món Tứ Xuyên nổi tiếng tê và cay, món tiêu biểu có đậu phụ Ma Bà, gà Cung Bảo. Tứ Xuyên khí hậu ẩm, người ta cho rằng ăn cay có thể trừ ẩm, đây có lẽ là một nguyên nhân món Tứ Xuyên chuộng ớt."
+   },
+   {
+    "zh": "粤菜 则 讲究 原汁原味 ， 口味 清淡 ， 重视 食材 的 新鲜 。 广东 人 爱 喝 汤 ， 也 爱 喝 早茶 ， 一 壶 茶 配 几 样 点心 ， 可以 聊 上 一 个 上午 。",
+    "vi": "Món Quảng Đông thì chú trọng giữ nguyên hương vị, khẩu vị thanh đạm, coi trọng độ tươi của nguyên liệu. Người Quảng Đông thích uống canh, cũng thích uống trà sáng, một ấm trà kèm vài món điểm tâm có thể trò chuyện cả buổi sáng."
+   },
+   {
+    "zh": "俗话 说 “ 南甜 北咸 ， 东辣 西酸 ” ， 虽然 不 完全 准确 ， 却 也 说明 了 中国 饮食 的 多样性 。 品尝 各地 美食 ， 也是 了解 中国 文化 的 一 种 方式 。",
+    "vi": "Tục ngữ nói \"Nam ngọt Bắc mặn, Đông cay Tây chua\", tuy không hoàn toàn chính xác nhưng cũng nói lên sự đa dạng của ẩm thực Trung Quốc. Thưởng thức món ngon các vùng cũng là một cách hiểu văn hóa Trung Quốc."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Món Tứ Xuyên nổi tiếng với đặc điểm gì?",
+    "o": [
+     "Chua và mặn",
+     "Ngọt và thanh đạm",
+     "Tê và cay"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Theo bài, vì sao người Tứ Xuyên ăn cay?",
+    "o": [
+     "Ớt rẻ",
+     "Khí hậu ẩm, ăn cay để trừ ẩm",
+     "Vì muốn giữ ấm mùa đông"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Đặc điểm món Quảng Đông là gì?",
+    "o": [
+     "Thanh đạm, coi trọng độ tươi",
+     "Rất mặn",
+     "Rất cay"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 148,
+  "after": 109,
+  "title": "Người thầy đáng nhớ",
+  "titleZh": "一位难忘的老师",
+  "names": [
+   "一位",
+   "一位难忘的老师",
+   "一刻",
+   "一名",
+   "一次",
+   "不是",
+   "初二",
+   "数学",
+   "每次",
+   "理工科",
+   "走神",
+   "赵",
+   "补习",
+   "补",
+   "成"
+  ],
+  "body": [
+   {
+    "zh": "上 初中 的 时候 ， 我 的 数学 成绩 一直 很 差 ， 每次 考试 都 不 及格 ， 渐渐 地 对 数学 失去 了 信心 ， 上课 也 总是 走神 。",
+    "vi": "Hồi học cấp hai, điểm toán của tôi luôn rất kém, lần thi nào cũng không đạt, dần dần mất tự tin với môn toán, lên lớp cũng luôn lơ đãng."
+   },
+   {
+    "zh": "初二 那 年 ， 我们 班 换 了 一位 新 的 数学 老师 ， 姓 赵 。 他 没有 批评 我 ， 而是 在 一次 下课 后 把 我 叫 到 办公室 ， 拿 出 我 的 试卷 ， 一 道 题 一 道 题 地 跟 我 分析 错 在 哪里 。",
+    "vi": "Năm lớp tám, lớp tôi đổi một thầy dạy toán mới họ Triệu. Thầy không phê bình tôi mà một lần tan học gọi tôi lên văn phòng, lấy bài thi của tôi ra, phân tích từng câu sai ở đâu."
+   },
+   {
+    "zh": "最后 他 对 我 说 ： “ 你 不是 学 不 会 ， 只是 基础 没 打 好 。 从 明天 起 ， 每 天 放学 后 留 二 十 分钟 ， 我 帮 你 补 一 补 。 ” 就 这样 ， 他 坚持 帮 我 补习 了 整整 一 个 学期 ， 却 从来 没有 收 过 一 分 钱 。",
+    "vi": "Cuối cùng thầy nói: \"Em không phải học không được, chỉ là nền tảng chưa vững. Từ mai mỗi ngày tan học ở lại hai mươi phút, thầy kèm cho em.\" Cứ thế thầy kiên trì kèm tôi suốt một học kỳ mà chưa từng lấy một đồng nào."
+   },
+   {
+    "zh": "期末 考试 ， 我 的 数学 考 了 八 十 五 分 。 拿到 成绩 的 那 一刻 ， 我 激动 得 哭 了 。 后来 ， 我 考 上 了 理工科 大学 ， 现在 成 了 一名 工程师 。 我 常常 想 ， 如果 没有 赵 老师 ， 我 的 人生 也许 会 完全 不同 。",
+    "vi": "Thi cuối kỳ tôi được tám mươi lăm điểm toán. Khoảnh khắc nhận điểm tôi xúc động đến bật khóc. Sau này tôi đậu đại học khối kỹ thuật, giờ thành kỹ sư. Tôi thường nghĩ nếu không có thầy Triệu, cuộc đời tôi có lẽ đã hoàn toàn khác."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Thầy Triệu đã làm gì khi thấy người viết học kém?",
+    "o": [
+     "Phê bình trước lớp",
+     "Báo cho bố mẹ",
+     "Gọi lên phân tích từng câu sai và kèm thêm"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Thầy kèm người viết bao lâu?",
+    "o": [
+     "Ba năm",
+     "Suốt một học kỳ",
+     "Một tuần"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Bây giờ người viết làm nghề gì?",
+    "o": [
+     "Bác sĩ",
+     "Kỹ sư",
+     "Giáo viên toán"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "after": 122,
+  "title": "Kinh tế chia sẻ",
+  "titleZh": "共享 经济",
+  "names": [
+   "充电宝",
+   "单车",
+   "所谓",
+   "扩张",
+   "盲目",
+   "闲置",
+   "倒闭",
+   "素质",
+   "核心"
+  ],
+  "body": [
+   {
+    "zh": "近 几 年 ， 共享 单车 、 共享 汽车 、 共享 充电宝 等 新 事物 出现 在 人们 的 生活 中 ， 这 就是 所谓 的 “ 共享 经济 ” 。",
+    "vi": "Mấy năm gần đây, xe đạp chia sẻ, ô tô chia sẻ, sạc dự phòng chia sẻ... xuất hiện trong đời sống, đó chính là cái gọi là \"kinh tế chia sẻ\"."
+   },
+   {
+    "zh": "共享 经济 的 核心 是 把 闲置 的 资源 充分 利用 起来 ， 既 方便 了 用户 ， 又 减少 了 浪费 。",
+    "vi": "Cốt lõi của kinh tế chia sẻ là tận dụng triệt để tài nguyên nhàn rỗi, vừa tiện cho người dùng vừa giảm lãng phí."
+   },
+   {
+    "zh": "然而 ， 共享 经济 也 带来 了 不少 问题 。 比如 ， 有 的 人 用 完 单车 随便 乱 放 ， 影响 交通 ； 还有 的 企业 盲目 扩张 ， 最后 倒闭 ， 用户 的 押金 也 拿 不 回来 。",
+    "vi": "Tuy nhiên kinh tế chia sẻ cũng mang lại không ít vấn đề. Ví dụ, có người dùng xe xong để bừa bãi, ảnh hưởng giao thông; còn có doanh nghiệp mở rộng mù quáng, cuối cùng phá sản, tiền đặt cọc của người dùng cũng không lấy lại được."
+   },
+   {
+    "zh": "可见 ， 要 让 共享 经济 健康 发展 ， 既 需要 政府 加强 管理 ， 也 需要 每 个 用户 提高 素质 。",
+    "vi": "Có thể thấy, để kinh tế chia sẻ phát triển lành mạnh, vừa cần chính phủ tăng cường quản lý, vừa cần mỗi người dùng nâng cao ý thức."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Cốt lõi của kinh tế chia sẻ là gì?",
+    "o": [
+     "Thuê nhân viên",
+     "Bán hàng giá rẻ",
+     "Tận dụng tài nguyên nhàn rỗi"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Vấn đề nào KHÔNG được nhắc đến trong bài?",
+    "o": [
+     "Để xe bừa bãi",
+     "Doanh nghiệp phá sản, mất tiền cọc",
+     "Giá quá đắt"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Theo tác giả, cần gì để kinh tế chia sẻ phát triển lành mạnh?",
+    "o": [
+     "Nhiều xe hơn",
+     "Giảm giá",
+     "Quản lý của chính phủ và ý thức người dùng"
+    ],
+    "a": 2
+   }
+  ]
  }
 ]

@@ -6,6 +6,9 @@ on:
     paths:
       - 'web/**'
       - 'app/src/main/assets/content.db'
+      - 'app/src/main/assets/audio/**'
+      - 'app/src/main/assets/pic/**'
+      - 'tools/testdata/**'
       - '.github/workflows/deploy-web.yml'
   workflow_dispatch:
 
@@ -32,6 +35,7 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - run: npm test
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/

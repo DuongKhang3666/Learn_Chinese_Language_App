@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.ui.reading
 
+import vn.hoctiengtrung.ui.theme.extraColors
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -77,7 +78,7 @@ fun ReadingListScreen(nav: Nav) {
                             }
                             if (readingFlag(r.id) in flags) {
                                 Spacer(Modifier.width(8.dp))
-                                Icon(Icons.Filled.CheckCircle, contentDescription = "Đã đọc", tint = MaterialTheme.colorScheme.secondary)
+                                Icon(Icons.Filled.CheckCircle, contentDescription = "Đã đọc", tint = extraColors.ok)
                             }
                         }
                     }

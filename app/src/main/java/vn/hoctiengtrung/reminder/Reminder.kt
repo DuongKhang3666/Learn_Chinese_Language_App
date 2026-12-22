@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.reminder
 
+import vn.hoctiengtrung.ui.Routes
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -76,15 +77,19 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val app = applicationContext as App
         val repo = app.container.repository
         val due = repo.dueCountNow()
-        val next = repo.nextLesson()
+        val next = repo.nextItem()
         val text = when {
             due > 0 -> "Bạn có $due từ cần ôn hôm nay. Chỉ mất vài phút thôi!"
-            next != null -> "Học tiếp bài ${next.lesson} — ${levelName(next.level)} nhé."
+            next != null -> "Học tiếp: ${Routes.label(next)}."
             else -> "Ôn lại một chút để giữ chuỗi ngày học nào!"
         }
-        Reminder.show(applicationContext, "Đến giờ học tiếng Trung 📚", text)
+        Reminder.show(applicationContext, "Đến giờ học tiếng Trung", text)
         return Result.success()
     }
 }
 
-fun levelName(level: Int) = if (level >= 7) "HSK 7–9" else "HSK $level"
+fun levelName(level: Int) = when {
+    level == 8 -> "Mở rộng"
+    level == 7 -> "HSK 7–9"
+    else -> "HSK $level"
+}

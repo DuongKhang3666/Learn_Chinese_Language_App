@@ -3,18 +3,43 @@ package vn.hoctiengtrung.tts
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import vn.hoctiengtrung.data.content.AudioEntity
+import java.text.Normalizer
 import java.util.Locale
 
+/** "mǎ" → "ma3", "lǜ" → "lv4", thanh nhẹ → số 5. Cùng quy tắc với tools/audio_pack.py. */
+fun syllableKey(pinyin: String): String {
+    var tone = 5
+    val out = StringBuilder()
+    for (c in Normalizer.normalize(pinyin.lowercase(), Normalizer.Form.NFD)) {
+        val t = "\u0304\u0301\u030c\u0300".indexOf(c)
+        when {
+            t >= 0 -> tone = t + 1
+            c == '\u0308' -> { out.setLength(out.length - 1); out.append('v') }
+            else -> out.append(c)
+        }
+    }
+    return "$out$tone"
+}
+
 /**
- * Phát âm tiếng Trung bằng Text-to-Speech có sẵn trên máy (chạy offline khi đã tải giọng).
+ * Phát âm tiếng Trung. Từ và âm tiết có bản ghi âm thì phát giọng người thật (nguồn: audio-cmn, CC BY-SA 4.0; các file MP3
+ * nối liền trong assets/audio/<gói>.bin, vị trí ở bảng audio của content.db). Còn lại dùng Text-to-Speech có sẵn trên máy (chạy offline khi đã tải giọng).
  * Ưu tiên engine "Dịch vụ lời nói của Google" — giọng tự nhiên và phổ biến nhất trên Android.
  */
-class Speaker(private val context: Context) {
+class Speaker(private val context: Context, loadAudio: suspend () -> List<AudioEntity>) {
 
     enum class Status { LOADING, READY, MISSING_DATA, UNAVAILABLE }
 
@@ -34,8 +59,45 @@ class Speaker(private val context: Context) {
 
     data class VoiceInfo(val name: String, val label: String)
 
+    @Volatile private var recordings: Map<String, AudioEntity> = emptyMap()
+    private var humanVoice = true
+    private var player: MediaPlayer? = null
+    private val handler = Handler(Looper.getMainLooper())
+
     init {
         start()
+        CoroutineScope(Dispatchers.IO).launch { recordings = runCatching { loadAudio().associateBy { it.text } }.getOrDefault(emptyMap()) }
+    }
+
+    fun setHumanVoice(on: Boolean) { humanVoice = on }
+
+    /** Phát được ngay: có bản ghi âm hoặc giọng máy đã sẵn sàng. */
+    fun canSpeak(text: String) = _status.value == Status.READY || (humanVoice && text in recordings)
+
+    /** Phát bản ghi âm; trả về false nếu không mở được (để đọc bằng giọng máy). */
+    private fun playRecording(row: AudioEntity, slow: Boolean): Boolean = runCatching {
+        val p = MediaPlayer()
+        player = p
+        p.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+        context.assets.openFd("audio/${row.pack}.bin").use { p.setDataSource(it.fileDescriptor, it.startOffset + row.start, row.size.toLong()) }
+        p.setOnCompletionListener { stopRecording(it) }
+        p.setOnErrorListener { mp, _, _ -> stopRecording(mp); true }
+        p.prepare()
+        if (slow) p.playbackParams = p.playbackParams.setSpeed(0.7f)
+        p.start()
+    }.onFailure { stopRecording(player) }.isSuccess
+
+    private fun stopRecording(p: MediaPlayer?) {
+        if (p == null) return
+        if (player === p) player = null
+        runCatching { p.release() }
+    }
+
+    /** Đọc một âm tiết ("mǎ"): bản ghi âm nếu có, không thì đọc chữ ví dụ bằng giọng máy. */
+    fun speakSyllable(pinyin: String, hanzi: String, slowTts: Boolean = false) {
+        val row = if (humanVoice) recordings[syllableKey(pinyin)] else null
+        stop()
+        if (row == null || !playRecording(row, slow = false)) speak(hanzi, slowTts)
     }
 
     private fun start() {
@@ -101,23 +163,47 @@ class Speaker(private val context: Context) {
     }
 
     fun speak(text: String, slow: Boolean = false) {
+        stopRecording(player)
+        handler.removeCallbacksAndMessages(null)
+        val row = if (humanVoice) recordings[text] else null
+        if (row != null) {
+            tts?.stop()
+            if (playRecording(row, slow)) return
+        }
+        if (_status.value == Status.READY) retrying { speakTts(it, text, slow) }
+    }
+
+    /**
+     * Android có thể tắt dịch vụ đọc khi app nằm nền; lệnh đầu tiên sau đó bị từ chối trong lúc nối lại.
+     * [say] trả về false thì thử lại, lần thứ hai vẫn hỏng thì khởi động lại giọng đọc. Lệnh đọc mới sẽ huỷ lệnh đang chờ.
+     */
+    private fun retrying(attempt: Int = 1, say: (TextToSpeech) -> Boolean) {
+        handler.removeCallbacksAndMessages(null)
         val t = tts ?: return
-        if (_status.value != Status.READY) return
+        if (_status.value == Status.READY && say(t)) return
+        if (attempt == 2) restart()
+        if (attempt < 10) handler.postDelayed({ retrying(attempt + 1, say) }, 400)
+    }
+
+    private fun speakTts(t: TextToSpeech, text: String, slow: Boolean): Boolean {
         if (!slow) {
             t.setSpeechRate(rate)
-            t.speak(text, TextToSpeech.QUEUE_FLUSH, null, text.hashCode().toString())
-            return
+            return t.speak(text, TextToSpeech.QUEUE_FLUSH, null, text.hashCode().toString()) == TextToSpeech.SUCCESS
         }
         // Đọc chậm: tách theo dấu câu, nghỉ giữa các vế cho dễ nghe từng cụm.
         t.setSpeechRate(rate * 0.65f)
         val parts = text.split(Regex("(?<=[，。！？；：、,.!?;:])")).map { it.trim() }.filter { it.isNotEmpty() }
         parts.forEachIndexed { i, p ->
-            t.speak(p, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "slow$i")
+            val r = t.speak(p, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "slow$i")
+            if (r != TextToSpeech.SUCCESS) return false
             if (i < parts.size - 1) t.playSilentUtterance(400, TextToSpeech.QUEUE_ADD, "sgap$i")
         }
+        return true
     }
 
     fun stop() {
+        handler.removeCallbacksAndMessages(null)
+        stopRecording(player)
         tts?.stop()
     }
 
@@ -134,23 +220,29 @@ class Speaker(private val context: Context) {
      * (giọng khác nếu máy có nhiều giọng, nếu không thì đổi cao độ).
      */
     fun speakDialogue(lines: List<Pair<String, String>>) {
-        val t = tts ?: return
-        if (_status.value != Status.READY || lines.isEmpty()) return
+        stopRecording(player)
+        if (_status.value == Status.READY && lines.isNotEmpty()) retrying { dialogueTts(it, lines) }
+    }
+
+    private fun dialogueTts(t: TextToSpeech, lines: List<Pair<String, String>>): Boolean {
         val voices = zhVoices(t)
         val default = t.voice
         val order = lines.map { it.first }.distinct()
         t.setSpeechRate(rate)
         lines.forEachIndexed { i, (sp, text) ->
             val k = order.indexOf(sp).coerceAtLeast(0)
-            if (voices.size > 1) t.voice = voices[k % voices.size]
-            t.setPitch(if (voices.size > 1) 1f else listOf(1f, 0.72f, 1.25f, 0.9f)[k % 4])
-            t.speak(text, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "dlg$i")
+            // Đề thi ghi rõ 男 / 女: giữ một giọng, đổi cao độ để luôn phân biệt được nam nữ.
+            val sex = when (sp) { "男" -> 0.7f; "女" -> 1.15f; else -> 0f }
+            if (sex > 0f || sp.isEmpty()) default?.let { t.voice = it } else if (voices.size > 1) t.voice = voices[k % voices.size]
+            t.setPitch(if (sex > 0f) sex else if (sp.isEmpty() || voices.size > 1) 1f else listOf(1f, 0.72f, 1.25f, 0.9f)[k % 4])
+            if (t.speak(text, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "dlg$i") != TextToSpeech.SUCCESS) return false
             t.playSilentUtterance(350, TextToSpeech.QUEUE_ADD, "gap$i")
         }
         t.setPitch(1f)
         default?.let { t.voice = it }
         // Giọng của câu cuối được đặt trước khi đọc xong; đặt lại giọng đã chọn cho lần sau.
         applyVoice(t)
+        return true
     }
 
     /** Mở màn hình tải dữ liệu giọng nói của engine hiện tại. */

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { Volume2 } from 'lucide-preact'
 import type { Reading, SentenceRow } from '../data/content'
 import * as R from '../data/repo'
 import { speak, speakDialogue } from '../data/tts'
-import { PinyinText } from '../ui/components'
+import { PinyinText, PlayIcon } from '../ui/components'
+import { answerFeedback } from '../ui/feedback'
 
 // Port 1:1 từ Android: ui/practice/SentenceQuestions.kt
 
@@ -119,7 +119,7 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
   const chinese = q.kind === 'FILL' || q.kind === 'LISTEN_FILL'
   return (
     <div class="question">
-      <div class="label accent-primary center">{kindInfo(q.kind).title}</div>
+      <h2 class="title-m">{kindInfo(q.kind).title}</h2>
       {q.kind === 'ORDER' ? <OrderView q={q} answered={answered} reveal={reveal} onAnswer={onAnswer} /> : (
         <>
           <div class="q-prompt">
@@ -127,7 +127,7 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
               <>
                 {q.kind === 'PASSAGE_LISTEN' && (
                   <div class="row-c">
-                    <button type="button" class="icon-btn tonal xl" aria-label="Nghe lại" onClick={() => q.passage && speakDialogue(q.passage)}><Volume2 size={40} /></button>
+                    <PlayIcon class="xl" size={40} label="Nghe lại" onPlay={() => q.passage && speakDialogue(q.passage)} />
                   </div>
                 )}
                 {(q.kind === 'PASSAGE_READ' || show) && (
@@ -139,7 +139,7 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
             )}
             {listen && (
               <div class="row-c">
-                <button type="button" class="icon-btn tonal xl" aria-label="Nghe lại" onClick={() => speak(q.row.zh)}><Volume2 size={40} /></button>
+                <PlayIcon class="xl" size={40} label="Nghe lại" onPlay={() => speak(q.row.zh)} />
                 <button type="button" class="btn text" onClick={() => speak(q.row.zh, true)}>Nghe chậm</button>
               </div>
             )}
@@ -163,7 +163,7 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
             {q.options.map((opt, i) => {
               const state = !answered ? '' : !reveal ? (i === chosen ? 'picked' : '') : i === q.answer ? 'correct' : i === chosen ? 'wrong' : ''
               return (
-                <button type="button" key={i} class={`option ${state}`} disabled={answered && !state} onClick={() => !answered && onAnswer(i, i === q.answer)}>
+                <button type="button" key={i} class={`option ${state}`} disabled={answered && !state} onClick={() => { if (!answered) { if (reveal) answerFeedback(i === q.answer); onAnswer(i, i === q.answer) } }}>
                   {chinese ? <span class="title-l" lang="zh-CN">{opt}</span> : <span>{opt}</span>}
                 </button>
               )
@@ -190,7 +190,7 @@ function OrderView({ q, answered, reveal, onAnswer }: { q: SQuestion; answered: 
       <div class="body-l center">{q.row.translation}</div>
       <div class="order-answer">
         {picked.map((i) => (
-          <button type="button" key={i} class="tok" lang="zh-CN" disabled={answered} onClick={() => setPicked(picked.filter((x) => x !== i))}>{q.tokens[i]}</button>
+          <button type="button" key={i} class="order-tok" lang="zh-CN" disabled={answered} onClick={() => setPicked(picked.filter((x) => x !== i))}>{q.tokens[i]}</button>
         ))}
         {picked.length === q.tokens.length && q.tail && <span class="title-l" lang="zh-CN">{q.tail}</span>}
       </div>
@@ -198,14 +198,14 @@ function OrderView({ q, answered, reveal, onAnswer }: { q: SQuestion; answered: 
         {shuffled.map((i) => {
           const used = picked.includes(i)
           return (
-            <button type="button" key={i} class={`tok ${used ? 'used' : ''}`} lang="zh-CN" disabled={answered || used} onClick={() => setPicked([...picked, i])}>{q.tokens[i]}</button>
+            <button type="button" key={i} class={`order-tok ${used ? 'used' : ''}`} lang="zh-CN" disabled={answered || used} onClick={() => setPicked([...picked, i])}>{q.tokens[i]}</button>
           )
         })}
       </div>
       {!answered ? (
         <div class="row-c">
           <button type="button" class="btn outlined" disabled={!picked.length} onClick={() => setPicked([])}>Xếp lại</button>
-          <button type="button" class="btn filled" disabled={picked.length !== q.tokens.length} onClick={() => onAnswer(0, ok)}>Kiểm tra</button>
+          <button type="button" class="btn filled" disabled={picked.length !== q.tokens.length} onClick={() => { if (reveal) answerFeedback(ok); onAnswer(0, ok) }}>Kiểm tra</button>
         </div>
       ) : reveal && (
         <div class="center">

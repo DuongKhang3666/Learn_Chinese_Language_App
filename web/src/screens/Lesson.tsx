@@ -1,19 +1,28 @@
 import { useEffect } from 'preact/hooks'
+import { Check } from 'lucide-preact'
 import * as R from '../data/repo'
 import { settings } from '../data/settings'
 import { speak } from '../data/tts'
 import { userVersion } from '../data/user'
-import { Card, Page, PinyinText, Progress, TopBar, TtsWarning, WordDetails } from '../ui/components'
+import { Card, Page, PinyinText, TopBar, TtsWarning, Switch, WordDetails } from '../ui/components'
+import { AnswerSheet, Celebrate } from '../ui/feedback'
 import { forget, nav, useKept } from '../ui/router'
-import { buildQuestion, buildQuestions, QuestionView, type Question } from './questions'
+import { buildQuestion, buildQuestions, QuestionView, WordLine, type Question } from './questions'
 
 type Phase = 'overview' | 'learn' | 'quiz' | 'result'
 
 interface LessonState {
+  /** Cả bài. */
+  all: R.StudyItem[]
+  /** Từ đã học từ trước (ở bài khác hoặc tự thêm). */
+  known: Set<string>
+  /** Các từ học và kiểm tra lần này: mặc định bỏ qua từ đã biết. */
   words: R.StudyItem[]
   alreadyDone: boolean
   phase: Phase
   learnIndex: number
+  /** Vừa bấm Trước: thẻ trượt vào từ bên trái. */
+  learnBack: boolean
   questions: Question[]
   qIndex: number
   chosen: number
@@ -25,17 +34,23 @@ interface LessonState {
 export function Lesson({ level, lesson }: { level: number; lesson: number }) {
   userVersion.value
   const key = `lesson-${level}-${lesson}`
-  const [st, set] = useKept<LessonState>(key, () => ({
-    words: R.lessonWords(level, lesson),
-    alreadyDone: R.isDone({ kind: 'vocab', level, lesson, wordCount: 0 }),
-    phase: 'overview', learnIndex: 0, questions: [], qIndex: 0, chosen: -1,
-    results: new Map(), wrong: [], next: null,
-  }))
+  const info = R.lessonInfo(level, lesson)
+  const [st, set] = useKept<LessonState>(key, () => {
+    const all = R.lessonWords(level, lesson)
+    const known = new Set(all.filter((w) => R.isLearned(w.key)).map((w) => w.key))
+    const fresh = all.filter((w) => !known.has(w.key))
+    return {
+      all, known, words: fresh.length ? fresh : all,
+      alreadyDone: R.isLessonDone(level, lesson),
+      phase: 'overview', learnIndex: 0, learnBack: false, questions: [], qIndex: 0, chosen: -1,
+      results: new Map(), wrong: [], next: null,
+    }
+  })
   const title = `${R.levelName(level)} · Bài ${lesson}`
   const leave = () => { forget(key); nav.back() }
 
   const startQuiz = () => {
-    const pool = [...st.words, ...R.distractors(level, 30)]
+    const pool = [...st.all, ...R.distractors(level, 30)]
     set({ questions: buildQuestions(R.shuffle(st.words), pool), qIndex: 0, chosen: -1, results: new Map(), wrong: [], phase: 'quiz' })
   }
 
@@ -48,7 +63,7 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
     // Câu sai được hỏi lại một lần ở cuối bài (đáp án xáo lại).
     const again = st.wrong.some((w) => w.key === q.item.key)
       ? st.questions
-      : [...st.questions, buildQuestion(q.item, q.type, [...st.words, ...R.distractors(level, 30)])]
+      : [...st.questions, buildQuestion(q.item, q.type, [...st.all, ...R.distractors(level, 30)])]
     set({ chosen: i, wrong: [...st.wrong, q.item], questions: again })
   }
 
@@ -60,19 +75,17 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
     set({ phase: 'result', next: R.nextItem() })
   }
 
-  if (st.phase === 'overview') return <Overview st={st} title={title} onQuiz={startQuiz} onLearn={() => set({ learnIndex: 0, phase: 'learn' })} onBack={leave} />
+  if (st.phase === 'overview') return <Overview st={st} title={title} topic={info?.title ?? ''} setAll={(v) => set({ words: v ? st.all : st.all.filter((w) => !st.known.has(w.key)) })} onQuiz={startQuiz} onLearn={() => set({ learnIndex: 0, phase: 'learn' })} onBack={leave} />
   if (st.phase === 'learn') {
     const last = st.learnIndex + 1 >= st.words.length
     return (
-      <Page title={title} onBack={leave} footer={
+      <Page title={title} onBack={leave} step={[st.learnIndex + 1, st.words.length]} footer={
         <div class="row gap">
-          <button type="button" class="btn outlined grow" disabled={st.learnIndex === 0} onClick={() => set({ learnIndex: st.learnIndex - 1 })}>Trước</button>
-          <button type="button" class="btn filled grow" onClick={() => (last ? startQuiz() : set({ learnIndex: st.learnIndex + 1 }))}>{last ? 'Làm bài kiểm tra' : 'Tiếp'}</button>
+          <button type="button" class="btn outlined grow" disabled={st.learnIndex === 0} onClick={() => set({ learnIndex: st.learnIndex - 1, learnBack: true })}>Trước</button>
+          <button type="button" class="btn filled grow" onClick={() => (last ? startQuiz() : set({ learnIndex: st.learnIndex + 1, learnBack: false }))}>{last ? 'Làm bài kiểm tra' : 'Tiếp'}</button>
         </div>
       }>
-        <Progress value={(st.learnIndex + 1) / st.words.length} />
-        <div class="label center">{st.learnIndex + 1}/{st.words.length}</div>
-        <LearnCard item={st.words[st.learnIndex]} />
+        <LearnCard key={st.learnIndex} item={st.words[st.learnIndex]} back={st.learnBack} />
       </Page>
     )
   }
@@ -80,15 +93,11 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
     const q = st.questions[st.qIndex]
     const ok = st.chosen === q.answerIndex
     return (
-      <Page title={title} onBack={leave} footer={st.chosen >= 0 && (
-        <>
-          <div class={`feedback ${ok ? 'ok' : 'bad'}`}>
-            {ok ? 'Chính xác! 👍' : <>Chưa đúng — <span lang="zh-CN">{q.item.hanzi}</span> ({q.item.pinyin}): {q.item.meaning}</>}
-          </div>
-          <button type="button" class="btn filled block" onClick={nextQuestion}>{st.qIndex + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'}</button>
-        </>
+      <Page title={title} onBack={leave} step={[st.qIndex + 1, st.questions.length]} footer={st.chosen >= 0 && (
+        <AnswerSheet ok={ok} next={st.qIndex + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'} onNext={nextQuestion}>
+          {!ok && <WordLine item={q.item} />}
+        </AnswerSheet>
       )}>
-        <Progress value={(st.qIndex + 1) / st.questions.length} />
         <QuestionView key={st.qIndex} q={q} chosen={st.chosen} onChoose={choose} />
       </Page>
     )
@@ -99,8 +108,9 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
   return (
     <Page title={title} onBack={leave}>
       <div class="result">
-        <div class="emoji">{correct === st.words.length ? '🎉' : '💪'}</div>
+        <Celebrate seal={correct === st.words.length ? '满分' : '完成'} />
         <div class="headline">Hoàn thành bài {lesson}!</div>
+        {info?.title && <div class="title-m muted">{info.title}</div>}
         <div class="title-m">Đúng {correct}/{st.words.length} từ ngay lần đầu</div>
         <p class="muted center">Các từ đã được thêm vào lịch ôn tập. Từ trả lời sai sẽ được hỏi lại sớm hơn.</p>
         {wrong.length > 0 && (
@@ -126,9 +136,10 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
   )
 }
 
-function Overview({ st, title, onQuiz, onLearn, onBack }: { st: LessonState; title: string; onQuiz: () => void; onLearn: () => void; onBack: () => void }) {
+function Overview({ st, title, topic, setAll, onQuiz, onLearn, onBack }: { st: LessonState; title: string; topic: string; setAll: (v: boolean) => void; onQuiz: () => void; onLearn: () => void; onBack: () => void }) {
   const s = settings.value
   const newToday = R.newToday()
+  const fresh = st.all.length - st.known.size
   return (
     <div class="page">
       <TopBar title={title} onBack={onBack} />
@@ -142,11 +153,17 @@ function Overview({ st, title, onQuiz, onLearn, onBack }: { st: LessonState; tit
         )}
         {st.alreadyDone && <div class="small accent">Bạn đã học bài này — có thể xem lại hoặc làm lại bài kiểm tra.</div>}
         <div>
-          <div class="title-m">{st.words.length} từ trong bài</div>
+          {topic && <h2 class="headline" lang={/[\u4e00-\u9fff]/.test(topic) ? 'zh-CN' : undefined}>{topic}</h2>}
+          <div class="title-m">{st.all.length} từ{st.known.size > 0 && fresh > 0 && <> · <span class="accent-primary">{fresh} từ mới</span></>}</div>
           <div class="muted">Xem từng thẻ, nghe phát âm, rồi làm bài kiểm tra nhanh. Kết quả sẽ được đưa vào lịch ôn tập.</div>
         </div>
-        <div class="list">
-          {st.words.map((w, i) => (
+        {!st.alreadyDone && st.known.size > 0 && fresh > 0 && (
+          <Card>
+            <Switch label={`Học lại cả ${st.known.size} từ đã biết`} checked={st.words.length === st.all.length} onChange={setAll} />
+          </Card>
+        )}
+        <div class="list card">
+          {st.all.map((w, i) => (
             <button type="button" class="list-row" key={w.key} onClick={() => speak(w.hanzi)}>
               <span class="label idx">{i + 1}</span>
               <span class="word-col title-l" lang="zh-CN">{w.hanzi}</span>
@@ -154,6 +171,7 @@ function Overview({ st, title, onQuiz, onLearn, onBack }: { st: LessonState; tit
                 <PinyinText pinyin={w.pinyin} />
                 <span class="small muted ellipsis block">{w.meaning}</span>
               </span>
+              {st.known.has(w.key) && <Check size={18} class="accent" aria-label="Đã học" />}
             </button>
           ))}
         </div>
@@ -168,7 +186,7 @@ function Overview({ st, title, onQuiz, onLearn, onBack }: { st: LessonState; tit
   )
 }
 
-function LearnCard({ item }: { item: R.StudyItem }) {
+function LearnCard({ item, back }: { item: R.StudyItem; back: boolean }) {
   useEffect(() => { if (settings.value.autoPlayAudio) speak(item.hanzi) }, [item.key])
-  return <Card><WordDetails item={item} /></Card>
+  return <Card class={back ? 'slide-back' : 'slide-in'}><WordDetails item={item} /></Card>
 }

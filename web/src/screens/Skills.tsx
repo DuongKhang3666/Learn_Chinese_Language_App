@@ -107,7 +107,7 @@ function ColoredSentence({ text, flags }: { text: string; flags: number[] }) {
   )
 }
 
-const verdict = (s: number) => (s >= 90 ? 'Xuất sắc! 🎉' : s >= 75 ? 'Tốt lắm!' : s >= 50 ? 'Khá, thử lại cho chuẩn hơn nhé.' : 'Chưa đúng, nghe mẫu rồi thử lại.')
+const verdict = (s: number) => (s >= 90 ? 'Xuất sắc!' : s >= 75 ? 'Tốt lắm!' : s >= 50 ? 'Khá, thử lại cho chuẩn hơn nhé.' : 'Chưa đúng, nghe mẫu rồi thử lại.')
 
 function LevelPicker({ level, onPick }: { level: number; onPick: (l: number) => void }) {
   return (

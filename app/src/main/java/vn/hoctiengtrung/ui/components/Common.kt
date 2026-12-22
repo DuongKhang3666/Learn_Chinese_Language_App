@@ -1,5 +1,15 @@
 package vn.hoctiengtrung.ui.components
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
+import vn.hoctiengtrung.reminder.levelName
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,15 +23,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -106,9 +113,7 @@ fun PinyinText(
 @Composable
 fun SpeakButton(text: String, modifier: Modifier = Modifier, size: Dp = 44.dp, slow: Boolean = false) {
     val speaker = LocalContainer.current.speaker
-    FilledTonalIconButton(onClick = { speaker.speak(text, slow) }, modifier = modifier.size(size)) {
-        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Phát âm")
-    }
+    PlayIconButton({ speaker.speak(text, slow) }, modifier, size)
 }
 
 // ------------------------------------------------------------------ Khung chung
@@ -117,7 +122,7 @@ fun SpeakButton(text: String, modifier: Modifier = Modifier, size: Dp = 44.dp, s
 @Composable
 fun BackTopBar(title: String, onBack: () -> Unit, actions: @Composable () -> Unit = {}) {
     TopAppBar(
-        title = { Text(title, maxLines = 1) },
+        title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp)) },
         navigationIcon = {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Quay lại") }
         },
@@ -136,9 +141,12 @@ fun SectionCard(
 ) {
     val shape = RoundedCornerShape(20.dp)
     val colors = CardDefaults.cardColors(containerColor = container)
-    val border = CardDefaults.outlinedCardBorder()
+    val border = if (container == MaterialTheme.colorScheme.surfaceContainerLowest) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = .7f)) else null
     if (onClick != null) {
-        Card(onClick = onClick, modifier = modifier.fillMaxWidth(), shape = shape, colors = colors, border = border) {
+        val source = remember { MutableInteractionSource() }
+        val pressed by source.collectIsPressedAsState()
+        val scale by animateFloatAsState(if (pressed) .98f else 1f, tween(120), label = "card")
+        Card(onClick = onClick, interactionSource = source, modifier = modifier.graphicsLayer { scaleX = scale; scaleY = scale }.fillMaxWidth(), shape = shape, colors = colors, border = border) {
             Column(Modifier.padding(padding), content = content)
         }
     } else {
@@ -153,7 +161,7 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
         style = MaterialTheme.typography.titleMedium,
-        modifier = modifier.padding(top = 8.dp, bottom = 8.dp),
+        modifier = modifier.padding(top = 10.dp, bottom = 4.dp),
     )
 }
 
@@ -161,20 +169,20 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 fun LevelBadge(level: Int, modifier: Modifier = Modifier) {
     if (level <= 0) return
     Text(
-        if (level >= 7) "HSK 7–9" else "HSK $level",
+        levelName(level),
         style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSecondaryContainer,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-            .padding(horizontal = 6.dp, vertical = 2.dp),
+            .clip(RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .padding(horizontal = 8.dp, vertical = 2.dp),
     )
 }
 
 @Composable
-fun IconCircle(icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Color, bg: Color, size: Dp = 40.dp) {
+fun IconCircle(icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Color, bg: Color, size: Dp = 44.dp) {
     Box(
-        Modifier.size(size).clip(CircleShape).background(bg),
+        Modifier.size(size).clip(RoundedCornerShape(size * .32f)).background(bg),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(size * 0.55f)) }
 }

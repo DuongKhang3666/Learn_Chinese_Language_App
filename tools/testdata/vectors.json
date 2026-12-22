@@ -1,0 +1,1161 @@
+{
+ "fsrs": [
+  {
+   "retention": 0.9,
+   "start": 1700000000000,
+   "steps": [
+    {
+     "rating": 3,
+     "at": 1700000000000,
+     "due": 1700000600000,
+     "state": 1,
+     "step": 1,
+     "lapses": 0,
+     "stability": 3.173,
+     "difficulty": 5.282434422319005
+    },
+    {
+     "rating": 3,
+     "at": 1700000600000,
+     "due": 1700346200000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 4.466858064362218,
+     "difficulty": 5.272967931287446
+    },
+    {
+     "rating": 3,
+     "at": 1700259800000,
+     "due": 1701296600000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 11.96368956310037,
+     "difficulty": 5.263544986114632
+    },
+    {
+     "rating": 3,
+     "at": 1701210200000,
+     "due": 1704320600000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 35.82628162862841,
+     "difficulty": 5.254165386489613
+    },
+    {
+     "rating": 4,
+     "at": 1704666200000,
+     "due": 1729635800000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 289.14078946092917,
+     "difficulty": 4.478280587248364
+    },
+    {
+     "rating": 1,
+     "at": 1721946200000,
+     "due": 1721946800000,
+     "state": 3,
+     "step": 0,
+     "lapses": 1,
+     "stability": 8.14402479869078,
+     "difficulty": 6.256252093378737
+    },
+    {
+     "rating": 3,
+     "at": 1721946800000,
+     "due": 1722897200000,
+     "state": 2,
+     "step": 0,
+     "lapses": 1,
+     "stability": 11.464923683705578,
+     "difficulty": 6.242306041060303
+    },
+    {
+     "rating": 2,
+     "at": 1722378800000,
+     "due": 1723502000000,
+     "state": 2,
+     "step": 0,
+     "lapses": 1,
+     "stability": 13.389610892587562,
+     "difficulty": 6.835367770677024
+    }
+   ]
+  },
+  {
+   "retention": 0.9,
+   "start": 1700000000000,
+   "steps": [
+    {
+     "rating": 1,
+     "at": 1700000000000,
+     "due": 1700000060000,
+     "state": 1,
+     "step": 0,
+     "lapses": 0,
+     "stability": 0.40255,
+     "difficulty": 7.1949
+    },
+    {
+     "rating": 2,
+     "at": 1700000060000,
+     "due": 1700000360000,
+     "state": 1,
+     "step": 0,
+     "lapses": 0,
+     "stability": 0.33807814525704416,
+     "difficulty": 7.629716592535107
+    },
+    {
+     "rating": 3,
+     "at": 1700000420000,
+     "due": 1700001020000,
+     "state": 1,
+     "step": 1,
+     "lapses": 0,
+     "stability": 0.47593668122472393,
+     "difficulty": 7.609452603520554
+    },
+    {
+     "rating": 3,
+     "at": 1700001020000,
+     "due": 1700087420000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 0.6700099598658835,
+     "difficulty": 7.5892818288554675
+    },
+    {
+     "rating": 1,
+     "at": 1700173820000,
+     "due": 1700174420000,
+     "state": 3,
+     "step": 0,
+     "lapses": 1,
+     "stability": 0.42736485704024285,
+     "difficulty": 8.347963394905092
+    },
+    {
+     "rating": 1,
+     "at": 1700174420000,
+     "due": 1700175020000,
+     "state": 3,
+     "step": 0,
+     "lapses": 1,
+     "stability": 0.21412198361504253,
+     "difficulty": 8.858070168487066
+    },
+    {
+     "rating": 2,
+     "at": 1700175020000,
+     "due": 1700175740000,
+     "state": 3,
+     "step": 0,
+     "lapses": 1,
+     "stability": 0.1798285010044287,
+     "difficulty": 9.01660053347226
+    },
+    {
+     "rating": 3,
+     "at": 1700175920000,
+     "due": 1700262320000,
+     "state": 2,
+     "step": 0,
+     "lapses": 1,
+     "stability": 0.25315738730343573,
+     "difficulty": 8.989956878329396
+    }
+   ]
+  },
+  {
+   "retention": 0.8,
+   "start": 1700000000000,
+   "steps": [
+    {
+     "rating": 4,
+     "at": 1700000000000,
+     "due": 1703283200000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 15.69105,
+     "difficulty": 3.2245015893713678
+    },
+    {
+     "rating": 4,
+     "at": 1702592000000,
+     "due": 1760652800000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 280.1823834623778,
+     "difficulty": 2.1301214599670124
+    },
+    {
+     "rating": 2,
+     "at": 1704320000000,
+     "due": 1764454400000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 290.1719883362417,
+     "difficulty": 3.40630027911925
+    },
+    {
+     "rating": 3,
+     "at": 1712960000000,
+     "due": 1816294400000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 498.5468140586343,
+     "difficulty": 3.4054640051464093
+    }
+   ]
+  },
+  {
+   "retention": 0.95,
+   "start": 1700000000000,
+   "steps": [
+    {
+     "rating": 2,
+     "at": 1700000000000,
+     "due": 1700000300000,
+     "state": 1,
+     "step": 0,
+     "lapses": 0,
+     "stability": 1.18385,
+     "difficulty": 6.488305268471453
+    },
+    {
+     "rating": 2,
+     "at": 1700000300000,
+     "due": 1700000600000,
+     "state": 1,
+     "step": 0,
+     "lapses": 0,
+     "stability": 0.9942462110608663,
+     "difficulty": 7.040501547390819
+    },
+    {
+     "rating": 3,
+     "at": 1700000600000,
+     "due": 1700001200000,
+     "state": 1,
+     "step": 1,
+     "lapses": 0,
+     "stability": 1.3996711962933535,
+     "difficulty": 7.022947947583929
+    },
+    {
+     "rating": 4,
+     "at": 1700001200000,
+     "due": 1700174000000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 3.3028809548849716,
+     "difficulty": 6.524620932337415
+    },
+    {
+     "rating": 3,
+     "at": 1700035760000,
+     "due": 1700208560000,
+     "state": 2,
+     "step": 0,
+     "lapses": 0,
+     "stability": 4.6497007339919065,
+     "difficulty": 6.509440383359771
+    },
+    {
+     "rating": 1,
+     "at": 1700813360000,
+     "due": 1700813960000,
+     "state": 3,
+     "step": 0,
+     "lapses": 1,
+     "stability": 1.5304056650844993,
+     "difficulty": 7.621921718935499
+    }
+   ]
+  }
+ ],
+ "pinyin": [
+  [
+   "nihao",
+   "nǐ hǎo",
+   "OK"
+  ],
+  [
+   "ni3 hao3",
+   "nǐ hǎo",
+   "OK"
+  ],
+  [
+   "nǐhǎo",
+   "nǐ hǎo",
+   "OK"
+  ],
+  [
+   "ni2hao3",
+   "nǐ hǎo",
+   "TONE"
+  ],
+  [
+   "nihau",
+   "nǐ hǎo",
+   "WRONG"
+  ],
+  [
+   "",
+   "nǐ hǎo",
+   "WRONG"
+  ],
+  [
+   "nv",
+   "nǚ",
+   "OK"
+  ],
+  [
+   "nü3",
+   "nǚ",
+   "OK"
+  ],
+  [
+   "nu:3",
+   "nǚ",
+   "OK"
+  ],
+  [
+   "nu3",
+   "nǚ",
+   "WRONG"
+  ],
+  [
+   "ma1ma",
+   "māma",
+   "OK"
+  ],
+  [
+   "ma1ma5",
+   "māma",
+   "OK"
+  ],
+  [
+   "xi'an",
+   "Xī’ān",
+   "OK"
+  ],
+  [
+   "XIE4XIE",
+   "xiè xie",
+   "OK"
+  ]
+ ],
+ "search": [
+  [
+   "Học sinh",
+   "hoc sinh"
+  ],
+  [
+   "đường; phố",
+   "duong pho"
+  ],
+  [
+   "ĐI",
+   "di"
+  ],
+  [
+   "tốt, hay, khoẻ",
+   "tot hay khoe"
+  ],
+  [
+   "  (trợ từ)  ",
+   "tro tu"
+  ],
+  [
+   "ưu ơ ă â ê ô",
+   "uu o a a e o"
+  ],
+  [
+   "",
+   ""
+  ]
+ ],
+ "remap": [
+  {
+   "name": "người mới",
+   "old": [],
+   "addedAt": {
+    "你": 1
+   },
+   "layout": [
+    {
+     "level": 1,
+     "lesson": 1,
+     "words": [
+      "你",
+      "好"
+     ]
+    },
+    {
+     "level": 1,
+     "lesson": 2,
+     "words": [
+      "我",
+      "吗"
+     ]
+    },
+    {
+     "level": 2,
+     "lesson": 1,
+     "words": [
+      "书"
+     ]
+    },
+    {
+     "level": 8,
+     "lesson": 1,
+     "words": []
+    }
+   ],
+   "lessons": [],
+   "flags": []
+  },
+  {
+   "name": "xong một phần",
+   "old": [
+    {
+     "level": 1,
+     "lesson": 1,
+     "completedAt": 100,
+     "bestScore": 90
+    },
+    {
+     "level": 1,
+     "lesson": 2,
+     "completedAt": 200,
+     "bestScore": 75
+    }
+   ],
+   "addedAt": {
+    "你": 110,
+    "好": 120,
+    "我": 130
+   },
+   "layout": [
+    {
+     "level": 1,
+     "lesson": 1,
+     "words": [
+      "你",
+      "好"
+     ]
+    },
+    {
+     "level": 1,
+     "lesson": 2,
+     "words": [
+      "我",
+      "吗"
+     ]
+    },
+    {
+     "level": 2,
+     "lesson": 1,
+     "words": [
+      "书"
+     ]
+    },
+    {
+     "level": 8,
+     "lesson": 1,
+     "words": []
+    }
+   ],
+   "lessons": [
+    {
+     "level": 1,
+     "lesson": 1,
+     "completedAt": 120,
+     "bestScore": 83
+    }
+   ],
+   "flags": [
+    {
+     "key": "old:1-1:90",
+     "value": 100
+    },
+    {
+     "key": "old:1-2:75",
+     "value": 200
+    },
+    {
+     "key": "xp_lessons",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "bài mới nhiều hơn bài cũ",
+   "old": [
+    {
+     "level": 1,
+     "lesson": 1,
+     "completedAt": 100,
+     "bestScore": 90
+    }
+   ],
+   "addedAt": {
+    "你": 1,
+    "好": 2,
+    "我": 3,
+    "吗": 4,
+    "书": 5
+   },
+   "layout": [
+    {
+     "level": 1,
+     "lesson": 1,
+     "words": [
+      "你",
+      "好"
+     ]
+    },
+    {
+     "level": 1,
+     "lesson": 2,
+     "words": [
+      "我",
+      "吗"
+     ]
+    },
+    {
+     "level": 2,
+     "lesson": 1,
+     "words": [
+      "书"
+     ]
+    },
+    {
+     "level": 8,
+     "lesson": 1,
+     "words": []
+    }
+   ],
+   "lessons": [
+    {
+     "level": 1,
+     "lesson": 1,
+     "completedAt": 2,
+     "bestScore": 90
+    },
+    {
+     "level": 1,
+     "lesson": 2,
+     "completedAt": 4,
+     "bestScore": 90
+    },
+    {
+     "level": 2,
+     "lesson": 1,
+     "completedAt": 5,
+     "bestScore": 90
+    }
+   ],
+   "flags": [
+    {
+     "key": "old:1-1:90",
+     "value": 100
+    },
+    {
+     "key": "xp_lessons",
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "next": [
+  {
+   "name": "người mới",
+   "path": [
+    "v1",
+    "g1",
+    "v2",
+    "r1",
+    "v3",
+    "g2"
+   ],
+   "since": 100,
+   "done": {},
+   "want": "v1"
+  },
+  {
+   "name": "vừa chuyển: bỏ qua mốc cũ, vào bài từ vựng đầu chưa xong",
+   "path": [
+    "v1",
+    "g1",
+    "v2",
+    "r1",
+    "v3",
+    "g2"
+   ],
+   "since": 100,
+   "done": {
+    "v1": 50,
+    "v3": 60
+   },
+   "want": "v2"
+  },
+  {
+   "name": "học tiếp sau mốc xa nhất",
+   "path": [
+    "v1",
+    "g1",
+    "v2",
+    "r1",
+    "v3",
+    "g2"
+   ],
+   "since": 100,
+   "done": {
+    "v1": 50,
+    "v2": 150
+   },
+   "want": "r1"
+  },
+  {
+   "name": "mục mới chèn phía trước không kéo lùi",
+   "path": [
+    "v1",
+    "g1",
+    "v2",
+    "r1",
+    "v3",
+    "g2"
+   ],
+   "since": 100,
+   "done": {
+    "v1": 120,
+    "v2": 150,
+    "r1": 160
+   },
+   "want": "v3"
+  },
+  {
+   "name": "hết phía sau thì quay lại mục bỏ sót",
+   "path": [
+    "v1",
+    "g1",
+    "v2",
+    "r1",
+    "v3",
+    "g2"
+   ],
+   "since": 100,
+   "done": {
+    "v1": 120,
+    "v2": 150,
+    "r1": 160,
+    "v3": 170,
+    "g2": 180
+   },
+   "want": "g1"
+  },
+  {
+   "name": "đọc trước một mục ở xa không làm nhảy cóc",
+   "path": [
+    "v1",
+    "g1",
+    "v2",
+    "r1",
+    "v3",
+    "g2"
+   ],
+   "since": 100,
+   "done": {
+    "v1": 120,
+    "g2": 150
+   },
+   "want": "g1"
+  },
+  {
+   "name": "chỉ đọc bài ở xa, chưa học từ vựng",
+   "path": [
+    "v1",
+    "g1",
+    "v2",
+    "r1",
+    "v3",
+    "g2"
+   ],
+   "since": 100,
+   "done": {
+    "g2": 150
+   },
+   "want": "v1"
+  },
+  {
+   "name": "xong hết",
+   "path": [
+    "v1"
+   ],
+   "since": 0,
+   "done": {
+    "v1": 5
+   },
+   "want": null
+  }
+ ],
+ "exam": {
+  "paper": [
+   {
+    "n": "Nghe",
+    "m": 12,
+    "p": [
+     {
+      "k": "judge",
+      "h": "",
+      "g": [
+       {
+        "i": [
+         {
+          "a": [
+           [
+            "男",
+            "你好。"
+           ]
+          ],
+          "q": "🍎",
+          "o": [
+           "✓",
+           "✗"
+          ],
+          "r": 0
+         },
+         {
+          "q": "🐶",
+          "o": [
+           "✓",
+           "✗"
+          ],
+          "r": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "k": "pick",
+      "h": "",
+      "g": [
+       {
+        "a": [
+         [
+          "女",
+          "几点了？"
+         ],
+         [
+          "男",
+          "三点。"
+         ]
+        ],
+        "i": [
+         {
+          "s": "现在几点？",
+          "o": [
+           "三点",
+           "四点",
+           "五点"
+          ],
+          "r": 0
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Đọc",
+    "m": 20,
+    "p": [
+     {
+      "k": "match",
+      "h": "",
+      "g": [
+       {
+        "b": [
+         [
+          [
+           "我",
+           "wǒ"
+          ],
+          [
+           "很",
+           "hěn"
+          ],
+          [
+           "好",
+           "hǎo"
+          ]
+         ],
+         [
+          [
+           "谢谢",
+           "xièxie"
+          ]
+         ]
+        ],
+        "i": [
+         {
+          "q": [
+           [
+            "你",
+            "nǐ"
+           ],
+           [
+            "好",
+            "hǎo"
+           ],
+           [
+            "吗",
+            "ma"
+           ],
+           [
+            "？",
+            ""
+           ]
+          ],
+          "r": 0
+         },
+         {
+          "q": "x",
+          "r": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "k": "order",
+      "h": "",
+      "g": [
+       {
+        "t": [
+         "一\n二"
+        ],
+        "b": [
+         "1",
+         "2",
+         "3"
+        ],
+        "i": [
+         {
+          "r": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Viết",
+    "m": 15,
+    "p": [
+     {
+      "k": "type",
+      "h": "",
+      "g": [
+       {
+        "i": [
+         {
+          "q": "（péng you）",
+          "x": "朋友"
+         },
+         {
+          "q": "（shū）",
+          "x": "书"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "k": "short",
+      "h": "",
+      "g": [
+       {
+        "i": [
+         {
+          "q": "他去哪儿？",
+          "x": "他去学校。"
+         },
+         {
+          "q": "几个人？",
+          "x": "三个人"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "k": "write",
+      "h": "",
+      "g": [
+       {
+        "i": [
+         {
+          "q": "🌧️",
+          "w": "雨",
+          "x": "下雨了。"
+         },
+         {
+          "q": "题目",
+          "n": 80,
+          "x": "…"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "k": "speak",
+      "h": "",
+      "g": [
+       {
+        "i": [
+         {
+          "q": "介绍自己",
+          "x": "我叫…"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cases": [
+   {
+    "name": "bỏ trống",
+    "answers": {},
+    "self": {},
+    "scores": [
+     0,
+     0,
+     0
+    ],
+    "average": 0
+   },
+   {
+    "name": "trắc nghiệm và gõ chữ",
+    "answers": {
+     "0.0.0.0": 0,
+     "0.0.0.1": 0,
+     "0.1.0.0": 0,
+     "1.0.0.0": 0,
+     "1.0.0.1": 1,
+     "1.1.0.0": 1,
+     "2.0.0.0": " 朋友。",
+     "2.0.0.1": "朋",
+     "2.1.0.0": "他去学校",
+     "2.1.0.1": "三人"
+    },
+    "self": {},
+    "scores": [
+     67,
+     67,
+     14
+    ],
+    "average": 49
+   },
+   {
+    "name": "tự chấm",
+    "answers": {
+     "2.1.0.0": "他去学校",
+     "2.2.0.0": "下雨了"
+    },
+    "self": {
+     "2.1.0.0": 0,
+     "2.1.0.1": 1,
+     "2.2.0.0": 0.75,
+     "2.2.0.1": 0.5,
+     "2.3.0.0": 1
+    },
+    "scores": [
+     0,
+     0,
+     57
+    ],
+    "average": 19
+   },
+   {
+    "name": "đúng hết",
+    "answers": {
+     "0.0.0.0": 0,
+     "0.0.0.1": 1,
+     "0.1.0.0": 0,
+     "1.0.0.0": 0,
+     "1.0.0.1": 1,
+     "1.1.0.0": 2,
+     "2.0.0.0": "朋友",
+     "2.0.0.1": "书"
+    },
+    "self": {
+     "2.1.0.0": 1,
+     "2.1.0.1": 1,
+     "2.2.0.0": 1,
+     "2.2.0.1": 1,
+     "2.3.0.0": 1
+    },
+    "scores": [
+     100,
+     100,
+     100
+    ],
+    "average": 100
+   }
+  ],
+  "same": [
+   [
+    "你好！",
+    "你好",
+    true
+   ],
+   [
+    " 你 好 ",
+    "你好。",
+    true
+   ],
+   [
+    "",
+    "",
+    false
+   ],
+   [
+    "。",
+    "。",
+    false
+   ],
+   [
+    "你",
+    "你好",
+    false
+   ]
+  ],
+  "han": [
+   [
+    "我有2个apple，很好。",
+    5
+   ],
+   [
+    "",
+    0
+   ]
+  ]
+ },
+ "syllables": [
+  [
+   "mǎ",
+   "ma3"
+  ],
+  [
+   "lǜ",
+   "lv4"
+  ],
+  [
+   "nǚ",
+   "nv3"
+  ],
+  [
+   "ma",
+   "ma5"
+  ],
+  [
+   "ér",
+   "er2"
+  ],
+  [
+   "Xī",
+   "xi1"
+  ]
+ ],
+ "backup": {
+  "app": "hoctiengtrung",
+  "version": 1,
+  "exportedAt": 1700000000000,
+  "cards": [
+   {
+    "key": "w:学习",
+    "due": 1700086400000,
+    "stability": 3.25,
+    "difficulty": 5.5,
+    "reps": 2,
+    "lapses": 1,
+    "state": 2,
+    "step": 0,
+    "lastReview": 1700000000000,
+    "addedAt": 1699913600000,
+    "suspended": false
+   },
+   {
+    "key": "c:7",
+    "due": 1700000000000,
+    "stability": 0,
+    "difficulty": 0,
+    "reps": 0,
+    "lapses": 0,
+    "state": 0,
+    "step": 0,
+    "lastReview": 0,
+    "addedAt": 1700000000000,
+    "suspended": true
+   }
+  ],
+  "logs": [
+   {
+    "cardKey": "w:学习",
+    "rating": 3,
+    "reviewedAt": 1700000000000,
+    "day": "2023-11-14",
+    "stateBefore": 1,
+    "scheduledDays": 1
+   }
+  ],
+  "custom": [
+   {
+    "id": 7,
+    "simplified": "芒果",
+    "pinyin": "mángguǒ",
+    "meaning": "xoài",
+    "note": "chợ",
+    "createdAt": 1700000000000
+   }
+  ],
+  "lessons": [
+   {
+    "level": 1,
+    "lesson": 1,
+    "completedAt": 1700000000000,
+    "bestScore": 90
+   }
+  ],
+  "flags": [
+   {
+    "key": "pinyin_done",
+    "value": 1700000000000
+   },
+   {
+    "key": "g:1",
+    "value": 1700000000000
+   }
+  ]
+ }
+}

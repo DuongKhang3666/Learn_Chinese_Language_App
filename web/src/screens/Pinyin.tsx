@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import { Volume2 } from 'lucide-preact'
-import { speak } from '../data/tts'
+import { speak, speakSyllable } from '../data/tts'
 import { flags, setFlag, userVersion } from '../data/user'
 import { Card, Page, PinyinText, TtsWarning } from '../ui/components'
 
@@ -145,7 +145,7 @@ const Intro = ({ text }: { text: string }) => <p class="muted">{text}</p>
 function SoundCard({ s }: { s: Sound }) {
   const [symbol, hanzi, example, tip] = s
   return (
-    <Card onClick={() => speak(hanzi, true)}>
+    <Card onClick={() => speakSyllable(example, hanzi)}>
       <div class="row gap">
         <PinyinText pinyin={symbol.split(' ')[0]} class="sound-symbol" />
         <div class="grow">
@@ -165,11 +165,11 @@ function SoundGrid({ list }: { list: Sound[] }) {
     <>
       <div class="chips">
         {list.map((s) => (
-          <button type="button" key={s[0]} class={`chip lg ${sel === s ? 'selected' : ''}`} onClick={() => { setSel(s); speak(s[1], true) }}>{s[0]}</button>
+          <button type="button" key={s[0]} class={`chip lg ${sel === s ? 'selected' : ''}`} onClick={() => { setSel(s); speakSyllable(s[2], s[1]) }}>{s[0]}</button>
         ))}
       </div>
       {sel && (
-        <Card tone="secondary" onClick={() => speak(sel[1], true)}>
+        <Card tone="secondary" onClick={() => speakSyllable(sel[2], sel[1])}>
           <div class="row gap">
             <span class="sound-symbol">{sel[0]}</span>
             <div class="grow">
@@ -190,14 +190,14 @@ function ToneListening() {
   const [score, setScore] = useState({ ok: 0, total: 0 })
   const set = useMemo(() => TONE_SETS[Math.floor(Math.random() * TONE_SETS.length)], [round])
   const target = useMemo(() => Math.floor(Math.random() * 4), [round])
-  useEffect(() => { setAnswer(-1); if (round > 0) speak(set[target][0]) }, [round])
+  useEffect(() => { setAnswer(-1); if (round > 0) speakSyllable(set[target][1], set[target][0]) }, [round])
 
   return (
     <>
       <Intro text={`Nghe và đoán thanh điệu. Đúng ${score.ok}/${score.total}.`} />
       <Card>
         <div class="column center gap">
-          <button type="button" class="btn outlined" onClick={() => speak(set[target][0])}><Volume2 size={18} /> {round === 0 && answer < 0 ? 'Nghe' : 'Nghe lại'}</button>
+          <button type="button" class="btn outlined" onClick={() => speakSyllable(set[target][1], set[target][0])}><Volume2 size={18} /> {round === 0 && answer < 0 ? 'Nghe' : 'Nghe lại'}</button>
           <div class="tone-options">
             {set.map(([zh, py], i) => (
               <button type="button" key={i} class={`option ${answer >= 0 && i === target ? 'correct' : answer === i ? 'wrong' : ''}`}

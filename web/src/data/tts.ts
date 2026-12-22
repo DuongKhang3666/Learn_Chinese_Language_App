@@ -1,4 +1,5 @@
 import { signal } from '@preact/signals'
+import { audioRow, playHuman, stopHuman, syllableKey, unlockAudio } from './audio'
 import { settings } from './settings'
 
 /**
@@ -56,17 +57,21 @@ export function initTts() {
  * trước đó bị bỏ qua im lặng, nên giữ lại câu đó và đọc ngay ở lần chạm đầu tiên.
  */
 let unlocked = false
-let pending: { text: string; slow: boolean; at: number } | null = null
+let gestured = false
+let pending: { text: string; slow: boolean; fallback: string; at: number } | null = null
 
 function unlock() {
-  if (unlocked || !synth) return
+  if (gestured) return
+  gestured = true
+  unlockAudio()
+  if (unlocked) { removeUnlock(); return }
   unlocked = true
-  for (const ev of UNLOCK_EVENTS) window.removeEventListener(ev, unlock, true)
+  removeUnlock()
   const p = pending
   pending = null
   if (p && Date.now() - p.at < 15_000) {
-    utter(p.text, p.slow)
-  } else {
+    speak(p.text, p.slow, p.fallback)
+  } else if (synth) {
     // Câu rỗng, tắt tiếng: chỉ để Safari mở khoá giọng đọc.
     const u = new SpeechSynthesisUtterance(' ')
     u.volume = 0
@@ -74,8 +79,9 @@ function unlock() {
   }
 }
 
+const removeUnlock = () => { for (const ev of UNLOCK_EVENTS) window.removeEventListener(ev, unlock, true) }
 const UNLOCK_EVENTS = ['touchend', 'click', 'keydown'] as const
-if (synth) for (const ev of UNLOCK_EVENTS) window.addEventListener(ev, unlock, { capture: true, passive: true })
+for (const ev of UNLOCK_EVENTS) window.addEventListener(ev, unlock, { capture: true, passive: true })
 
 /** Chọn lại giọng sau khi đổi cài đặt. */
 export function refreshVoice() { pickVoice() }
@@ -119,13 +125,25 @@ function utter(text: string, slow: boolean) {
 
 export function stopSpeaking() {
   pending = null
+  stopHuman()
   if (synth && (synth.speaking || synth.pending)) synth.cancel()
 }
 
-export function speak(text: string, slow = false) {
-  if (!synth || !text) return
-  if (!unlocked) pending = { text, slow, at: Date.now() }
-  utter(text, slow)
+export function speak(text: string, slow = false, fallback = text) {
+  if (!text) return
+  if (!unlocked) pending = { text, slow, fallback, at: Date.now() }
+  stopHuman()
+  const row = settings.value.humanVoice ? audioRow(text) : undefined
+  if (!row) { utter(text, slow); return }
+  if (synth && (synth.speaking || synth.pending)) synth.cancel()
+  void playHuman(row, slow, () => { unlocked = true; pending = null }, (blocked) => { if (!blocked) utter(fallback, slow) })
+}
+
+/** Đọc một âm tiết ("mǎ"): bản ghi âm nếu có, không thì đọc chữ ví dụ bằng giọng máy. */
+export function speakSyllable(pinyin: string, hanzi: string, slow = false) {
+  const key = syllableKey(pinyin)
+  if (settings.value.humanVoice && audioRow(key)) speak(key, slow, hanzi)
+  else speak(hanzi, slow)
 }
 
 /**
@@ -139,6 +157,7 @@ export function speakDialogue(lines: [string, string][]) {
   const speakers: string[] = []
   lines.forEach(([s]) => { if (!speakers.includes(s)) speakers.push(s) })
   const pitches = [1, 0.72, 1.25, 0.9]
+  stopHuman()
   if (synth.speaking || synth.pending) synth.cancel()
   synth.resume()
   unlocked = true
@@ -147,11 +166,13 @@ export function speakDialogue(lines: [string, string][]) {
     if (!text.trim()) return
     const i = Math.max(0, speakers.indexOf(s))
     const u = new SpeechSynthesisUtterance(text)
-    const v = zh.length > 1 ? zh[i % zh.length] : voice
+    // Đề thi ghi rõ 男 / 女: giữ một giọng, đổi cao độ để luôn phân biệt được nam nữ.
+    const sex = s === '男' ? 0.7 : s === '女' ? 1.15 : 0
+    const v = !sex && s && zh.length > 1 ? zh[i % zh.length] : voice
     if (v) u.voice = v
     u.lang = v?.lang ?? 'zh-CN'
     u.rate = settings.value.ttsRate
-    u.pitch = zh.length > 1 && i < zh.length ? 1 : pitches[i % pitches.length]
+    u.pitch = sex || !s ? sex || 1 : zh.length > 1 && i < zh.length ? 1 : pitches[i % pitches.length]
     synth.speak(u)
   })
 }

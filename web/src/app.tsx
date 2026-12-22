@@ -13,13 +13,15 @@ import { Lesson } from './screens/Lesson'
 import { AddWord, MyWords } from './screens/MyWords'
 import { Pinyin } from './screens/Pinyin'
 import { Quiz } from './screens/Quiz'
-import { Exam, SentencePractice } from './screens/Practice'
+import { Exam } from './screens/Exam'
+import { QuickTest, SentencePractice } from './screens/Practice'
 import { Reading, ReadingList } from './screens/Reading'
 import { SentenceWriting, Speaking } from './screens/Skills'
 import { Review } from './screens/Review'
 import { More, Settings } from './screens/Settings'
 import { Stats } from './screens/Stats'
 import { Leeches } from './screens/Leeches'
+import { Topics, TopicWords } from './screens/Topics'
 import { Writing } from './screens/Writing'
 
 type Screen = [string, (p: Record<string, string>) => ComponentChildren]
@@ -37,9 +39,12 @@ const SCREENS: Screen[] = [
   ['/word/:hanzi', (p) => <WordPage key={p.hanzi} hanzi={p.hanzi} />],
   ['/writing/:text', (p) => <Writing key={p.text} initial={p.text} />],
   ['/add/:hanzi', (p) => <AddWord key={p.hanzi} initial={p.hanzi} />],
+  ['/topics', () => <Topics />],
+  ['/topic/:id', (p) => <TopicWords key={p.id} id={Number(p.id)} />],
   ['/quiz', () => <Quiz />],
   ['/sentences', () => <SentencePractice />],
   ['/exam', () => <Exam />],
+  ['/quick-test', () => <QuickTest />],
   ['/speaking', () => <Speaking />],
   ['/sentencewriting', () => <SentenceWriting />],
   ['/pinyin', () => <Pinyin />],

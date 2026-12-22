@@ -39,6 +39,10 @@ data class AppSettings(
     val retention: Float = 0.9f,
     /** Ôn tập: gõ pinyin trước khi xem đáp án. */
     val typePinyin: Boolean = false,
+    /** Rung nhẹ khi trả lời đúng/sai và khi xong bài. */
+    val haptics: Boolean = true,
+    /** Dùng bản ghi âm người thật cho từ vựng (tắt = luôn dùng giọng máy). */
+    val humanVoice: Boolean = true,
     val onboarded: Boolean = false,
 )
 
@@ -58,6 +62,8 @@ class SettingsRepository(private val context: Context) {
         val retention = floatPreferencesKey("retention")
         val onboarded = booleanPreferencesKey("onboarded")
         val typePinyin = booleanPreferencesKey("type_pinyin")
+        val haptics = booleanPreferencesKey("haptics")
+        val humanVoice = booleanPreferencesKey("human_voice")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p -> p.toSettings() }
@@ -79,6 +85,8 @@ class SettingsRepository(private val context: Context) {
         retention = this[K.retention] ?: 0.9f,
         onboarded = this[K.onboarded] ?: false,
         typePinyin = this[K.typePinyin] ?: false,
+        haptics = this[K.haptics] ?: true,
+        humanVoice = this[K.humanVoice] ?: true,
     )
 
     suspend fun update(transform: (AppSettings) -> AppSettings) {
@@ -98,6 +106,8 @@ class SettingsRepository(private val context: Context) {
             p[K.retention] = s.retention
             p[K.onboarded] = s.onboarded
             p[K.typePinyin] = s.typePinyin
+            p[K.haptics] = s.haptics
+            p[K.humanVoice] = s.humanVoice
         }
     }
 }

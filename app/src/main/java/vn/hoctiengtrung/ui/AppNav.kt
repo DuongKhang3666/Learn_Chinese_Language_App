@@ -1,5 +1,24 @@
 package vn.hoctiengtrung.ui
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.Box
+import vn.hoctiengtrung.ui.theme.extraColors
+import vn.hoctiengtrung.ui.components.Motion
+import androidx.navigation.NavBackStackEntry
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Animatable
 import android.net.Uri
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -73,12 +92,16 @@ object Routes {
     const val READINGS = "readings"
     const val SENTENCES = "sentences"
     const val EXAM = "exam"
+    const val QUICK_TEST = "quicktest"
+    const val TOPICS = "topics"
+    const val TOPIC = "topic/{id}"
     const val SPEAKING = "speaking"
     const val SENTENCE_WRITING = "sentencewriting"
     const val LEECHES = "leeches"
 
     fun lesson(level: Int, lesson: Int) = "lesson/$level/$lesson"
     fun grammar(id: Int) = "grammar/$id"
+    fun topic(id: Int) = "topic/$id"
     fun reading(id: Int) = "reading/$id"
     fun item(item: PathItem) = when (item) {
         is PathItem.Vocab -> lesson(item.level, item.lesson)
@@ -87,8 +110,10 @@ object Routes {
     }
 
     /** Nhãn nút "Tiếp theo: …". */
-    fun nextLabel(item: PathItem) = "Tiếp theo: " + when (item) {
-        is PathItem.Vocab -> "${levelName(item.level)} · Bài ${item.lesson}"
+    fun nextLabel(item: PathItem) = "Tiếp theo: " + label(item)
+
+    fun label(item: PathItem) = when (item) {
+        is PathItem.Vocab -> "${levelName(item.level)} · Bài ${item.lesson}" + if (item.title.isEmpty()) "" else ": ${item.title}"
         is PathItem.Grammar -> "Ngữ pháp · ${item.title}"
         is PathItem.Reading -> "Bài đọc · ${item.title}"
     }
@@ -118,6 +143,8 @@ private val tabs = listOf(
     Tab(Routes.MORE, "Thêm", Icons.Filled.MoreHoriz),
 )
 
+private fun isTab(e: NavBackStackEntry) = tabs.any { it.route == e.destination.route }
+
 @Composable
 fun AppNav(startOnboarding: Boolean) {
     val navController = rememberNavController()
@@ -129,20 +156,30 @@ fun AppNav(startOnboarding: Boolean) {
     val dueFlow = remember(current) { repo.dueCount() }
     val due by dueFlow.collectAsState(initial = 0)
 
+    val onTab = tabs.any { it.route == current }
+    val line = MaterialTheme.colorScheme.outlineVariant
+
     Scaffold(
         bottomBar = {
-            if (tabs.any { it.route == current }) {
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+            if (onTab) {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    modifier = Modifier.drawBehind { drawLine(line, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) },
+                ) {
                     tabs.forEach { t ->
+                        // Biểu tượng nảy nhẹ khi được chọn.
+                        val pop = remember { Animatable(1f) }
+                        LaunchedEffect(current == t.route) { if (current == t.route) { pop.snapTo(.8f); pop.animateTo(1f, tween(Motion.SLOW, easing = Motion.spring)) } }
+                        val iconMod = Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }
                         NavigationBarItem(
                             selected = current == t.route,
                             onClick = { nav.tab(t.route) },
                             icon = {
                                 if (t.route == Routes.REVIEW && due > 0) {
-                                    BadgedBox(badge = { Badge { Text(if (due > 99) "99+" else "$due") } }) {
-                                        Icon(t.icon, contentDescription = t.label)
+                                    BadgedBox(badge = { Badge(containerColor = extraColors.gold, contentColor = Color(0xFF3A2300)) { Text(if (due > 99) "99+" else "$due") } }) {
+                                        Icon(t.icon, contentDescription = null, modifier = iconMod)
                                     }
-                                } else Icon(t.icon, contentDescription = t.label)
+                                } else Icon(t.icon, contentDescription = null, modifier = iconMod)
                             },
                             label = { Text(t.label) },
                         )
@@ -151,21 +188,31 @@ fun AppNav(startOnboarding: Boolean) {
             }
         },
     ) { padding ->
+        // Màn tab luôn chừa sẵn chỗ thanh điều hướng, kể cả khung hình đầu lúc thanh chưa kịp hiện: không giật, không lệch chỗ đang cuộn.
+        val system = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        val measured = remember { mutableStateOf(0.dp) }
+        if (onTab && padding.calculateBottomPadding() > system) measured.value = padding.calculateBottomPadding()
+        val tabSpace = Modifier.padding(bottom = if (measured.value > 0.dp) measured.value else 80.dp + system)
         NavHost(
             navController,
             startDestination = if (startOnboarding) Routes.ONBOARDING else Routes.HOME,
-            modifier = Modifier.padding(bottom = padding.calculateBottomPadding()),
+            // Màn trong có Scaffold riêng tự chừa lề dưới, nhờ vậy bảng đáp án phủ kín tới mép màn hình.
+            // Vào sâu: trượt từ phải; quay lại: từ trái; đổi tab: mờ dần.
+            enterTransition = { if (isTab(targetState)) fadeIn(tween(Motion.MID)) else slideInHorizontally(tween(Motion.SLOW, easing = Motion.out)) { it / 6 } + fadeIn(tween(Motion.MID)) },
+            exitTransition = { fadeOut(tween(120)) },
+            popEnterTransition = { if (isTab(initialState)) fadeIn(tween(Motion.MID)) else slideInHorizontally(tween(Motion.SLOW, easing = Motion.out)) { -it / 6 } + fadeIn(tween(Motion.MID)) },
+            popExitTransition = { fadeOut(tween(120)) },
         ) {
             composable(Routes.ONBOARDING) {
                 OnboardingScreen(onDone = {
                     navController.navigate(Routes.HOME) { popUpTo(Routes.ONBOARDING) { inclusive = true } }
                 })
             }
-            composable(Routes.HOME) { HomeScreen(nav) }
-            composable(Routes.COURSE) { CourseScreen(nav) }
-            composable(Routes.REVIEW) { ReviewScreen(nav) }
-            composable(Routes.DICT) { DictScreen(nav) }
-            composable(Routes.MORE) { MoreScreen(nav) }
+            composable(Routes.HOME) { Box(tabSpace) { HomeScreen(nav) } }
+            composable(Routes.COURSE) { Box(tabSpace) { CourseScreen(nav) } }
+            composable(Routes.REVIEW) { Box(tabSpace) { ReviewScreen(nav) } }
+            composable(Routes.DICT) { Box(tabSpace) { DictScreen(nav) } }
+            composable(Routes.MORE) { Box(tabSpace) { MoreScreen(nav) } }
             composable(
                 Routes.LESSON,
                 arguments = listOf(navArgument("level") { type = NavType.IntType }, navArgument("lesson") { type = NavType.IntType }),
@@ -192,6 +239,11 @@ fun AppNav(startOnboarding: Boolean) {
             composable(Routes.LEECHES) { vn.hoctiengtrung.ui.review.LeechScreen(nav) }
             composable(Routes.SENTENCES) { vn.hoctiengtrung.ui.practice.SentencePracticeScreen(nav) }
             composable(Routes.EXAM) { vn.hoctiengtrung.ui.practice.ExamScreen(nav) }
+            composable(Routes.QUICK_TEST) { vn.hoctiengtrung.ui.practice.QuickTestScreen(nav) }
+            composable(Routes.TOPICS) { vn.hoctiengtrung.ui.dict.TopicListScreen(nav) }
+            composable(Routes.TOPIC, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
+                vn.hoctiengtrung.ui.dict.TopicScreen(nav, e.arguments!!.getInt("id"))
+            }
             composable(Routes.SPEAKING) { vn.hoctiengtrung.ui.practice.SpeakingScreen(nav) }
             composable(Routes.SENTENCE_WRITING) { vn.hoctiengtrung.ui.practice.SentenceWritingScreen(nav) }
         }

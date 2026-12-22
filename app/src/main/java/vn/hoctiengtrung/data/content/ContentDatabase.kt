@@ -17,7 +17,7 @@ import androidx.room.RoomDatabase
  * bộ từ vựng mới mà không mất tiến độ học.
  */
 
-/** Một từ trong giáo trình HSK 3.0. level: 1..6, 7 = HSK 7–9. */
+/** Một từ trong giáo trình HSK (đề cương mới, thi từ 2026). level: 1..6, 7 = HSK 7–9, 8 = từ mở rộng. */
 @Entity(
     tableName = "words",
     indices = [
@@ -41,6 +41,36 @@ data class WordEntity(
     val level: Int,
     val lesson: Int,
     val orderInLevel: Int,
+    /** Âm Hán Việt + nghĩa đã bỏ dấu, mỗi từ có dấu cách hai bên (" hoc tap ") — để tra không cần gõ dấu. */
+    val searchText: String,
+    /** Chủ đề, xem [TopicEntity]. */
+    @ColumnInfo(defaultValue = "0") val topic: Int,
+)
+
+/** Chủ đề từ vựng (Ăn uống, Công việc…), dùng chung cho mọi cấp. */
+@Entity(tableName = "topics")
+data class TopicEntity(@PrimaryKey val id: Int, val name: String)
+
+/**
+ * Một đề thi thử soạn sẵn theo cấu trúc đề HSK mới (tools/curated/exam_*.txt).
+ * data: JSON [{"name":"Nghe","minutes":12,"parts":[{"name":"Phần 1","hint":"…","items":[…]}]}], xem ui/practice/Exam.kt.
+ */
+@Entity(tableName = "exams", indices = [Index("level")])
+data class ExamEntity(@PrimaryKey val id: Int, val level: Int, val no: Int, val data: String)
+
+/** Bản ghi âm người thật: [text] là từ ("学习") hoặc âm tiết ("ma1"), nằm ở [start], dài [size] byte trong assets/audio/[pack].bin (MP3). */
+@Entity(tableName = "audio")
+data class AudioEntity(@PrimaryKey val text: String, val pack: String, val start: Int, val size: Int)
+
+/** Một bài từ vựng: thuộc chặng [unitNo] (tên [unit]), tên bài [title]. */
+@Entity(tableName = "lessons", primaryKeys = ["level", "lesson"])
+data class LessonInfo(
+    val level: Int,
+    val lesson: Int,
+    val unitNo: Int,
+    val unit: String,
+    val title: String,
+    val wordCount: Int,
 )
 
 @Entity(tableName = "examples", indices = [Index("wordId")])
@@ -77,6 +107,10 @@ data class CharEntity(
     val pinyin: String,
     val meaningVi: String,
     @ColumnInfo(defaultValue = "") val strokes: String,
+    /** Cấp phải nhận mặt chữ theo đề cương (0 = ngoài đề cương). */
+    @ColumnInfo(defaultValue = "0") val level: Int,
+    /** Cấp phải viết tay được theo đề cương (0 = không yêu cầu). */
+    @ColumnInfo(defaultValue = "0") val writeLevel: Int,
 )
 
 /** Từ điển Trung–Việt CVDICT (toàn bộ, dùng cho tra từ / thêm từ tự do). */
@@ -91,6 +125,8 @@ data class DictEntity(
     val pinyin: String,
     val pinyinPlain: String,
     val meaningVi: String,
+    /** Nghĩa đã bỏ dấu, xem [WordEntity.searchText]. */
+    val searchText: String,
 )
 
 /**
@@ -128,19 +164,39 @@ data class ReadingEntity(
     val questions: String,
 )
 
-data class LessonInfo(val level: Int, val lesson: Int, val wordCount: Int)
-
 data class LevelCount(val level: Int, val total: Int)
 
 /** Chữ có dữ liệu nét (số nét = số đường "M " trong JSON của Make Me a Hanzi). */
-data class WritingCharRow(val ch: String, val pinyin: String, val hanViet: String, val meaningVi: String, val strokeCount: Int)
+data class WritingCharRow(val ch: String, val pinyin: String, val hanViet: String, val meaningVi: String, val strokeCount: Int, val writeLevel: Int)
 
 data class WordPosRow(val simplified: String, val level: Int, val lesson: Int)
 
+data class WordTopicRow(val simplified: String, val topic: Int, val level: Int)
+
+data class ExamRow(val id: Int, val level: Int, val no: Int)
+
 @Dao
 interface ContentDao {
-    @Query("SELECT level, lesson, COUNT(*) AS wordCount FROM words GROUP BY level, lesson ORDER BY level, lesson")
+    @Query("SELECT * FROM lessons ORDER BY level, lesson")
     suspend fun lessons(): List<LessonInfo>
+
+    @Query("SELECT * FROM topics ORDER BY id")
+    suspend fun topics(): List<TopicEntity>
+
+    @Query("SELECT * FROM words WHERE topic = :topic ORDER BY id")
+    suspend fun topicWords(topic: Int): List<WordEntity>
+
+    @Query("SELECT simplified, topic, level FROM words")
+    suspend fun wordTopics(): List<WordTopicRow>
+
+    @Query("SELECT id, level, no FROM exams ORDER BY level, no")
+    suspend fun exams(): List<ExamRow>
+
+    @Query("SELECT * FROM exams WHERE id = :id")
+    suspend fun exam(id: Int): ExamEntity?
+
+    @Query("SELECT * FROM audio")
+    suspend fun audioAll(): List<AudioEntity>
 
     @Query("SELECT level, COUNT(*) AS total FROM words GROUP BY level ORDER BY level")
     suspend fun levelCounts(): List<LevelCount>
@@ -195,21 +251,34 @@ interface ContentDao {
 
     @Query(
         """SELECT * FROM words WHERE simplified LIKE :q || '%' OR traditional LIKE :q || '%'
-           OR pinyinPlain LIKE :plain || '%' ORDER BY length(simplified), level LIMIT 30"""
+           OR pinyinPlain LIKE :plain || '%' ORDER BY pinyinPlain <> :plain, length(simplified), level LIMIT 30"""
     )
     suspend fun searchWordsPrefix(q: String, plain: String): List<WordEntity>
 
     @Query("SELECT * FROM words WHERE meaningVi LIKE '%' || :q || '%' ORDER BY level, length(simplified) LIMIT 40")
     suspend fun searchWordsMeaning(q: String): List<WordEntity>
 
+    /** Tra không dấu: [q] là các từ đã bỏ dấu, cách nhau một dấu cách; khớp trọn từ trước, đầu từ sau. */
+    @Query(
+        """SELECT * FROM words WHERE searchText LIKE '% ' || :q || '%'
+           ORDER BY searchText NOT LIKE '% ' || :q || ' %', level, length(simplified) LIMIT 40"""
+    )
+    suspend fun searchWordsPlain(q: String): List<WordEntity>
+
     @Query(
         """SELECT * FROM dict WHERE simplified LIKE :q || '%' OR traditional LIKE :q || '%'
-           OR pinyinPlain LIKE :plain || '%' ORDER BY length(simplified), id LIMIT 40"""
+           OR pinyinPlain LIKE :plain || '%' ORDER BY pinyinPlain <> :plain, length(simplified), id LIMIT 40"""
     )
     suspend fun searchDictPrefix(q: String, plain: String): List<DictEntity>
 
     @Query("SELECT * FROM dict WHERE meaningVi LIKE '%' || :q || '%' ORDER BY length(simplified), id LIMIT 40")
     suspend fun searchDictMeaning(q: String): List<DictEntity>
+
+    @Query(
+        """SELECT * FROM dict WHERE searchText LIKE '% ' || :q || '%'
+           ORDER BY searchText NOT LIKE '% ' || :q || ' %', length(simplified), id LIMIT 40"""
+    )
+    suspend fun searchDictPlain(q: String): List<DictEntity>
 
     @Query("SELECT * FROM dict WHERE simplified = :s OR traditional = :s ORDER BY id")
     suspend fun dictExact(s: String): List<DictEntity>
@@ -218,7 +287,7 @@ interface ContentDao {
     suspend fun dictEntry(id: Int): DictEntity?
 
     @Query(
-        "SELECT ch, pinyin, hanViet, meaningVi, (length(strokes) - length(replace(strokes, '\"M ', ''))) / 3 AS strokeCount " +
+        "SELECT ch, pinyin, hanViet, meaningVi, (length(strokes) - length(replace(strokes, '\"M ', ''))) / 3 AS strokeCount, writeLevel " +
             "FROM chars WHERE strokes != ''"
     )
     suspend fun writingChars(): List<WritingCharRow>
@@ -240,8 +309,8 @@ interface ContentDao {
 }
 
 @Database(
-    entities = [WordEntity::class, ExampleEntity::class, CharEntity::class, DictEntity::class, GrammarEntity::class,
-        ReadingEntity::class],
+    entities = [WordEntity::class, LessonInfo::class, ExampleEntity::class, CharEntity::class, DictEntity::class, GrammarEntity::class,
+        ReadingEntity::class, TopicEntity::class, ExamEntity::class, AudioEntity::class],
     version = ContentDatabase.VERSION,
     exportSchema = true,
 )
@@ -250,7 +319,7 @@ abstract class ContentDatabase : RoomDatabase() {
 
     companion object {
         /** Tăng số này mỗi khi tạo lại assets/content.db để app chép bản mới. */
-        const val VERSION = 10
+        const val VERSION = 14
 
         fun create(context: Context): ContentDatabase =
             Room.databaseBuilder(context, ContentDatabase::class.java, "content.db")

@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.ui.writing
 
+import vn.hoctiengtrung.ui.theme.extraColors
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -26,12 +27,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.Button
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
+import vn.hoctiengtrung.ui.components.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -168,7 +169,7 @@ private fun SearchRow(input: String, onInput: (String) -> Unit, onSubmit: () -> 
 
 // ------------------------------------------------------------------ mục lục
 
-private val TABS = listOf("Theo bài HSK", "Theo số nét", "Từ đã học", "Đã luyện")
+private val TABS = listOf("Theo bài HSK", "HSK viết tay", "Theo số nét", "Từ đã học", "Đã luyện")
 
 private val STROKE_BUCKETS = listOf(1..3, 4..5, 6..7, 8..9, 10..11, 12..13, 14..99)
 
@@ -209,8 +210,9 @@ private fun WritingIndex(
         }
         when (tab) {
             0 -> byLesson(index, practiced, open, toggle, onPick)
-            1 -> byStrokes(index, practiced, open, toggle, onPick)
-            2 -> byLearned(index, practiced, learned, onPick)
+            1 -> byHandwriting(index, practiced, open, toggle, onPick)
+            2 -> byStrokes(index, practiced, open, toggle, onPick)
+            3 -> byLearned(index, practiced, learned, onPick)
             else -> byPracticed(index, practiced, onPick)
         }
     }
@@ -289,6 +291,24 @@ private fun LazyListScope.byLesson(
     }
 }
 
+/** Bảng chữ viết tay của đề cương HSK mới, theo cấp. */
+private fun LazyListScope.byHandwriting(
+    index: List<WritingChar>, practiced: Map<String, Long>, open: Set<String>, toggle: (String) -> Unit, onPick: (String) -> Unit,
+) {
+    item {
+        Text(
+            "1.200 chữ đề cương HSK mới yêu cầu viết được bằng tay (từ cấp 2). Chữ còn lại chỉ cần đọc và gõ được.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    index.filter { it.writeLevel > 0 }.groupBy { it.writeLevel }.toSortedMap().forEach { (level, chars) ->
+        val key = "W$level"
+        val isOpen = key in open
+        groupHeader(key, levelName(level), "${chars.size} chữ viết tay", chars.count { it.ch in practiced }, chars.size, isOpen) { toggle(key) }
+        if (isOpen) subGroup("$key-all", "${chars.size} chữ", chars, practiced, onPick)
+    }
+}
+
 private fun LazyListScope.byStrokes(
     index: List<WritingChar>, practiced: Map<String, Long>, open: Set<String>, toggle: (String) -> Unit, onPick: (String) -> Unit,
 ) {
@@ -362,8 +382,8 @@ private fun CharTile(c: WritingChar, done: Boolean, modifier: Modifier, onClick:
     Surface(
         modifier = modifier.aspectRatio(0.9f),
         shape = RoundedCornerShape(12.dp),
-        color = if (done) cs.secondaryContainer else cs.surfaceContainerLow,
-        contentColor = if (done) cs.onSecondaryContainer else cs.onSurface,
+        color = if (done) extraColors.okContainer else cs.surfaceContainerLow,
+        contentColor = if (done) extraColors.onOkContainer else cs.onSurface,
     ) {
         Column(
             Modifier.clickable(onClick = onClick).padding(2.dp),
@@ -372,7 +392,7 @@ private fun CharTile(c: WritingChar, done: Boolean, modifier: Modifier, onClick:
         ) {
             Row(verticalAlignment = Alignment.Top) {
                 Text(c.ch, style = MaterialTheme.typography.headlineSmall)
-                if (done) Icon(Icons.Filled.CheckCircle, contentDescription = "Đã luyện", tint = cs.secondary, modifier = Modifier.padding(start = 1.dp).width(12.dp))
+                if (done) Icon(Icons.Filled.CheckCircle, contentDescription = "Đã luyện", tint = extraColors.ok, modifier = Modifier.padding(start = 1.dp).width(12.dp))
             }
             PinyinText(
                 c.pinyin.substringBefore(',').substringBefore(' ').trim(),
@@ -406,7 +426,7 @@ private fun CharPractice(ch: CharEntity, practicedAt: Long?) {
                 PinyinText(ch.pinyin)
                 if (ch.hanViet.isNotBlank()) Text("Hán Việt: ${ch.hanViet.uppercase()}", style = MaterialTheme.typography.labelMedium, color = cs.tertiary)
                 Text("${data.strokes.size} nét · ${ch.meaningVi}", style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (practicedAt != null) Text("✓ Đã tự viết chữ này", style = MaterialTheme.typography.labelMedium, color = cs.secondary)
+                if (practicedAt != null) Text("✓ Đã tự viết chữ này", style = MaterialTheme.typography.labelMedium, color = extraColors.ok)
             }
             SpeakButton(ch.ch)
         }
@@ -446,9 +466,9 @@ private fun CharPractice(ch: CharEntity, practicedAt: Long?) {
     } else {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                if (finished) "Hoàn thành! Sai $mistakes lần 🎉" else "Nét ${done + 1}/${data.strokes.size} · Sai $mistakes",
+                if (finished) "Hoàn thành! Sai $mistakes lần" else "Nét ${done + 1}/${data.strokes.size} · Sai $mistakes",
                 style = MaterialTheme.typography.titleSmall,
-                color = if (finished) cs.secondary else cs.onSurface,
+                color = if (finished) extraColors.ok else cs.onSurface,
                 modifier = Modifier.weight(1f),
             )
             Text("Hiện mẫu", style = MaterialTheme.typography.bodySmall)

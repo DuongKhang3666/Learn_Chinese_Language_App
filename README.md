@@ -1,90 +1,90 @@
 # 学中文 · Học Tiếng Trung
 
-App Android (và bản web cho iPhone) học tiếng Trung cho người Việt. Lộ trình đi từ con số 0 theo chuẩn **HSK 3.0 (2021)**, từ cấp 1 đến cấp 7–9. App chạy **hoàn toàn offline** và toàn bộ giao diện bằng tiếng Việt.
+App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề cương HSK mới** (công bố 11/2025, thi từ 2026), cấp 1 đến 7–9. Có bản Android và bản web cho iPhone. Học được **khi không có mạng**, toàn bộ giao diện bằng tiếng Việt, không quảng cáo, không cần tài khoản.
 
 Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng.
 
-## Tải về
-
-| Thiết bị | Cách dùng |
+| Thiết bị | Cách tải |
 |---|---|
-| **Android** 8.0+ | Tải file APK ở [**Releases**](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases/latest) rồi cài lên máy |
-| **iPhone / iPad** | Mở [**duongkhang3666.github.io/Learn_Chinese_Language_App**](https://duongkhang3666.github.io/Learn_Chinese_Language_App/) bằng Safari → Chia sẻ → Thêm vào MH chính |
-
-Hướng dẫn chi tiết ở mục [Cài đặt](#cài-đặt).
+| **Android** 8.0 trở lên | Tải APK ở [**Releases**](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases/latest) rồi cài lên máy |
+| **iPhone / iPad** | Mở [**bản web**](https://duongkhang3666.github.io/Learn_Chinese_Language_App/) bằng Safari → Chia sẻ → Thêm vào MH chính |
 
 <p align="center">
-  <img src="docs/screenshots/lo-trinh.png" width="240" alt="Lộ trình học">
-  <img src="docs/screenshots/ngu-phap.png" width="240" alt="Bài ngữ pháp">
-  <img src="docs/screenshots/cap-do.png" width="240" alt="Các cấp HSK">
+  <img src="docs/screenshots/trang-chu.png" width="230" alt="Trang chủ">
+  <img src="docs/screenshots/lo-trinh.png" width="230" alt="Lộ trình học theo chặng">
+  <img src="docs/screenshots/kiem-tra.png" width="230" alt="Câu trắc nghiệm, đáp án đúng">
+</p>
+<p align="center">
+  <img src="docs/screenshots/bai-doc.png" width="230" alt="Bài đọc có pinyin">
+  <img src="docs/screenshots/thi-thu.png" width="230" alt="Thi thử HSK, chọn hình đúng">
+  <img src="docs/screenshots/chu-de.png" width="230" alt="Từ vựng theo chủ đề">
 </p>
 
-## Nội dung theo cấp
+## Nội dung
 
 | Cấp HSK | Từ vựng | Ngữ pháp | Bài đọc |
 |---|---:|---:|---:|
-| HSK 1 | 506 | 49 | 7 |
-| HSK 2 | 750 | 81 | 14 |
-| HSK 3 | 953 | 82 | 14 |
-| HSK 4 | 972 | 76 | 32 |
-| HSK 5 | 1.059 | 71 | 31 |
-| HSK 6 | 1.123 | 67 | 28 |
-| HSK 7–9 | 5.606 | 150 | 33 |
-| **Tổng** | **10.969** | **576** | **159** |
+| HSK 1 | 300 | 59 | 34 |
+| HSK 2 | 197 | 75 | 32 |
+| HSK 3 | 491 | 106 | 51 |
+| HSK 4 | 990 | 113 | 61 |
+| HSK 5 | 1.579 | 95 | 52 |
+| HSK 6 | 1.777 | 75 | 30 |
+| HSK 7–9 | 5.562 | 247 | 34 |
+| **Tổng** | **10.896** | **770** | **294** |
 
-Ngoài ra có khoảng 19.000 câu ví dụ đã tách từ (mọi từ HSK 4 trở lên có thêm câu ví dụ thứ hai) và gần 3.000 chữ Hán có nét viết.
+Ngoài ra còn có:
+
+- 1.273 từ thông dụng ngoài đề cương, ở mục **Mở rộng** cuối lộ trình.
+- Khoảng 25.400 câu ví dụ, từ nào cũng có ít nhất 2 câu.
+- Hơn 3.100 chữ Hán có thứ tự nét viết.
+- 10 đề thi thử tự soạn theo cấu trúc HSK mới.
+- Từ điển Trung–Việt khoảng 122.600 mục.
+- Khoảng 7.300 từ có giọng người thật.
+
+Số từ thấp hơn con số tròn của đề cương một chút vì các từ viết giống nhau được gộp làm một. 770 bài ngữ pháp phủ đủ 593 điểm của đề cương.
 
 ## Tính năng
 
-### Học
-- **Nhập môn Pinyin**: thanh mẫu, vận mẫu, 4 thanh điệu và quy tắc biến điệu, có phát âm mẫu.
-- **Lộ trình HSK 1 → 7–9**: 733 bài từ vựng. Mỗi từ có nghĩa tiếng Việt, âm Hán Việt, **nghĩa từng chữ** (温室 = 温 ÔN ấm + 室 THẤT phòng), câu ví dụ kèm pinyin và bản dịch, phát âm. Bài ngữ pháp và bài đọc xen giữa các bài từ vựng: mỗi bài đọc đặt ở bài từ vựng sớm nhất đã đủ từ để đọc. Nút **Học tiếp** đưa thẳng đến mục tiếp theo.
-- **Ngữ pháp**: đủ các điểm ngữ pháp của đề cương HSK 3.0. Mỗi bài có công thức, giải thích, ví dụ và bài luyện sắp xếp câu.
-- **Bài đọc**: hội thoại nhiều người nói, văn nghị luận, ngụ ngôn, nhân vật, văn hoá. Bài đọc chỉ dùng từ đã học đến vị trí đó. Có pinyin trên từng từ, bản dịch, nghe cả bài (mỗi người nói một giọng), chạm vào từ để tra nghĩa, và câu hỏi đọc hiểu.
+### Học bài mới
 
-### Luyện tập
-- **Ôn tập ngắt quãng** theo thuật toán **FSRS-5**, có thông báo nhắc ôn mỗi ngày (bản Android).
-  - Ba chiều hỏi (Chữ Hán → Nghĩa, Nghĩa → Chữ Hán, Nghe → Nghĩa) hoặc **Trộn** cả ba.
-  - Tùy chọn **gõ pinyin trước khi lật thẻ**: máy chấm cả chữ cái và thanh điệu.
-  - Gợi ý (số chữ, âm Hán Việt) ở chiều Nghĩa → Chữ Hán; nút **Hoàn tác** khi bấm nhầm.
-  - Lịch ôn có độ lệch ngẫu nhiên và xáo thứ tự, để không nhớ theo vị trí trong bài.
-- **Trắc nghiệm** nghĩa, pinyin và nghe. Câu chọn cách đọc dùng cùng âm khác thanh; câu sai trong bài kiểm tra được hỏi lại.
-- **Luyện câu**: sắp xếp câu, điền từ, nghe hiểu, đọc hiểu, nghe từ, chọn theo cấp HSK hoặc theo từ đã học.
-- **Luyện viết chữ Hán** theo thứ tự nét, có hoạt ảnh nét mẫu. Mục lục chữ chia theo bài HSK, số nét, từ đã học.
-- **Luyện nói**: nghe câu mẫu rồi đọc to, máy chấm từng chữ và cả thanh điệu (xanh = đúng, cam = đúng âm sai thanh, đỏ = chưa nghe ra).
-- **Viết câu**: dịch câu Việt → Trung và đặt câu với từ cho trước.
-- **Thi thử HSK** từng cấp: Nghe – Đọc – Viết, có nghe/đọc đoạn văn, tính giờ, chấm từng phần (đạt từ 60), lưu điểm cao nhất, xem lại câu sai.
+- **Nhập môn Pinyin**: thanh mẫu, vận mẫu, 4 thanh điệu và biến điệu, có phát âm mẫu.
+- **Lộ trình**: 963 bài từ vựng xếp theo chủ đề, xen với ngữ pháp và bài đọc. Nút **Học tiếp** luôn đưa đến mục kế tiếp; từ đã biết được bỏ qua.
+- **Thẻ từ**: nghĩa tiếng Việt, âm Hán Việt, nghĩa từng chữ (温室 = 温 ÔN ấm + 室 THẤT phòng), câu ví dụ có pinyin và bản dịch.
+- **Ngữ pháp**: công thức, giải thích, ví dụ và bài sắp xếp câu.
+- **Bài đọc**: truyện nhiều kỳ, hội thoại, nghị luận, văn hoá. Chỉ dùng từ đã học đến vị trí đó; chạm vào từ để tra nghĩa, nghe cả bài với mỗi nhân vật một giọng.
+- **Từ vựng theo chủ đề**: 28 chủ đề, lọc theo cấp.
+
+### Ôn tập và luyện tập
+
+- **Ôn ngắt quãng FSRS-5**: hỏi theo chữ, theo nghĩa, theo âm hoặc trộn cả ba; gõ pinyin trước khi lật thẻ; có Hoàn tác và danh sách từ hay quên. Bản Android có thông báo nhắc ôn.
+- **Trắc nghiệm** nghĩa, pinyin và nghe.
+- **Luyện câu**: sắp xếp câu, điền từ, nghe hiểu, đọc hiểu.
+- **Luyện viết chữ** theo thứ tự nét, có bảng 1.200 chữ HSK yêu cầu viết tay.
+- **Luyện nói**: đọc to câu mẫu, máy chấm từng chữ và cả thanh điệu.
+- **Viết câu**: dịch Việt → Trung, đặt câu với từ cho trước.
+
+### Thi thử HSK
+
+- Đủ số câu, đúng dạng câu và thời gian từng phần của đề HSK mới. HSK 1–3 mỗi cấp 2 đề; HSK 4, 5, 6 và 7–9 mỗi cấp 1 đề.
+- **Thi như thật** (tính giờ, nghe tối đa hai lần) hoặc **Luyện tập** (hiện đáp án ngay). Phần viết và nói thì so với bài mẫu rồi tự chấm.
+- **Kiểm tra nhanh**: đề ngắn, câu lấy ngẫu nhiên.
 
 ### Công cụ
-- **Tra từ** bằng từ điển Trung–Việt CVDICT, tìm theo chữ Hán, pinyin (có dấu hoặc không) hoặc tiếng Việt.
-- **Từ của tôi**: tự thêm từ gặp ngoài đời vào bộ ôn tập.
-- **Thống kê**: chuỗi ngày học, số lượt ôn, **tỉ lệ nhớ thực tế** so với mục tiêu (kèm lời khuyên tăng/giảm số từ mới), **XP và cấp độ** người học, **27 huy hiệu** thành tích.
-- **Từ hay quên**: danh sách từ đã quên từ 3 lần, ôn riêng hoặc tạm ẩn khỏi lịch ôn.
-- **Sao lưu / khôi phục** tiến độ ra file (dùng chung giữa Android và web).
-- **Cài đặt**: số từ mới mỗi ngày, mức ghi nhớ mong muốn, tốc độ đọc, **chọn giọng đọc**, giờ nhắc ôn (Android), giao diện sáng / tối.
 
-Phát âm dùng giọng đọc tiếng Trung (zh-CN) có sẵn trên máy: **Google Text-to-Speech** trên Android, giọng **Tingting** trên iPhone. Nên tải sẵn gói giọng để nghe được khi không có mạng. "Nghe chậm" tách câu theo dấu câu và nghỉ giữa các cụm.
+- **Tra từ** theo chữ Hán, pinyin hoặc tiếng Việt, gõ không dấu cũng được.
+- **Từ của tôi**: thêm từ gặp ngoài đời vào bộ ôn tập.
+- **Thống kê**: chuỗi ngày, tỉ lệ nhớ thực tế, XP, cấp độ và 27 huy hiệu.
+- **Sao lưu / khôi phục** ra file, dùng chung giữa Android và web.
 
-## Có gì mới
+## Có gì mới ở bản 2.3.1
 
-**v1.3**
-- Bài đọc rải đều trên lộ trình (trước đây dồn về cuối mỗi cấp); thêm 6 bài cho phần đầu HSK 7–9 (tổng 159 bài).
-- Thẻ từ hiện nghĩa và âm Hán Việt của từng chữ.
-- Ôn tập: chế độ Trộn, gõ pinyin trước khi lật thẻ, gợi ý chiều Nghĩa → Chữ Hán, nút Hoàn tác.
-- Lịch ôn lệch ngẫu nhiên và xáo trộn thứ tự trong ngày.
-- Bài kiểm tra cuối bài khó hơn: đáp án nhiễu cùng số chữ, chọn thanh điệu đúng, hỏi lại câu sai.
-- Danh sách Từ hay quên (ôn riêng / tạm ẩn); Thống kê có tỉ lệ nhớ thực tế và lời khuyên.
+- Chuyển toàn bộ sang đề cương HSK mới; bài học xếp theo chủ đề ở mọi cấp.
+- 10 đề thi thử, 294 bài đọc, 770 bài ngữ pháp, giọng người thật cho khoảng 7.300 từ.
+- Giao diện mới lấy cảm hứng từ men lam, có chuyển động và nền tối.
+- Hình trong app đóng gói sẵn, máy nào cũng hiện giống nhau; 20 câu trong đề thi dùng ảnh chụp thật.
 
-**v1.2**
-- Ngữ pháp tăng lên 576 bài, phủ đủ đề cương HSK 3.0 từ cấp 1 đến 7–9.
-- Bài đọc tăng lên 153 bài (HSK 4 trở lên 27–32 bài mỗi cấp), có câu hỏi đọc hiểu.
-- Thêm câu ví dụ thứ hai cho mọi từ HSK 4 trở lên (hơn 8.300 câu).
-- Thêm Luyện câu, Luyện nói (chấm thanh điệu), Viết câu, Thi thử HSK.
-- Thêm XP, cấp độ và huy hiệu; chọn giọng đọc; nghe chậm theo cụm.
-
-**v1.1** — Mục lục chữ cho Luyện viết; bản web nhắc sao lưu.
-
-**v1.0** — Bản đầu tiên.
+Nâng cấp từ 1.3 giữ nguyên thẻ ôn tập, XP và chuỗi ngày. Chi tiết từng bản ở [CHANGELOG.md](CHANGELOG.md).
 
 ## Cài đặt
 
@@ -102,18 +102,22 @@ Thư mục [`web/`](web) là bản web (PWA) có đủ tính năng như app Andr
 
 1. Mở **https://duongkhang3666.github.io/Learn_Chinese_Language_App/** bằng **Safari**.
 2. Bấm nút **Chia sẻ** → **Thêm vào MH chính**.
-3. Mở app từ màn hình chính. Lần đầu app tải khoảng 15 MB dữ liệu, sau đó dùng được khi không có mạng.
+3. Mở app từ màn hình chính. Lần đầu app tải khoảng 18 MB dữ liệu, sau đó dùng được khi không có mạng. Giọng người thật (40 MB) tự tải theo cấp đang học, hoặc tải hết một lần trong Cài đặt.
 
 Lưu ý:
-- Phát âm dùng giọng đọc của iOS. Nên tải giọng **Tingting** (Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung).
+- Câu và bài đọc dùng giọng đọc của iOS. Nên tải giọng **Tingting** (Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung).
 - Bản web không có thông báo nhắc ôn hằng ngày.
 - Tiến độ lưu trong trình duyệt: xoá dữ liệu Safari hoặc xoá app khỏi màn hình chính là mất. Hãy **sao lưu** thường xuyên trong Cài đặt và lưu file vào app Tệp / iCloud Drive. Trang chủ sẽ hiện **lời nhắc sao lưu** khi chưa sao lưu lần nào hoặc đã quá 7 ngày.
 - App ở màn hình chính và tab Safari dùng hai kho dữ liệu riêng, nên cài lên màn hình chính trước rồi mới học.
 - File sao lưu dùng chung định dạng với app Android, nên có thể chuyển tiến độ qua lại giữa hai máy.
 
-## Build
+### Giọng đọc
 
-### Android
+Từ có bản ghi thì app phát giọng người thật. Từ còn lại, câu và bài đọc dùng giọng tiếng Trung có sẵn trên máy: **Google Text-to-Speech** trên Android, **Tingting** trên iPhone. Nên tải sẵn gói giọng để nghe được khi không có mạng.
+
+## Dành cho người phát triển
+
+### Build Android
 
 Cần: Android SDK (compileSdk 37) và **JDK 21**. JDK quá mới (ví dụ 25) không chạy được với Gradle của dự án.
 
@@ -124,7 +128,7 @@ export JAVA_HOME="/đường/dẫn/tới/jdk-21"
 
 APK nằm ở `app/build/outputs/apk/release/app-release.apk`.
 
-### Web
+### Build web
 
 Cần Node.js 20 trở lên. Vite + Preact + TypeScript; dữ liệu đọc bằng sql.js (SQLite chạy bằng WebAssembly).
 
@@ -135,9 +139,18 @@ npm run dev        # chạy thử tại http://localhost:5173
 npm run build      # bản build ở web/dist
 ```
 
-Khi build, `web/vite.config.ts` tự nén `app/src/main/assets/content.db` vào `web/public/data/`. Mỗi lần push lên `main` có thay đổi trong `web/` hoặc `content.db`, workflow `.github/workflows/deploy-web.yml` sẽ build và đăng lên GitHub Pages.
+### Kiểm thử
 
-## Công nghệ
+```sh
+./gradlew :app:testDebugUnitTest   # Android
+cd web && npm test                 # web, chạy với content.db thật
+```
+
+Hai bản dùng chung bộ số liệu `tools/testdata/vectors.json` (lịch FSRS, chấm pinyin, bỏ dấu, chuyển tiến độ, chấm đề thi, sao lưu) để bảo đảm cho kết quả giống nhau.
+
+Khi build, `web/vite.config.ts` tự nén `app/src/main/assets/content.db` vào `web/public/data/`. Mỗi lần push lên `main` có thay đổi trong `web/`, `content.db`, giọng đọc hoặc hình, workflow `.github/workflows/deploy-web.yml` sẽ build và đăng lên GitHub Pages.
+
+### Công nghệ
 
 **Android**
 - Kotlin, Jetpack Compose (Material 3), Navigation Compose
@@ -151,36 +164,9 @@ Khi build, `web/vite.config.ts` tự nén `app/src/main/assets/content.db` vào 
 - Service worker (vite-plugin-pwa) để chạy offline, Web Speech API để phát âm
 - Thuật toán ôn tập FSRS-5 và định dạng file sao lưu giống hệt bản Android
 
-## Cấu trúc dữ liệu
+### Dữ liệu
 
-App dùng hai cơ sở dữ liệu SQLite tách riêng:
-
-| CSDL | Nội dung | Ghi chú |
-|---|---|---|
-| `content.db` | Từ vựng, câu ví dụ, chữ + nét viết, từ điển, ngữ pháp | Chỉ đọc, **tạo sẵn** và đóng gói trong `assets/` |
-| `user.db` | Thẻ ôn tập, nhật ký ôn, từ tự thêm, tiến độ bài học | Dữ liệu người dùng, nâng cấp bằng Migration |
-
-Thẻ ôn tập dùng **chữ giản thể** làm khoá (`w:学习`), không dùng id số. Nhờ vậy có thể tạo lại `content.db` mà không làm lệch tiến độ đã học.
-
-### Tạo lại `content.db`
-
-```sh
-sh tools/download_data.sh /tmp/hsk-raw          # tải dữ liệu nguồn
-python -I tools/build_content.py /tmp/hsk-raw   # ghi app/src/main/assets/content.db
-```
-
-Script đọc schema Room đã xuất ở `app/schemas/` và nội dung biên soạn tay trong `tools/curated/`:
-
-- `words_*.tsv`: nghĩa tiếng Việt, âm Hán Việt và câu ví dụ cho từng từ. Mỗi dòng có dạng
-  `chữ<TAB>Hán Việt<TAB>nghĩa<TAB>câu ví dụ (các từ cách nhau bởi dấu cách)<TAB>dịch câu`.
-  Nếu một chữ đa âm cần đọc khác cách mặc định, ghi kèm cách đọc: `字|pīnyīn`, ví dụ `种|zhòng`.
-- `grammar_<cấp>.json`: các bài ngữ pháp của từng cấp HSK. Mỗi bài có `id` cố định (tiến độ lưu theo `g:<id>`) và `after` là số bài từ vựng mà bài ngữ pháp này đứng sau.
-- `reading_<cấp>.json`: các bài đọc. Mỗi bài có `id` cố định (tiến độ lưu theo `r:<id>`), `after`, `title`, `titleZh`, `body` là danh sách đoạn `{zh, vi, sp?}` (`sp` là người nói trong hội thoại), `questions` là danh sách `{q, o, a}`, và `names` là các từ được phép dùng dù ngoài phạm vi (tên riêng, số…). Trong pinyin chỉ định, `_` thay cho dấu cách: `小明|Xiǎo_Míng`.
-- `examples_<cấp>*.tsv`: câu ví dụ bổ sung, mỗi dòng `chữ<TAB>câu tách từ<TAB>dịch`.
-
-Kiểm tra nội dung biên soạn trước khi build: `python -I tools/check_curated.py [reading|grammar|examples] [cấp…]`. Bài đọc không được dùng từ chưa học. Câu ví dụ phải chứa đúng từ đích, và mọi từ đều phải có trong từ điển.
-
-Sau khi thay `content.db`, phải tăng `ContentDatabase.VERSION`. Nếu không, máy đã cài app vẫn giữ bản dữ liệu cũ.
+App dùng hai cơ sở dữ liệu tách riêng: `content.db` chỉ đọc, tạo sẵn từ `tools/`; `user.db` giữ tiến độ của người học và chỉ nâng cấp bằng Migration. Cách tạo lại dữ liệu, cú pháp các file biên soạn và cách thêm hình nằm ở [docs/du-lieu.md](docs/du-lieu.md).
 
 ## Nguồn dữ liệu và giấy phép
 
@@ -188,13 +174,20 @@ App dùng dữ liệu mở từ các nguồn sau:
 
 | Dữ liệu | Nguồn | Giấy phép |
 |---|---|---|
-| Danh sách từ HSK 3.0 | [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) | MIT |
+| Đề cương HSK mới (`tools/syllabus/`) | [ofou/hsk](https://github.com/ofou/hsk), theo chinesetest.cn | MIT |
+| Thông tin từ (pinyin, độ thông dụng) | [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) | MIT |
 | Từ điển Trung–Việt | [CVDICT](https://github.com/ph0ngp/CVDICT) | CC BY-SA 4.0 |
 | Âm Hán Việt | [Wiktionary](https://vi.wiktionary.org) qua [kaikki.org](https://kaikki.org) | CC BY-SA 4.0 / GFDL |
 | Cách đọc chữ Hán | [Unihan Database](https://www.unicode.org/charts/unihan.html) | Unicode License |
 | Câu ví dụ tham khảo | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
+| Hình minh hoạ | [Fluent Emoji](https://github.com/microsoft/fluentui-emoji), © Microsoft Corporation | MIT |
+| Ảnh trong đề thi | 19 ảnh từ Wikimedia Commons, tác giả và trang gốc từng ảnh ở [`tools/curated/photos.tsv`](tools/curated/photos.tsv) | CC0, phạm vi công cộng |
+| Giọng người thật | [audio-cmn](https://github.com/hugolpz/audio-cmn) (Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez) | CC BY-SA 4.0 |
+| Phông chữ giao diện | [Lexend](https://github.com/googlefonts/lexend) (rút gọn bằng `tools/build_font.py`) | SIL OFL 1.1 |
 | Nét viết chữ Hán | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) | Arphic Public License |
 
 Nghĩa tiếng Việt, câu ví dụ và bài ngữ pháp trong `tools/curated/` được biên soạn riêng cho dự án này, có tham khảo các nguồn trên. Vì `content.db` chứa dữ liệu dẫn xuất từ CVDICT và Wiktionary, phần dữ liệu đó tuân theo giấy phép **CC BY-SA 4.0**.
+
+Cấu trúc đề thi thử theo tài liệu công bố của 汉考国际 ([chinesetest.cn](https://www.chinesetest.cn)); câu hỏi do dự án tự soạn, không chép đề thật.
 
 Âm Hán Việt và cách đọc chữ đa âm phần lớn được tạo tự động rồi soát lại, nên có thể vẫn còn sót lỗi.

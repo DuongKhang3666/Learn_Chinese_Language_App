@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.theme.extraColors
 import android.app.Activity
 import android.content.Intent
 import android.speech.RecognizerIntent
@@ -22,15 +23,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material3.Button
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalButton
+import vn.hoctiengtrung.ui.components.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -176,7 +177,7 @@ fun ColoredSentence(text: String, states: List<Int>) {
         buildAnnotatedString {
             text.forEach { c ->
                 if (isHan(c)) {
-                    val color = when (states.getOrNull(k++)) { M_OK -> Color(0xFF2E7D32); M_TONE -> Color(0xFFE65100); else -> cs.error }
+                    val color = when (states.getOrNull(k++)) { M_OK -> extraColors.ok; M_TONE -> extraColors.hard; else -> cs.error }
                     withStyle(SpanStyle(color = color)) { append(c) }
                 } else append(c)
             }
@@ -187,7 +188,7 @@ fun ColoredSentence(text: String, states: List<Int>) {
 }
 
 private fun verdict(score: Int) = when {
-    score >= 90 -> "Xuất sắc! 🎉"
+    score >= 90 -> "Xuất sắc!"
     score >= 75 -> "Tốt lắm!"
     score >= 50 -> "Khá, thử lại cho chuẩn hơn nhé."
     else -> "Chưa đúng, nghe mẫu rồi thử lại."
@@ -292,12 +293,12 @@ fun SpeakingScreen(nav: Nav) {
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             result?.let { (_, score) ->
                 SectionCard {
-                    Text("$score điểm — ${verdict(score)}", style = MaterialTheme.typography.titleLarge, color = if (score >= 75) Color(0xFF2E7D32) else MaterialTheme.colorScheme.error)
+                    Text("$score điểm — ${verdict(score)}", style = MaterialTheme.typography.titleLarge, color = if (score >= 75) extraColors.ok else MaterialTheme.colorScheme.error)
                     Text("Máy nghe được: ${heard ?: ""}", style = MaterialTheme.typography.bodyLarge)
                     val st = result?.first.orEmpty()
                     val toneWrong = st.count { it == M_TONE }
                     Text("Xanh: đúng · Cam: đúng âm nhưng sai thanh · Đỏ: chưa nghe ra.", style = MaterialTheme.typography.bodySmall)
-                    if (toneWrong > 0) Text("Có $toneWrong chữ sai thanh — nghe chậm câu mẫu và chú ý cao độ của những chữ màu cam.", style = MaterialTheme.typography.bodySmall, color = Color(0xFFE65100))
+                    if (toneWrong > 0) Text("Có $toneWrong chữ sai thanh — nghe chậm câu mẫu và chú ý cao độ của những chữ màu cam.", style = MaterialTheme.typography.bodySmall, color = extraColors.hard)
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -398,7 +399,7 @@ fun SentenceWritingScreen(nav: Nav) {
             if (checked) SectionCard {
                 if (mode == 0) {
                     val (flags, score) = result ?: (emptyList<Int>() to 0)
-                    Text("$score% giống câu mẫu — ${verdict(score)}", style = MaterialTheme.typography.titleMedium, color = if (score >= 75) Color(0xFF2E7D32) else MaterialTheme.colorScheme.error)
+                    Text("$score% giống câu mẫu — ${verdict(score)}", style = MaterialTheme.typography.titleMedium, color = if (score >= 75) extraColors.ok else MaterialTheme.colorScheme.error)
                     Text("Câu mẫu (chữ đỏ là chữ bạn thiếu hoặc viết khác):", style = MaterialTheme.typography.labelLarge)
                     ColoredSentence(row.zh, flags)
                     PinyinText(row.pinyin, style = MaterialTheme.typography.bodyMedium)
@@ -413,7 +414,7 @@ fun SentenceWritingScreen(nav: Nav) {
                             else -> "Câu đã dùng đúng từ. Hãy so với các câu mẫu bên dưới."
                         },
                         style = MaterialTheme.typography.titleMedium,
-                        color = if (hasWord && longEnough) Color(0xFF2E7D32) else MaterialTheme.colorScheme.error,
+                        color = if (hasWord && longEnough) extraColors.ok else MaterialTheme.colorScheme.error,
                     )
                     Text("Câu mẫu:", style = MaterialTheme.typography.labelLarge)
                     samples.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }

@@ -1,5 +1,11 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.countUp
+import vn.hoctiengtrung.ui.components.StepContent
+import vn.hoctiengtrung.ui.components.StudyBar
+import vn.hoctiengtrung.ui.components.AnswerSheet
+import vn.hoctiengtrung.ui.theme.extraColors
+import vn.hoctiengtrung.ui.components.Celebrate
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,12 +21,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
+import vn.hoctiengtrung.ui.components.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -92,7 +98,16 @@ class SentencePracticeVM(private val repo: Repository) : ViewModel() {
 fun SentencePracticeScreen(nav: Nav) {
     val container = LocalContainer.current
     val vm: SentencePracticeVM = viewModel { SentencePracticeVM(container.repository) }
-    Scaffold(topBar = { BackTopBar("Luyện câu", onBack = { nav.back() }) }) { padding ->
+    val active = vm.started && !vm.loading && vm.index < vm.questions.size
+    Scaffold(
+        topBar = {
+            if (active) StudyBar("Luyện câu", vm.index + 1, vm.questions.size, onBack = { nav.back() })
+            else BackTopBar("Luyện câu", onBack = { nav.back() })
+        },
+        bottomBar = {
+            if (active && vm.answered) AnswerSheet(vm.questions[vm.index] !in vm.wrong, if (vm.index + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả", { vm.next() })
+        },
+    ) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
             when {
                 vm.loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
@@ -101,7 +116,7 @@ fun SentencePracticeScreen(nav: Nav) {
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
-                        "Luyện dùng từ trong câu: sắp xếp câu, điền từ, nghe hiểu và đọc hiểu — câu lấy từ hơn 8.000 câu ví dụ biên soạn.",
+                        "Luyện dùng từ trong câu: sắp xếp câu, điền từ, nghe hiểu và đọc hiểu — câu lấy từ hàng chục nghìn câu ví dụ biên soạn.",
                         style = MaterialTheme.typography.bodyLarge,
                     )
                     SectionCard {
@@ -139,7 +154,8 @@ fun SentencePracticeScreen(nav: Nav) {
                     Button(onClick = { vm.start() }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Bắt đầu") }
                 }
                 vm.index >= vm.questions.size -> ResultView(
-                    title = "${vm.correct}/${vm.questions.size}",
+                    title = "${countUp(vm.correct)}/${vm.questions.size}", seal = if (vm.correct == vm.questions.size) "满分" else "真棒",
+                    passed = vm.questions.isNotEmpty() && vm.correct * 10 >= vm.questions.size * 7,
                     subtitle = when {
                         vm.questions.isEmpty() -> "Chưa có câu phù hợp — hãy chọn cấp khác."
                         vm.correct == vm.questions.size -> "Tuyệt vời! Không sai câu nào."
@@ -150,19 +166,9 @@ fun SentencePracticeScreen(nav: Nav) {
                     onAgain = { vm.start() },
                     onDone = { nav.back() },
                 )
-                else -> Column(Modifier.fillMaxSize()) {
-                    LinearProgressIndicator(
-                        progress = { (vm.index + 1f) / vm.questions.size },
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                    )
-                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
-                        SentenceQuestionView(vm.questions[vm.index], vm.answered, vm.chosen, reveal = true, onAnswer = vm::answer)
-                    }
-                    if (vm.answered) {
-                        Button(onClick = { vm.next() }, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
-                            Text(if (vm.index + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả")
-                        }
-                    }
+                else -> StepContent(vm.index) { i ->
+                    val now = i == vm.index
+                    SentenceQuestionView(vm.questions[i], now && vm.answered, if (now) vm.chosen else -1, reveal = true, onAnswer = vm::answer)
                 }
             }
         }
@@ -173,9 +179,11 @@ fun SentencePracticeScreen(nav: Nav) {
 private fun ResultView(
     title: String,
     subtitle: String,
+    passed: Boolean,
     wrong: List<SQuestion>,
     onAgain: () -> Unit,
     onDone: () -> Unit,
+    seal: String = "真棒",
     header: @Composable () -> Unit = {},
 ) {
     Column(
@@ -183,7 +191,8 @@ private fun ResultView(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(title, style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.primary)
+        Celebrate(seal, party = passed)
+        Text(title, style = MaterialTheme.typography.displayMedium)
         Text(subtitle, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         header()
         if (wrong.isNotEmpty()) SectionCard {
@@ -214,9 +223,9 @@ private fun WrongItem(q: SQuestion) {
     }
 }
 
-// ====================================================================== Thi thử HSK
+// ====================================================================== Kiểm tra nhanh (đề ngẫu nhiên)
 
-data class ExamSection(val name: String, val questions: List<SQuestion>)
+data class QuickSection(val name: String, val questions: List<SQuestion>)
 
 /**
  * Cấu trúc đề theo cấp: (nghe từ, nghe câu, điền từ, đọc hiểu câu, sắp xếp câu, số bài nghe đoạn, số bài đọc đoạn).
@@ -233,10 +242,10 @@ private fun examCount(p: IntArray) = p.take(5).sum() + (p[5] + p[6]) * 3
 
 fun examMinutes(level: Int) = when (level) { 1 -> 15; 2 -> 18; 3 -> 30; 4 -> 35; 5 -> 50; 6 -> 55; else -> 60 }
 
-class ExamVM(private val repo: Repository, private val prefs: android.content.SharedPreferences) : ViewModel() {
+class QuickTestVM(private val repo: Repository, private val prefs: android.content.SharedPreferences) : ViewModel() {
     var level by mutableIntStateOf(1)
     var phase by mutableStateOf("setup"); private set // setup | loading | run | result
-    var sections by mutableStateOf<List<ExamSection>>(emptyList()); private set
+    var sections by mutableStateOf<List<QuickSection>>(emptyList()); private set
     var flat by mutableStateOf<List<Pair<Int, SQuestion>>>(emptyList()); private set
     var index by mutableIntStateOf(0); private set
     var answered by mutableStateOf(false); private set
@@ -244,8 +253,7 @@ class ExamVM(private val repo: Repository, private val prefs: android.content.Sh
     var secondsLeft by mutableIntStateOf(0); private set
     val results = mutableStateListOf<Boolean>()
 
-    fun best(l: Int) = prefs.getInt("best_$l", -1)
-    fun attempts(l: Int) = prefs.getInt("count_$l", 0)
+    fun best(l: Int) = prefs.getInt("quick_$l", -1)
 
     fun start() {
         viewModelScope.launch {
@@ -270,9 +278,9 @@ class ExamVM(private val repo: Repository, private val prefs: android.content.Sh
             val read = take(SKind.FILL, p[2]) + take(SKind.MEANING, p[3]) + passR.flatMap { passageQuestions(it, SKind.PASSAGE_READ) }
             val write = take(SKind.ORDER, p[4])
             sections = listOf(
-                ExamSection("Nghe", listen),
-                ExamSection("Đọc", read),
-                ExamSection("Viết · sắp xếp câu", write),
+                QuickSection("Nghe", listen),
+                QuickSection("Đọc", read),
+                QuickSection("Viết · sắp xếp câu", write),
             ).filter { it.questions.isNotEmpty() }
             flat = sections.flatMapIndexed { si, s -> s.questions.map { si to it } }
             results.clear(); index = 0; answered = false; chosen = -1
@@ -303,7 +311,7 @@ class ExamVM(private val repo: Repository, private val prefs: android.content.Sh
         if (phase != "run") return
         while (results.size < flat.size) results += false // câu chưa làm tính sai
         val s = score()
-        prefs.edit().putInt("best_$level", maxOf(best(level), s)).putInt("count_$level", attempts(level) + 1).apply()
+        prefs.edit().putInt("quick_$level", maxOf(best(level), s)).apply()
         phase = "result"
     }
 
@@ -325,15 +333,15 @@ class ExamVM(private val repo: Repository, private val prefs: android.content.Sh
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ExamScreen(nav: Nav) {
+fun QuickTestScreen(nav: Nav) {
     val container = LocalContainer.current
     val ctx = LocalContext.current
-    val vm: ExamVM = viewModel { ExamVM(container.repository, ctx.getSharedPreferences("exam", Context.MODE_PRIVATE)) }
+    val vm: QuickTestVM = viewModel { QuickTestVM(container.repository, ctx.getSharedPreferences("exam", Context.MODE_PRIVATE)) }
     var confirmQuit by androidx.compose.runtime.remember { mutableStateOf(false) }
     val onBack = { if (vm.phase == "run") confirmQuit = true else nav.back() }
 
     Scaffold(topBar = {
-        BackTopBar(if (vm.phase == "setup") "Thi thử HSK" else "Thi thử ${levelName(vm.level)}", onBack = { onBack() }, actions = {
+        BackTopBar(if (vm.phase == "setup") "Kiểm tra nhanh" else "Kiểm tra ${levelName(vm.level)}", onBack = { onBack() }, actions = {
             if (vm.phase == "run") {
                 val m = vm.secondsLeft / 60; val s = vm.secondsLeft % 60
                 Text(
@@ -353,12 +361,12 @@ fun ExamScreen(nav: Nav) {
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
-                        "Đề thi thử gồm 3 phần như bài thi HSK: Nghe, Đọc và Viết (sắp xếp câu). Có tính giờ, không hiện đáp án cho đến khi nộp bài. Đạt từ 60 điểm trở lên là đậu.",
+                        "Đề ngắn gồm Nghe, Đọc và sắp xếp câu, câu lấy ngẫu nhiên nên mỗi lần một khác. Có tính giờ, nộp bài xong mới hiện đáp án.",
                         style = MaterialTheme.typography.bodyLarge,
                     )
                     (1..7).forEach { l ->
                         val p = examPlan(l)
-                        SectionCard(onClick = { vm.level = l }, container = if (vm.level == l) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest) {
+                        SectionCard(onClick = { vm.level = l }, container = if (vm.level == l) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(levelName(l), style = MaterialTheme.typography.titleMedium)
@@ -372,12 +380,12 @@ fun ExamScreen(nav: Nav) {
                                     "Cao nhất\n$b",
                                     textAlign = TextAlign.Center,
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = if (b >= 60) Color(0xFF2E7D32) else MaterialTheme.colorScheme.error,
+                                    color = if (b >= 60) extraColors.ok else MaterialTheme.colorScheme.error,
                                 )
                             }
                         }
                     }
-                    Button(onClick = { vm.start() }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Bắt đầu thi ${levelName(vm.level)}") }
+                    Button(onClick = { vm.start() }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Bắt đầu kiểm tra ${levelName(vm.level)}") }
                 }
                 "run" -> {
                     LaunchedEffect(Unit) { while (true) { delay(1000); vm.tick() } }
@@ -400,8 +408,9 @@ fun ExamScreen(nav: Nav) {
                 "result" -> {
                     val score = vm.score()
                     ResultView(
-                        title = "$score điểm",
-                        subtitle = if (score >= 60) "Đậu! Bạn đã sẵn sàng cho ${levelName(vm.level)}." else "Chưa đạt (cần 60). Ôn thêm rồi thử lại nhé.",
+                        title = "${countUp(score)} điểm", seal = "通过",
+                        passed = score >= 60,
+                        subtitle = if (score >= 60) "Tốt lắm! Bạn nắm chắc từ và câu của cấp này." else "Chưa đạt (cần 60). Ôn thêm rồi thử lại nhé.",
                         wrong = vm.wrongQuestions(),
                         onAgain = { vm.start() },
                         onDone = { vm.reset() },
@@ -410,7 +419,7 @@ fun ExamScreen(nav: Nav) {
                             vm.sections.zip(vm.sectionScores()).forEach { (s, sc) ->
                                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                                     Text(s.name, modifier = Modifier.weight(1f))
-                                    Text("$sc/100", fontWeight = FontWeight.SemiBold, color = if (sc >= 60) Color(0xFF2E7D32) else MaterialTheme.colorScheme.error)
+                                    Text("$sc/100", fontWeight = FontWeight.SemiBold, color = if (sc >= 60) extraColors.ok else MaterialTheme.colorScheme.error)
                                 }
                             }
                         }

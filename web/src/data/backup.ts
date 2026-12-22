@@ -1,4 +1,4 @@
-import { dayString } from './repo'
+import { dayString, migrateLayout } from './repo'
 import { settings, updateSettings } from './settings'
 import * as U from './user'
 
@@ -46,6 +46,7 @@ export async function importJson(text: string): Promise<number> {
   }))
   const flags = arr(root.flags).map((f) => ({ key: str(f.key), value: num(f.value) })).filter((f) => f.key)
   await U.replaceAll({ cards, logs, custom, lessons, flags })
+  migrateLayout()
   return cards.length
 }
 

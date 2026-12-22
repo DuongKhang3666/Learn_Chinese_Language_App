@@ -8,20 +8,34 @@ const current = () => decodeURI(location.hash.replace(/^#/, '')) || '/'
 export const route = signal(current())
 let depth = 0
 
+/** Hướng chuyển màn, để CSS trượt đúng chiều: go = vào sâu, back = quay lại, tab = đổi tab. */
+let way: 'go' | 'back' | 'tab' = 'back'
+
+/** Chỗ đang cuộn của từng màn, để quay lại đúng chỗ vừa rời đi. */
+const scrolls = new Map<string, number>()
+history.scrollRestoration = 'manual'
+export const cameBack = () => document.documentElement.dataset.nav === 'back' && !!scrolls.get(route.value)
+
 window.addEventListener('hashchange', () => {
+  scrolls.set(route.value, window.scrollY)
+  document.documentElement.dataset.nav = way
+  way = 'back' // nút Back của máy không đi qua nav
   route.value = current()
   window.scrollTo(0, 0)
+  if (cameBack()) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, scrolls.get(route.value) ?? 0)))
 })
 
 export const TABS = ['/', '/course', '/review', '/dict', '/more']
 
 export const nav = {
   go(path: string) {
+    way = 'go'
     depth++
     location.hash = encodeURI(path)
   },
   /** Chuyển tab: không chồng thêm lịch sử. */
   tab(path: string) {
+    way = 'tab'
     depth = 0
     location.replace('#' + encodeURI(path))
   },
@@ -35,6 +49,7 @@ export const nav = {
   },
   /** Thay màn hình hiện tại (ví dụ "Tiếp theo" sau khi xong bài). */
   replace(path: string) {
+    way = 'go'
     location.replace('#' + encodeURI(path))
   },
 }

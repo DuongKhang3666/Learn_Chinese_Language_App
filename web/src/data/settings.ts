@@ -16,12 +16,16 @@ export interface AppSettings {
   /** 0 = theo hệ thống, 1 = sáng, 2 = tối. */
   theme: number
   autoPlayAudio: boolean
+  /** Từ vựng dùng bản ghi âm người thật (nếu có), không thì giọng máy. */
+  humanVoice: boolean
   showHanViet: boolean
   toneColors: boolean
   reviewMode: ReviewMode
   retention: number
   /** Ôn tập: gõ pinyin trước khi xem đáp án. */
   typePinyin: boolean
+  /** Rung nhẹ khi trả lời đúng/sai và khi xong bài. */
+  haptics: boolean
   onboarded: boolean
   installHintDismissed: boolean
   /** Lần sao lưu gần nhất (ms), 0 = chưa sao lưu lần nào. */
@@ -36,11 +40,13 @@ const DEFAULTS: AppSettings = {
   ttsVoice: '',
   theme: 0,
   autoPlayAudio: true,
+  humanVoice: true,
   showHanViet: true,
   toneColors: true,
   reviewMode: 'ZH_TO_VI',
   retention: 0.9,
   typePinyin: false,
+  haptics: true,
   onboarded: false,
   installHintDismissed: false,
   lastBackupAt: 0,
@@ -70,5 +76,10 @@ effect(() => {
   if (s.theme === 1) root.dataset.theme = 'light'
   else if (s.theme === 2) root.dataset.theme = 'dark'
   else delete root.dataset.theme
+  // Màu thanh trạng thái đi theo giao diện đang chọn trong app, không chỉ theo máy.
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+    const dark = s.theme === 2 || (s.theme !== 1 && m.media.includes('dark'))
+    m.content = dark ? '#101729' : '#F3F6FB'
+  })
   root.classList.toggle('no-tone-colors', !s.toneColors)
 })

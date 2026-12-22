@@ -88,7 +88,7 @@ export function AddWord({ initial }: { initial: string }) {
       <label class="check-row"><input type="checkbox" checked={review} onChange={(e) => setReview((e.target as HTMLInputElement).checked)} /> Thêm vào lịch ôn tập</label>
       {hit?.level != null && hit.hanzi === hanzi.trim() && (
         <>
-          <p class="small accent">Từ này có trong giáo trình {hit.level >= 7 ? 'HSK 7–9' : `HSK ${hit.level}`} — bạn có thể thêm thẳng vào ôn tập (kèm ví dụ, nét viết).</p>
+          <p class="small accent">Từ này có trong giáo trình {R.levelName(hit.level)} — bạn có thể thêm thẳng vào ôn tập (kèm ví dụ, nét viết).</p>
           <button type="button" class="btn tonal block" onClick={() => { R.addToReview(R.wordKey(hit.hanzi)); toast('Đã thêm vào ôn tập'); nav.back() }}>Thêm từ giáo trình vào ôn tập</button>
         </>
       )}

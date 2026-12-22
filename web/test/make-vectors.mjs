@@ -1,0 +1,110 @@
+// Tạo lại tools/testdata/vectors.json (chỉ khi cố ý đổi thuật toán): node test/make-vectors.mjs
+import { writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { loadApp } from './load.mjs'
+
+const app = await loadApp()
+const { Fsrs, newCard } = await app.load('fsrs')
+const START = 1_700_000_000_000
+const D = 86_400_000
+const M = 60_000
+// [đánh giá, chờ thêm bao lâu sau lần trước]
+const runs = [
+  [0.9, [[3, 0], [3, 10 * M], [3, 3 * D], [3, 11 * D], [4, 40 * D], [1, 200 * D], [3, 10 * M], [2, 5 * D]]],
+  [0.9, [[1, 0], [2, M], [3, 6 * M], [3, 10 * M], [1, 2 * D], [1, 10 * M], [2, 10 * M], [3, 15 * M]]],
+  [0.8, [[4, 0], [4, 30 * D], [2, 20 * D], [3, 100 * D]]],
+  [0.95, [[2, 0], [2, 5 * M], [3, 5 * M], [4, 10 * M], [3, 0.4 * D], [1, 9 * D]]],
+]
+const fsrs = runs.map(([retention, list]) => {
+  const f = new Fsrs(retention)
+  let card = newCard('w:好', START)
+  let at = START
+  return {
+    retention, start: START,
+    steps: list.map(([rating, wait]) => {
+      at += wait
+      card = f.review(card, rating, at).card
+      const { due, state, step, lapses, stability, difficulty } = card
+      return { rating, at, due, state, step, lapses, stability, difficulty }
+    }),
+  }
+})
+
+const pinyin = [
+  ['nihao', 'nǐ hǎo', 'OK'], ['ni3 hao3', 'nǐ hǎo', 'OK'], ['nǐhǎo', 'nǐ hǎo', 'OK'], ['ni2hao3', 'nǐ hǎo', 'TONE'],
+  ['nihau', 'nǐ hǎo', 'WRONG'], ['', 'nǐ hǎo', 'WRONG'], ['nv', 'nǚ', 'OK'], ['nü3', 'nǚ', 'OK'], ['nu:3', 'nǚ', 'OK'], ['nu3', 'nǚ', 'WRONG'],
+  ['ma1ma', 'māma', 'OK'], ['ma1ma5', 'māma', 'OK'], ["xi'an", 'Xī’ān', 'OK'], ['XIE4XIE', 'xiè xie', 'OK'],
+]
+const search = [
+  ['Học sinh', 'hoc sinh'], ['đường; phố', 'duong pho'], ['ĐI', 'di'], ['tốt, hay, khoẻ', 'tot hay khoe'], ['  (trợ từ)  ', 'tro tu'], ['ưu ơ ă â ê ô', 'uu o a a e o'], ['', ''],
+]
+const old = [{ level: 1, lesson: 1, completedAt: 100, bestScore: 90 }, { level: 1, lesson: 2, completedAt: 200, bestScore: 75 }]
+const layout = [{ level: 1, lesson: 1, words: ['你', '好'] }, { level: 1, lesson: 2, words: ['我', '吗'] }, { level: 2, lesson: 1, words: ['书'] }, { level: 8, lesson: 1, words: [] }]
+const remap = [
+  { name: 'người mới', old: [], addedAt: { 你: 1 }, layout, lessons: [], flags: [] },
+  {
+    name: 'xong một phần', old, addedAt: { 你: 110, 好: 120, 我: 130 }, layout,
+    lessons: [{ level: 1, lesson: 1, completedAt: 120, bestScore: 83 }],
+    flags: [{ key: 'old:1-1:90', value: 100 }, { key: 'old:1-2:75', value: 200 }, { key: 'xp_lessons', value: 1 }],
+  },
+  {
+    name: 'bài mới nhiều hơn bài cũ', old: old.slice(0, 1), addedAt: { 你: 1, 好: 2, 我: 3, 吗: 4, 书: 5 }, layout,
+    lessons: [{ level: 1, lesson: 1, completedAt: 2, bestScore: 90 }, { level: 1, lesson: 2, completedAt: 4, bestScore: 90 }, { level: 2, lesson: 1, completedAt: 5, bestScore: 90 }],
+    flags: [{ key: 'old:1-1:90', value: 100 }, { key: 'xp_lessons', value: 0 }],
+  },
+]
+const path = ['v1', 'g1', 'v2', 'r1', 'v3', 'g2']
+const next = [
+  { name: 'người mới', path, since: 100, done: {}, want: 'v1' },
+  { name: 'vừa chuyển: bỏ qua mốc cũ, vào bài từ vựng đầu chưa xong', path, since: 100, done: { v1: 50, v3: 60 }, want: 'v2' },
+  { name: 'học tiếp sau mốc xa nhất', path, since: 100, done: { v1: 50, v2: 150 }, want: 'r1' },
+  { name: 'mục mới chèn phía trước không kéo lùi', path, since: 100, done: { v1: 120, v2: 150, r1: 160 }, want: 'v3' },
+  { name: 'hết phía sau thì quay lại mục bỏ sót', path, since: 100, done: { v1: 120, v2: 150, r1: 160, v3: 170, g2: 180 }, want: 'g1' },
+  { name: 'đọc trước một mục ở xa không làm nhảy cóc', path, since: 100, done: { v1: 120, g2: 150 }, want: 'g1' },
+  { name: 'chỉ đọc bài ở xa, chưa học từ vựng', path, since: 100, done: { g2: 150 }, want: 'v1' },
+  { name: 'xong hết', path: ['v1'], since: 0, done: { v1: 5 }, want: null },
+]
+// Đề thi: đủ các dạng câu; HSK 1–2 dùng [từ, pinyin].
+const { sectionScores, average, sameText, hanCount } = await app.load('exam')
+const paper = [
+  { n: 'Nghe', m: 12, p: [
+    { k: 'judge', h: '', g: [{ i: [{ a: [['男', '你好。']], q: '🍎', o: ['✓', '✗'], r: 0 }, { q: '🐶', o: ['✓', '✗'], r: 1 }] }] },
+    { k: 'pick', h: '', g: [{ a: [['女', '几点了？'], ['男', '三点。']], i: [{ s: '现在几点？', o: ['三点', '四点', '五点'], r: 0 }] }] },
+  ] },
+  { n: 'Đọc', m: 20, p: [
+    { k: 'match', h: '', g: [{ b: [[['我', 'wǒ'], ['很', 'hěn'], ['好', 'hǎo']], [['谢谢', 'xièxie']]], i: [{ q: [['你', 'nǐ'], ['好', 'hǎo'], ['吗', 'ma'], ['？', '']], r: 0 }, { q: 'x', r: 1 }] }] },
+    { k: 'order', h: '', g: [{ t: ['一\n二'], b: ['1', '2', '3'], i: [{ r: 2 }] }] },
+  ] },
+  { n: 'Viết', m: 15, p: [
+    { k: 'type', h: '', g: [{ i: [{ q: '（péng you）', x: '朋友' }, { q: '（shū）', x: '书' }] }] },
+    { k: 'short', h: '', g: [{ i: [{ q: '他去哪儿？', x: '他去学校。' }, { q: '几个人？', x: '三个人' }] }] },
+    { k: 'write', h: '', g: [{ i: [{ q: '🌧️', w: '雨', x: '下雨了。' }, { q: '题目', n: 80, x: '…' }] }] },
+    { k: 'speak', h: '', g: [{ i: [{ q: '介绍自己', x: '我叫…' }] }] },
+  ] },
+]
+const exam = {
+  paper,
+  cases: [
+    { name: 'bỏ trống', answers: {}, self: {} },
+    { name: 'trắc nghiệm và gõ chữ', answers: { '0.0.0.0': 0, '0.0.0.1': 0, '0.1.0.0': 0, '1.0.0.0': 0, '1.0.0.1': 1, '1.1.0.0': 1, '2.0.0.0': ' 朋友。', '2.0.0.1': '朋', '2.1.0.0': '他去学校', '2.1.0.1': '三人' }, self: {} },
+    { name: 'tự chấm', answers: { '2.1.0.0': '他去学校', '2.2.0.0': '下雨了' }, self: { '2.1.0.0': 0, '2.1.0.1': 1, '2.2.0.0': 0.75, '2.2.0.1': 0.5, '2.3.0.0': 1 } },
+    { name: 'đúng hết', answers: { '0.0.0.0': 0, '0.0.0.1': 1, '0.1.0.0': 0, '1.0.0.0': 0, '1.0.0.1': 1, '1.1.0.0': 2, '2.0.0.0': '朋友', '2.0.0.1': '书' }, self: { '2.1.0.0': 1, '2.1.0.1': 1, '2.2.0.0': 1, '2.2.0.1': 1, '2.3.0.0': 1 } },
+  ].map((c) => { const scores = sectionScores(paper, c.answers, c.self); return { ...c, scores, average: average(scores) } }),
+  same: [['你好！', '你好', true], [' 你 好 ', '你好。', true], ['', '', false], ['。', '。', false], ['你', '你好', false]].map(([a, b, want]) => { if (sameText(a, b) !== want) throw Error(a); return [a, b, want] }),
+  han: [['我有2个apple，很好。', 5], ['', 0]].map(([s, n]) => { if (hanCount(s) !== n) throw Error(s); return [s, n] }),
+}
+const { syllableKey } = await app.load('audio')
+const syllables = [['mǎ', 'ma3'], ['lǜ', 'lv4'], ['nǚ', 'nv3'], ['ma', 'ma5'], ['ér', 'er2'], ['Xī', 'xi1']].map(([a, b]) => { if (syllableKey(a) !== b) throw Error(a); return [a, b] })
+const backup = {
+  app: 'hoctiengtrung', version: 1, exportedAt: START,
+  cards: [
+    { key: 'w:学习', due: START + D, stability: 3.25, difficulty: 5.5, reps: 2, lapses: 1, state: 2, step: 0, lastReview: START, addedAt: START - D, suspended: false },
+    { key: 'c:7', due: START, stability: 0, difficulty: 0, reps: 0, lapses: 0, state: 0, step: 0, lastReview: 0, addedAt: START, suspended: true },
+  ],
+  logs: [{ cardKey: 'w:学习', rating: 3, reviewedAt: START, day: '2023-11-14', stateBefore: 1, scheduledDays: 1 }],
+  custom: [{ id: 7, simplified: '芒果', pinyin: 'mángguǒ', meaning: 'xoài', note: 'chợ', createdAt: START }],
+  lessons: [{ level: 1, lesson: 1, completedAt: START, bestScore: 90 }],
+  flags: [{ key: 'pinyin_done', value: START }, { key: 'g:1', value: START }],
+}
+writeFileSync(resolve(import.meta.dirname, '../../tools/testdata/vectors.json'), JSON.stringify({ fsrs, pinyin, search, remap, next, exam, syllables, backup }, null, 1) + '\n')
+await app.close()

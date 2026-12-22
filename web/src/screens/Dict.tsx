@@ -35,7 +35,7 @@ export function Dict() {
       </header>
       <main class="page-body flush">
         {!query.trim() ? (
-          <EmptyState title="Từ điển Trung – Việt" body="Hơn 120.000 mục từ, tra được bằng chữ Hán, pinyin không dấu hoặc nghĩa tiếng Việt. Hoạt động hoàn toàn offline." />
+          <EmptyState title="Từ điển Trung – Việt" body="Hơn 120.000 mục từ, tra được bằng chữ Hán, pinyin hoặc nghĩa tiếng Việt, gõ có dấu hay không dấu đều được. Hoạt động hoàn toàn offline." />
         ) : results.length === 0 ? (
           <EmptyState title="Không tìm thấy" body={'Thử gõ pinyin không dấu, ví dụ "xuexi" cho 学习.'} />
         ) : (

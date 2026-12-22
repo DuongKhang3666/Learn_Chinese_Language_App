@@ -28,7 +28,7 @@ function SearchForm({ initial = '' }: { initial?: string }) {
 
 // ---------------------------------------------------------------- mục lục
 
-const TABS = ['Theo bài HSK', 'Theo số nét', 'Từ đã học', 'Đã luyện']
+const TABS = ['Theo bài HSK', 'HSK viết tay', 'Theo số nét', 'Từ đã học', 'Đã luyện']
 const STROKE_BUCKETS: [number, number][] = [[1, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14, 99]]
 const bucketName = ([a, b]: [number, number]) => (b >= 99 ? `Từ ${a} nét trở lên` : `${a}–${b} nét`)
 
@@ -95,6 +95,20 @@ function WritingIndex() {
       })}
       {st.tab === 1 && (
         <>
+          <p class="small muted">1.200 chữ đề cương HSK mới yêu cầu viết được bằng tay (từ cấp 2). Chữ còn lại chỉ cần đọc và gõ được.</p>
+          {[...groupBy(index.filter((c) => c.writeLevel > 0), (c) => c.writeLevel)].sort((a, b) => a[0] - b[0]).map(([level, chars]) => {
+            const key = `W${level}`
+            return (
+              <GroupSection key={key} title={R.levelName(level)} subtitle={`${chars.length} chữ viết tay`}
+                chars={chars} practiced={practiced} open={open.has(key)} onToggle={() => toggle(key)}>
+                <CharGrid chars={chars} practiced={practiced} onPick={pick} />
+              </GroupSection>
+            )
+          })}
+        </>
+      )}
+      {st.tab === 2 && (
+        <>
           <p class="small muted">Chữ ít nét dễ viết hơn — nên bắt đầu từ nhóm đầu. Trong mỗi nhóm, chữ thông dụng (HSK thấp) đứng trước.</p>
           {STROKE_BUCKETS.map((range) => {
             const chars = index.filter((c) => c.strokes >= range[0] && c.strokes <= range[1])
@@ -111,8 +125,8 @@ function WritingIndex() {
           })}
         </>
       )}
-      {st.tab === 2 && <LearnedTab index={index} learned={learned} practiced={practiced} onPick={pick} />}
-      {st.tab === 3 && <PracticedTab index={index} practiced={practiced} onPick={pick} />}
+      {st.tab === 3 && <LearnedTab index={index} learned={learned} practiced={practiced} onPick={pick} />}
+      {st.tab === 4 && <PracticedTab index={index} practiced={practiced} onPick={pick} />}
     </Page>
   )
 }
@@ -285,7 +299,7 @@ function CharPractice({ ch, practiced }: { ch: CharInfo; practiced: boolean }) {
         <>
           <div class="row gap">
             <div class={`title-s grow ${finished ? 'accent' : ''}`}>
-              {finished ? `Hoàn thành! Sai ${progress.mistakes} lần 🎉` : `Nét ${progress.done + 1}/${data.strokes.length} · Sai ${progress.mistakes}`}
+              {finished ? `Hoàn thành! Sai ${progress.mistakes} lần` : `Nét ${progress.done + 1}/${data.strokes.length} · Sai ${progress.mistakes}`}
             </div>
           </div>
           <Switch label="Hiện mẫu" checked={showOutline} onChange={(v) => { outlinePref = v; setShowOutline(v) }} />

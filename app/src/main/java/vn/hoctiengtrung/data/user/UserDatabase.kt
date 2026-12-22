@@ -223,6 +223,12 @@ interface UserDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertLessons(list: List<LessonProgressEntity>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertFlags(list: List<FlagEntity>)
 
+    /** Thay toàn bộ tiến độ bài từ vựng và thêm cờ (chuyển sang cách xếp bài mới). */
+    @Transaction
+    suspend fun replaceLessons(lessons: List<LessonProgressEntity>, flags: List<FlagEntity>) {
+        clearLessons(); insertLessons(lessons); insertFlags(flags)
+    }
+
     @Transaction
     suspend fun replaceAll(
         cards: List<CardEntity>,

@@ -2,7 +2,7 @@
 Kiểm tra nội dung biên soạn tay trong tools/curated/ trước khi tạo content.db.
 
 Cách dùng:
-    python -I tools/check_curated.py [reading|grammar|examples] [cấp…]
+    python -I tools/check_curated.py [reading|grammar|examples|pics] [cấp…]
 
 - reading_*.json : mọi từ (token cách nhau bởi dấu cách) phải là từ HSK đã học tới vị trí bài đọc
                    (cấp thấp hơn, hoặc cùng cấp và bài <= "after"), hoặc nằm trong "names" của bài.
@@ -29,6 +29,24 @@ DICT = {s for (s,) in db.execute("SELECT simplified FROM dict")} | set(WORDS)
 LESSONS = dict(db.execute("SELECT level, MAX(lesson) FROM words GROUP BY level"))
 
 
+CHARS = {}
+for _s, (_lv, _ls) in WORDS.items():
+    if _lv < 8:
+        for _c in _s:
+            CHARS[_c] = min(CHARS.get(_c, (9, 0)), (_lv, _ls))
+
+
+def pos(t):
+    """Vị trí (cấp, bài) sớm nhất mà người học hiểu được từ `t`; None nếu không có trong từ điển.
+    Từ ngoài đề cương (cấp 8 hoặc chỉ có trong từ điển) tính là hiểu được khi đã gặp đủ các chữ của nó."""
+    w = WORDS.get(t)
+    if w and w[0] < 8:
+        return w
+    if t not in DICT and not all(c in CHARS for c in t if HAN.match(c)):
+        return None
+    return max((CHARS.get(c, (9, 0)) for c in t if HAN.match(c)), default=(1, 1))
+
+
 def clean(t):
     return t.split("|", 1)[0]
 
@@ -53,7 +71,7 @@ def check_reading(levels):
             names = set(it.get("names", []))
             bad = Counter()
             n = 0
-            texts = [para["zh"] for para in it["body"]] + [para.get("sp", "") for para in it["body"]] + [it["titleZh"]]
+            texts = [para["zh"] for para in it["body"]] + [it["titleZh"]]
             for z in texts:
                 for t in z.split():
                     t = clean(t)
@@ -62,9 +80,9 @@ def check_reading(levels):
                     n += 1
                     if t in names:
                         continue
-                    w = WORDS.get(t)
+                    w = pos(t)
                     if w is None:
-                        bad[t + ("?" if t not in DICT else "")] += 1
+                        bad[t + "?"] += 1
                     elif w[0] > lv or (w[0] == lv and w[1] > after):
                         bad[f"{t}({'7-9' if w[0] == 7 else w[0]}:{w[1]})"] += 1
             for q in it["questions"]:
@@ -97,10 +115,10 @@ def check_grammar(levels):
                     t = clean(t)
                     if not is_word(t) or NUM.match(t):
                         continue
-                    w = WORDS.get(t)
-                    if w is None and t not in DICT:
+                    w = pos(t)
+                    if w is None:
                         bad.append(t + "?")
-                    elif w is not None and w[0] > lv:
+                    elif w[0] > lv:
                         bad.append(f"{t}({w[0]})")
             if bad:
                 total += len(bad)
@@ -115,18 +133,21 @@ def check_examples(levels):
     missing_target = no_dict = above = rows = 0
     seen = Counter()
     for fn in sorted(os.listdir(CUR)):
-        m = re.match(r"examples_(\d)", fn)
+        m = re.match(r"(?:examples_|words_n)(\d)", fn)
         if not m or (levels and int(m.group(1)) not in levels):
             continue
+        zh_col = 1 if fn.startswith("examples") else 3  # words_n*: chữ, Hán Việt, nghĩa, câu, dịch
         for ln, line in enumerate(open(os.path.join(CUR, fn), encoding="utf-8"), 1):
             line = line.rstrip("\r\n")
             if not line.strip() or line.startswith("#"):
                 continue
             cols = line.split("\t")
-            if len(cols) < 3:
+            if len(cols) < zh_col + 2:
                 print(f"  {fn}:{ln} thiếu cột")
                 continue
-            k, zh, vi = cols[0].strip(), cols[1].strip(), cols[2].strip()
+            k, zh, vi = cols[0].strip(), cols[zh_col].strip(), cols[zh_col + 1].strip()
+            if not zh and zh_col == 3:
+                continue
             rows += 1
             seen[k] += 1
             if k not in WORDS:
@@ -152,6 +173,20 @@ def check_examples(levels):
     print(f"examples: {rows} câu, thiếu từ đích {missing_target}, token lạ {no_dict}, từ vượt cấp {above}, từ có >1 câu: {len(dup)}")
 
 
+def check_pics():
+    """Mọi emoji và ảnh (@tên) trong đề thi phải có hình trong assets/pic."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from build_pics import OUT, needed, photos
+    names = {r["tên"] for r in photos()}
+    used = set()
+    for fn in sorted(os.listdir(CUR)):
+        if fn.startswith("exam_"):
+            used |= set(re.findall(r"@([a-z0-9-]+)", open(os.path.join(CUR, fn), encoding="utf-8").read()))
+    want = set(needed()) | used
+    missing = [w for w in sorted(want) if not os.path.exists(os.path.join(OUT, w + ".webp"))]
+    print(f"hình: {len(want)} cần, thiếu {missing}, ảnh chưa ghi nguồn {sorted(used - names)}, ảnh không dùng {sorted(names - used)}")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
@@ -162,3 +197,5 @@ if __name__ == "__main__":
         check_grammar(lv)
     if what in ("examples", "all"):
         check_examples(lv)
+    if what in ("pics", "all"):
+        check_pics()

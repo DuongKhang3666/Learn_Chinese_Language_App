@@ -1,5 +1,18 @@
 package vn.hoctiengtrung.ui.course
 
+import vn.hoctiengtrung.ui.quiz.WordLine
+import vn.hoctiengtrung.ui.components.StepContent
+import vn.hoctiengtrung.ui.components.StudyBar
+import vn.hoctiengtrung.ui.components.AnswerSheet
+import vn.hoctiengtrung.ui.theme.extraColors
+import vn.hoctiengtrung.ui.components.Celebrate
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Switch
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,12 +28,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,7 +56,6 @@ import vn.hoctiengtrung.data.PathItem
 import vn.hoctiengtrung.data.Repository
 import vn.hoctiengtrung.data.StudyItem
 import vn.hoctiengtrung.reminder.levelName
-import vn.hoctiengtrung.tts.Speaker
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.Routes
 import vn.hoctiengtrung.ui.components.BackTopBar
@@ -62,7 +73,13 @@ import vn.hoctiengtrung.ui.quiz.buildQuestions
 class LessonVM(private val repo: Repository, val level: Int, val lesson: Int) : ViewModel() {
     enum class Phase { OVERVIEW, LEARN, QUIZ, RESULT }
 
+    /** Cả bài. */
+    var all by mutableStateOf<List<StudyItem>>(emptyList()); private set
+    /** Từ đã học từ trước (ở bài khác hoặc tự thêm). */
+    var known by mutableStateOf<Set<String>>(emptySet()); private set
+    /** Các từ học và kiểm tra lần này: mặc định bỏ qua từ đã biết. */
     var words by mutableStateOf<List<StudyItem>>(emptyList()); private set
+    var topic by mutableStateOf(""); private set
     var phase by mutableStateOf(Phase.OVERVIEW)
     var learnIndex by mutableIntStateOf(0)
     var questions by mutableStateOf<List<Question>>(emptyList()); private set
@@ -78,15 +95,20 @@ class LessonVM(private val repo: Repository, val level: Int, val lesson: Int) : 
 
     init {
         viewModelScope.launch {
-            words = repo.lessonWords(level, lesson)
+            all = repo.lessonWords(level, lesson)
+            known = repo.learnedKeys(all.map { it.key })
+            words = all.filter { it.key !in known }.ifEmpty { all }
+            topic = repo.lessonInfo(level, lesson)?.title.orEmpty()
             alreadyDone = repo.isLessonDone(level, lesson)
             loading = false
         }
     }
 
+    fun studyAll(on: Boolean) { words = if (on) all else all.filter { it.key !in known } }
+
     fun startQuiz() {
         viewModelScope.launch {
-            pool = words + repo.distractors(level, 30)
+            pool = all + repo.distractors(level, 30)
             questions = buildQuestions(words.shuffled(), pool)
             qIndex = 0; chosen = -1
             results.clear(); wrong.clear(); requeued.clear()
@@ -129,7 +151,22 @@ fun LessonScreen(nav: Nav, level: Int, lesson: Int) {
     val vm: LessonVM = viewModel(key = "lesson-$level-$lesson") { LessonVM(container.repository, level, lesson) }
     val title = "${levelName(level)} · Bài $lesson"
 
-    Scaffold(topBar = { BackTopBar(title, onBack = { nav.back() }) }) { padding ->
+    Scaffold(
+        topBar = {
+            when {
+                !vm.loading && vm.phase == LessonVM.Phase.LEARN -> StudyBar(title, vm.learnIndex + 1, vm.words.size, onBack = { nav.back() })
+                !vm.loading && vm.phase == LessonVM.Phase.QUIZ -> StudyBar(title, vm.qIndex + 1, vm.questions.size, onBack = { nav.back() })
+                else -> BackTopBar(title, onBack = { nav.back() })
+            }
+        },
+        bottomBar = {
+            val q = vm.questions.getOrNull(vm.qIndex)
+            if (vm.phase == LessonVM.Phase.QUIZ && vm.chosen >= 0 && q != null) {
+                val ok = vm.chosen == q.answerIndex
+                AnswerSheet(ok, if (vm.qIndex + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả", { vm.nextQuestion() }, if (ok) null else ({ WordLine(q.item) }))
+            }
+        },
+    ) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
             if (vm.loading) {
                 CircularProgressIndicator(Modifier.align(Alignment.Center))
@@ -167,16 +204,29 @@ private fun Overview(vm: LessonVM) {
                         }
                     }
                     if (vm.alreadyDone) {
-                        Text("Bạn đã học bài này — có thể xem lại hoặc làm lại bài kiểm tra.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
+                        Text("Bạn đã học bài này. Có thể xem lại hoặc làm lại bài kiểm tra.", style = MaterialTheme.typography.bodySmall, color = extraColors.ok)
                     }
-                    Text("${vm.words.size} từ trong bài", style = MaterialTheme.typography.titleMedium)
+                    val fresh = vm.all.size - vm.known.size
+                    if (vm.topic.isNotEmpty()) Text(vm.topic, style = MaterialTheme.typography.headlineSmall)
+                    Text(
+                        "${vm.all.size} từ" + if (vm.known.isNotEmpty() && fresh > 0) " · $fresh từ mới" else "",
+                        style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
+                    )
                     Text(
                         "Xem từng thẻ, nghe phát âm, rồi làm bài kiểm tra nhanh. Kết quả sẽ được đưa vào lịch ôn tập.",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (!vm.alreadyDone && vm.known.isNotEmpty() && fresh > 0) {
+                        SectionCard(modifier = Modifier.padding(top = 12.dp), padding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("Học lại cả ${vm.known.size} từ đã biết", modifier = Modifier.weight(1f))
+                                Switch(checked = vm.words.size == vm.all.size, onCheckedChange = { vm.studyAll(it) })
+                            }
+                        }
+                    }
                 }
             }
-            itemsIndexed(vm.words, key = { _, w -> w.key }) { i, w ->
+            itemsIndexed(vm.all, key = { _, w -> w.key }) { i, w ->
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -185,8 +235,9 @@ private fun Overview(vm: LessonVM) {
                     Text(w.hanzi, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.width(96.dp))
                     Column(Modifier.weight(1f)) {
                         PinyinText(w.pinyin, style = MaterialTheme.typography.bodyLarge)
-                        Text(w.meaning, style = MaterialTheme.typography.bodySmall, maxLines = 1, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(w.meaning, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                    if (w.key in vm.known) Icon(Icons.Filled.Check, contentDescription = "Đã học", tint = extraColors.ok, modifier = Modifier.size(20.dp))
                 }
                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
             }
@@ -204,25 +255,11 @@ private fun Learn(vm: LessonVM, onWrite: (String) -> Unit) {
     val settings = LocalSettings.current
     val item = vm.words.getOrNull(vm.learnIndex) ?: return
     LaunchedEffect(item.key) {
-        if (settings.autoPlayAudio && speaker.status.value == Speaker.Status.READY) speaker.speak(item.hanzi)
+        if (settings.autoPlayAudio && speaker.canSpeak(item.hanzi)) speaker.speak(item.hanzi)
     }
     Column(Modifier.fillMaxSize()) {
-        LinearProgressIndicator(
-            progress = { (vm.learnIndex + 1f) / vm.words.size },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        )
-        Text(
-            "${vm.learnIndex + 1}/${vm.words.size}",
-            style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp),
-        )
-        Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            SectionCard {
-                WordDetails(item, Modifier.fillMaxWidth(), onWrite = onWrite)
-            }
+        StepContent(vm.learnIndex, Modifier.weight(1f)) { i ->
+            vm.words.getOrNull(i)?.let { w -> SectionCard { WordDetails(w, Modifier.fillMaxWidth(), onWrite = onWrite) } }
         }
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(
@@ -240,30 +277,8 @@ private fun Learn(vm: LessonVM, onWrite: (String) -> Unit) {
 
 @Composable
 private fun Quiz(vm: LessonVM) {
-    val q = vm.questions.getOrNull(vm.qIndex) ?: return
-    Column(Modifier.fillMaxSize()) {
-        LinearProgressIndicator(
-            progress = { (vm.qIndex + 1f) / vm.questions.size },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        )
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
-            QuestionView(q, vm.chosen, onChoose = { vm.choose(it) })
-        }
-        if (vm.chosen >= 0) {
-            val ok = vm.chosen == q.answerIndex
-            Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                Text(
-                    if (ok) "Chính xác! 👍" else "Chưa đúng — ${q.item.hanzi} (${q.item.pinyin}): ${q.item.meaning}",
-                    color = if (ok) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 3,
-                )
-                Spacer(Modifier.height(8.dp))
-                Button(onClick = { vm.nextQuestion() }, modifier = Modifier.fillMaxWidth()) {
-                    Text(if (vm.qIndex + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả")
-                }
-            }
-        }
+    StepContent(vm.qIndex) { i ->
+        vm.questions.getOrNull(i)?.let { q -> QuestionView(q, if (i == vm.qIndex) vm.chosen else -1, onChoose = { vm.choose(it) }) }
     }
 }
 
@@ -275,8 +290,9 @@ private fun Result(vm: LessonVM, nav: Nav) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(if (correct == vm.words.size) "🎉" else "💪", style = MaterialTheme.typography.displayLarge)
+        Celebrate(if (correct == vm.words.size) "满分" else "完成")
         Text("Hoàn thành bài ${vm.lesson}!", style = MaterialTheme.typography.headlineSmall)
+        if (vm.topic.isNotEmpty()) Text(vm.topic, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Đúng $correct/${vm.words.size} từ ngay lần đầu", style = MaterialTheme.typography.titleMedium)
         Text(
             "Các từ đã được thêm vào lịch ôn tập. Từ trả lời sai sẽ được hỏi lại sớm hơn.",

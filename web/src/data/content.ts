@@ -11,23 +11,30 @@ declare const __CONTENT_GZ_SIZE__: number
 
 export interface Word {
   id: number; simplified: string; traditional: string; pinyin: string; pinyinPlain: string
-  hanViet: string; meaningVi: string; meaningEn: string; pos: string; level: number; lesson: number; orderInLevel: number
+  hanViet: string; meaningVi: string; meaningEn: string; pos: string; level: number; lesson: number; orderInLevel: number; searchText: string; topic: number
 }
 export interface Example { id: number; wordId: number; zh: string; pinyin: string; translation: string; lang: string; seg: string }
 /** Câu ví dụ kèm từ đích (bài tập mức câu, đề thi thử). */
 export interface SentenceRow { id: number; zh: string; pinyin: string; translation: string; seg: string; word: string; wordPinyin: string; wordMeaning: string; level: number }
-export interface CharInfo { ch: string; hanViet: string; pinyin: string; meaningVi: string; strokes: string }
-export interface DictEntry { id: number; simplified: string; traditional: string; pinyin: string; pinyinPlain: string; meaningVi: string }
+export interface CharInfo { ch: string; hanViet: string; pinyin: string; meaningVi: string; strokes: string; level: number; writeLevel: number }
+export interface DictEntry { id: number; simplified: string; traditional: string; pinyin: string; pinyinPlain: string; meaningVi: string; searchText: string }
 export interface Grammar { id: number; level: number; afterLesson: number; orderNo: number; title: string; pattern: string; body: string; examples: string }
 /**
  * Bài đọc: body = JSON [{t: [[từ, pinyin], …], vi, sp?}] (mỗi phần tử là một đoạn / một lượt thoại),
  * questions = JSON [{q, o: [...], a}].
  */
 export interface Reading { id: number; level: number; afterLesson: number; orderNo: number; title: string; titleZh: string; body: string; questions: string }
-export interface LessonInfo { level: number; lesson: number; wordCount: number }
+/** Một bài từ vựng: thuộc chặng unitNo (tên unit), tên bài title. */
+export interface LessonInfo { level: number; lesson: number; unitNo: number; unit: string; title: string; wordCount: number }
+/** Chủ đề từ vựng, dùng chung cho mọi cấp. */
+export interface Topic { id: number; name: string }
+/** Đề thi thử soạn sẵn; data = JSON, xem screens/Exam.tsx. */
+export interface ExamRow { id: number; level: number; no: number; data: string }
+/** Bản ghi âm người thật: nằm ở byte start, dài size trong audio/<pack>.bin (MP3). */
+export interface AudioRow { text: string; pack: string; start: number; size: number }
 export interface LevelCount { level: number; total: number }
 /** Chữ có dữ liệu nét; số nét = số đường "M " trong JSON của Make Me a Hanzi. */
-export interface WritingCharRow { ch: string; pinyin: string; hanViet: string; meaningVi: string; strokeCount: number }
+export interface WritingCharRow { ch: string; pinyin: string; hanViet: string; meaningVi: string; strokeCount: number; writeLevel: number }
 export interface WordPos { simplified: string; level: number; lesson: number }
 
 const CACHE = 'hoctiengtrung-content'
@@ -43,6 +50,9 @@ async function gunzip(data: Uint8Array): Promise<Uint8Array> {
   return gunzipSync(data)
 }
 
+/** Đúng là file dữ liệu (gzip, hoặc SQLite đã được giải nén sẵn), không phải trang báo lỗi của mạng hay máy chủ. */
+const looksValid = (d: Uint8Array) => d.length > 1_000_000 && ((d[0] === 0x1f && d[1] === 0x8b) || (d[0] === 0x53 && d[1] === 0x51))
+
 /** Tải (hoặc lấy từ bộ nhớ đệm) file dữ liệu, báo tiến độ 0..1. */
 async function fetchContent(onProgress: (p: number) => void): Promise<Uint8Array> {
   const url = new URL(__CONTENT_URL__, document.baseURI).href
@@ -51,8 +61,9 @@ async function fetchContent(onProgress: (p: number) => void): Promise<Uint8Array
     cache = await caches.open(CACHE)
     const hit = await cache.match(url)
     if (hit) {
-      onProgress(1)
-      return new Uint8Array(await hit.arrayBuffer())
+      const saved = new Uint8Array(await hit.arrayBuffer())
+      if (looksValid(saved)) { onProgress(1); return saved }
+      await cache.delete(url) // bản lưu hỏng: tải lại
     }
   } catch {
     cache = null
@@ -74,6 +85,8 @@ async function fetchContent(onProgress: (p: number) => void): Promise<Uint8Array
   const buf = new Uint8Array(got)
   let off = 0
   for (const c of chunks) { buf.set(c, off); off += c.length }
+
+  if (!looksValid(buf)) throw new Error('Dữ liệu tải về bị lỗi')
 
   if (cache) {
     try {
@@ -118,7 +131,12 @@ function inChunks<T>(list: string[], f: (marks: string, chunk: string[]) => T[])
 }
 
 export const content = {
-  lessons: () => all<LessonInfo>('SELECT level, lesson, COUNT(*) AS wordCount FROM words GROUP BY level, lesson ORDER BY level, lesson'),
+  exams: () => all<ExamRow>('SELECT * FROM exams ORDER BY level, no'),
+  topics: () => all<Topic>('SELECT * FROM topics ORDER BY id'),
+  topicWords: (topic: number) => all<Word>('SELECT * FROM words WHERE topic = ? ORDER BY id', [topic]),
+  wordTopics: () => all<{ simplified: string; topic: number; level: number }>('SELECT simplified, topic, level FROM words'),
+  audio: () => all<AudioRow>('SELECT * FROM audio'),
+  lessons: () => all<LessonInfo>('SELECT * FROM lessons ORDER BY level, lesson'),
   levelCounts: () => all<LevelCount>('SELECT level, COUNT(*) AS total FROM words GROUP BY level ORDER BY level'),
   lessonWords: (level: number, lesson: number) =>
     all<Word>('SELECT * FROM words WHERE level = ? AND lesson = ? ORDER BY orderInLevel', [level, lesson]),
@@ -142,19 +160,26 @@ export const content = {
   searchWordsPrefix: (q: string, plain: string) =>
     all<Word>(
       `SELECT * FROM words WHERE simplified LIKE ? || '%' OR traditional LIKE ? || '%'
-       OR pinyinPlain LIKE ? || '%' ORDER BY length(simplified), level LIMIT 30`, [q, q, plain]),
+       OR pinyinPlain LIKE ? || '%' ORDER BY pinyinPlain <> ?, length(simplified), level LIMIT 30`, [q, q, plain, plain]),
   searchWordsMeaning: (q: string) =>
     all<Word>(`SELECT * FROM words WHERE meaningVi LIKE '%' || ? || '%' ORDER BY level, length(simplified) LIMIT 40`, [q]),
+  /** Tra không dấu: q là các từ đã bỏ dấu; khớp trọn từ trước, đầu từ sau. */
+  searchWordsPlain: (q: string) =>
+    all<Word>(`SELECT * FROM words WHERE searchText LIKE '% ' || ? || '%'
+       ORDER BY searchText NOT LIKE '% ' || ? || ' %', level, length(simplified) LIMIT 40`, [q, q]),
+  searchDictPlain: (q: string) =>
+    all<DictEntry>(`SELECT * FROM dict WHERE searchText LIKE '% ' || ? || '%'
+       ORDER BY searchText NOT LIKE '% ' || ? || ' %', length(simplified), id LIMIT 40`, [q, q]),
   searchDictPrefix: (q: string, plain: string) =>
     all<DictEntry>(
       `SELECT * FROM dict WHERE simplified LIKE ? || '%' OR traditional LIKE ? || '%'
-       OR pinyinPlain LIKE ? || '%' ORDER BY length(simplified), id LIMIT 40`, [q, q, plain]),
+       OR pinyinPlain LIKE ? || '%' ORDER BY pinyinPlain <> ?, length(simplified), id LIMIT 40`, [q, q, plain, plain]),
   searchDictMeaning: (q: string) =>
     all<DictEntry>(`SELECT * FROM dict WHERE meaningVi LIKE '%' || ? || '%' ORDER BY length(simplified), id LIMIT 40`, [q]),
   dictExact: (s: string) => all<DictEntry>('SELECT * FROM dict WHERE simplified = ? OR traditional = ? ORDER BY id', [s, s]),
   writingChars: () =>
     all<WritingCharRow>(
-      `SELECT ch, pinyin, hanViet, meaningVi, (length(strokes) - length(replace(strokes, '"M ', ''))) / 3 AS strokeCount
+      `SELECT ch, pinyin, hanViet, meaningVi, (length(strokes) - length(replace(strokes, '"M ', ''))) / 3 AS strokeCount, writeLevel
        FROM chars WHERE strokes != ''`),
   wordPositions: () => all<WordPos>('SELECT simplified, level, lesson FROM words ORDER BY level, lesson, orderInLevel'),
   grammarAll: () => all<Grammar>('SELECT * FROM grammar ORDER BY level, afterLesson, orderNo'),

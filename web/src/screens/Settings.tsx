@@ -1,6 +1,7 @@
-import { useRef, useState } from 'preact/hooks'
-import { ChartLine, Bookmark, TriangleAlert, FileText, ListChecks, Shuffle, Trophy, PenLine, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
+import { useEffect, useRef, useState } from 'preact/hooks'
+import { ChartLine, CircleCheck, ChevronRight, Bookmark, TriangleAlert, FileText, Tags, ListChecks, Shuffle, Trophy, PenLine, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
+import { audioPacks, refreshSavedPacks, savedPacks, savePack } from '../data/audio'
 import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
 import { settings, updateSettings } from '../data/settings'
 import { refreshVoice, speak, ttsStatus, ttsVoiceName, zhVoiceList } from '../data/tts'
@@ -34,15 +35,16 @@ export function Settings() {
         <p class="small muted">Cao hơn = nhớ chắc hơn nhưng phải ôn nhiều hơn. 90% là mức khuyên dùng.</p>
         <Switch label="Hiện âm Hán Việt" checked={s.showHanViet} onChange={(v) => updateSettings({ showHanViet: v })} />
         <Switch label="Tô màu pinyin theo thanh điệu" checked={s.toneColors} onChange={(v) => updateSettings({ toneColors: v })} />
+        {'vibrate' in navigator && <Switch label="Rung nhẹ khi trả lời" checked={s.haptics} onChange={(v) => updateSettings({ haptics: v })} />}
       </Card>
 
       <h2 class="section-title">Phát âm</h2>
       <Card>
-        <div>
-          {status === 'ready' && `✅ Sẵn sàng · ${ttsVoiceName.value}`}
+        <div class="row gap">
+          {status === 'ready' && <><CircleCheck size={20} color="var(--ok, var(--secondary))" /> <span>Sẵn sàng · {ttsVoiceName.value}</span></>}
           {status === 'loading' && 'Đang tìm giọng đọc…'}
-          {status === 'missing' && '⚠️ Chưa có giọng tiếng Trung'}
-          {status === 'unavailable' && '⚠️ Trình duyệt không hỗ trợ đọc văn bản'}
+          {status === 'missing' && <><TriangleAlert size={20} class="accent-tone" /> <span>Chưa có giọng tiếng Trung</span></>}
+          {status === 'unavailable' && <><TriangleAlert size={20} class="accent-tone" /> <span>Trình duyệt không hỗ trợ đọc văn bản</span></>}
         </div>
         <Switch label="Tự động phát âm" checked={s.autoPlayAudio} onChange={(v) => updateSettings({ autoPlayAudio: v })} />
         <div>Tốc độ đọc: <b>{s.ttsRate.toFixed(1).replace('.', ',')}×</b></div>
@@ -59,6 +61,9 @@ export function Settings() {
           </>
         )}
         <button type="button" class="btn outlined" onClick={() => speak('你好，欢迎学习中文！')}>Nghe thử</button>
+        <Switch label="Giọng người thật cho từ vựng" checked={s.humanVoice} onChange={(v) => updateSettings({ humanVoice: v })} />
+        <p class="small muted">Hơn 7.000 từ có bản ghi âm của người bản ngữ. Từ chưa có bản ghi, câu và bài đọc dùng giọng máy.</p>
+        {s.humanVoice && <VoicePacks />}
         <p class="small muted">
           Thiếu giọng? iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung → tải "Tingting" (bản Nâng cao nghe tự nhiên hơn).
           Android: cài giọng Trung (Phổ thông) cho "Dịch vụ lời nói của Google".
@@ -98,8 +103,8 @@ export function Settings() {
 
       <h2 class="section-title">Nguồn dữ liệu</h2>
       <p class="small muted">
-        Từ vựng HSK 3.0: complete-hsk-vocabulary (MIT) · Từ điển Trung–Việt: CVDICT (CC BY-SA 4.0) · Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan ·
-        Câu ví dụ: Tatoeba (CC BY 2.0 FR) · Nét viết: Make Me a Hanzi (Arphic Public License) · Ôn tập: thuật toán FSRS-5.
+        Đề cương HSK 2025: ofou/hsk (MIT), theo chinesetest.cn · Dữ liệu từ: complete-hsk-vocabulary (MIT) · Từ điển Trung–Việt: CVDICT (CC BY-SA 4.0) · Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan ·
+        Hình minh hoạ: Fluent Emoji của Microsoft (MIT), ảnh chụp từ Wikimedia Commons (CC0, phạm vi công cộng) · Câu ví dụ: Tatoeba (CC BY 2.0 FR) · Nét viết: Make Me a Hanzi (Arphic Public License) · Giọng người thật: audio-cmn của Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez (CC BY-SA 4.0) · Cấu trúc đề thi: 汉考国际 (chinesetest.cn), câu hỏi do app tự soạn · Ôn tập: thuật toán FSRS-5.
       </p>
       <p class="small muted center">Phiên bản {__APP_VERSION__}</p>
 
@@ -119,36 +124,70 @@ export function Settings() {
   )
 }
 
-function Entry({ icon, title, subtitle, to }: { icon: ComponentChildren; title: string; subtitle: string; to: string }) {
+/** Tải trước các gói giọng người thật để nghe khi không có mạng. */
+function VoicePacks() {
+  const [busy, setBusy] = useState(false)
+  useEffect(() => { void refreshSavedPacks() }, [])
+  const saved = savedPacks.value
+  const mb = (list: typeof audioPacks) => (list.reduce((n, p) => n + p.size, 0) / 1e6).toFixed(0)
+  const rest = audioPacks.filter((p) => !saved.has(p.name))
+  if (rest.length === 0) return <p class="small">Đã tải đủ giọng người thật, nghe được khi không có mạng.</p>
   return (
-    <Card onClick={() => nav.go(to)}>
-      <div class="row gap">
-        <span class="accent-primary">{icon}</span>
-        <div class="grow">
-          <div class="title-m">{title}</div>
-          <div class="small muted">{subtitle}</div>
-        </div>
-      </div>
-    </Card>
+    <>
+      <p class="small">Đã tải {saved.size}/{audioPacks.length} gói. Gói của mỗi cấp tự tải khi bạn học tới cấp đó.</p>
+      <button type="button" class="btn outlined" disabled={busy} onClick={async () => {
+        setBusy(true)
+        let ok = true
+        for (const p of rest) ok = (await savePack(p.name)) && ok
+        setBusy(false)
+        toast(ok ? 'Đã tải đủ giọng người thật' : 'Chưa tải hết — kiểm tra mạng rồi thử lại')
+      }}>{busy ? 'Đang tải…' : `Tải hết để nghe offline (${mb(rest)} MB)`}</button>
+    </>
   )
 }
+
+const GROUPS: { title: string; tone: string; items: [ComponentChildren, string, string, string][] }[] = [
+  { title: 'Của tôi', tone: 'tertiary', items: [
+    [<ChartLine />, 'Thống kê', 'Chuỗi ngày học, số từ đã thuộc, huy hiệu', '/stats'],
+    [<TriangleAlert />, 'Từ hay quên', 'Ôn riêng hoặc tạm ẩn từ đã quên nhiều lần', '/leeches'],
+    [<Bookmark />, 'Từ của tôi', 'Từ bạn tự thêm khi gặp ngoài đời', '/mywords'],
+  ] },
+  { title: 'Từ và chữ', tone: '', items: [
+    [<Tags />, 'Từ vựng theo chủ đề', 'Ăn uống, công việc, cảm xúc… của mọi cấp', '/topics'],
+    [<ListChecks />, 'Trắc nghiệm', 'Ôn nhanh bằng câu hỏi nhiều lựa chọn', '/quiz'],
+    [<PenLine />, 'Luyện viết chữ', 'Xem thứ tự nét và viết theo', '/writing/'],
+    [<Mic />, 'Nhập môn Pinyin', 'Thanh điệu, thanh mẫu, vận mẫu, luyện nghe', '/pinyin'],
+  ] },
+  { title: 'Câu và bài', tone: 'secondary', items: [
+    [<FileText />, 'Bài đọc', 'Đoạn văn, hội thoại theo cấp, có câu hỏi', '/readings'],
+    [<Shuffle />, 'Luyện câu', 'Sắp xếp câu, điền từ, nghe hiểu, đọc hiểu', '/sentences'],
+    [<NotebookPen />, 'Viết câu', 'Dịch Việt → Trung và đặt câu, có chấm điểm', '/sentencewriting'],
+    [<Speech />, 'Luyện nói', 'Đọc to câu mẫu, máy chấm từng chữ', '/speaking'],
+  ] },
+  { title: 'Thi và cài đặt', tone: 'plum', items: [
+    [<Trophy />, 'Thi thử HSK', 'Đề theo cấu trúc HSK mới, tính giờ, chấm điểm', '/exam'],
+    [<SettingsIcon />, 'Cài đặt', 'Giọng đọc, sao lưu, giao diện', '/settings'],
+  ] },
+]
 
 export function More() {
   return (
     <main class="page-body tab-page">
       <h1 class="headline">Thêm</h1>
-      <Entry icon={<ChartLine />} title="Thống kê" subtitle="Chuỗi ngày học, số từ đã thuộc, dự báo ôn tập" to="/stats" />
-      <Entry icon={<TriangleAlert />} title="Từ hay quên" subtitle="Từ đã quên nhiều lần: ôn riêng hoặc tạm ẩn" to="/leeches" />
-      <Entry icon={<Bookmark />} title="Từ của tôi" subtitle="Những từ bạn tự thêm khi gặp ngoài đời" to="/mywords" />
-      <Entry icon={<FileText />} title="Bài đọc" subtitle="Đoạn văn, hội thoại ngắn theo cấp HSK, có câu hỏi đọc hiểu" to="/readings" />
-      <Entry icon={<Shuffle />} title="Luyện câu" subtitle="Sắp xếp câu, điền từ, nghe hiểu, đọc hiểu" to="/sentences" />
-      <Entry icon={<Trophy />} title="Thi thử HSK" subtitle="Đề Nghe – Đọc – Viết có tính giờ, chấm điểm như thi thật" to="/exam" />
-      <Entry icon={<Speech />} title="Luyện nói" subtitle="Đọc to câu mẫu, máy nhận giọng và chấm từng chữ" to="/speaking" />
-      <Entry icon={<NotebookPen />} title="Viết câu" subtitle="Dịch Việt → Trung và đặt câu với từ, có chấm điểm" to="/sentencewriting" />
-      <Entry icon={<ListChecks />} title="Trắc nghiệm" subtitle="Ôn nhanh bằng câu hỏi nhiều lựa chọn" to="/quiz" />
-      <Entry icon={<PenLine />} title="Luyện viết chữ" subtitle="Xem thứ tự nét và tự viết theo" to="/writing/" />
-      <Entry icon={<Mic />} title="Nhập môn Pinyin" subtitle="Thanh điệu, thanh mẫu, vận mẫu, luyện nghe" to="/pinyin" />
-      <Entry icon={<SettingsIcon />} title="Cài đặt" subtitle="Giọng đọc, sao lưu, giao diện" to="/settings" />
+      {GROUPS.map((g) => (
+        <section key={g.title}>
+          <h2 class="section-title">{g.title}</h2>
+          <Card class="menu-list mt8">
+            {g.items.map(([icon, title, sub, to]) => (
+              <button type="button" class="list-row" key={to} onClick={() => nav.go(to)}>
+                <span class={`icon-circle ${g.tone}`}>{icon}</span>
+                <span class="grow"><span class="title-m block">{title}</span><span class="small muted block">{sub}</span></span>
+                <ChevronRight size={20} class="muted" aria-hidden="true" />
+              </button>
+            ))}
+          </Card>
+        </section>
+      ))}
     </main>
   )
 }

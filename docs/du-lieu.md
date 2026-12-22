@@ -1,0 +1,44 @@
+# Dữ liệu của app
+
+App dùng hai cơ sở dữ liệu SQLite tách riêng:
+
+| CSDL | Nội dung | Ghi chú |
+|---|---|---|
+| `content.db` | Từ vựng, câu ví dụ, chữ + nét viết, từ điển, ngữ pháp | Chỉ đọc, **tạo sẵn** và đóng gói trong `assets/` |
+| `user.db` | Thẻ ôn tập, nhật ký ôn, từ tự thêm, tiến độ bài học | Dữ liệu người dùng, nâng cấp bằng Migration |
+
+Thẻ ôn tập dùng **chữ giản thể** làm khoá (`w:学习`), không dùng id số. Nhờ vậy có thể tạo lại `content.db` mà không làm lệch tiến độ đã học.
+
+## Tạo lại `content.db`
+
+```sh
+sh tools/download_data.sh /tmp/hsk-raw          # tải dữ liệu nguồn
+python -I tools/build_content.py /tmp/hsk-raw   # ghi app/src/main/assets/content.db
+```
+
+Script đọc schema Room đã xuất ở `app/schemas/` và nội dung biên soạn tay trong `tools/curated/`:
+
+- `lessons.txt`: chia bài theo chủ đề cho HSK 1–3. `topics.tsv`: chủ đề của từng từ; HSK 4 trở lên được `tools/topic_lessons.py` chia bài từ đó. `syllabus_grammar.tsv`: đối chiếu từng điểm ngữ pháp của đề cương với bài trong app.
+- `words_*.tsv`: nghĩa tiếng Việt, âm Hán Việt và câu ví dụ cho từng từ. Mỗi dòng có dạng
+  `chữ<TAB>Hán Việt<TAB>nghĩa<TAB>câu ví dụ (các từ cách nhau bởi dấu cách)<TAB>dịch câu`.
+  Nếu một chữ đa âm cần đọc khác cách mặc định, ghi kèm cách đọc: `字|pīnyīn`, ví dụ `种|zhòng`.
+- `grammar_<cấp>.json`: các bài ngữ pháp của từng cấp HSK. Mỗi bài có `id` cố định (tiến độ lưu theo `g:<id>`) và `after` là số bài từ vựng mà bài ngữ pháp này đứng sau.
+- `reading_<cấp>.json`: các bài đọc. Mỗi bài có `id` cố định (tiến độ lưu theo `r:<id>`), `after`, `title`, `titleZh`, `body` là danh sách đoạn `{zh, vi, sp?}` (`sp` là người nói trong hội thoại), `questions` là danh sách `{q, o, a}`, và `names` là các từ được phép dùng dù ngoài phạm vi (tên riêng, số…). Trong pinyin chỉ định, `_` thay cho dấu cách: `小明|Xiǎo_Míng`.
+- `examples_<cấp>*.tsv`: câu ví dụ bổ sung, mỗi dòng `chữ<TAB>câu tách từ<TAB>dịch`.
+- `exam_<cấp>_<số>.txt`: đề thi thử, cú pháp ghi ở đầu `tools/exams.py`.
+
+Cách đọc của chữ đa âm đứng một mình chọn theo từ đứng cạnh bằng `tools/polyphones.py`. Bản ghi âm được `tools/audio_pack.py` gộp thành `app/src/main/assets/audio/*.bin`.
+
+Kiểm tra nội dung biên soạn trước khi build: `python -I tools/check_curated.py [reading|grammar|examples|pics] [cấp…]`. Bài đọc không được dùng từ chưa học. Câu ví dụ phải chứa đúng từ đích, và mọi từ đều phải có trong từ điển.
+
+Sau khi thay `content.db`, phải tăng `ContentDatabase.VERSION`. Nếu không, máy đã cài app vẫn giữ bản dữ liệu cũ.
+
+## Hình minh hoạ
+
+Emoji trong đề thi, chủ đề và huy hiệu chỉ là mã gọi hình: app hiện file `app/src/main/assets/pic/<mã Unicode>.webp` chứ không dùng emoji của máy. Ảnh chụp ghi trong đề là `@tên`, khai báo ở `tools/curated/photos.tsv` cùng tác giả, giấy phép và trang gốc. Chỉ nhận ảnh CC0 hoặc thuộc phạm vi công cộng.
+
+```sh
+python -I tools/build_pics.py --fluent <kho fluentui-emoji>    # hình emoji, cần Pillow
+python -I tools/build_pics.py --photos <thư mục ảnh gốc>       # ảnh chụp
+python -I tools/check_curated.py pics                          # kiểm tra đủ hình, đủ nguồn
+```

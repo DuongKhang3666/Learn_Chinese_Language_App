@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { defineConfig } from 'vite'
@@ -26,12 +26,40 @@ function prepareContent() {
   return { url: `data/${name}`, size: readFileSync(target).length }
 }
 
+/** Gói giọng người thật (dùng chung với Android): chép vào public/data/audio/, tên kèm hash. */
+function prepareAudio() {
+  const src = resolve(import.meta.dirname, '../app/src/main/assets/audio')
+  const outDir = resolve(import.meta.dirname, 'public/data/audio')
+  mkdirSync(outDir, { recursive: true })
+  const packs: Record<string, { url: string; size: number }> = {}
+  for (const f of readdirSync(src).filter((x) => x.endsWith('.bin'))) {
+    const raw = readFileSync(resolve(src, f))
+    const name = f.replace('.bin', '')
+    const file = `${name}-${createHash('sha256').update(raw).digest('hex').slice(0, 10)}.bin`
+    packs[name] = { url: `data/audio/${file}`, size: raw.length }
+    if (!existsSync(resolve(outDir, file))) writeFileSync(resolve(outDir, file), raw)
+  }
+  const keep = new Set(Object.values(packs).map((p) => p.url.split('/').pop()))
+  for (const f of readdirSync(outDir)) if (!keep.has(f)) rmSync(resolve(outDir, f))
+  return packs
+}
+
+/** Hình minh hoạ (dùng chung với Android): chép vào public/pic/, được lưu sẵn để dùng khi mất mạng. */
+function preparePics() {
+  const outDir = resolve(import.meta.dirname, 'public/pic')
+  rmSync(outDir, { recursive: true, force: true })
+  cpSync(resolve(import.meta.dirname, '../app/src/main/assets/pic'), outDir, { recursive: true })
+}
+
+preparePics()
 const data = prepareContent()
+const audio = prepareAudio()
 
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
   define: {
     __CONTENT_URL__: JSON.stringify(data.url),
+    __AUDIO_PACKS__: JSON.stringify(audio),
     __CONTENT_GZ_SIZE__: String(data.size),
     __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf8')).version.replace(/\.0$/, '')),
   },
@@ -44,10 +72,10 @@ export default defineConfig({
       manifest: {
         name: 'Học Tiếng Trung',
         short_name: 'Học Trung',
-        description: 'Học tiếng Trung theo HSK 3.0 — từ vựng, ngữ pháp, ôn tập FSRS, luyện viết. Chạy offline.',
+        description: 'Học tiếng Trung theo đề cương HSK mới — từ vựng, ngữ pháp, ôn tập FSRS, luyện viết. Chạy offline.',
         lang: 'vi',
-        theme_color: '#C8322B',
-        background_color: '#FBF7F2',
+        theme_color: '#F3F6FB',
+        background_color: '#F3F6FB',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '.',
@@ -59,7 +87,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,wasm,png,svg,ico}'],
+        globPatterns: ['**/*.{js,css,html,wasm,png,svg,ico,woff2,webp}'],
         // File dữ liệu lớn do app tự quản lý trong Cache Storage.
         globIgnores: ['data/**'],
         navigateFallback: 'index.html',

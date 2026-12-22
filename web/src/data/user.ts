@@ -154,6 +154,22 @@ export function setFlag(key: string, value = Date.now()) {
   bump()
 }
 
+/** Thay toàn bộ tiến độ bài từ vựng và thêm cờ trong một lần ghi (chuyển sang cách xếp bài mới). */
+export function replaceLessons(list: LessonProgress[], newFlags: Flag[]) {
+  lessons.clear()
+  list.forEach((p) => lessons.set(lessonKey(p.level, p.lesson), p))
+  newFlags.forEach((f) => flags.set(f.key, f.value))
+  if (idb) {
+    try {
+      const tx = idb.transaction(['lessons', 'flags'], 'readwrite')
+      tx.objectStore('lessons').clear()
+      list.forEach((p) => tx.objectStore('lessons').put(p))
+      newFlags.forEach((f) => tx.objectStore('flags').put(f))
+    } catch { persistent.value = false }
+  }
+  bump()
+}
+
 // ---------------------------------------------------------------- khôi phục
 
 export async function replaceAll(data: { cards: Card[]; logs: ReviewLog[]; custom: CustomWord[]; lessons: LessonProgress[]; flags: Flag[] }) {

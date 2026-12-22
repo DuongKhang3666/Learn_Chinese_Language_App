@@ -2,8 +2,10 @@ import { render } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { App } from './app'
 import { openContent } from './data/content'
+import { migrateLayout } from './data/repo'
 import { initTts } from './data/tts'
 import { openUser } from './data/user'
+import { Zi } from './ui/components'
 import './styles.css'
 
 declare const __CONTENT_GZ_SIZE__: number
@@ -21,7 +23,7 @@ function Root() {
       openContent((p) => { if (alive) setBoot({ phase: 'loading', progress: p }) }),
       openUser(),
     ])
-      .then(() => { if (alive) setBoot({ phase: 'ready' }) })
+      .then(() => { migrateLayout(); if (alive) setBoot({ phase: 'ready' }) })
       .catch((e: Error) => { if (alive) setBoot({ phase: 'error', message: e.message || String(e) }) })
     return () => { alive = false }
   }, [attempt])
@@ -31,7 +33,7 @@ function Root() {
   const mb = Math.round(__CONTENT_GZ_SIZE__ / 1_000_000)
   return (
     <main class="splash">
-      <div class="logo" lang="zh-CN">学中文</div>
+      <div class="logo" aria-hidden="true"><Zi ch="学" /><Zi ch="中" /><Zi ch="文" /></div>
       <h1 class="headline">Học Tiếng Trung</h1>
       {boot.phase === 'loading' ? (
         <>

@@ -1,9 +1,9 @@
 import { signal } from '@preact/signals'
 import type { ComponentChildren, InputHTMLAttributes, TextareaHTMLAttributes } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
-import { ArrowLeft, Volume2 } from 'lucide-preact'
+import { ArrowLeft, PenLine, Volume2, X } from 'lucide-preact'
 import { content, type CharInfo, type Example } from '../data/content'
-import { chars as charsOf, type StudyItem } from '../data/repo'
+import { chars as charsOf, levelName, type StudyItem } from '../data/repo'
 import { settings } from '../data/settings'
 import { speak, ttsStatus } from '../data/tts'
 import { pinyinParts } from './pinyin'
@@ -20,26 +20,52 @@ export function PinyinText({ pinyin, class: cls = '', colored = true }: { pinyin
   )
 }
 
-export function Hanzi({ text, size = 'xl' }: { text: string; size?: 'xl' | 'lg' }) {
-  return <div class={`hanzi-face ${size} ${text.length > 3 ? 'long' : ''}`} lang="zh-CN">{text}</div>
+/** Một chữ Hán trong ô 田字格. */
+export const Zi = ({ ch }: { ch: string }) => <span class="zi" lang="zh-CN"><span>{ch}</span></span>
+
+/** Chữ Hán lớn, mỗi chữ một ô. */
+export function Hanzi({ text, small = false }: { text: string; small?: boolean }) {
+  const units = [...text]
+  const n = units.length > 4 ? 'many' : `n${Math.max(units.length, small ? 3 : 1)}`
+  return <div class={`hanzi-face ${n}`} lang="zh-CN">{units.map((c, i) => <Zi key={i} ch={c} />)}</div>
 }
 
 export function SpeakButton({ text, small = false, slow = false, label = 'Phát âm' }: { text: string; small?: boolean; slow?: boolean; label?: string }) {
+  return <PlayIcon class={small ? 'sm' : ''} size={small ? 19 : 22} label={label} onPlay={() => speak(text, slow)} />
+}
+
+/** Nút loa: phát ra vòng sóng khi bấm. */
+export function PlayIcon({ onPlay, size = 22, class: cls = '', label = 'Phát âm' }: { onPlay: () => void; size?: number; class?: string; label?: string }) {
+  const [plays, setPlays] = useState(0)
+  useEffect(() => {
+    if (!plays) return
+    const t = setTimeout(() => setPlays(0), 1000)
+    return () => clearTimeout(t)
+  }, [plays])
   return (
-    <button
-      type="button"
-      class={`icon-btn tonal ${small ? 'sm' : ''}`}
-      aria-label={label}
-      onClick={(e) => { e.stopPropagation(); speak(text, slow) }}
-    >
-      <Volume2 size={small ? 18 : 22} />
+    <button type="button" class={`icon-btn tonal ${cls} ${plays ? 'playing' : ''}`} aria-label={label}
+      onClick={(e) => { e.stopPropagation(); onPlay(); setPlays((n) => n + 1) }}>
+      <Volume2 size={size} />
     </button>
   )
 }
 
 // ---------------------------------------------------------------- khung
 
-export function TopBar({ title, onBack = () => nav.back(), right }: { title: string; onBack?: () => void; right?: ComponentChildren }) {
+/** [index, total]: đang làm bài. Thanh trên chỉ còn nút thoát và tiến độ để không phân tâm. */
+export type StudyStep = [number, number]
+
+export function TopBar({ title, onBack = () => nav.back(), right, step }: { title: string; onBack?: () => void; right?: ComponentChildren; step?: StudyStep }) {
+  // Sang câu / thẻ mới thì về đầu trang.
+  useEffect(() => { if (step) window.scrollTo(0, 0) }, [step?.[0]])
+  if (step) return (
+    <header class="topbar">
+      <button type="button" class="icon-btn" aria-label={`Thoát: ${title}`} onClick={onBack}><X size={24} /></button>
+      <Progress value={step[0] / step[1]} />
+      <span class="topbar-count">{step[0]}/{step[1]}</span>
+      {right}
+    </header>
+  )
   return (
     <header class="topbar">
       <button type="button" class="icon-btn" aria-label="Quay lại" onClick={onBack}><ArrowLeft size={22} /></button>
@@ -49,10 +75,10 @@ export function TopBar({ title, onBack = () => nav.back(), right }: { title: str
   )
 }
 
-export function Page({ title, children, right, footer, onBack }: { title?: string; children: ComponentChildren; right?: ComponentChildren; footer?: ComponentChildren; onBack?: () => void }) {
+export function Page({ title, children, right, footer, onBack, step }: { step?: StudyStep; title?: string; children: ComponentChildren; right?: ComponentChildren; footer?: ComponentChildren; onBack?: () => void }) {
   return (
     <div class="page">
-      {title !== undefined && <TopBar title={title} right={right} onBack={onBack} />}
+      {title !== undefined && <TopBar title={title} right={right} onBack={onBack} step={step} />}
       <main class="page-body">{children}</main>
       {footer && <div class="page-footer">{footer}</div>}
     </div>
@@ -71,15 +97,31 @@ export function Card({ children, class: cls = '', onClick, tone }: CardProps) {
 
 export function Progress({ value }: { value: number }) {
   return (
-    <div class="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)}>
+    <div class={`progress ${value >= 1 ? 'full' : ''}`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)}>
       <div style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }} />
+    </div>
+  )
+}
+
+/** Vòng tròn tiến độ, nội dung ở giữa. */
+export function Ring({ value, size = 56, width = 7, color, children }: { value: number; size?: number; width?: number; color?: string; children?: ComponentChildren }) {
+  const r = (size - width) / 2
+  const len = 2 * Math.PI * r
+  const v = Math.max(0, Math.min(1, value))
+  return (
+    <div class="ring" style={{ width: `${size}px`, height: `${size}px`, ...(color ? { '--ring': color } : {}) }}>
+      <svg width={size} height={size} aria-hidden="true">
+        <circle cx={size / 2} cy={size / 2} r={r} stroke-width={width} />
+        {v > 0 && <circle cx={size / 2} cy={size / 2} r={r} stroke-width={width} stroke-dasharray={len} stroke-dashoffset={len * (1 - v)} />}
+      </svg>
+      <span>{children}</span>
     </div>
   )
 }
 
 export function LevelBadge({ level }: { level: number | null | undefined }) {
   if (!level || level <= 0) return null
-  return <span class="badge">{level >= 7 ? 'HSK 7–9' : `HSK ${level}`}</span>
+  return <span class="badge">{levelName(level)}</span>
 }
 
 export function EmptyState({ title, body }: { title: string; body: string }) {
@@ -100,8 +142,8 @@ export function Switch({ checked, onChange, label }: { checked: boolean; onChang
   )
 }
 
-export function Chip({ selected, onClick, children }: { selected?: boolean; onClick: () => void; children: ComponentChildren }) {
-  return <button type="button" class={`chip ${selected ? 'selected' : ''}`} aria-pressed={selected} onClick={onClick}>{children}</button>
+export function Chip({ selected, onClick, disabled, children }: { selected?: boolean; onClick: () => void; disabled?: boolean; children: ComponentChildren }) {
+  return <button type="button" disabled={disabled} class={`chip ${selected ? 'selected' : ''}`} aria-pressed={selected} onClick={onClick}>{children}</button>
 }
 
 export function Segmented<T extends string | number>({ value, options, onChange }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
@@ -201,7 +243,7 @@ export function WordDetails({ item, showHanzi = true, write = true }: { item: St
       {item.meaning === item.meaningEn && item.meaningEn && <div class="tiny muted">(nghĩa tiếng Anh)</div>}
       {chars.length > 1 && <CharBreakdown chars={chars} word={item.hanzi} wordHanViet={item.hanViet} />}
       {write && (
-        <button type="button" class="chip" onClick={(e) => { e.stopPropagation(); nav.go(`/writing/${item.hanzi}`) }}>✍️ Luyện viết</button>
+        <button type="button" class="chip" onClick={(e) => { e.stopPropagation(); nav.go(`/writing/${item.hanzi}`) }}><PenLine size={16} /> Luyện viết</button>
       )}
       {examples.length > 0 && (
         <div class="examples">
@@ -224,7 +266,7 @@ export function CharBreakdown({ chars, word, wordHanViet }: { chars: CharInfo[];
           <div class="cb" key={c.ch}>
             <div class="cb-ch" lang="zh-CN">{c.ch}</div>
             {hv && <div class="cb-hv">{hv.toUpperCase()}</div>}
-            {c.meaningVi && <div class="cb-m">{c.meaningVi.split(/[;,]/)[0].trim()}</div>}
+            {c.meaningVi && <div class="cb-m">{(c.meaningVi.replace(/\([^)]*\)/g, '').split(/[;,]/)[0].trim() || c.meaningVi.split(';')[0].trim())}</div>}
           </div>
         )
       })}

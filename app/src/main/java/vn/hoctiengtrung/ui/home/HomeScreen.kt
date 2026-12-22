@@ -1,5 +1,37 @@
 package vn.hoctiengtrung.ui.home
 
+import androidx.compose.foundation.layout.systemBarsPadding
+import vn.hoctiengtrung.data.user.DayCount
+import androidx.compose.runtime.SideEffect
+import java.time.LocalDate
+import vn.hoctiengtrung.ui.theme.extraColors
+import vn.hoctiengtrung.data.Repository
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.border
+import vn.hoctiengtrung.ui.components.Zi
+import vn.hoctiengtrung.ui.components.SectionTitle
+import vn.hoctiengtrung.ui.components.Ring
+import vn.hoctiengtrung.ui.components.PressSurface
+import vn.hoctiengtrung.ui.components.IconCircle
+import vn.hoctiengtrung.data.XpInfo
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -18,8 +50,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Draw
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -30,10 +60,10 @@ import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Style
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
+import vn.hoctiengtrung.ui.components.Button
+import vn.hoctiengtrung.ui.components.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
+import vn.hoctiengtrung.ui.components.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -51,13 +81,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import vn.hoctiengtrung.data.PathItem
 import vn.hoctiengtrung.reminder.levelName
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.Routes
-import vn.hoctiengtrung.ui.components.IconCircle
 import vn.hoctiengtrung.ui.components.LocalContainer
 import vn.hoctiengtrung.ui.components.LocalSettings
 import vn.hoctiengtrung.ui.components.SectionCard
@@ -69,14 +97,15 @@ fun HomeScreen(nav: Nav) {
     val repo = LocalContainer.current.repository
     val settings = LocalSettings.current
     val dueFlow = remember { repo.dueCount() }
-    val due by dueFlow.collectAsState(initial = 0)
-    val streak by remember { repo.streak() }.collectAsState(initial = 0)
-    val reviewsToday by remember { repo.reviewsToday() }.collectAsState(initial = 0)
-    val newToday by remember { repo.newToday() }.collectAsState(initial = 0)
-    val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
+    val due by dueFlow.collectAsState(initial = Last.due)
+    val streak by remember { repo.streak() }.collectAsState(initial = Last.streak)
+    val reviewsToday by remember { repo.reviewsToday() }.collectAsState(initial = Last.reviewsToday)
+    val newToday by remember { repo.newToday() }.collectAsState(initial = Last.newToday)
+    val flags by remember { repo.flags() }.collectAsState(initial = Last.flags)
     val progress by remember { repo.lessonProgress() }.collectAsState(initial = emptyList())
-    var next by remember { mutableStateOf<PathItem?>(null) }
-    LaunchedEffect(progress, flags) { next = repo.nextItem() }
+    var next by remember { mutableStateOf(Last.next) }
+    LaunchedEffect(progress, flags) { next = nextInfo(repo) }
+    SideEffect { Last.due = due; Last.streak = streak; Last.reviewsToday = reviewsToday; Last.newToday = newToday; Last.flags = flags; Last.next = next }
 
     val greeting = when (LocalTime.now().hour) {
         in 4..10 -> "Chào buổi sáng"
@@ -86,154 +115,238 @@ fun HomeScreen(nav: Nav) {
     }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(16.dp),
+        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("$greeting 👋", style = MaterialTheme.typography.headlineSmall)
-                Text("加油！ Jiāyóu! — Cố lên!", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(greeting, style = MaterialTheme.typography.headlineSmall)
+                Text("加油！Jiāyóu! Cố lên!", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.LocalFireDepartment, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Text("$streak", style = MaterialTheme.typography.titleLarge)
-                Text(" ngày", style = MaterialTheme.typography.bodySmall)
+            val cs = MaterialTheme.colorScheme
+            Row(
+                Modifier.clip(CircleShape).background(cs.tertiaryContainer).clickable { nav.go(Routes.STATS) }.padding(horizontal = 14.dp, vertical = 9.dp)
+                    .clearAndSetSemantics { contentDescription = "Chuỗi $streak ngày học liên tiếp" },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Filled.LocalFireDepartment, contentDescription = null, tint = if (reviewsToday > 0) Color(0xFFE07A00) else cs.tertiary, modifier = Modifier.size(22.dp))
+                Text(" $streak", style = MaterialTheme.typography.titleMedium, color = cs.onTertiaryContainer)
+                Text(" ngày", style = MaterialTheme.typography.bodySmall, color = cs.onTertiaryContainer)
             }
         }
+
+        val pinyinDone = flags.containsKey("pinyin_done")
+        next?.let { NextCard(it, nav, newToday, newToday >= settings.newPerDay, due, pinyinDone) }
+
+        val xp by remember { repo.xp() }.collectAsState(initial = Last.xp)
+        val days by remember { repo.dayCounts(7) }.collectAsState(initial = Last.days)
+        SideEffect { Last.xp = xp; Last.days = days }
+        TodayCard(nav, newToday, settings.newPerDay.coerceAtLeast(1), due, xp, days.filter { it.total > 0 }.map { it.day }.toSet())
 
         TtsWarning()
 
-        val xp by remember { repo.xp() }.collectAsState(initial = null)
-        xp?.let { x ->
-            SectionCard(onClick = { nav.go(vn.hoctiengtrung.ui.Routes.STATS) }) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Cấp ${x.level} · ${x.title}", style = MaterialTheme.typography.titleMedium)
-                        Text("${x.total} XP · hôm nay +${x.today} XP", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Text("⭐", style = MaterialTheme.typography.headlineSmall)
-                }
-                Spacer(Modifier.height(6.dp))
-                LinearProgressIndicator(progress = { x.intoLevel.toFloat() / x.levelSize }, modifier = Modifier.fillMaxWidth())
-                Text("Còn ${x.levelSize - x.intoLevel} XP lên cấp ${x.level + 1}", style = MaterialTheme.typography.labelSmall)
+        val cs = MaterialTheme.colorScheme
+        val x = extraColors
+        SectionTitle("Luyện tập")
+        // Màu theo kỹ năng: lam = từ và chữ, ngọc = câu và bài.
+        SectionCard(padding = PaddingValues(horizontal = 6.dp, vertical = 12.dp)) {
+            Row {
+                Tool("Trắc nghiệm", Icons.Filled.Quiz, cs.primary, cs.primaryContainer) { nav.go(Routes.QUIZ) }
+                Tool("Viết chữ", Icons.Filled.Draw, cs.primary, cs.primaryContainer) { nav.go(Routes.writing("")) }
+                Tool("Pinyin", Icons.Filled.RecordVoiceOver, cs.primary, cs.primaryContainer) { nav.go(Routes.PINYIN) }
+                Tool("Từ của tôi", Icons.Filled.Style, cs.primary, cs.primaryContainer) { nav.go(Routes.MY_WORDS) }
+            }
+            Spacer(Modifier.height(4.dp))
+            Row {
+                Tool("Luyện câu", Icons.Filled.Reorder, x.ok, x.okContainer) { nav.go(Routes.SENTENCES) }
+                Tool("Viết câu", Icons.Filled.EditNote, x.ok, x.okContainer) { nav.go(Routes.SENTENCE_WRITING) }
+                Tool("Luyện nói", Icons.Filled.Mic, x.ok, x.okContainer) { nav.go(Routes.SPEAKING) }
+                Tool("Bài đọc", Icons.AutoMirrored.Filled.Article, x.ok, x.okContainer) { nav.go(Routes.READINGS) }
             }
         }
-
-        // Mục tiêu hôm nay
-        SectionCard(container = MaterialTheme.colorScheme.primaryContainer) {
-            Text("Hôm nay", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
-            Spacer(Modifier.height(8.dp))
-            val goal = settings.newPerDay.coerceAtLeast(1)
-            Text("Từ mới: $newToday / $goal", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
-            LinearProgressIndicator(
-                progress = { (newToday.toFloat() / goal).coerceIn(0f, 1f) },
-                modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-            )
-            Text("Đã ôn: $reviewsToday lượt · Còn cần ôn: $due từ", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { nav.tab(Routes.REVIEW) }, enabled = due > 0, modifier = Modifier.weight(1f)) {
-                    Text(if (due > 0) "Ôn tập ($due)" else "Không có từ cần ôn")
-                }
-            }
-        }
-
-        // Học tiếp
-        val pinyinDone = flags.containsKey("pinyin_done")
-        if (!pinyinDone) {
-            SectionCard(onClick = { nav.go(Routes.PINYIN) }) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconCircle(Icons.Filled.RecordVoiceOver, MaterialTheme.colorScheme.onTertiaryContainer, MaterialTheme.colorScheme.tertiaryContainer)
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text("Bước 1: Nhập môn Pinyin", style = MaterialTheme.typography.titleMedium)
-                        Text("Mới bắt đầu? Hãy học cách đọc pinyin và 4 thanh điệu trước.", style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            }
-        }
-        val goalReached = newToday >= settings.newPerDay
-        next?.let { n ->
-            // Đã đủ số từ mới hôm nay: vẫn cho học bài ngữ pháp / bài đọc, còn bài từ vựng thì khuyên để mai.
-            val rest = goalReached && n is PathItem.Vocab
-            SectionCard(
-                onClick = { nav.go(Routes.item(n)) },
-                container = if (rest) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surfaceContainerLowest,
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconCircle(
-                        when (n) {
-                            is PathItem.Grammar -> Icons.Filled.AccountTree
-                            is PathItem.Reading -> Icons.AutoMirrored.Filled.Article
-                            else -> Icons.AutoMirrored.Filled.MenuBook
-                        },
-                        MaterialTheme.colorScheme.onSecondaryContainer, MaterialTheme.colorScheme.secondaryContainer,
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            when {
-                                rest -> "Đã đủ $newToday từ mới hôm nay 🎯"
-                                !pinyinDone -> "Bước 2: Học theo lộ trình"
-                                else -> "Học tiếp"
-                            },
-                            style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary,
-                        )
-                        when (n) {
-                            is PathItem.Vocab -> {
-                                Text("${levelName(n.level)} · Bài ${n.lesson}", style = MaterialTheme.typography.titleMedium)
-                                Text(
-                                    if (rest) "Nên ôn tập rồi để mai học tiếp — học dồn sẽ làm số từ cần ôn tăng vọt."
-                                    else "${n.wordCount} từ mới, kèm kiểm tra cuối bài",
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            }
-                            is PathItem.Grammar -> {
-                                Text("Ngữ pháp · ${n.title}", style = MaterialTheme.typography.titleMedium)
-                                Text("${levelName(n.level)} · giải thích, ví dụ, bài tập sắp xếp câu", style = MaterialTheme.typography.bodySmall)
-                            }
-                            is PathItem.Reading -> {
-                                Text("Bài đọc · ${n.title}", style = MaterialTheme.typography.titleMedium)
-                                Text("${levelName(n.level)} · ${n.titleZh} · đọc hiểu, nghe, câu hỏi", style = MaterialTheme.typography.bodySmall)
-                            }
-                        }
-                    }
-                    FilledTonalButton(onClick = { nav.go(Routes.item(n)) }) { Text(if (rest) "Vẫn học" else "Học") }
-                }
-            }
-        }
-
-        Text("Luyện tập", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            QuickTile("Trắc nghiệm", Icons.Filled.Quiz, Modifier.weight(1f)) { nav.go(Routes.QUIZ) }
-            QuickTile("Luyện viết", Icons.Filled.Draw, Modifier.weight(1f)) { nav.go(Routes.writing("")) }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            QuickTile("Luyện câu", Icons.Filled.Reorder, Modifier.weight(1f)) { nav.go(Routes.SENTENCES) }
-            QuickTile("Thi thử HSK", Icons.Filled.EmojiEvents, Modifier.weight(1f)) { nav.go(Routes.EXAM) }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            QuickTile("Luyện nói", Icons.Filled.Mic, Modifier.weight(1f)) { nav.go(Routes.SPEAKING) }
-            QuickTile("Viết câu", Icons.Filled.EditNote, Modifier.weight(1f)) { nav.go(Routes.SENTENCE_WRITING) }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            QuickTile("Pinyin", Icons.Filled.RecordVoiceOver, Modifier.weight(1f)) { nav.go(Routes.PINYIN) }
-            QuickTile("Thêm từ mới", Icons.Filled.Add, Modifier.weight(1f)) { nav.go(Routes.addWord()) }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            QuickTile("Từ của tôi", Icons.Filled.Style, Modifier.weight(1f)) { nav.go(Routes.MY_WORDS) }
-            QuickTile("Bài đọc", Icons.AutoMirrored.Filled.Article, Modifier.weight(1f)) { nav.go(Routes.READINGS) }
+            WideTile("Thi thử HSK", Icons.Filled.EmojiEvents, x.plum, x.plumContainer, Modifier.weight(1f)) { nav.go(Routes.EXAM) }
+            WideTile("Thêm từ mới", Icons.Filled.Add, cs.tertiary, cs.tertiaryContainer, Modifier.weight(1f)) { nav.go(Routes.addWord()) }
         }
         Spacer(Modifier.height(8.dp))
     }
 }
 
+/** Mục học tiếp, số từ trong bài đã biết từ trước và chữ Hán đại diện hiện trong ô ở góc thẻ. */
+private data class NextInfo(val item: PathItem, val known: Int, val ch: String)
+
+/** Số liệu lần trước: quay lại Trang chủ thì vẽ đủ ngay, không nháy số 0 và giữ được chỗ đang cuộn. */
+private object Last {
+    var due = 0
+    var streak = 0
+    var reviewsToday = 0
+    var newToday = 0
+    var flags: Map<String, Long> = emptyMap()
+    var next: NextInfo? = null
+    var xp: XpInfo? = null
+    var days: List<DayCount> = emptyList()
+}
+
+private suspend fun nextInfo(repo: Repository): NextInfo? = repo.nextItem()?.let { p ->
+    val text = when (p) {
+        is PathItem.Vocab -> repo.sampleWord(p.level, p.lesson)
+        is PathItem.Grammar -> p.title
+        is PathItem.Reading -> p.titleZh
+    }
+    val ch = text.firstOrNull { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.HAN } ?: '学'
+    NextInfo(p, if (p is PathItem.Vocab) repo.learnedInLesson(p.level, p.lesson) else 0, ch.toString())
+}
+
+/** Việc nên làm tiếp: một nút lớn duy nhất ở đầu trang. */
 @Composable
-private fun QuickTile(label: String, icon: ImageVector, modifier: Modifier, onClick: () -> Unit) {
-    SectionCard(modifier = modifier, onClick = onClick) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.height(8.dp))
-        Text(label, style = MaterialTheme.typography.titleSmall)
+private fun NextCard(info: NextInfo, nav: Nav, newToday: Int, goalReached: Boolean, due: Int, pinyinDone: Boolean) {
+    val (n, known, ch) = info
+    val open = { nav.go(Routes.item(n)) }
+    val rest = goalReached && n is PathItem.Vocab
+    when {
+        // Đã đủ từ mới mà còn từ cần ôn: việc chính là ôn tập, học thêm thành nút phụ.
+        rest && due > 0 -> HeroCard(
+            "复", "Đã đủ $newToday từ mới hôm nay", "Ôn $due từ đến hạn",
+            "Ôn xong rồi mai học tiếp: học dồn sẽ làm số từ cần ôn tăng vọt.",
+            "Ôn tập ngay", { nav.tab(Routes.REVIEW) }, "Vẫn học bài mới", open,
+        )
+        !pinyinDone && n is PathItem.Vocab && n.level == 1 && n.lesson == 1 -> HeroCard(
+            "音", "Bắt đầu từ đây", "Nhập môn Pinyin", "Cách đọc pinyin và 4 thanh điệu, nền móng để phát âm đúng.",
+            "Học Pinyin", { nav.go(Routes.PINYIN) }, "Tôi biết rồi, vào bài 1", open,
+        )
+        else -> HeroCard(
+            ch, "${levelName(n.level)}, " + when (n) {
+                is PathItem.Vocab -> "bài ${n.lesson}"
+                is PathItem.Grammar -> "ngữ pháp"
+                is PathItem.Reading -> "bài đọc"
+            },
+            when (n) {
+                is PathItem.Vocab -> n.title.ifEmpty { "Bài ${n.lesson}" }
+                is PathItem.Grammar -> n.title
+                is PathItem.Reading -> n.title
+            },
+            when {
+                rest -> "Đã đủ từ mới hôm nay. Học thêm hay để mai đều được."
+                n is PathItem.Vocab -> "${n.wordCount - known} từ mới" + (if (known > 0) ", $known từ đã biết" else "") + ", có kiểm tra cuối bài"
+                n is PathItem.Grammar -> "Giải thích, ví dụ, bài tập sắp xếp câu"
+                else -> "Đọc hiểu, nghe, trả lời câu hỏi"
+            },
+            if (rest) "Học thêm" else "Học tiếp", open,
+        )
+    }
+}
+
+@Composable
+private fun HeroCard(
+    ch: String, label: String, title: String, sub: String,
+    action: String, onAction: () -> Unit,
+    second: String? = null, onSecond: () -> Unit = {},
+) {
+    val x = extraColors
+    val shape = RoundedCornerShape(20.dp)
+    Box(Modifier.fillMaxWidth().background(x.heroEdge, shape).padding(bottom = 4.dp).background(x.hero, shape).padding(20.dp)) {
+        CompositionLocalProvider(LocalContentColor provides Color.White) {
+            Column {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(label, style = MaterialTheme.typography.bodyMedium)
+                        Text(title, style = MaterialTheme.typography.headlineSmall)
+                        Text(sub, style = MaterialTheme.typography.bodyMedium)
+                    }
+                    Zi(ch, 76.dp, grid = Color.White.copy(alpha = .45f), container = Color.White.copy(alpha = .1f), color = Color.White)
+                }
+                Spacer(Modifier.height(16.dp))
+                PressSurface(
+                    onAction, Modifier.fillMaxWidth().height(58.dp), shape = RoundedCornerShape(18.dp),
+                    container = Color.White, contentColor = Color(0xFF1F3F98), edge = Color(0xFFB9C9F5),
+                ) { Text(action, style = MaterialTheme.typography.titleMedium) }
+                if (second != null) TextButton(
+                    onClick = onSecond, modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Color.White),
+                ) { Text(second) }
+            }
+        }
+    }
+}
+
+/** Hôm nay: vòng từ mới, số từ cần ôn, bảy ngày gần nhất và cấp độ. [active] = những ngày có ôn tập. */
+@Composable
+private fun TodayCard(nav: Nav, newToday: Int, goal: Int, due: Int, xp: XpInfo?, active: Set<String>) {
+    val cs = MaterialTheme.colorScheme
+    val muted = cs.onSurfaceVariant
+    val gold = extraColors.gold
+    SectionCard {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Ring(newToday.toFloat() / goal, size = 92.dp, width = 10.dp) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("$newToday/$goal", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text("từ mới", style = MaterialTheme.typography.labelSmall, color = muted)
+                }
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text("$due", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.alignByBaseline())
+                    Text(" từ cần ôn", style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.alignByBaseline())
+                }
+                if (due > 0) FilledTonalButton(onClick = { nav.tab(Routes.REVIEW) }, modifier = Modifier.fillMaxWidth()) { Text("Ôn tập") }
+                else Text("Chưa có từ nào đến hạn. Từ sắp quên sẽ hiện ở đây.", style = MaterialTheme.typography.bodySmall, color = muted)
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(top = 14.dp).clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = "Mở thống kê") { nav.go(Routes.STATS) }.padding(vertical = 4.dp),
+        ) {
+            val today = LocalDate.now()
+            (6 downTo 0).forEach { back ->
+                val d = today.minusDays(back.toLong())
+                val hit = d.toString() in active
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Box(
+                        Modifier.size(34.dp).then(if (back == 0) Modifier.border(2.dp, gold, CircleShape) else Modifier).padding(3.dp)
+                            .background(if (hit) gold else cs.surfaceContainerHighest, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) { if (hit) Icon(Icons.Filled.Check, contentDescription = "Có học", tint = Color(0xFF3A2300), modifier = Modifier.size(18.dp)) }
+                    Text(
+                        if (d.dayOfWeek.value == 7) "CN" else "T${d.dayOfWeek.value + 1}", style = MaterialTheme.typography.labelSmall,
+                        color = if (back == 0) cs.onSurface else muted, fontWeight = if (back == 0) FontWeight.Bold else null,
+                    )
+                }
+            }
+        }
+        xp?.let {
+            HorizontalDivider(Modifier.padding(top = 10.dp))
+            Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Mở thống kê") { nav.go(Routes.STATS) }.padding(top = 10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Cấp ${it.level}", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    Text(
+                        (if (it.today > 0) "+${it.today} XP hôm nay, " else "") + "còn ${it.levelSize - it.intoLevel} XP lên cấp ${it.level + 1}",
+                        style = MaterialTheme.typography.bodySmall, color = muted,
+                    )
+                }
+                LinearProgressIndicator({ it.intoLevel.toFloat() / it.levelSize.coerceAtLeast(1) }, Modifier.fillMaxWidth().padding(top = 8.dp), color = gold, height = 8.dp)
+            }
+        }
+    }
+}
+
+/** Công cụ luyện tập: biểu tượng trong ô màu, chữ ở dưới. */
+@Composable
+private fun RowScope.Tool(label: String, icon: ImageVector, tint: Color, bg: Color, onClick: () -> Unit) {
+    Column(
+        Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(vertical = 8.dp, horizontal = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        IconCircle(icon, tint, bg, 48.dp)
+        Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun WideTile(label: String, icon: ImageVector, tint: Color, bg: Color, modifier: Modifier, onClick: () -> Unit) {
+    SectionCard(modifier = modifier, onClick = onClick, padding = PaddingValues(12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            IconCircle(icon, tint, bg)
+            Text(label, style = MaterialTheme.typography.titleSmall)
+        }
     }
 }
 
@@ -245,22 +358,25 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(24.dp),
+        Modifier.fillMaxSize().systemBarsPadding().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(24.dp))
-        Text("学中文", style = MaterialTheme.typography.displayMedium.copy(fontSize = 56.sp), color = MaterialTheme.colorScheme.primary)
+        Row(
+            Modifier.background(extraColors.hero, RoundedCornerShape(26.dp)).padding(10.dp).clearAndSetSemantics { },
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) { "学中文".forEach { Zi("$it", 84.dp, grid = Color.White.copy(alpha = .4f), container = Color.Transparent, color = Color.White) } }
         Text("Học Tiếng Trung", style = MaterialTheme.typography.headlineMedium)
         Text(
-            "Lộ trình từ con số 0 theo chuẩn HSK 3.0 mới nhất (cấp 1 → 9, gần 11.000 từ), nghĩa tiếng Việt, âm Hán Việt, phát âm chuẩn và ôn tập thông minh FSRS.",
+            "Lộ trình từ con số 0 theo đề cương HSK mới (thi từ 2026, cấp 1 → 9, gần 11.000 từ), nghĩa tiếng Việt, âm Hán Việt, phát âm chuẩn và ôn tập thông minh FSRS.",
             style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center,
         )
         SectionCard {
             Text("Cách học", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(8.dp))
             listOf(
-                "1. Học Pinyin & thanh điệu — nền móng để đọc đúng.",
+                "1. Học Pinyin & thanh điệu, nền móng để đọc đúng.",
                 "2. Mỗi ngày học số từ mới bạn chọn bên dưới, theo thứ tự HSK 1 → 9.",
                 "3. Ôn tập mỗi ngày: app tự nhắc đúng lúc bạn sắp quên.",
                 "4. Luyện viết chữ, trắc nghiệm, và tự thêm từ gặp ngoài đời.",
@@ -280,7 +396,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                     onDone()
                 }
             },
-            modifier = Modifier.fillMaxWidth().height(52.dp),
-        ) { Text("Bắt đầu học") }
+            modifier = Modifier.fillMaxWidth().height(58.dp),
+        ) { Text("Bắt đầu học", style = MaterialTheme.typography.titleMedium) }
     }
 }

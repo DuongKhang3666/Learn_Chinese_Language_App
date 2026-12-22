@@ -13,8 +13,8 @@ android {
         applicationId = "vn.hoctiengtrung"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.3"
+        versionCode = 9
+        versionName = "2.3.1"
     }
 
     buildTypes {
@@ -37,6 +37,11 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    // Giọng người thật: để nguyên (không nén) mới phát thẳng từ APK được.
+    androidResources {
+        noCompress += "bin"
     }
 }
 
@@ -67,4 +72,5 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
 
     testImplementation(libs.junit)
+    testImplementation(libs.org.json)
 }

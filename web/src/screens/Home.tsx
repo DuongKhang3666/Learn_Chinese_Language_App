@@ -1,11 +1,11 @@
 import { useState } from 'preact/hooks'
-import { BookOpen, Bookmark, FileText, Flame, ListChecks, Shuffle, Trophy, Network, PenLine, Plus, Share, Mic, X, Speech, NotebookPen } from 'lucide-preact'
+import { Bookmark, Check, FileText, Flame, ListChecks, Shuffle, Trophy, PenLine, Plus, Share, Mic, X, Speech, NotebookPen } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
 import { daysSinceBackup, saveBackup, shouldRemindBackup, snoozeBackupReminder } from '../data/backup'
 import * as R from '../data/repo'
 import { settings, updateSettings } from '../data/settings'
 import { flags, persistent, userVersion } from '../data/user'
-import { Card, Progress, Slider, toast, TtsWarning } from '../ui/components'
+import { Card, Progress, Ring, Slider, toast, TtsWarning, Zi } from '../ui/components'
 import { nav } from '../ui/router'
 import { xpInfo } from '../data/xp'
 
@@ -25,7 +25,7 @@ function greeting() {
 function InstallHint() {
   if (isStandalone() || settings.value.installHintDismissed) return null
   return (
-    <Card tone="secondary">
+    <Card>
       <div class="row gap">
         <div class="grow">
           <div class="title-s">Cài app lên màn hình chính</div>
@@ -46,7 +46,7 @@ function BackupReminder() {
   if (!shouldRemindBackup()) return null
   const days = daysSinceBackup()
   return (
-    <Card tone="tertiary">
+    <Card>
       <div class="title-s">{days === null ? 'Bạn chưa sao lưu tiến độ lần nào' : `Đã ${days} ngày chưa sao lưu`}</div>
       <p class="small">
         Tiến độ chỉ lưu trong trình duyệt của máy này — xoá dữ liệu Safari hay xoá app khỏi màn hình chính là mất hết.
@@ -63,12 +63,15 @@ function BackupReminder() {
   )
 }
 
-function QuickTile({ label, icon, onClick }: { label: string; icon: ComponentChildren; onClick: () => void }) {
+type Tone = '' | 'secondary' | 'tertiary' | 'plum'
+
+/** Công cụ luyện tập. Màu theo kỹ năng: lam = từ và chữ, ngọc = câu và bài. */
+function Tool({ label, icon, to, tone = '' }: { label: string; icon: ComponentChildren; to: string; tone?: Tone }) {
   return (
-    <Card onClick={onClick} class="tile">
-      <span class="tile-icon">{icon}</span>
-      <span class="title-s">{label}</span>
-    </Card>
+    <button type="button" class="tool" onClick={() => nav.go(to)}>
+      <span class={`icon-circle ${tone}`}>{icon}</span>
+      <span>{label}</span>
+    </button>
   )
 }
 
@@ -77,21 +80,22 @@ export function Home() {
   const s = settings.value
   const due = R.dueCount()
   const streak = R.streak()
-  const reviewsToday = R.reviewsToday()
   const newToday = R.newToday()
+  const reviewsToday = R.reviewsToday()
   const next = R.nextItem()
   const pinyinDone = flags.has('pinyin_done')
   const goal = Math.max(1, s.newPerDay)
-  const goalReached = newToday >= s.newPerDay
 
   return (
     <main class="page-body tab-page">
       <div class="row">
         <div class="grow">
-          <h1 class="headline">{greeting()} 👋</h1>
-          <div class="muted">加油！ Jiāyóu! — Cố lên!</div>
+          <h1 class="headline">{greeting()}</h1>
+          <div class="muted"><span lang="zh-CN">加油！</span>Jiāyóu! Cố lên!</div>
         </div>
-        <div class="streak" title="Chuỗi ngày học liên tiếp"><Flame size={22} /> <b>{streak}</b> <span class="small">ngày</span></div>
+        <button type="button" class={`streak ${reviewsToday > 0 ? 'hot' : ''}`} aria-label={`Chuỗi ${streak} ngày học liên tiếp`} onClick={() => nav.go('/stats')}>
+          <Flame size={22} /> <b>{streak}</b> <span class="small">ngày</span>
+        </button>
       </div>
 
       {!persistent.value && (
@@ -100,78 +104,28 @@ export function Home() {
           <p class="small">Tiến độ sẽ mất khi đóng trang (có thể do chế độ ẩn danh). Hãy mở bằng tab thường hoặc cài app lên màn hình chính.</p>
         </Card>
       )}
+
+      {next && <NextCard next={next} rest={newToday >= s.newPerDay && next.kind === 'vocab'} newToday={newToday} pinyinDone={pinyinDone} due={due} />}
+      <TodayCard newToday={newToday} goal={goal} due={due} />
+
       <InstallHint />
       <BackupReminder />
       <TtsWarning />
-      <XpCard />
-
-      <Card tone="primary">
-        <div class="title-m">Hôm nay</div>
-        <div class="mt8">Từ mới: {newToday} / {goal}</div>
-        <Progress value={newToday / goal} />
-        <div>Đã ôn: {reviewsToday} lượt · Còn cần ôn: {due} từ</div>
-        <button type="button" class="btn filled block mt12" disabled={due === 0} onClick={() => nav.tab('/review')}>
-          {due > 0 ? `Ôn tập (${due})` : 'Không có từ cần ôn'}
-        </button>
-      </Card>
-
-      {!pinyinDone && (
-        <Card onClick={() => nav.go('/pinyin')}>
-          <div class="row gap">
-            <span class="icon-circle tertiary"><Mic size={20} /></span>
-            <div class="grow">
-              <div class="title-m">Bước 1: Nhập môn Pinyin</div>
-              <div class="small">Mới bắt đầu? Hãy học cách đọc pinyin và 4 thanh điệu trước.</div>
-            </div>
-          </div>
-        </Card>
-      )}
-
-      {next && (() => {
-        const rest = goalReached && next.kind === 'vocab'
-        return (
-          <Card onClick={() => nav.go(R.itemRoute(next))} tone={rest ? 'muted' : undefined}>
-            <div class="row gap">
-              <span class="icon-circle secondary">{next.kind === 'grammar' ? <Network size={20} /> : next.kind === 'reading' ? <FileText size={20} /> : <BookOpen size={20} />}</span>
-              <div class="grow">
-                <div class="label accent">
-                  {rest ? `Đã đủ ${newToday} từ mới hôm nay 🎯` : !pinyinDone ? 'Bước 2: Học theo lộ trình' : 'Học tiếp'}
-                </div>
-                {next.kind === 'vocab' ? (
-                  <>
-                    <div class="title-m">{R.levelName(next.level)} · Bài {next.lesson}</div>
-                    <div class="small">{rest ? 'Nên ôn tập rồi để mai học tiếp — học dồn sẽ làm số từ cần ôn tăng vọt.' : `${next.wordCount} từ mới, kèm kiểm tra cuối bài`}</div>
-                  </>
-                ) : next.kind === 'grammar' ? (
-                  <>
-                    <div class="title-m">Ngữ pháp · {next.title}</div>
-                    <div class="small">{R.levelName(next.level)} · giải thích, ví dụ, bài tập sắp xếp câu</div>
-                  </>
-                ) : (
-                  <>
-                    <div class="title-m">Bài đọc · {next.title}</div>
-                    <div class="small">{R.levelName(next.level)} · {next.titleZh} · đọc hiểu, nghe, câu hỏi</div>
-                  </>
-                )}
-              </div>
-              <span class="btn tonal sm">{rest ? 'Vẫn học' : 'Học'}</span>
-            </div>
-          </Card>
-        )
-      })()}
 
       <h2 class="section-title">Luyện tập</h2>
+      <Card class="tools">
+        <Tool label="Trắc nghiệm" icon={<ListChecks />} to="/quiz" />
+        <Tool label="Viết chữ" icon={<PenLine />} to="/writing/" />
+        <Tool label="Pinyin" icon={<Mic />} to="/pinyin" />
+        <Tool label="Từ của tôi" icon={<Bookmark />} to="/mywords" />
+        <Tool label="Luyện câu" icon={<Shuffle />} to="/sentences" tone="secondary" />
+        <Tool label="Viết câu" icon={<NotebookPen />} to="/sentencewriting" tone="secondary" />
+        <Tool label="Luyện nói" icon={<Speech />} to="/speaking" tone="secondary" />
+        <Tool label="Bài đọc" icon={<FileText />} to="/readings" tone="secondary" />
+      </Card>
       <div class="grid2">
-        <QuickTile label="Trắc nghiệm" icon={<ListChecks />} onClick={() => nav.go('/quiz')} />
-        <QuickTile label="Luyện viết" icon={<PenLine />} onClick={() => nav.go('/writing/')} />
-        <QuickTile label="Luyện câu" icon={<Shuffle />} onClick={() => nav.go('/sentences')} />
-        <QuickTile label="Thi thử HSK" icon={<Trophy />} onClick={() => nav.go('/exam')} />
-        <QuickTile label="Luyện nói" icon={<Speech />} onClick={() => nav.go('/speaking')} />
-        <QuickTile label="Viết câu" icon={<NotebookPen />} onClick={() => nav.go('/sentencewriting')} />
-        <QuickTile label="Pinyin" icon={<Mic />} onClick={() => nav.go('/pinyin')} />
-        <QuickTile label="Thêm từ mới" icon={<Plus />} onClick={() => nav.go('/add/')} />
-        <QuickTile label="Từ của tôi" icon={<Bookmark />} onClick={() => nav.go('/mywords')} />
-        <QuickTile label="Bài đọc" icon={<FileText />} onClick={() => nav.go('/readings')} />
+        <Card class="wide-tile" onClick={() => nav.go('/exam')}><span class="icon-circle plum"><Trophy size={22} /></span><span class="title-s">Thi thử HSK</span></Card>
+        <Card class="wide-tile" onClick={() => nav.go('/add/')}><span class="icon-circle tertiary"><Plus size={22} /></span><span class="title-s">Thêm từ mới</span></Card>
       </div>
     </main>
   )
@@ -181,10 +135,10 @@ export function Onboarding() {
   const [perDay, setPerDay] = useState(10)
   return (
     <main class="page-body onboarding">
-      <div class="logo" lang="zh-CN">学中文</div>
+      <div class="logo" aria-hidden="true"><Zi ch="学" /><Zi ch="中" /><Zi ch="文" /></div>
       <h1 class="headline center">Học Tiếng Trung</h1>
       <p class="center lead">
-        Lộ trình từ con số 0 theo chuẩn HSK 3.0 mới nhất (cấp 1 → 9, gần 11.000 từ), nghĩa tiếng Việt, âm Hán Việt, phát âm chuẩn và ôn tập thông minh FSRS.
+        Lộ trình từ con số 0 theo đề cương HSK mới (thi từ 2026, cấp 1 → 9, gần 11.000 từ), nghĩa tiếng Việt, âm Hán Việt, phát âm chuẩn và ôn tập thông minh FSRS.
       </p>
       <Card>
         <div class="title-m">Cách học</div>
@@ -201,26 +155,85 @@ export function Onboarding() {
         <div class="small">Người mới nên chọn 10 từ/ngày. Có thể đổi trong Cài đặt.</div>
       </Card>
       <TtsWarning />
-      <button type="button" class="btn filled block lg" onClick={() => updateSettings({ newPerDay: perDay, onboarded: true })}>Bắt đầu học</button>
+      <button type="button" class="btn filled block lg" onClick={() => { updateSettings({ newPerDay: perDay, onboarded: true }); window.scrollTo(0, 0) }}>Bắt đầu học</button>
     </main>
   )
 }
 
-/** Cấp độ và XP (bấm để xem thống kê). Port từ Android HomeScreen. */
-function XpCard() {
-  void userVersion.value
-  const x = xpInfo()
+const HAN = /\p{Script=Han}/u
+
+/** Chữ Hán đại diện cho bài sắp học, hiện trong ô ở góc thẻ. */
+function sampleChar(p: R.PathItem): string {
+  const text = p.kind === 'vocab' ? R.lessonWords(p.level, p.lesson).find((w) => !R.isLearned(w.key))?.hanzi ?? '' : p.kind === 'reading' ? p.titleZh : p.title
+  return [...text].find((c) => HAN.test(c)) ?? '学'
+}
+
+function Hero({ label, title, sub, ch, action, onAction, second, onSecond }: {
+  label: string; title: string; sub: string; ch: string; action: string; onAction: () => void; second?: string; onSecond?: () => void
+}) {
   return (
-    <Card onClick={() => nav.go('/stats')}>
-      <div class="row between">
-        <div>
-          <div class="title-m">Cấp {x.level} · {x.title}</div>
-          <div class="small muted">{x.total} XP · hôm nay +{x.today} XP</div>
+    <Card class="hero">
+      <div class="hero-top">
+        <div class="grow">
+          <div class="hero-label">{label}</div>
+          <div class="hero-title">{title}</div>
+          <div class="hero-sub">{sub}</div>
         </div>
-        <span style={{ fontSize: '1.6rem' }}>⭐</span>
+        <Zi ch={ch} />
       </div>
-      <Progress value={x.into / x.size} />
-      <div class="tiny">Còn {x.size - x.into} XP lên cấp {x.level + 1}</div>
+      <button type="button" class="btn hero-btn block lg" onClick={onAction}>{action}</button>
+      {second && <button type="button" class="btn text hero-text block" onClick={onSecond}>{second}</button>}
+    </Card>
+  )
+}
+
+/** Việc nên làm tiếp: một nút lớn duy nhất ở đầu trang. */
+function NextCard({ next, rest, newToday, pinyinDone, due }: { next: R.PathItem; rest: boolean; newToday: number; pinyinDone: boolean; due: number }) {
+  const open = () => nav.go(R.itemRoute(next))
+  // Đã đủ từ mới mà còn từ cần ôn: việc chính là ôn tập, học thêm thành nút phụ.
+  if (rest && due > 0) return (
+    <Hero label={`Đã đủ ${newToday} từ mới hôm nay`} title={`Ôn ${due} từ đến hạn`} sub="Ôn xong rồi mai học tiếp: học dồn sẽ làm số từ cần ôn tăng vọt." ch="复"
+      action="Ôn tập ngay" onAction={() => nav.tab('/review')} second="Vẫn học bài mới" onSecond={open} />
+  )
+  if (!pinyinDone && next.kind === 'vocab' && next.level === 1 && next.lesson === 1) return (
+    <Hero label="Bắt đầu từ đây" title="Nhập môn Pinyin" sub="Cách đọc pinyin và 4 thanh điệu, nền móng để phát âm đúng." ch="音"
+      action="Học Pinyin" onAction={() => nav.go('/pinyin')} second="Tôi biết rồi, vào bài 1" onSecond={open} />
+  )
+  const known = next.kind === 'vocab' ? R.learnedInLesson(next.level, next.lesson) : 0
+  const where = next.kind === 'vocab' ? `${R.levelName(next.level)}, bài ${next.lesson}` : `${R.levelName(next.level)}, ${next.kind === 'grammar' ? 'ngữ pháp' : 'bài đọc'}`
+  const sub = rest ? 'Đã đủ từ mới hôm nay. Học thêm hay để mai đều được.'
+    : next.kind === 'vocab' ? `${next.wordCount - known} từ mới${known > 0 ? `, ${known} từ đã biết` : ''}, có kiểm tra cuối bài`
+    : next.kind === 'grammar' ? 'Giải thích, ví dụ, bài tập sắp xếp câu' : 'Đọc hiểu, nghe, trả lời câu hỏi'
+  return <Hero label={where} title={next.title || (next.kind === 'vocab' ? `Bài ${next.lesson}` : '')} sub={sub} ch={sampleChar(next)} action={rest ? 'Học thêm' : 'Học tiếp'} onAction={open} />
+}
+
+/** Hôm nay: vòng từ mới, số từ cần ôn, bảy ngày gần nhất và cấp độ. */
+function TodayCard({ newToday, goal, due }: { newToday: number; goal: number; due: number }) {
+  const x = xpInfo()
+  const counts = R.dayCounts(7)
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date()
+    d.setDate(d.getDate() - (6 - i))
+    return { name: d.getDay() === 0 ? 'CN' : `T${d.getDay() + 1}`, hit: (counts.get(R.dayString(d))?.total ?? 0) > 0, now: i === 6 }
+  })
+  return (
+    <Card class="today">
+      <Ring value={newToday / goal} size={92} width={10} color={newToday >= goal ? 'var(--secondary)' : undefined}>
+        <span class="today-num">{newToday}/{goal}</span><br /><span class="tiny">từ mới</span>
+      </Ring>
+      <div class="column gap">
+        <div><span class="today-num">{due}</span> <span class="muted">từ cần ôn</span></div>
+        {due > 0
+          ? <button type="button" class="btn tonal block" onClick={() => nav.tab('/review')}>Ôn tập</button>
+          : <div class="small muted">Chưa có từ nào đến hạn. Từ sắp quên sẽ hiện ở đây.</div>}
+      </div>
+      <button type="button" class="week" aria-label="Bảy ngày gần nhất, mở thống kê" onClick={() => nav.go('/stats')}>
+        {days.map((d) => <span key={d.name} class={`${d.hit ? 'hit' : ''} ${d.now ? 'now' : ''}`}><i>{d.hit && <Check size={16} strokeWidth={3.5} />}</i>{d.name}</span>)}
+      </button>
+      <button type="button" class="xp" onClick={() => nav.go('/stats')}>
+        <span class="row between small"><b>Cấp {x.level}</b><span class="muted">{x.today > 0 ? `+${x.today} XP hôm nay, còn` : 'còn'} {x.size - x.into} XP lên cấp {x.level + 1}</span></span>
+        <Progress value={x.into / x.size} />
+      </button>
     </Card>
   )
 }

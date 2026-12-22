@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { Check, CircleCheck, Volume2, X } from 'lucide-preact'
+import { CircleCheck, Volume2 } from 'lucide-preact'
 import { content, type Reading as ReadingRow } from '../data/content'
 import * as R from '../data/repo'
 import { settings } from '../data/settings'
 import { speak, speakDialogue, stopSpeaking } from '../data/tts'
 import { userVersion } from '../data/user'
-import { Card, Chip, LevelBadge, Page, PinyinText, TtsWarning } from '../ui/components'
+import { Card, Chip, Hanzi, LevelBadge, Page, PinyinText, SpeakButton, TtsWarning } from '../ui/components'
+import { answerFeedback, Celebrate } from '../ui/feedback'
 import { nav } from '../ui/router'
 
 type Tok = [string, string]
@@ -39,7 +40,7 @@ export function Reading({ id }: { id: number }) {
     return (
       <Page title={title}>
         <div class="result">
-          <div class="emoji">🎉</div>
+          <Celebrate />
           <div class="title-l center">Hoàn thành: {r.title}</div>
           {questions.length > 0 && <div class="title-m">Trả lời đúng {correct}/{questions.length} câu</div>}
           {next && <button type="button" class="btn filled block" onClick={() => nav.replace(R.itemRoute(next))}>Tiếp theo: {R.itemLabel(next)}</button>}
@@ -85,8 +86,10 @@ export function Reading({ id }: { id: number }) {
               <div class="row gap align-top">
                 <div class={`reading-text ${showPy ? 'ruby' : ''}`} lang="zh-CN">
                   {p.sp && <TokenView tok={[p.sp.map((x) => x[0]).join('') + '：', p.sp.map((x) => x[1]).join(' ')]} showPy={showPy} bold />}
-                  {p.t.map((t, j) => (
-                    <TokenView key={j} tok={t} showPy={showPy} onClick={t[1] ? () => { setLookup(t); speak(t[0]) } : undefined} />
+                  {groupTokens(p.t).map((g, j) => (
+                    <span class="tok-group" key={j}>
+                      {g.map((t, k) => <TokenView key={k} tok={t} showPy={showPy} onClick={t[1] ? () => { setLookup(t); speak(t[0]) } : undefined} />)}
+                    </span>
                   ))}
                 </div>
                 <button type="button" class="icon-btn" aria-label="Nghe đoạn này" onClick={() => speak(paraText(p))}><Volume2 size={20} /></button>
@@ -109,11 +112,9 @@ export function Reading({ id }: { id: number }) {
                 return (
                   <button
                     type="button" key={oi} class={`option left ${state}`} disabled={chosen !== undefined && !state}
-                    onClick={() => chosen === undefined && setAnswers({ ...answers, [qi]: oi })}
+                    onClick={() => { if (chosen === undefined) { answerFeedback(oi === q.a); setAnswers({ ...answers, [qi]: oi }) } }}
                   >
                     <span class="grow">{String.fromCharCode(65 + oi)}. {opt}</span>
-                    {state === 'correct' && <Check size={20} aria-label="Đáp án đúng" />}
-                    {state === 'wrong' && <X size={20} aria-label="Sai" />}
                   </button>
                 )
               })}
@@ -125,6 +126,19 @@ export function Reading({ id }: { id: number }) {
       {lookup && <WordLookup tok={lookup} onClose={() => setLookup(null)} />}
     </Page>
   )
+}
+
+/** Gộp dấu câu với từ đứng cạnh (ngoặc mở với từ sau) để dấu câu không rơi xuống đầu dòng. */
+export function groupTokens(tokens: Tok[]): Tok[][] {
+  const out: Tok[][] = []
+  let open = false
+  for (const t of tokens) {
+    const opening = !t[1] && /^[“‘《（【]/.test(t[0])
+    if (out.length > 0 && (open || (!t[1] && !opening))) out[out.length - 1].push(t)
+    else out.push([t])
+    open = opening
+  }
+  return out
 }
 
 function TokenView({ tok, showPy, bold = false, onClick }: { tok: Tok; showPy: boolean; bold?: boolean; onClick?: () => void }) {
@@ -143,14 +157,15 @@ function WordLookup({ tok, onClose }: { tok: Tok; onClose: () => void }) {
   const word = useMemo(() => content.wordBySimplified(tok[0]), [tok[0]])
   const s = settings.value
   return (
-    <div class="scrim" onClick={onClose}>
+    <div class="scrim bottom" onClick={onClose}>
       <div class="dialog" role="dialog" aria-modal="true" aria-label={tok[0]} onClick={(e) => e.stopPropagation()}>
-        <div class="row gap">
-          <span class="hanzi-face lg" lang="zh-CN">{tok[0]}</span>
-          {hit?.level ? <LevelBadge level={hit.level} /> : null}
+        <div class="row gap between">
+          <Hanzi text={tok[0]} small />
+          <SpeakButton text={tok[0]} />
         </div>
         <PinyinText pinyin={hit?.pinyin || tok[1]} class="pinyin-m" colored={s.toneColors} />
-        {s.showHanViet && word?.hanViet && <div class="hanviet">Hán Việt: {word.hanViet.toUpperCase()}</div>}
+        {hit?.level ? <div><LevelBadge level={hit.level} /></div> : null}
+        {s.showHanViet && word?.hanViet && <div class="hanviet left">Hán Việt: {word.hanViet.toUpperCase()}</div>}
         <p>{hit ? hit.meaning : 'Không tìm thấy trong từ điển.'}</p>
         <div class="row end gap">
           <button type="button" class="btn text" onClick={() => { onClose(); nav.go(`/word/${tok[0]}`) }}>Chi tiết</button>
@@ -176,7 +191,7 @@ export function ReadingList() {
         const rs = list.filter((r) => r.level === level)
         return (
           <Card key={level}>
-            <div class="title-m accent-primary">{R.levelName(level)} · {rs.filter(isRead).length}/{rs.length}</div>
+            <div class="title-m">{R.levelName(level)} · {rs.filter(isRead).length}/{rs.length}</div>
             <div class="list">
             {rs.map((r) => (
               <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/reading/${r.id}`)}>

@@ -1,3 +1,4 @@
+import { LESSON_BONUS_FLAG } from './layout'
 import * as R from './repo'
 import { flags, lessons, logs } from './user'
 
@@ -31,7 +32,7 @@ export function xpInfo() {
   const g = fl.filter(([k]) => k.startsWith('g:'))
   const r = fl.filter(([k]) => k.startsWith('r:'))
   const ls = [...lessons.values()]
-  const all = total(logs.length, ls.length, g.length, r.length)
+  const all = total(logs.length, ls.length + (flags.get(LESSON_BONUS_FLAG) ?? 0), g.length, r.length)
   const day = total(logs.filter((l) => l.day === today).length, ls.filter((l) => l.completedAt >= t0).length, g.filter(([, v]) => v >= t0).length, r.filter(([, v]) => v >= t0).length)
   const level = levelOf(all)
   return { total: all, today: day, level, title: titleOf(level), into: all - forLevel(level), size: forLevel(level + 1) - forLevel(level) }

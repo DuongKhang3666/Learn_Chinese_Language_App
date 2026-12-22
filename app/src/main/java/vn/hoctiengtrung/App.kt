@@ -16,7 +16,7 @@ class AppContainer(context: Context) {
     private val userDb by lazy { UserDatabase.create(context) }
     val repository by lazy { Repository(contentDb, userDb, settings) }
     val backup by lazy { Backup(userDb.dao()) }
-    val speaker by lazy { Speaker(context) }
+    val speaker by lazy { Speaker(context) { contentDb.dao().audioAll() } }
 }
 
 class App : Application() {

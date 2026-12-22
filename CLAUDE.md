@@ -1,7 +1,7 @@
 # Học Tiếng Trung — app Android cá nhân
 
 App học tiếng Trung cho một người dùng (chủ dự án), không phát hành/không bán. Toàn bộ giao diện **tiếng Việt**.
-Lộ trình theo **HSK 3.0 (2021)** cấp 1 → 6 và 7–9, bắt đầu từ Pinyin, chạy **offline**.
+Lộ trình theo **đề cương HSK mới (11/2025, thi từ 2026)** cấp 1 → 6 và 7–9 (level 7), từ ngoài đề cương = level 8 "Mở rộng"; bắt đầu từ Pinyin, chạy **offline**.
 
 ## Công nghệ
 - Kotlin + Jetpack Compose (Material 3), một module `:app`, package `vn.hoctiengtrung`.
@@ -26,13 +26,26 @@ APK: `app/build/outputs/apk/release/app-release.apk` (bản đã kiểm tra đư
 - Khoá thẻ: `w:<chữ giản thể>` (từ giáo trình) và `c:<id>` (từ tự thêm). Dùng chữ giản thể chứ không dùng id số,
   để tạo lại content.db không làm lệch tiến độ.
 
+## Đề cương và cách xếp bài
+- `tools/syllabus/*.csv` (ofou/hsk, MIT): cấp của từ, chữ, chữ viết tay, ngữ pháp. `tools/curated/syllabus_grammar.tsv`: điểm ngữ pháp → id bài.
+- `tools/curated/lessons.txt`: chặng và bài theo chủ đề của HSK 1–3 (mỗi từ của cấp có đúng một lần). Cấp ≥ 4: `tools/topic_lessons.py` chia theo `tools/curated/topics.tsv` (28 chủ đề, mỗi từ một chủ đề) thành "Vòng N · <nhóm>", vòng đầu là từ thông dụng.
+- Đổi cách xếp bài thì ngữ pháp/bài đọc phải đặt lại chỗ: `tools/place_items.py` ghi lại `after`, rồi chạy `check_curated.py`.
+- **Đổi cách xếp bài** (từ chuyển bài/cấp) sẽ lệch `lesson_progress`: phải đổi `LAYOUT_FLAG` trong `data/Layout.kt` và `web/src/data/layout.ts`.
+  `migrateLayout` chạy khi mở app và sau khi khôi phục sao lưu: bài mới coi là xong khi mọi từ đã có thẻ; tiến độ cũ giữ ở cờ `old:<cấp>-<bài>:<điểm>`.
+
+## Kiểm thử
+- `./gradlew :app:testDebugUnitTest` và `npm test` trong `web/`. Chung bộ số liệu `tools/testdata/vectors.json`; tạo lại bằng `node test/make-vectors.mjs` chỉ khi cố ý đổi thuật toán.
+
+## Tài liệu
+- `README.md` cho người dùng (chỉ nêu bản mới nhất), `CHANGELOG.md` ghi từng phiên bản, `docs/du-lieu.md` nói về dữ liệu và file biên soạn.
+
 ## Tạo lại dữ liệu
 ```
 sh tools/download_data.sh <thư_mục_tạm>
 python -I tools/build_content.py <thư_mục_tạm>
 ```
-Nguồn: complete-hsk-vocabulary (MIT), CVDICT (CC BY-SA 4.0), Wiktionary/kaikki (CC BY-SA, âm Hán Việt),
-Unihan, Tatoeba (CC BY 2.0 FR), Make Me a Hanzi (Arphic PL). Âm Hán Việt tự động chưa hoàn hảo —
+Nguồn: ofou/hsk (MIT, có sẵn trong repo), complete-hsk-vocabulary (MIT), CVDICT (CC BY-SA 4.0), Wiktionary/kaikki (CC BY-SA, âm Hán Việt),
+Unihan, Tatoeba (CC BY 2.0 FR), audio-cmn (CC BY-SA 4.0), Make Me a Hanzi (Arphic PL). Âm Hán Việt tự động chưa hoàn hảo —
 sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 
 ## Bản web (PWA cho iPhone) — `web/`
@@ -45,20 +58,37 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 - `grammar_*.json` và `reading_*.json` có `id` cố định (khoá tiến độ `g:<id>` và `r:<id>`), **không đánh lại id**. Bài mới lấy id lớn nhất + 1.
 - `after` = bài từ vựng đứng trước. Trên lộ trình, ở cùng một vị trí thì thứ tự là: từ vựng → ngữ pháp → bài đọc.
 - Bài đọc chỉ dùng từ đã học đến `after`; từ ngoài phạm vi phải nằm trong `names`.
+- Chữ đa âm đứng một mình: `tools/polyphones.py` chọn cách đọc theo từ đứng cạnh; ghi `字|pīnyīn` thì luôn thắng. Pinyin sai của một từ: sửa ở `words_z_syllabus.tsv`.
 - Luôn chạy `python -I tools/check_curated.py` trước khi tạo lại content.db.
-- "Học tiếp" (`nextItem`): mục chưa xong đầu tiên sau mục cuối cùng đã xong; nếu không có thì lấy mục chưa xong đầu tiên.
+- "Học tiếp" (`nextItem`): mục chưa xong đầu tiên sau bài từ vựng xa nhất đã xong kể từ lúc chuyển cách xếp bài (đọc trước bài đọc/ngữ pháp không tính); chưa học gì từ lúc đó thì lấy bài từ vựng chưa xong đầu tiên.
 
 ## Luyện câu và thi thử
 - `examples.seg` = câu đã tách từ (chỉ câu biên soạn tay; câu Tatoeba để rỗng). Bài tập mức câu và đề thi thử chỉ dùng câu có `seg`.
-- Android: `ui/practice/` (`SentenceQuestions.kt`, `PracticeScreens.kt`); web: `screens/sentences.tsx`, `screens/Practice.tsx`. Đề thi có thêm câu nghe/đọc đoạn lấy từ bài đọc (`passageQuestions`).
+- Android: `ui/practice/` (`SentenceQuestions.kt`, `PracticeScreens.kt`); web: `screens/sentences.tsx`, `screens/Practice.tsx`. "Kiểm tra nhanh" (đề ngẫu nhiên, route quicktest / quick-test) có thêm câu nghe/đọc đoạn lấy từ bài đọc (`passageQuestions`).
+- Thi thử = đề soạn sẵn theo cấu trúc HSK mới: `tools/curated/exam_<cấp>_<số>.txt` → `tools/exams.py` (cú pháp ở đầu file) → bảng `exams`. Chấm điểm: `ui/practice/Exam.kt` = `web/src/data/exam.ts`; màn hình `ExamScreen.kt` = `screens/Exam.tsx`. Không chép câu hỏi của đề thật.
+- **Không dùng emoji của hệ thống làm hình.** Emoji trong đề/chủ đề/huy hiệu chỉ là mã gọi hình `assets/pic/<mã Unicode>.webp` (Fluent Emoji 3D, MIT); ảnh chụp ghi `@tên`, khai báo ở `tools/curated/photos.tsv` (chỉ CC0/phạm vi công cộng). Hiện bằng `Pic`/`PicText`: `ui/components/Pic.kt` = `web/src/ui/pic.tsx`. Dấu nhỏ (khoá, cảnh báo, đúng/sai) dùng icon Material / lucide.
+  Thêm hình: `python -I tools/build_pics.py --fluent <kho fluentui-emoji>` hoặc `--photos <thư mục ảnh gốc>` (cần Pillow), rồi `check_curated.py pics`. Web chép `assets/pic` vào `public/pic` khi build.
 - Luyện nói và Viết câu: Android `ui/practice/SkillScreens.kt`, web `screens/Skills.tsx` (`matchScore` = LCS theo chữ Hán). Hội thoại nhiều giọng: `Speaker.speakDialogue` / `speakDialogue` trong `web/src/data/tts.ts`.
-- Điểm cao nhất của đề thi lưu cục bộ (SharedPreferences `exam` / localStorage `exam.best.<cấp>`), không nằm trong file sao lưu.
+- Điểm cao nhất lưu cục bộ (SharedPreferences `exam`: `paper_<id>`, `best_<cấp>`, `quick_<cấp>`; localStorage `exam.paper.<id>`, `exam.best.<cấp>`, `exam.quick.<cấp>`), không nằm trong file sao lưu.
 
 ## Thuật toán ôn tập
 `srs/Fsrs.kt` — FSRS-5, tham số mặc định; bước học 1 phút/10 phút, học lại 10 phút; thẻ ở trạng thái ôn tập
 được làm tròn về 4 giờ sáng của ngày đến hạn (giống Anki). Bài kiểm tra cuối bài học = lần ôn đầu tiên.
 
+Ôn tập còn có: chế độ Trộn (`effectiveMode`), gõ pinyin (`checkPinyin`), Hoàn tác, Từ hay quên (≥ 3 lần quên), lệch ngẫu nhiên ±5%.
+
+## Giao diện (men lam: xanh cô-ban trên nền sứ)
+- Mỗi màu một nghĩa, không dùng để trang trí: xanh (primary) = bấm được / đang học; ngọc (`ok`) = đúng, đã xong; vàng (`gold`, tertiary) = chuỗi ngày, XP, ghi chú; đỏ (error) = sai; tím (`plum`) = bài đọc, thi thử. Đúng/sai luôn kèm biểu tượng hoặc chữ. Cặp màu chữ/nền phải ≥ 4,5:1.
+- Màu khai báo hai nơi, sửa cả hai: Android `ui/theme/Theme.kt` (`extraColors`), web biến ở đầu `web/src/styles.css`.
+- Bộ thành phần chung: Android `ui/components/Kit.kt` ↔ web `ui/components.tsx` + `ui/feedback.tsx` (`StudyBar`, `AnswerOption`, `AnswerSheet`, `HanziTiles`, `Ring`…). Android: lấy `Button`, `FilledTonalButton`, `OutlinedButton`, `LinearProgressIndicator` từ `ui.components`, **không** import bản của material3.
+- Màn làm bài: `StudyBar` trên, một nút chính ở đáy, `AnswerSheet` để trong `bottomBar` của Scaffold.
+- `TOPIC_ICONS` (theo id chủ đề) có ở `TopicScreen.kt` và `Topics.tsx`. Phông Lexend tạo bằng `tools/build_font.py` (tự ghép dấu pinyin thanh 3).
+
+## Chuyển động và rung
+- Thời lượng ở `Motion` (Kit.kt) và biến `--fast/--mid/--slow` (styles.css): 120 / 220 / 280 ms. Chỉ chuyển động khi người dùng vừa làm gì đó, không có hiệu ứng lặp để trang trí.
+- Android `ui/components/Feedback.kt`, web `ui/feedback.tsx` + khối "chuyển động" trong `styles.css`. Tôn trọng cài đặt giảm chuyển động của máy; rung tắt được trong Cài đặt.
+
 ## Quy ước
 - Chuỗi hiển thị viết thẳng tiếng Việt trong code (app một ngôn ngữ, không cần strings.xml).
 - Pinyin tô màu theo thanh: 1 đỏ, 2 xanh lá, 3 xanh dương, 4 tím (`PinyinText`).
-- Phát âm: `tts/Speaker.kt`, ưu tiên engine Google TTS, giọng zh-CN offline.
+- Phát âm: từ/âm tiết có bản ghi (bảng `audio`, gói `assets/audio/*.bin` do `tools/audio_pack.py` tạo, nguồn audio-cmn CC BY-SA 4.0) thì phát giọng người, không thì TTS. Android `tts/Speaker.kt` (`.bin` phải để `noCompress`), web `data/audio.ts` + `data/tts.ts`.

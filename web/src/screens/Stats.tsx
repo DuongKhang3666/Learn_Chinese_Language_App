@@ -1,9 +1,11 @@
 import { useMemo } from 'preact/hooks'
+import { Lock } from 'lucide-preact'
 import { STATE_LEARNING, STATE_RELEARNING, STATE_REVIEW } from '../data/fsrs'
 import * as R from '../data/repo'
 import { flags, userVersion } from '../data/user'
 import { settings } from '../data/settings'
 import { Card, Page, Progress } from '../ui/components'
+import { Pic } from '../ui/pic'
 import { nav } from '../ui/router'
 
 interface Badge { icon: string; title: string; desc: string; value: number; goal: number }
@@ -69,7 +71,7 @@ export function Stats() {
   return (
     <Page title="Thống kê">
       <div class="grid2">
-        <Tile value={`🔥 ${data.streak}`} label="ngày liên tiếp" />
+        <Tile value={String(data.streak)} label="ngày liên tiếp" />
         <Tile value={String(total)} label="từ đã học" />
         <Tile value={String(mature)} label="đã thuộc (ôn tập)" />
         <Tile value={data.ret.total ? `${Math.floor((data.ret.passed * 100) / data.ret.total)}%` : '—'} label="tỉ lệ nhớ (30 ngày)" />
@@ -78,7 +80,7 @@ export function Stats() {
       <Card><div>{retentionAdvice(data.ret.total, data.ret.passed, target)}</div></Card>
       {data.leeches > 0 && (
         <Card onClick={() => nav.go('/leeches')}>
-          <div class="title-s">⚠️ {data.leeches} từ hay quên</div>
+          <div class="title-s">{data.leeches} từ hay quên</div>
           <div class="small">Xem danh sách, ôn riêng hoặc tạm ẩn</div>
         </Card>
       )}
@@ -95,7 +97,7 @@ export function Stats() {
               const done = b.value >= b.goal
               return (
                 <div class="badge-row" key={i}>
-                  <span class="badge-icon">{done ? b.icon : '🔒'}</span>
+                  <span class="badge-icon">{done ? <Pic e={b.icon} size={32} /> : <Lock size={20} aria-label="Chưa mở" />}</span>
                   <div style={{ flex: 1 }}>
                     <div class={`title-s ${done ? '' : 'muted'}`}>{b.title}</div>
                     <div class="small">{b.desc}</div>

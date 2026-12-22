@@ -1,5 +1,7 @@
 package vn.hoctiengtrung.ui.mywords
 
+import vn.hoctiengtrung.ui.theme.extraColors
+import vn.hoctiengtrung.reminder.levelName
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,7 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -167,8 +169,8 @@ fun AddWordScreen(nav: Nav, initial: String) {
             val hit = suggestion
             if (hit?.level != null && hit.hanzi == hanzi.trim()) {
                 Text(
-                    "Từ này có trong giáo trình ${if (hit.level >= 7) "HSK 7–9" else "HSK ${hit.level}"} — bạn có thể thêm thẳng vào ôn tập (kèm ví dụ, nét viết).",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary,
+                    "Từ này có trong giáo trình ${levelName(hit.level)} — bạn có thể thêm thẳng vào ôn tập (kèm ví dụ, nét viết).",
+                    style = MaterialTheme.typography.bodySmall, color = extraColors.ok,
                 )
                 Button(onClick = { scope.launch { repo.addToReview(repo.wordKey(hit.hanzi)); nav.back() } }, modifier = Modifier.fillMaxWidth()) {
                     Text("Thêm từ giáo trình vào ôn tập")

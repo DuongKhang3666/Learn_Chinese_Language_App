@@ -1,5 +1,14 @@
 package vn.hoctiengtrung.ui.practice
 
+import androidx.compose.runtime.key
+import vn.hoctiengtrung.ui.components.WordToken
+import vn.hoctiengtrung.ui.components.TokenTray
+import vn.hoctiengtrung.ui.components.PlayIconButton
+import vn.hoctiengtrung.ui.components.AnswerOption
+import vn.hoctiengtrung.ui.theme.extraColors
+import vn.hoctiengtrung.ui.components.rememberAnswerHaptic
+import vn.hoctiengtrung.ui.components.answerMotion
+import vn.hoctiengtrung.ui.components.AnswerMark
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -16,12 +25,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material3.Button
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -177,6 +186,7 @@ fun SentenceQuestionView(
     onAnswer: (choice: Int, correct: Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptic = rememberAnswerHaptic()
     val speaker = LocalContainer.current.speaker
     val cs = MaterialTheme.colorScheme
     LaunchedEffect(q) {
@@ -186,15 +196,13 @@ fun SentenceQuestionView(
         if (q.kind == SKind.PASSAGE_LISTEN) speaker.speakDialogue(q.passage)
     }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(q.kind.title, style = MaterialTheme.typography.labelLarge, color = cs.primary, textAlign = TextAlign.Center)
+        Text(q.kind.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(16.dp))
         val showAnswer = answered && reveal
         when (q.kind) {
             SKind.LISTEN, SKind.LISTEN_FILL -> {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    FilledTonalIconButton(onClick = { speaker.speak(q.row.zh) }, modifier = Modifier.size(80.dp)) {
-                        Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Nghe lại", modifier = Modifier.size(40.dp))
-                    }
+                    PlayIconButton({ speaker.speak(q.row.zh) }, size = 88.dp, label = "Nghe lại")
                     TextButton(onClick = { speaker.speak(q.row.zh, slow = true) }) { Text("Nghe chậm") }
                 }
                 if (q.kind == SKind.LISTEN_FILL) {
@@ -221,15 +229,13 @@ fun SentenceQuestionView(
             SKind.PASSAGE_LISTEN, SKind.PASSAGE_READ -> {
                 if (q.kind == SKind.PASSAGE_LISTEN) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        FilledTonalIconButton(onClick = { speaker.speakDialogue(q.passage) }, modifier = Modifier.size(72.dp)) {
-                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Nghe lại", modifier = Modifier.size(36.dp))
-                        }
+                        PlayIconButton({ speaker.speakDialogue(q.passage) }, size = 88.dp, label = "Nghe lại")
                         Text("Nghe lại", style = MaterialTheme.typography.bodyMedium)
                     }
                     Spacer(Modifier.height(12.dp))
                 }
                 if (q.kind == SKind.PASSAGE_READ || showAnswer) {
-                    Surface(shape = RoundedCornerShape(14.dp), color = cs.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+                    Surface(shape = RoundedCornerShape(14.dp), color = cs.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             q.row.zh.split(NL).forEach { Text(it, style = MaterialTheme.typography.titleMedium) }
                             if (showAnswer) Text(q.row.translation, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
@@ -247,19 +253,16 @@ fun SentenceQuestionView(
         Spacer(Modifier.height(24.dp))
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             q.options.forEachIndexed { i, opt ->
-                val target = when {
-                    !answered -> Color.Transparent
-                    !reveal -> if (i == chosen) cs.primary.copy(alpha = 0.15f) else Color.Transparent
-                    i == q.answer -> Color(0xFF2E7D32).copy(alpha = 0.18f)
-                    i == chosen -> cs.error.copy(alpha = 0.18f)
-                    else -> Color.Transparent
-                }
-                val bg by animateColorAsState(target, label = "opt")
-                OutlinedButton(
-                    onClick = { if (!answered) onAnswer(i, i == q.answer) },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(containerColor = bg, contentColor = cs.onSurface),
+                val graded = answered && reveal
+                AnswerOption(
+                    mark = when {
+                        !graded -> AnswerMark.NONE
+                        i == q.answer -> AnswerMark.CORRECT
+                        i == chosen -> AnswerMark.WRONG
+                        else -> AnswerMark.NONE
+                    },
+                    dim = graded && i != q.answer && i != chosen, picked = answered && i == chosen, enabled = !answered,
+                    onClick = { if (reveal) haptic(i == q.answer); onAnswer(i, i == q.answer) },
                 ) {
                     val chinese = q.kind == SKind.FILL || q.kind == SKind.LISTEN_FILL
                     Text(
@@ -276,6 +279,7 @@ fun SentenceQuestionView(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun OrderView(q: SQuestion, answered: Boolean, reveal: Boolean, onAnswer: (Int, Boolean) -> Unit) {
+    val haptic = rememberAnswerHaptic()
     val cs = MaterialTheme.colorScheme
     // Trộn các mảnh một lần cho mỗi câu; picked = chỉ số mảnh đã chọn theo thứ tự.
     val shuffled = remember(q) {
@@ -287,65 +291,31 @@ private fun OrderView(q: SQuestion, answered: Boolean, reveal: Boolean, onAnswer
     val picked = remember(q) { mutableStateListOf<Int>() }
     Text(q.row.translation, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
     Spacer(Modifier.height(16.dp))
-    // Dòng câu trả lời
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = cs.surfaceContainerHigh,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
-    ) {
-        FlowRow(
-            Modifier.padding(10.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            picked.forEach { idx ->
-                Chip(q.tokens[idx], enabled = !answered, onClick = { picked.remove(idx) })
-            }
-            if (picked.size == q.tokens.size && q.tail.isNotEmpty()) Text(q.tail, style = MaterialTheme.typography.headlineSmall)
-        }
+    TokenTray {
+        picked.forEach { idx -> key(idx) { WordToken(q.tokens[idx], { picked.remove(idx) }, enabled = !answered, placed = true) } }
+        if (picked.size == q.tokens.size && q.tail.isNotEmpty()) Text(q.tail, style = MaterialTheme.typography.headlineSmall)
     }
     Spacer(Modifier.height(16.dp))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        shuffled.forEach { idx ->
-            val used = idx in picked
-            Chip(q.tokens[idx], enabled = !answered && !used, faded = used, onClick = { picked.add(idx) })
-        }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        shuffled.forEach { idx -> WordToken(q.tokens[idx], { picked.add(idx) }, enabled = !answered, used = idx in picked) }
     }
     Spacer(Modifier.height(20.dp))
     if (!answered) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = { picked.clear() }, enabled = picked.isNotEmpty()) { Text("Xếp lại") }
             Button(
-                onClick = { onAnswer(0, orderCorrect(q, picked.map { q.tokens[it] })) },
+                onClick = {
+                    val ok = orderCorrect(q, picked.map { q.tokens[it] })
+                    if (reveal) haptic(ok)
+                    onAnswer(0, ok)
+                },
                 enabled = picked.size == q.tokens.size,
             ) { Text("Kiểm tra") }
         }
     } else if (reveal) {
         val ok = orderCorrect(q, picked.map { q.tokens[it] })
-        Text(
-            if (ok) "Chính xác!" else "Chưa đúng. Câu đúng:",
-            color = if (ok) Color(0xFF2E7D32) else cs.error, style = MaterialTheme.typography.titleMedium,
-        )
+        if (!ok) Text("Câu đúng:", style = MaterialTheme.typography.titleMedium)
         Text(q.row.zh, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         PinyinText(q.row.pinyin, style = MaterialTheme.typography.bodyMedium)
-    }
-}
-
-@Composable
-private fun Chip(text: String, enabled: Boolean, faded: Boolean = false, onClick: () -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    Surface(
-        onClick = onClick,
-        enabled = enabled,
-        shape = RoundedCornerShape(10.dp),
-        color = if (faded) cs.surfaceContainer else cs.secondaryContainer,
-        modifier = Modifier.border(1.dp, if (faded) cs.outlineVariant else Color.Transparent, RoundedCornerShape(10.dp)),
-    ) {
-        Text(
-            text,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-            style = MaterialTheme.typography.headlineSmall,
-            color = if (faded) Color.Transparent else cs.onSecondaryContainer,
-        )
     }
 }

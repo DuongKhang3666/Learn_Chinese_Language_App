@@ -1,5 +1,24 @@
 package vn.hoctiengtrung.ui.review
 
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.alpha
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
+import vn.hoctiengtrung.ui.components.countUp
+import vn.hoctiengtrung.ui.components.PressSurface
+import vn.hoctiengtrung.ui.components.PlayIconButton
+import vn.hoctiengtrung.ui.components.Motion
+import vn.hoctiengtrung.ui.components.LinearProgressIndicator
+import vn.hoctiengtrung.ui.components.HanziTiles
+import vn.hoctiengtrung.ui.theme.extraColors
+import vn.hoctiengtrung.ui.components.Celebrate
+import vn.hoctiengtrung.data.PathItem
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -18,16 +37,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -40,14 +56,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.launch
-import vn.hoctiengtrung.data.LessonRef
 import vn.hoctiengtrung.data.ReviewMode
 import vn.hoctiengtrung.data.Repository
 import vn.hoctiengtrung.data.StudyItem
@@ -76,7 +90,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import vn.hoctiengtrung.ui.quiz.PinyinVerdict
 import vn.hoctiengtrung.ui.quiz.checkPinyin
 import vn.hoctiengtrung.ui.quiz.effectiveMode
-import vn.hoctiengtrung.ui.theme.LocalRatingColors
 
 class ReviewVM(private val repo: Repository) : ViewModel() {
     private val queue = ArrayDeque<Pair<CardEntity, StudyItem>>()
@@ -86,7 +99,7 @@ class ReviewVM(private val repo: Repository) : ViewModel() {
     var doneCount by mutableIntStateOf(0); private set
     var remaining by mutableIntStateOf(0); private set
     var previews by mutableStateOf<List<Long>>(emptyList()); private set
-    var next by mutableStateOf<LessonRef?>(null); private set
+    var next by mutableStateOf<PathItem?>(null); private set
     /** Lần đánh giá gần nhất (thẻ trước khi đánh giá) để Hoàn tác. */
     var lastRated by mutableStateOf<Pair<CardEntity, StudyItem>?>(null); private set
     /** Kết quả gõ pinyin của thẻ hiện tại (null = chưa gõ). */
@@ -102,7 +115,7 @@ class ReviewVM(private val repo: Repository) : ViewModel() {
             fsrs = repo.fsrs()
             queue.clear()
             queue.addAll(repo.dueQueue())
-            next = repo.nextLesson()
+            next = repo.nextItem()
             lastRated = null
             advance()
             loading = false
@@ -164,7 +177,7 @@ fun ReviewScreen(nav: Nav) {
             Column(Modifier.weight(1f)) {
                 Text("Ôn tập", style = MaterialTheme.typography.headlineSmall)
                 if (!vm.loading) Text(
-                    "Còn ${vm.remaining} · Đã ôn ${vm.doneCount}",
+                    "Còn ${vm.remaining}, đã ôn ${vm.doneCount}",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -172,7 +185,7 @@ fun ReviewScreen(nav: Nav) {
                 IconButton(onClick = { vm.undo() }) { Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = "Hoàn tác") }
             }
             Box {
-                TextButton(onClick = { modeMenu = true }) { Text(settings.reviewMode.label) }
+                TextButton(onClick = { modeMenu = true }) { Text(settings.reviewMode.label); Icon(Icons.Filled.ExpandMore, contentDescription = null) }
                 DropdownMenu(expanded = modeMenu, onDismissRequest = { modeMenu = false }) {
                     ReviewMode.entries.forEach { m ->
                         DropdownMenuItem(
@@ -198,6 +211,9 @@ fun ReviewScreen(nav: Nav) {
         }
 
         val cur = vm.current
+        if (cur != null && vm.doneCount > 0) LinearProgressIndicator(
+            { vm.doneCount.toFloat() / (vm.doneCount + vm.remaining) }, Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+        )
         when {
             vm.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             cur == null -> Finished(vm, nav)
@@ -217,7 +233,7 @@ fun ReviewScreen(nav: Nav) {
                         .clickable(remember { MutableInteractionSource() }, null, enabled = !settings.typePinyin) { vm.revealed = true },
                 ) {
                     TtsWarning(Modifier.padding(bottom = 12.dp))
-                    SectionCard(Modifier.heightIn(min = 320.dp)) {
+                    ReviewCard(vm.remaining, "${item.key}-${card.reps}-${card.due}", vm.revealed) {
                         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                             if (!vm.revealed) {
                                 Spacer(Modifier.height(48.dp))
@@ -250,6 +266,26 @@ fun ReviewScreen(nav: Nav) {
     }
 }
 
+/** Thẻ ôn: thẻ mới trượt lên, lật khi xem đáp án; mép các thẻ phía sau cho biết còn bao nhiêu. */
+@Composable
+private fun ReviewCard(remaining: Int, key: String, revealed: Boolean, content: @Composable () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    val turn = remember(key, revealed) { Animatable(0f) }
+    LaunchedEffect(key, revealed) { turn.animateTo(1f, tween(Motion.SLOW, easing = Motion.out)) }
+    val behind = (remaining - 1).coerceIn(0, 2)
+    Box(Modifier.fillMaxWidth().padding(bottom = 14.dp)) {
+        for (n in behind downTo 1) Box(
+            Modifier.matchParentSize().offset(y = (7 * n).dp).padding(horizontal = (14 * n).dp).alpha(if (n == 1) .85f else .55f)
+                .background(cs.surfaceContainerLowest, RoundedCornerShape(20.dp)).border(1.dp, cs.outlineVariant, RoundedCornerShape(20.dp)),
+        )
+        Box(Modifier.graphicsLayer {
+            val t = turn.value
+            if (revealed) { cameraDistance = 14f * density; rotationY = -80f * (1 - t); alpha = .3f + .7f * t }
+            else { translationY = 14.dp.toPx() * (1 - t); val s = .95f + .05f * t; scaleX = s; scaleY = s; alpha = t }
+        }) { SectionCard(Modifier.heightIn(min = 320.dp)) { content() } }
+    }
+}
+
 @Composable
 private fun Front(item: StudyItem, mode: ReviewMode, hint: Boolean, onHint: () -> Unit, onSpeak: () -> Unit) {
     when (mode) {
@@ -267,9 +303,7 @@ private fun Front(item: StudyItem, mode: ReviewMode, hint: Boolean, onHint: () -
             }
         }
         ReviewMode.ZH_TO_VI, ReviewMode.MIXED -> HanziFace(item)
-        ReviewMode.LISTEN -> FilledTonalIconButton(onClick = onSpeak, modifier = Modifier.size(96.dp)) {
-            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Nghe lại", modifier = Modifier.size(48.dp))
-        }
+        ReviewMode.LISTEN -> PlayIconButton(onSpeak, size = 96.dp, label = "Nghe lại")
     }
 }
 
@@ -296,30 +330,31 @@ private fun PinyinInput(key: String, onSubmit: (String) -> Unit) {
 @Composable
 private fun TypedResult(input: String, verdict: PinyinVerdict, target: String) {
     val (text, color) = when (verdict) {
-        PinyinVerdict.OK -> "✓ Đúng: $input" to Color(0xFF2E7D32)
-        PinyinVerdict.TONE -> "Đúng âm, sai thanh: $input → $target · nên chọn Khó hoặc Quên" to Color(0xFFE65100)
+        PinyinVerdict.OK -> "✓ Đúng: $input" to extraColors.ok
+        PinyinVerdict.TONE -> "Đúng âm, sai thanh: $input → $target · nên chọn Khó hoặc Quên" to extraColors.hard
         PinyinVerdict.WRONG -> "✗ Bạn gõ: $input → $target · nên chọn Quên" to MaterialTheme.colorScheme.error
     }
     Text(text, color = color, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp))
 }
 
+/** Bốn mức nhớ: nền nhạt, chữ đậm, để mắt vẫn ở thẻ chứ không ở nút. */
 @Composable
 private fun RatingButtons(previews: List<Long>, onRate: (Int) -> Unit) {
-    val rc = LocalRatingColors.current
-    val labels = listOf("Quên", "Khó", "Được", "Dễ")
-    val colors = listOf(rc.again, rc.hard, rc.good, rc.easy)
+    val cs = MaterialTheme.colorScheme
+    val x = extraColors
+    val kinds = listOf(
+        Triple("Quên", cs.error, cs.errorContainer), Triple("Khó", x.hard, x.hardContainer),
+        Triple("Được", x.ok, x.okContainer), Triple("Dễ", cs.primary, cs.primaryContainer),
+    )
     Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        labels.forEachIndexed { i, label ->
-            Button(
-                onClick = { onRate(i + 1) },
-                modifier = Modifier.weight(1f).height(64.dp),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = colors[i], contentColor = Color.White),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(4.dp),
+        kinds.forEachIndexed { i, (label, fg, bg) ->
+            PressSurface(
+                { onRate(i + 1) }, Modifier.weight(1f).height(66.dp), container = bg, contentColor = fg, edge = lerp(bg, fg, .3f),
+                contentPadding = PaddingValues(4.dp),
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(label, style = MaterialTheme.typography.titleSmall)
-                    previews.getOrNull(i)?.let { Text(Fsrs.formatInterval(it), style = MaterialTheme.typography.labelSmall) }
+                    previews.getOrNull(i)?.let { Text(Fsrs.formatInterval(it), style = MaterialTheme.typography.labelMedium) }
                 }
             }
         }
@@ -333,9 +368,9 @@ private fun Finished(vm: ReviewVM, nav: Nav) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     ) {
-        Text(if (vm.doneCount > 0) "🎉" else "☕", style = MaterialTheme.typography.displayLarge)
+        if (vm.doneCount > 0) Celebrate() else HanziTiles("休息")
         Text(
-            if (vm.doneCount > 0) "Xong! Bạn đã ôn ${vm.doneCount} lượt." else "Chưa có từ nào cần ôn",
+            if (vm.doneCount > 0) "Xong! Bạn đã ôn ${countUp(vm.doneCount)} lượt." else "Chưa có từ nào cần ôn",
             style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,
         )
         Text(
@@ -344,8 +379,8 @@ private fun Finished(vm: ReviewVM, nav: Nav) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         vm.next?.let { n ->
-            Button(onClick = { nav.go(Routes.lesson(n.level, n.lesson)) }, modifier = Modifier.fillMaxWidth()) {
-                Text("Học bài mới: ${levelName(n.level)} · Bài ${n.lesson}")
+            Button(onClick = { nav.go(Routes.item(n)) }, modifier = Modifier.fillMaxWidth()) {
+                Text("Học tiếp: ${Routes.label(n)}", maxLines = 1)
             }
         }
         OutlinedButton(onClick = { nav.go(Routes.QUIZ) }, modifier = Modifier.fillMaxWidth()) { Text("Làm trắc nghiệm") }

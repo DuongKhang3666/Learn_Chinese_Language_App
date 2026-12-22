@@ -1,7 +1,8 @@
 import * as R from '../data/repo'
-import { Card, Chip, Page, PinyinText, Progress } from '../ui/components'
+import { Card, Chip, Page, PinyinText } from '../ui/components'
+import { AnswerSheet, Celebrate, CountUp } from '../ui/feedback'
 import { nav, useKept } from '../ui/router'
-import { buildQuestions, QTYPES, QuestionView, type QType, type Question } from './questions'
+import { buildQuestions, QTYPES, QuestionView, WordLine, type QType, type Question } from './questions'
 
 interface QuizState { started: boolean; questions: Question[]; index: number; chosen: number; correct: number; wrong: R.StudyItem[]; types: QType[]; count: number }
 
@@ -46,7 +47,8 @@ export function Quiz() {
     return (
       <Page title="Trắc nghiệm" onBack={leave}>
         <div class="result">
-          <div class="display accent-primary">{st.correct}/{total}</div>
+          <Celebrate seal={st.correct === total ? '满分' : '真棒'} party={st.correct * 10 >= total * 7} />
+          <div class="display"><CountUp value={st.correct} />/{total}</div>
           <div class="title-m center">
             {st.correct === total ? 'Tuyệt vời! Không sai câu nào.' : st.correct * 10 >= total * 7 ? 'Tốt lắm! Tiếp tục phát huy.' : 'Cần ôn thêm một chút nhé.'}
           </div>
@@ -71,12 +73,11 @@ export function Quiz() {
 
   const q = st.questions[st.index]
   return (
-    <Page title="Trắc nghiệm" onBack={leave} footer={st.chosen >= 0 && (
-      <button type="button" class="btn filled block" onClick={() => set({ index: st.index + 1, chosen: -1 })}>
-        {st.index + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'}
-      </button>
+    <Page title="Trắc nghiệm" onBack={leave} step={[st.index + 1, st.questions.length]} footer={st.chosen >= 0 && (
+      <AnswerSheet ok={st.chosen === q.answerIndex} next={st.index + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'} onNext={() => set({ index: st.index + 1, chosen: -1 })}>
+        {st.chosen !== q.answerIndex && <WordLine item={q.item} />}
+      </AnswerSheet>
     )}>
-      <Progress value={(st.index + 1) / st.questions.length} />
       <QuestionView key={st.index} q={q} chosen={st.chosen} onChoose={(i) => set({
         chosen: i,
         correct: st.correct + (i === q.answerIndex ? 1 : 0),

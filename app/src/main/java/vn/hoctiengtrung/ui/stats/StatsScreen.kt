@@ -1,5 +1,19 @@
 package vn.hoctiengtrung.ui.stats
 
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
+import vn.hoctiengtrung.ui.components.Pic
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.State
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Animatable
+import vn.hoctiengtrung.ui.components.Motion
+import vn.hoctiengtrung.ui.theme.extraColors
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,7 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.LinearProgressIndicator
+import vn.hoctiengtrung.ui.components.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -65,7 +79,7 @@ fun StatsScreen(nav: Nav) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Tile("🔥 $streak", "ngày liên tiếp", Modifier.weight(1f))
+                Tile("$streak", "ngày liên tiếp", Modifier.weight(1f))
                 Tile("$total", "từ đã học", Modifier.weight(1f))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -77,7 +91,7 @@ fun StatsScreen(nav: Nav) {
                 Text(retentionAdvice(ret.total, ret.passed, target), style = MaterialTheme.typography.bodyMedium)
             }
             if (leeches.isNotEmpty()) SectionCard(onClick = { nav.go(vn.hoctiengtrung.ui.Routes.LEECHES) }) {
-                Text("⚠️ ${leeches.size} từ hay quên", style = MaterialTheme.typography.titleSmall)
+                Text("${leeches.size} từ hay quên", style = MaterialTheme.typography.titleSmall)
                 Text("Xem danh sách, ôn riêng hoặc tạm ẩn", style = MaterialTheme.typography.bodySmall)
             }
 
@@ -87,7 +101,10 @@ fun StatsScreen(nav: Nav) {
                 Text("Đã mở ${badges.count { it.done }}/${badges.size} huy hiệu", style = MaterialTheme.typography.labelLarge)
                 badges.forEach { b ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                        Text(if (b.done) b.icon else "🔒", style = MaterialTheme.typography.titleLarge, modifier = Modifier.width(40.dp))
+                        Box(Modifier.width(44.dp).height(34.dp), contentAlignment = Alignment.CenterStart) {
+                            if (b.done) Pic(b.icon, 32.dp)
+                            else Icon(Icons.Filled.Lock, contentDescription = "Chưa mở", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 6.dp).size(20.dp))
+                        }
                         Column(Modifier.weight(1f)) {
                             Text(b.title, style = MaterialTheme.typography.titleSmall, color = if (b.done) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(b.desc, style = MaterialTheme.typography.bodySmall)
@@ -119,10 +136,18 @@ fun StatsScreen(nav: Nav) {
     }
 }
 
+/** Cột biểu đồ mọc lên từ đáy khi mở màn. */
+@Composable
+private fun growUp(): State<Float> {
+    val a = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { a.animateTo(1f, tween(500, easing = Motion.out)) }
+    return a.asState()
+}
+
 @Composable
 private fun Tile(value: String, label: String, modifier: Modifier) {
     SectionCard(modifier) {
-        Text(value, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+        Text(value, style = MaterialTheme.typography.headlineMedium)
         Text(label, style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -133,10 +158,11 @@ private fun ActivityChart(days: List<DayCount>) {
     val today = LocalDate.now()
     val values = (29 downTo 0).map { byDay[today.minusDays(it.toLong()).toString()] }
     val max = values.maxOfOrNull { it?.total ?: 0 }?.coerceAtLeast(1) ?: 1
-    val bar = MaterialTheme.colorScheme.secondary
+    val bar = extraColors.ok
     val miss = MaterialTheme.colorScheme.error.copy(alpha = 0.7f)
     val base = MaterialTheme.colorScheme.outlineVariant
-    Canvas(Modifier.fillMaxWidth().height(140.dp)) {
+    val up by growUp()
+    Canvas(Modifier.fillMaxWidth().height(140.dp).graphicsLayer { scaleY = up; transformOrigin = TransformOrigin(.5f, 1f) }) {
         val w = size.width / values.size
         drawLine(base, Offset(0f, size.height), Offset(size.width, size.height), 2f)
         values.forEachIndexed { i, d ->
@@ -171,7 +197,8 @@ private fun ForecastChart(values: List<Int>) {
     if (values.isEmpty()) return
     val max = values.max().coerceAtLeast(1)
     val bar = MaterialTheme.colorScheme.primary
-    Canvas(Modifier.fillMaxWidth().height(120.dp)) {
+    val up by growUp()
+    Canvas(Modifier.fillMaxWidth().height(120.dp).graphicsLayer { scaleY = up; transformOrigin = TransformOrigin(.5f, 1f) }) {
         val w = size.width / values.size
         values.forEachIndexed { i, v ->
             if (v == 0) return@forEachIndexed

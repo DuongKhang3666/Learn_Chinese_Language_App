@@ -1,5 +1,11 @@
 package vn.hoctiengtrung.ui.settings
 
+import vn.hoctiengtrung.ui.theme.extraColors
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.size
 import android.Manifest
 import android.app.TimePickerDialog
 import android.os.Build
@@ -18,7 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -104,21 +110,34 @@ fun SettingsScreen(nav: Nav) {
                 )
                 ToggleRow("Hiện âm Hán Việt", s.showHanViet) { v -> update { it.copy(showHanViet = v) } }
                 ToggleRow("Tô màu pinyin theo thanh điệu", s.toneColors) { v -> update { it.copy(toneColors = v) } }
+                ToggleRow("Rung nhẹ khi trả lời", s.haptics) { v -> update { it.copy(haptics = v) } }
             }
 
             SectionTitle("Phát âm")
             SectionCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val ready = ttsStatus == Speaker.Status.READY
+                    if (ttsStatus != Speaker.Status.LOADING) Icon(
+                        if (ready) Icons.Filled.CheckCircle else Icons.Filled.Warning, contentDescription = null,
+                        tint = if (ready) extraColors.ok else extraColors.hard, modifier = Modifier.padding(end = 8.dp).size(20.dp),
+                    )
                 Text(
                     when (ttsStatus) {
-                        Speaker.Status.READY -> "✅ Sẵn sàng · $engine"
+                        Speaker.Status.READY -> "Sẵn sàng · $engine"
                         Speaker.Status.LOADING -> "Đang khởi động giọng đọc…"
-                        Speaker.Status.MISSING_DATA -> "⚠️ Chưa có giọng tiếng Trung"
-                        Speaker.Status.UNAVAILABLE -> "⚠️ Máy chưa có công cụ đọc văn bản"
+                        Speaker.Status.MISSING_DATA -> "Chưa có giọng tiếng Trung"
+                        Speaker.Status.UNAVAILABLE -> "Máy chưa có công cụ đọc văn bản"
                     },
                     style = MaterialTheme.typography.bodyLarge,
                 )
+                }
+                ToggleRow("Giọng người thật cho từ vựng", s.humanVoice) { v -> update { it.copy(humanVoice = v) } }
+                Text(
+                    "Hơn 7.000 từ có bản ghi âm của người bản ngữ. Từ chưa có bản ghi, câu và bài đọc dùng giọng máy.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 ToggleRow("Tự động phát âm", s.autoPlayAudio) { v -> update { it.copy(autoPlayAudio = v) } }
-                Text("Tốc độ đọc: ${"%.1f".format(s.ttsRate)}×", style = MaterialTheme.typography.bodyLarge)
+                Text("Tốc độ giọng máy: ${"%.1f".format(s.ttsRate)}×", style = MaterialTheme.typography.bodyLarge)
                 Slider(s.ttsRate, { v -> update { it.copy(ttsRate = (Math.round(v * 10) / 10f)) } }, valueRange = 0.5f..1.3f, steps = 7)
                 val voices by speaker.voices.collectAsState()
                 if (voices.size > 1) {
@@ -184,9 +203,10 @@ fun SettingsScreen(nav: Nav) {
 
             SectionTitle("Nguồn dữ liệu")
             Text(
-                "Từ vựng HSK 3.0: complete-hsk-vocabulary (MIT) · Từ điển Trung–Việt: CVDICT (CC BY-SA 4.0) · " +
+                "Đề cương HSK 2025: ofou/hsk (MIT), theo chinesetest.cn · Dữ liệu từ: complete-hsk-vocabulary (MIT) · Từ điển Trung–Việt: CVDICT (CC BY-SA 4.0) · " +
                     "Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan · Câu ví dụ: Tatoeba (CC BY 2.0 FR) · " +
-                    "Nét viết: Make Me a Hanzi (Arphic Public License) · Ôn tập: thuật toán FSRS-5.",
+                    "Hình minh hoạ: Fluent Emoji của Microsoft (MIT), ảnh chụp từ Wikimedia Commons (CC0, phạm vi công cộng) · Nét viết: Make Me a Hanzi (Arphic Public License) · Giọng người thật: audio-cmn của Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez (CC BY-SA 4.0) · " +
+                    "Cấu trúc đề thi: 汉考国际 (chinesetest.cn), câu hỏi do app tự soạn · Ôn tập: thuật toán FSRS-5.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.padding(8.dp))
@@ -202,7 +222,7 @@ fun SettingsScreen(nav: Nav) {
                 TextButton(onClick = {
                     pendingImport = null
                     scope.launch {
-                        val msg = runCatching { "Đã khôi phục ${container.backup.import(json)} thẻ" }
+                        val msg = runCatching { "Đã khôi phục ${container.backup.import(json).also { container.repository.migrateLayout() }} thẻ" }
                             .getOrElse { "Không đọc được file: ${it.message}" }
                         Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                     }
