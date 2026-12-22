@@ -9,73 +9,144 @@ App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề c�
 | **Android** 8.0 trở lên | Tải APK ở [**Releases**](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases/latest) rồi cài lên máy |
 | **iPhone / iPad** | Mở [**bản web**](https://duongkhang3666.github.io/Learn_Chinese_Language_App/) bằng Safari → Chia sẻ → Thêm vào MH chính |
 
-<p align="center">
-  <img src="docs/screenshots/trang-chu.png" width="230" alt="Trang chủ">
-  <img src="docs/screenshots/lo-trinh.png" width="230" alt="Lộ trình học theo chặng">
-  <img src="docs/screenshots/kiem-tra.png" width="230" alt="Câu trắc nghiệm, đáp án đúng">
-</p>
-<p align="center">
-  <img src="docs/screenshots/bai-doc.png" width="230" alt="Bài đọc có pinyin">
-  <img src="docs/screenshots/thi-thu.png" width="230" alt="Thi thử HSK, chọn hình đúng">
-  <img src="docs/screenshots/chu-de.png" width="230" alt="Từ vựng theo chủ đề">
-</p>
+![Trang chủ, lộ trình, thẻ học từ, thi thử HSK và nền tối](docs/screenshots/tong-quan.webp)
+
+**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-231) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
 
 ## Nội dung
 
-| Cấp HSK | Từ vựng | Ngữ pháp | Bài đọc |
-|---|---:|---:|---:|
-| HSK 1 | 300 | 59 | 34 |
-| HSK 2 | 197 | 75 | 32 |
-| HSK 3 | 491 | 106 | 51 |
-| HSK 4 | 990 | 113 | 61 |
-| HSK 5 | 1.579 | 95 | 52 |
-| HSK 6 | 1.777 | 75 | 30 |
-| HSK 7–9 | 5.562 | 247 | 34 |
-| **Tổng** | **10.896** | **770** | **294** |
+| Cấp HSK | Từ vựng | Bài từ vựng | Ngữ pháp | Bài đọc | Đề thi thử |
+|---|---:|---:|---:|---:|---:|
+| HSK 1 | 300 | 25 | 59 | 34 | 2 |
+| HSK 2 | 197 | 16 | 75 | 32 | 2 |
+| HSK 3 | 491 | 36 | 106 | 51 | 2 |
+| HSK 4 | 990 | 80 | 113 | 61 | 1 |
+| HSK 5 | 1.579 | 124 | 95 | 52 | 1 |
+| HSK 6 | 1.777 | 140 | 75 | 30 | 1 |
+| HSK 7–9 | 5.562 | 442 | 247 | 34 | 1 |
+| **Cộng** | **10.896** | **863** | **770** | **294** | **10** |
 
-Ngoài ra còn có:
-
-- 1.273 từ thông dụng ngoài đề cương, ở mục **Mở rộng** cuối lộ trình.
-- Khoảng 25.400 câu ví dụ, từ nào cũng có ít nhất 2 câu.
-- Hơn 3.100 chữ Hán có thứ tự nét viết.
-- 10 đề thi thử tự soạn theo cấu trúc HSK mới.
-- Từ điển Trung–Việt khoảng 122.600 mục.
-- Khoảng 7.300 từ có giọng người thật.
+- **Từ mở rộng**: 1.273 từ thông dụng ngoài đề cương, chia 100 bài, học sau cùng.
+- **Câu ví dụ**: khoảng 25.400 câu, từ nào cũng có ít nhất 2 câu kèm pinyin và bản dịch.
+- **Chữ Hán**: hơn 3.100 chữ có thứ tự nét viết.
+- **Giọng người thật**: khoảng 7.300 từ và các âm tiết pinyin.
+- **Từ điển Trung–Việt**: khoảng 122.600 mục.
 
 Số từ thấp hơn con số tròn của đề cương một chút vì các từ viết giống nhau được gộp làm một. 770 bài ngữ pháp phủ đủ 593 điểm của đề cương.
 
+## Một ngày học
+
+1. Mở app, bấm **Ôn tập** để ôn những từ đến hạn hôm nay.
+2. Bấm **Học tiếp**. App đưa đến mục kế tiếp trên lộ trình: một bài từ mới, một bài ngữ pháp hoặc một bài đọc.
+3. Làm bài kiểm tra cuối bài. Từ vừa học tự vào lịch ôn.
+4. Còn thời gian thì luyện câu, luyện nói, viết chữ hoặc làm một đề kiểm tra nhanh.
+
+Số từ mới mỗi ngày chọn được từ 5 đến 40, mặc định là 10. Người mới nên xem **Nhập môn Pinyin** trước.
+
 ## Tính năng
 
-### Học bài mới
+### Lộ trình và bài từ vựng
 
-- **Nhập môn Pinyin**: thanh mẫu, vận mẫu, 4 thanh điệu và biến điệu, có phát âm mẫu.
-- **Lộ trình**: 963 bài từ vựng xếp theo chủ đề, xen với ngữ pháp và bài đọc. Nút **Học tiếp** luôn đưa đến mục kế tiếp; từ đã biết được bỏ qua.
-- **Thẻ từ**: nghĩa tiếng Việt, âm Hán Việt, nghĩa từng chữ (温室 = 温 ÔN ấm + 室 THẤT phòng), câu ví dụ có pinyin và bản dịch.
-- **Ngữ pháp**: công thức, giải thích, ví dụ và bài sắp xếp câu.
-- **Bài đọc**: truyện nhiều kỳ, hội thoại, nghị luận, văn hoá. Chỉ dùng từ đã học đến vị trí đó; chạm vào từ để tra nghĩa, nghe cả bài với mỗi nhân vật một giọng.
-- **Từ vựng theo chủ đề**: 28 chủ đề, lọc theo cấp.
+![Danh sách từ của bài, thẻ học từ, kiểm tra cuối bài, màn hoàn thành](docs/screenshots/hoc-bai.webp)
 
-### Ôn tập và luyện tập
+- Lộ trình có 963 bài từ vựng xếp theo chủ đề, xen với ngữ pháp và bài đọc. Mỗi loại một màu, nhìn là biết đã xong đến đâu.
+- Thẻ từ có nghĩa tiếng Việt, âm Hán Việt và nghĩa từng chữ, ví dụ 温室 = 温 ÔN ấm + 室 THẤT phòng.
+- Pinyin tô màu theo thanh điệu: 1 đỏ, 2 xanh lá, 3 xanh dương, 4 tím.
+- Từ đã biết được bỏ qua khi học. Muốn học lại cả bài thì bật một công tắc.
+- Cuối bài có kiểm tra ngắn. Từ trả lời sai được hỏi lại sớm hơn.
 
-- **Ôn ngắt quãng FSRS-5**: hỏi theo chữ, theo nghĩa, theo âm hoặc trộn cả ba; gõ pinyin trước khi lật thẻ; có Hoàn tác và danh sách từ hay quên. Bản Android có thông báo nhắc ôn.
-- **Trắc nghiệm** nghĩa, pinyin và nghe.
+### Pinyin và ngữ pháp
+
+![Nhập môn Pinyin, bài ngữ pháp, bài sắp xếp câu và kết quả](docs/screenshots/pinyin-ngu-phap.webp)
+
+- **Nhập môn Pinyin**: 4 thanh điệu và thanh nhẹ, thanh mẫu, vận mẫu, quy tắc biến điệu, có phát âm mẫu.
+- **Ngữ pháp**: mỗi bài có công thức, giải thích ngắn, ví dụ nghe được và phần sắp xếp từ thành câu.
+
+### Bài đọc
+
+![Danh sách bài đọc, bài đọc có pinyin, chạm từ để tra nghĩa, câu hỏi đọc hiểu](docs/screenshots/bai-doc.webp)
+
+- 294 bài gồm truyện nhiều kỳ, hội thoại, nghị luận và văn hoá. Mỗi bài chỉ dùng từ đã học đến vị trí đó, trừ tên riêng.
+- Chạm vào từ bất kỳ để xem nghĩa. Pinyin và bản dịch bật tắt được.
+- Nghe từng câu hoặc cả bài; trong hội thoại, mỗi nhân vật một giọng nếu máy có nhiều giọng tiếng Trung.
+- Trả lời câu hỏi đọc hiểu để hoàn thành bài.
+
+### Ôn tập ngắt quãng
+
+![Mặt trước của thẻ, đáp án và mức nhớ, chọn chiều hỏi, trắc nghiệm](docs/screenshots/on-tap.webp)
+
+- Dùng thuật toán **FSRS-5**: từ nào sắp quên thì hỏi đúng lúc đó. Sau mỗi thẻ, chọn Quên, Khó, Được hoặc Dễ; trên nút ghi sẵn bao lâu nữa gặp lại.
+- Hỏi theo chữ, theo nghĩa, theo âm hoặc trộn cả ba. Có thể bắt gõ pinyin trước khi xem đáp án.
+- Bấm nhầm thì có **Hoàn tác**. Từ quên từ 3 lần trở lên vào danh sách **Từ hay quên** để học kỹ hơn.
+- Mức ghi nhớ mong muốn chỉnh được từ 80% đến 95%.
+- **Trắc nghiệm** thêm bốn dạng: chọn nghĩa, chọn chữ, nghe chọn chữ, chọn cách đọc.
+
+### Luyện câu, viết, nói
+
+![Luyện câu, viết câu, luyện nói, luyện viết chữ](docs/screenshots/luyen-tap.webp)
+
 - **Luyện câu**: sắp xếp câu, điền từ, nghe hiểu, đọc hiểu.
-- **Luyện viết chữ** theo thứ tự nét, có bảng 1.200 chữ HSK yêu cầu viết tay.
-- **Luyện nói**: đọc to câu mẫu, máy chấm từng chữ và cả thanh điệu.
-- **Viết câu**: dịch Việt → Trung, đặt câu với từ cho trước.
+- **Viết câu**: dịch Việt → Trung, hoặc đặt câu với từ cho trước.
+- **Luyện nói**: nghe câu mẫu rồi đọc to, app chấm từng chữ và cả thanh điệu.
+- **Luyện viết chữ**: xem thứ tự nét rồi tự viết. Chữ tìm được theo bài HSK, theo số nét, hoặc theo bảng 1.200 chữ đề cương yêu cầu viết tay.
 
 ### Thi thử HSK
 
-- Đủ số câu, đúng dạng câu và thời gian từng phần của đề HSK mới. HSK 1–3 mỗi cấp 2 đề; HSK 4, 5, 6 và 7–9 mỗi cấp 1 đề.
-- **Thi như thật** (tính giờ, nghe tối đa hai lần) hoặc **Luyện tập** (hiện đáp án ngay). Phần viết và nói thì so với bài mẫu rồi tự chấm.
-- **Kiểm tra nhanh**: đề ngắn, câu lấy ngẫu nhiên.
+![Chọn đề, câu nghe chọn hình, câu đọc chọn hình, viết truyện theo tranh](docs/screenshots/thi-thu.webp)
 
-### Công cụ
+10 đề tự soạn theo cấu trúc HSK mới. Số câu và thời gian mỗi phần:
 
-- **Tra từ** theo chữ Hán, pinyin hoặc tiếng Việt, gõ không dấu cũng được.
-- **Từ của tôi**: thêm từ gặp ngoài đời vào bộ ôn tập.
-- **Thống kê**: chuỗi ngày, tỉ lệ nhớ thực tế, XP, cấp độ và 27 huy hiệu.
-- **Sao lưu / khôi phục** ra file, dùng chung giữa Android và web.
+| Cấp | Nghe | Đọc | Viết | Dịch | Nói |
+|---|---|---|---|---|---|
+| HSK 1 | 20 câu, 12 phút | 20 câu, 20 phút | – | – | – |
+| HSK 2 | 25 câu, 17 phút | 25 câu, 25 phút | 10 câu, 10 phút | – | – |
+| HSK 3 | 30 câu, 23 phút | 30 câu, 30 phút | 10 câu, 20 phút | – | – |
+| HSK 4 | 32 câu, 20 phút | 32 câu, 30 phút | 6 câu, 25 phút | – | – |
+| HSK 5 | 35 câu, 25 phút | 35 câu, 35 phút | 2 câu, 40 phút | – | – |
+| HSK 6 | 40 câu, 30 phút | 40 câu, 40 phút | 2 câu, 45 phút | – | – |
+| HSK 7–9 | 40 câu, 33 phút | 40 câu, 50 phút | 2 câu, 55 phút | 4 câu, 42 phút | 5 câu, 20 phút |
+
+- **Thi như thật**: có tính giờ, mỗi câu nghe tối đa hai lần, nộp bài xong mới có đáp án. Đạt từ 60 điểm.
+- **Luyện tập**: hiện đáp án ngay từng câu.
+- Phần viết và nói thì so với bài mẫu rồi tự chấm.
+- **Kiểm tra nhanh**: đề ngắn, câu lấy ngẫu nhiên, mỗi lần một khác.
+
+### Tra từ và chủ đề
+
+![Tra từ, chi tiết từ, 28 chủ đề, từ của một chủ đề](docs/screenshots/tra-tu.webp)
+
+- Tra theo chữ Hán, pinyin hoặc tiếng Việt, gõ không dấu cũng được. Từ nào cũng thêm được vào lịch ôn.
+- 28 chủ đề (ăn uống, đi lại, công việc, cảm xúc…), lọc theo cấp HSK và ẩn từ đã học.
+
+### Thống kê, từ của tôi, cài đặt
+
+![Thống kê, huy hiệu, tự thêm từ, cài đặt](docs/screenshots/cong-cu.webp)
+
+- **Thống kê**: chuỗi ngày, tỉ lệ nhớ thực tế, dự báo số từ cần ôn 14 ngày tới, tiến độ từng cấp.
+- **XP và huy hiệu**: mỗi lượt ôn 2 XP, bài từ vựng 20, ngữ pháp 15, bài đọc 25. Có 27 huy hiệu.
+- **Từ của tôi**: thêm từ gặp ngoài đời, app tự điền pinyin và nghĩa nếu có trong từ điển.
+- **Cài đặt**: số từ mỗi ngày, giọng đọc và tốc độ, giờ nhắc học, nền sáng hoặc tối, sao lưu và khôi phục.
+
+### Nền tối
+
+![Lộ trình, bài học, ôn tập và thi thử ở nền tối](docs/screenshots/nen-toi.webp)
+
+Theo cài đặt của máy hoặc tự chọn. Mỗi màu chỉ mang một nghĩa: xanh là bấm được, ngọc là đúng, đỏ là sai, vàng là chuỗi ngày, tím là bài đọc và thi. Đúng sai luôn kèm biểu tượng, không chỉ dựa vào màu.
+
+## Android và web khác gì nhau
+
+![Bản web trên iPhone: trang chủ, lộ trình, chủ đề, thi thử](docs/screenshots/iphone.webp)
+
+Hai bản dùng chung nội dung, thuật toán ôn tập và file sao lưu.
+
+| | Android | Web (iPhone, iPad, máy tính) |
+|---|---|---|
+| Cài đặt | File APK | Mở trang web, thêm vào màn hình chính |
+| Dùng khi không có mạng | Ngay sau khi cài | Sau khi tải dữ liệu lần đầu (khoảng 18 MB) |
+| Giọng người thật | Có sẵn trong app | Tải theo cấp đang học, cả bộ 40 MB |
+| Nhắc học hằng ngày | Có | Không |
+| Rung khi trả lời | Có | Tuỳ trình duyệt, iPhone không có |
+| Tiến độ lưu ở | Bộ nhớ của app | Bộ nhớ của trình duyệt, nên sao lưu thường xuyên |
 
 ## Có gì mới ở bản 2.3.1
 
@@ -114,6 +185,23 @@ Lưu ý:
 ### Giọng đọc
 
 Từ có bản ghi thì app phát giọng người thật. Từ còn lại, câu và bài đọc dùng giọng tiếng Trung có sẵn trên máy: **Google Text-to-Speech** trên Android, **Tingting** trên iPhone. Nên tải sẵn gói giọng để nghe được khi không có mạng.
+
+## Câu hỏi thường gặp
+
+**Cập nhật bản mới có mất tiến độ không?**
+Không. Trên Android, cài đè APK mới lên bản cũ. Trên iPhone, mở app khi có mạng, đóng hẳn rồi mở lại. Dù vậy nên sao lưu trước.
+
+**Chuyển tiến độ từ Android sang iPhone thế nào?**
+Vào **Cài đặt → Sao lưu** trên máy cũ, gửi file sang máy mới, rồi chọn **Khôi phục**. Khôi phục sẽ thay toàn bộ tiến độ đang có trên máy mới.
+
+**Bấm nghe mà không có tiếng?**
+Từ chưa có bản ghi, câu và bài đọc cần giọng tiếng Trung của máy. Xem mục [Giọng đọc](#giọng-đọc).
+
+**Luyện nói báo chưa có dịch vụ nhận giọng nói?**
+Trên Android, cài hoặc bật ứng dụng Google và tải gói tiếng Trung. Trên iPhone cần Safari, iOS 14.5 trở lên.
+
+**Đã học HSK 1 ở nơi khác thì có phải học lại từ đầu không?**
+Không. Mở bài bất kỳ trên lộ trình và chọn **Kiểm tra luôn** để bỏ qua phần học thẻ.
 
 ## Dành cho người phát triển
 
