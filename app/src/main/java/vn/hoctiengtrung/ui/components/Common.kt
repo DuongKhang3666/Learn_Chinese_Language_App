@@ -192,13 +192,14 @@ fun IconCircle(icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Colo
 fun TtsWarning(modifier: Modifier = Modifier) {
     val speaker = LocalContainer.current.speaker
     val status by speaker.status.collectAsState()
-    if (status == vn.hoctiengtrung.tts.Speaker.Status.MISSING_DATA || status == vn.hoctiengtrung.tts.Speaker.Status.UNAVAILABLE) {
+    val networkOnly by speaker.networkOnly.collectAsState()
+    if (networkOnly || status == vn.hoctiengtrung.tts.Speaker.Status.MISSING_DATA || status == vn.hoctiengtrung.tts.Speaker.Status.UNAVAILABLE) {
         SectionCard(
             modifier = modifier,
             container = MaterialTheme.colorScheme.tertiaryContainer,
             onClick = { if (!speaker.openInstallVoiceData()) speaker.openGoogleTtsInStore() },
         ) {
-            Text("Chưa có giọng đọc tiếng Trung", style = MaterialTheme.typography.titleSmall)
+            Text(if (networkOnly) "Giọng đọc tiếng Trung đang cần mạng" else "Chưa có giọng đọc tiếng Trung", style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(4.dp))
             Text(
                 "Chạm để tải giọng Trung (Phổ thông) cho \"Dịch vụ lời nói của Google\". Sau khi tải, giọng đọc chạy cả khi không có mạng.",

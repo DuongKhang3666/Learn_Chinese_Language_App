@@ -2,6 +2,7 @@ import { render } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { App } from './app'
 import { openContent } from './data/content'
+import { startOffline } from './data/offline'
 import { migrateLayout } from './data/repo'
 import { initTts } from './data/tts'
 import { openUser } from './data/user'
@@ -23,7 +24,7 @@ function Root() {
       openContent((p) => { if (alive) setBoot({ phase: 'loading', progress: p }) }),
       openUser(),
     ])
-      .then(() => { migrateLayout(); if (alive) setBoot({ phase: 'ready' }) })
+      .then(() => { migrateLayout(); startOffline(); if (alive) setBoot({ phase: 'ready' }) })
       .catch((e: Error) => { if (alive) setBoot({ phase: 'error', message: e.message || String(e) }) })
     return () => { alive = false }
   }, [attempt])

@@ -57,9 +57,11 @@ export function savePack(pack: string): Promise<boolean> {
     job = (async () => {
       try {
         const cache = await caches.open(CACHE)
-        const res = await fetch(hrefOf(pack))
-        if (!res.ok) return false
-        await cache.put(hrefOf(pack), res)
+        if (!(await cache.match(hrefOf(pack)))) {
+          const res = await fetch(hrefOf(pack))
+          if (!res.ok) return false
+          await cache.put(hrefOf(pack), res)
+        }
         savedPacks.value = new Set([...savedPacks.value, pack])
         return true
       } catch { return false } finally { loading.delete(pack) }

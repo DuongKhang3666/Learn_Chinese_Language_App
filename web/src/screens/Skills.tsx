@@ -173,7 +173,7 @@ export function Speaking() {
       setResult(best[1])
       setStats((s) => ({ done: s.done + 1, total: s.total + best[1][1] }))
     }
-    r.onerror = (e) => setError(e?.error === 'not-allowed' ? 'Chưa cho phép dùng micro. Hãy bật quyền micro cho trang này.' : e?.error === 'no-speech' ? 'Không nghe thấy gì, hãy thử lại.' : 'Không nhận được giọng nói, hãy thử lại.')
+    r.onerror = (e) => setError(e?.error === 'not-allowed' ? 'Chưa cho phép dùng micro. Hãy bật quyền micro cho trang này.' : e?.error === 'no-speech' ? 'Không nghe thấy gì, hãy thử lại.' : e?.error === 'network' || navigator.onLine === false ? 'Nhận giọng nói cần có mạng trên máy này. Bạn vẫn nghe câu mẫu và đọc theo được.' : 'Không nhận được giọng nói, hãy thử lại.')
     r.onend = () => setListening(false)
     setError('')
     setListening(true)

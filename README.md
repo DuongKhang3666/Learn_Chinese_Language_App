@@ -157,12 +157,19 @@ Hai bản dùng chung nội dung, thuật toán ôn tập và file sao lưu.
 |---|---|---|
 | Cài đặt | File APK | Mở trang web, thêm vào màn hình chính |
 | Dùng khi không có mạng | Ngay sau khi cài | Sau khi tải dữ liệu lần đầu (khoảng 18 MB) |
+| Luyện nói khi không có mạng | Cần gói nhận giọng nói tiếng Trung ngoại tuyến | Tuỳ máy, thường cần mạng |
 | Giọng người thật | Có sẵn trong app | Tải theo cấp đang học, cả bộ 40 MB |
 | Nhắc học hằng ngày | Có | Không |
 | Rung khi trả lời | Có | Tuỳ trình duyệt, iPhone không có |
 | Tiến độ lưu ở | Bộ nhớ của app | Bộ nhớ của trình duyệt, nên sao lưu thường xuyên |
 
-## Có gì mới ở bản 2.4
+## Có gì mới ở bản 2.4.1
+
+- Mất mạng lúc nào cũng mở được app, kể cả ngay sau khi bản web vừa cập nhật.
+- Bản web tự tải sẵn giọng người thật của cấp đang học; Cài đặt cho biết đã sẵn sàng dùng khi không có mạng chưa.
+- Luyện nói và giọng đọc báo rõ khi cần mạng, kèm cách khắc phục.
+
+Từ bản 2.4:
 
 - Tra từ có mục lục theo cấp HSK, 17 từ loại và 28 chủ đề. Từ luôn chia nhóm nhỏ, lọc được cùng lúc nhiều tiêu chí, kết quả tìm kiếm cũng lọc được.
 - Chuyển cảnh liền mạch hơn ở mọi màn: chọn → làm bài → kết quả, câu kế tiếp, mở và đóng chặng bài, bảng đáp án, hộp thoại.
@@ -208,6 +215,9 @@ Không. Trên Android, cài đè APK mới lên bản cũ. Trên iPhone, mở ap
 
 **Chuyển tiến độ từ Android sang iPhone thế nào?**
 Vào **Cài đặt → Sao lưu** trên máy cũ, gửi file sang máy mới, rồi chọn **Khôi phục**. Khôi phục sẽ thay toàn bộ tiến độ đang có trên máy mới.
+
+**Không có mạng thì học được không?**
+Được. Bài học, ôn tập, tra từ, bài đọc, luyện viết và thi thử đều chạy offline. Chỉ Luyện nói có thể cần mạng, vì máy phải nhận giọng nói tiếng Trung. Với bản web, hãy mở app một lần khi có mạng và chờ Cài đặt → Dữ liệu báo "Đã sẵn sàng dùng khi không có mạng".
 
 **Bấm nghe mà không có tiếng?**
 Từ chưa có bản ghi, câu và bài đọc cần giọng tiếng Trung của máy. Xem mục [Giọng đọc](#giọng-đọc).

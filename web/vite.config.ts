@@ -23,7 +23,32 @@ function prepareContent() {
     for (const f of readdirSync(outDir)) if (f.startsWith('content-')) rmSync(resolve(outDir, f))
     writeFileSync(target, gzipSync(raw, { level: 9 }))
   }
-  return { url: `data/${name}`, size: readFileSync(target).length }
+  return { url: `data/${name}`, size: readFileSync(target).length, sw: swContent(outDir, `data/${name}`) }
+}
+
+/**
+ * Đoạn mã nạp thêm vào service worker: chỉ cài xong khi file dữ liệu đã nằm trong máy. Nhờ vậy bản cập nhật
+ * không thay bản cũ khi chưa đủ dữ liệu, mất mạng lúc nào cũng mở được app. Tên kèm hash để không dính bản đệm cũ.
+ */
+function swContent(outDir: string, url: string) {
+  const code = `const CONTENT = 'hoctiengtrung-content'
+const contentUrl = () => new URL('${url}', self.registration.scope).href
+self.addEventListener('install', (e) => e.waitUntil((async () => {
+  const cache = await caches.open(CONTENT)
+  if (await cache.match(contentUrl())) return
+  const res = await fetch(contentUrl())
+  if (!res.ok) throw new Error('content ' + res.status)
+  await cache.put(contentUrl(), res)
+})()))
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  const cache = await caches.open(CONTENT)
+  for (const r of await cache.keys()) if (r.url !== contentUrl()) await cache.delete(r)
+})()))
+`
+  const name = `sw-${createHash('sha256').update(code).digest('hex').slice(0, 10)}.js`
+  for (const f of readdirSync(outDir)) if (f.startsWith('sw-') && f !== name) rmSync(resolve(outDir, f))
+  writeFileSync(resolve(outDir, name), code)
+  return `data/${name}`
 }
 
 /** Gói giọng người thật (dùng chung với Android): chép vào public/data/audio/, tên kèm hash. */
@@ -67,7 +92,7 @@ export default defineConfig({
     preact(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      injectRegister: false, // đăng ký trong src/data/offline.ts
       includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon.png'],
       manifest: {
         name: 'Học Tiếng Trung',
@@ -87,6 +112,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: [data.sw],
+        skipWaiting: true,
+        clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,wasm,png,svg,ico,woff2,webp}'],
         // File dữ liệu lớn do app tự quản lý trong Cache Storage.
         globIgnores: ['data/**'],

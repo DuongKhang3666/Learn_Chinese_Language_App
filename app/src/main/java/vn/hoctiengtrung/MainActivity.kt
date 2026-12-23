@@ -42,6 +42,6 @@ class MainActivity : ComponentActivity() {
         // Người dùng có thể vừa tải giọng đọc trong Cài đặt rồi quay lại.
         val speaker = (application as App).container.speaker
         val st = speaker.status.value
-        if (st == Speaker.Status.MISSING_DATA || st == Speaker.Status.UNAVAILABLE) speaker.restart()
+        if (st == Speaker.Status.MISSING_DATA || st == Speaker.Status.UNAVAILABLE || speaker.networkOnly.value) speaker.restart()
     }
 }

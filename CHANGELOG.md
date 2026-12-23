@@ -2,6 +2,14 @@
 
 Tải các bản cũ ở [Releases](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases). Bản 2.0 đến 2.3 không phát hành riêng, mọi thay đổi nằm trong 2.3.1.
 
+## 2.4.1
+
+- Web: hết lỗi "Không mở được dữ liệu" khi mất mạng ngay sau một bản cập nhật. Bản mới chỉ thay bản cũ khi đã tải đủ dữ liệu; mạng rớt giữa chừng thì vẫn dùng bản cũ.
+- Web: giọng người thật của cấp đang học và của phần Pinyin tự tải sẵn, không phải bấm nghe lần đầu rồi mới tải.
+- Web: Cài đặt cho biết app đã sẵn sàng dùng khi không có mạng hay chưa. Khi mất mạng, app chuyển sang giọng đọc có sẵn trên máy thay vì im lặng.
+- Android: cảnh báo khi máy chỉ có giọng tiếng Trung cần mạng.
+- Luyện nói: khi mất mạng, app nói rõ vì sao không chấm được và cách khắc phục.
+
 ## 2.4
 
 - Tra từ có mục lục: chọn theo cấp HSK, theo 17 từ loại (danh từ, động từ, lượng từ, phó từ…) hoặc theo 28 chủ đề, thay cho một danh sách dài.

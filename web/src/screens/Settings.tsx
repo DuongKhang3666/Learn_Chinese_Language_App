@@ -3,6 +3,7 @@ import { ChartLine, CircleCheck, ChevronRight, Bookmark, TriangleAlert, FileText
 import type { ComponentChildren } from 'preact'
 import { audioPacks, refreshSavedPacks, savedPacks, savePack } from '../data/audio'
 import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
+import { offlineReady } from '../data/offline'
 import { settings, updateSettings } from '../data/settings'
 import { refreshVoice, speak, ttsStatus, ttsVoiceName, zhVoiceList } from '../data/tts'
 import { persistent } from '../data/user'
@@ -77,6 +78,11 @@ export function Settings() {
 
       <h2 class="section-title">Dữ liệu</h2>
       <Card>
+        <div class="row gap">
+          {offlineReady.value
+            ? <><CircleCheck size={20} color="var(--ok, var(--secondary))" /> <span class="grow">Đã sẵn sàng dùng khi không có mạng</span></>
+            : <><TriangleAlert size={20} class="accent-tone" /> <span class="grow">Chưa sẵn sàng dùng khi không có mạng. Giữ app mở thêm một lát lúc có mạng.</span></>}
+        </div>
         <p class="small muted">
           Tiến độ được lưu trong trình duyệt của máy này. Hãy sao lưu thường xuyên — file sao lưu dùng chung được với app Android,
           nên có thể chuyển tiến độ qua lại giữa hai máy.

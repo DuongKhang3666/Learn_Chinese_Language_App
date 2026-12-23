@@ -116,14 +116,15 @@ fun SettingsScreen(nav: Nav) {
             SectionTitle("Phát âm")
             SectionCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    val ready = ttsStatus == Speaker.Status.READY
+                    val networkOnly by speaker.networkOnly.collectAsState()
+                    val ready = ttsStatus == Speaker.Status.READY && !networkOnly
                     if (ttsStatus != Speaker.Status.LOADING) Icon(
                         if (ready) Icons.Filled.CheckCircle else Icons.Filled.Warning, contentDescription = null,
                         tint = if (ready) extraColors.ok else extraColors.hard, modifier = Modifier.padding(end = 8.dp).size(20.dp),
                     )
                 Text(
                     when (ttsStatus) {
-                        Speaker.Status.READY -> "Sẵn sàng · $engine"
+                        Speaker.Status.READY -> if (speaker.networkOnly.collectAsState().value) "Giọng đọc đang cần mạng · $engine" else "Sẵn sàng · $engine"
                         Speaker.Status.LOADING -> "Đang khởi động giọng đọc…"
                         Speaker.Status.MISSING_DATA -> "Chưa có giọng tiếng Trung"
                         Speaker.Status.UNAVAILABLE -> "Máy chưa có công cụ đọc văn bản"

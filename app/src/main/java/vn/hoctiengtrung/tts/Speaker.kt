@@ -57,6 +57,10 @@ class Speaker(private val context: Context, loadAudio: suspend () -> List<AudioE
     private val _voices = MutableStateFlow<List<VoiceInfo>>(emptyList())
     val voices: StateFlow<List<VoiceInfo>> = _voices
 
+    /** Chỉ có giọng tiếng Trung cần mạng: mất mạng là im lặng, nên nhắc tải giọng về máy. */
+    private val _networkOnly = MutableStateFlow(false)
+    val networkOnly: StateFlow<Boolean> = _networkOnly
+
     data class VoiceInfo(val name: String, val label: String)
 
     @Volatile private var recordings: Map<String, AudioEntity> = emptyMap()
@@ -123,6 +127,8 @@ class Speaker(private val context: Context, loadAudio: suspend () -> List<AudioE
             TextToSpeech.LANG_NOT_SUPPORTED -> Status.MISSING_DATA
             else -> Status.READY
         }
+        _networkOnly.value = _status.value == Status.READY && zhVoices(t).isEmpty() &&
+            runCatching { t.voices.orEmpty().any { it.locale.language == "zh" } }.getOrDefault(false)
         if (_status.value == Status.READY) {
             _voices.value = zhVoices(t).mapIndexed { i, v ->
                 val gender = when {

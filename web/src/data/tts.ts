@@ -17,6 +17,7 @@ const synth: SpeechSynthesis | undefined = typeof window !== 'undefined' ? windo
 let voice: SpeechSynthesisVoice | null = null
 
 function score(v: SpeechSynthesisVoice): number {
+  if (!v.localService && navigator.onLine === false) return -1 // đang mất mạng: giọng này sẽ im lặng
   const lang = v.lang.toLowerCase().replace('_', '-')
   if (!lang.startsWith('zh') && !lang.startsWith('cmn')) return -1
   let s = 0
@@ -36,7 +37,7 @@ function pickVoice() {
   const ranked = voices.map((v) => [score(v), v] as const).filter(([s]) => s >= 6).sort((a, b) => b[0] - a[0])
   zhVoiceList.value = ranked.map(([, v]) => ({ name: v.name, label: `${v.name}${v.localService ? '' : ' (cần mạng)'}` }))
   const best = voices.map((v) => [score(v), v] as const).filter(([s]) => s >= 0).sort((a, b) => b[0] - a[0])[0]
-  voice = voices.find((v) => v.name === settings.value.ttsVoice) ?? best?.[1] ?? null
+  voice = voices.find((v) => v.name === settings.value.ttsVoice && score(v) >= 0) ?? best?.[1] ?? null
   ttsVoiceName.value = voice ? `${voice.name}${voice.localService ? '' : ' (cần mạng)'}` : ''
   ttsStatus.value = voice ? 'ready' : 'missing'
 }
@@ -48,6 +49,7 @@ export function initTts() {
   }
   pickVoice()
   synth.addEventListener?.('voiceschanged', pickVoice)
+  for (const ev of ['online', 'offline']) window.addEventListener(ev, pickVoice)
   // Một số trình duyệt nạp danh sách giọng chậm và không báo sự kiện.
   setTimeout(() => { if (ttsStatus.value === 'loading') { pickVoice(); if (ttsStatus.value === 'loading') ttsStatus.value = 'missing' } }, 2500)
 }

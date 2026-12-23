@@ -243,6 +243,14 @@ fun SpeakingScreen(nav: Nav) {
                 result = best.second
                 done++; total += best.second.second
             }
+        } else when (res.resultCode) {
+            Activity.RESULT_OK -> Unit
+            // Mất mạng thì hộp thoại của Google tự báo (tiếng Anh) rồi đóng lại, app chỉ nhận được "đã huỷ".
+            Activity.RESULT_CANCELED -> error = "Chưa nghe được câu nào. Nếu máy báo mất mạng: nhận giọng nói cần có mạng, hoặc gói tiếng Trung ngoại tuyến đã tải trong cài đặt giọng nói của máy. Bạn vẫn nghe câu mẫu và đọc theo được."
+            RecognizerIntent.RESULT_NO_MATCH -> error = "Không nghe rõ, hãy thử lại."
+            RecognizerIntent.RESULT_NETWORK_ERROR, RecognizerIntent.RESULT_SERVER_ERROR ->
+                error = "Nhận giọng nói đang cần mạng. Để dùng khi mất mạng, hãy tải gói nhận dạng giọng nói ngoại tuyến tiếng Trung trong cài đặt giọng nói của máy."
+            else -> error = "Không nhận được giọng nói, hãy thử lại."
         }
     }
 

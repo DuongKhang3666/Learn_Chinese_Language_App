@@ -52,6 +52,7 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 - Vite + Preact + TypeScript, đọc thẳng `content.db` bằng sql.js; tiến độ lưu IndexedDB, cài đặt ở localStorage.
 - Logic port 1:1 từ Android (`web/src/data/fsrs.ts`, `repo.ts`); sửa thuật toán/luồng học ở Android thì sửa cả bên web.
 - File sao lưu JSON cùng định dạng với Android (`web/src/data/backup.ts`).
+- Offline: `web/src/data/offline.ts` đăng ký service worker; đoạn mã `swContent` trong `vite.config.ts` làm SW chỉ cài xong khi `content-<hash>` đã vào Cache Storage, nên không để bản mới thay bản cũ lúc chưa có dữ liệu. Thử offline bằng Playwright WebKit phải dùng `launchPersistentContext` (phiên thường giữ cache trong RAM, có thể mất và báo lỗi giả).
 - `npm run build` trong `web/`; deploy GitHub Pages qua `.github/workflows/deploy-web.yml` (base `/Learn_Chinese_Language_App/`).
 
 ## Nội dung biên soạn (`tools/curated/`)

@@ -91,10 +91,13 @@ async function fetchContent(onProgress: (p: number) => void): Promise<Uint8Array
   if (!looksValid(buf)) throw new Error('Dữ liệu tải về bị lỗi')
 
   if (cache) {
+    const save = () => cache.put(url, new Response(buf as BlobPart, { headers: { 'content-type': 'application/gzip' } }))
     try {
-      // Xoá các phiên bản dữ liệu cũ rồi lưu bản mới.
-      for (const req of await cache.keys()) if (req.url !== url) await cache.delete(req)
-      await cache.put(url, new Response(buf as BlobPart, { headers: { 'content-type': 'application/gzip' } }))
+      // Bản cũ do service worker xoá khi bản mới đã sẵn sàng; chỉ xoá ở đây nếu không còn chỗ.
+      await save().catch(async () => {
+        for (const req of await cache.keys()) if (req.url !== url) await cache.delete(req)
+        await save()
+      })
     } catch { /* hết dung lượng: lần sau tải lại */ }
   }
   onProgress(1)

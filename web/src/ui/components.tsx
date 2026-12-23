@@ -220,7 +220,7 @@ export function TtsWarning() {
   if (s !== 'missing' && s !== 'unavailable') return null
   return (
     <Card tone="tertiary">
-      <div class="title-s">Chưa có giọng đọc tiếng Trung</div>
+      <div class="title-s">{navigator.onLine === false && s === 'missing' ? 'Chưa có giọng đọc dùng khi mất mạng' : 'Chưa có giọng đọc tiếng Trung'}</div>
       <p class="small">
         {s === 'unavailable'
           ? 'Trình duyệt này không hỗ trợ đọc văn bản. Hãy mở bằng Safari (iPhone) hoặc Chrome (Android).'
