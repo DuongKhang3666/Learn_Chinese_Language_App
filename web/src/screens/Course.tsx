@@ -3,6 +3,7 @@ import { BookOpen, Check, ChevronDown, FileText, Mic, Network, Tags } from 'luci
 import * as R from '../data/repo'
 import { flags, userVersion } from '../data/user'
 import { Card, Ring } from '../ui/components'
+import { Fold } from '../ui/motion'
 import { nav, cameBack } from '../ui/router'
 
 const LEVEL_DESC: Record<number, string> = {
@@ -112,7 +113,7 @@ export function Course() {
               </div>
               <ChevronDown class="chev" />
             </button>
-            {open && <div class="fold"><div><Legend />{units.map((u) => {
+            <Fold open={open}>{() => <><Legend />{units.map((u) => {
               const doneU = u.items.filter(R.isDone).length
               const openU = unit === u.key
               const all = doneU === u.items.length
@@ -126,10 +127,10 @@ export function Course() {
                     </span>
                     <ChevronDown size={20} class="chev" />
                   </button>
-                  {openU && <div class="fold"><div class="path-list">{u.items.map((p) => <PathRow key={R.itemKey(p)} p={p} isNext={p === next} known={p.kind === 'vocab' ? learned.get(`${lv}:${p.lesson}`) ?? 0 : 0} />)}</div></div>}
+                  <Fold open={openU} class="path-list">{() => u.items.map((p) => <PathRow key={R.itemKey(p)} p={p} isNext={p === next} known={p.kind === 'vocab' ? learned.get(`${lv}:${p.lesson}`) ?? 0 : 0} />)}</Fold>
                 </div>
               )
-            })}</div></div>}
+            })}</>}</Fold>
           </section>
         )
       })}

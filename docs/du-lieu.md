@@ -19,6 +19,7 @@ python -I tools/build_content.py /tmp/hsk-raw   # ghi app/src/main/assets/conten
 Script đọc schema Room đã xuất ở `app/schemas/` và nội dung biên soạn tay trong `tools/curated/`:
 
 - `lessons.txt`: chia bài theo chủ đề cho HSK 1–3. `topics.tsv`: chủ đề của từng từ; HSK 4 trở lên được `tools/topic_lessons.py` chia bài từ đó. `syllabus_grammar.tsv`: đối chiếu từng điểm ngữ pháp của đề cương với bài trong app.
+- Từ loại (cột `words.pos`): `tools/word_class.py` lấy từ đề cương và chia nhỏ thêm; từ ngoài đề cương dùng nhãn có sẵn của complete-hsk-vocabulary. Từ xếp sai thì sửa ở `FIXED` trong file đó.
 - `words_*.tsv`: nghĩa tiếng Việt, âm Hán Việt và câu ví dụ cho từng từ. Mỗi dòng có dạng
   `chữ<TAB>Hán Việt<TAB>nghĩa<TAB>câu ví dụ (các từ cách nhau bởi dấu cách)<TAB>dịch câu`.
   Nếu một chữ đa âm cần đọc khác cách mặc định, ghi kèm cách đọc: `字|pīnyīn`, ví dụ `种|zhòng`.

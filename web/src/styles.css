@@ -391,7 +391,7 @@ svg { flex-shrink: 0; }
 .slider { width: 100%; accent-color: var(--primary); min-height: 32px; }
 
 .progress { height: 10px; border-radius: 6px; background: var(--variant); overflow: hidden; }
-.progress > div { height: 100%; min-width: 0; border-radius: 6px; background: var(--primary); transition: width .45s var(--out); }
+.progress > div { width: 100%; height: 100%; border-radius: 6px; background: var(--primary); transition: transform .45s var(--out); }
 .progress.full > div { background: var(--secondary); }
 
 /* Vòng tiến độ */
@@ -399,6 +399,7 @@ svg { flex-shrink: 0; }
 .ring svg { transform: rotate(-90deg); }
 .ring circle { fill: none; stroke: var(--variant); }
 .ring circle + circle { stroke: var(--ring, var(--primary)); stroke-linecap: round; transition: stroke-dashoffset .6s var(--out); }
+.ring .today-num.long { font-size: 16.5px; }
 .ring > span { position: absolute; text-align: center; line-height: 1.15; }
 
 /* ------------------------------------------------------------------ danh sách */
@@ -500,8 +501,17 @@ button.list-row:active { background: var(--surface-high); }
 }
 .unit-no.done { background: var(--secondary-c); color: var(--secondary); }
 .unit-no.next { background: var(--primary); color: var(--on-primary); }
-.fold { display: grid; grid-template-rows: 1fr; animation: unfold var(--slow) var(--out); }
-.fold > div { min-height: 0; overflow: hidden; }
+.fold { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
+.fold.opening { animation: unfold var(--slow) var(--out); }
+.fold.closing { animation: refold 200ms var(--out) forwards; }
+/* Khối nằm thẳng trong trang: khép luôn khoảng cách 12px, không để giật lúc gỡ. */
+.page-body > .fold.opening { animation: unfold var(--slow) var(--out), gap-in var(--slow) var(--out); }
+.page-body > .fold.closing { animation: refold 200ms var(--out) forwards, gap-out 200ms var(--out) forwards; }
+@keyframes gap-in { from { margin-top: -12px; } }
+@keyframes gap-out { to { margin-top: -12px; } }
+.fold > div { min-height: 0; }
+.fold.opening > div, .fold.closing > div { overflow: hidden; }
+.step { display: flex; flex-direction: column; gap: 12px; }
 .path-list { padding: 0 8px 12px; }
 .path-row {
   position: relative; display: flex; align-items: center; gap: 12px;
@@ -718,7 +728,8 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 /* Chỉ chuyển động khi người học làm gì đó, và để cho thấy điều gì vừa đổi. Không có gì tự chạy khi đang đọc. */
 
 @keyframes fade { from { opacity: 0; } }
-@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
+@keyframes phase-in { from { opacity: 0; transform: scale(.97); } }
+@keyframes nav-up { from { opacity: 0; transform: translateY(50%); } }
 @keyframes from-right { from { opacity: 0; transform: translateX(28px); } }
 @keyframes from-left { from { opacity: 0; transform: translateX(-28px); } }
 @keyframes flip-in { from { opacity: .3; transform: rotateY(-80deg); } }
@@ -726,7 +737,12 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 @keyframes grow-in { from { opacity: 0; transform: scale(.86); } }
 @keyframes sheet-up { from { transform: translateY(100%); } }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+@keyframes leave-left { to { opacity: 0; transform: translateX(-50%); } }
+@keyframes leave-down { to { opacity: 0; transform: translateY(50%); } }
+@keyframes leave-sheet { to { transform: translateY(100%); } }
+@keyframes leave-fade { to { opacity: 0; } }
 @keyframes unfold { from { grid-template-rows: 0fr; opacity: 0; } }
+@keyframes refold { to { grid-template-rows: 0fr; opacity: 0; } }
 @keyframes nudge { from { transform: translateY(3px) scale(.86); } }
 @keyframes right { 40% { transform: scale(1.03); } }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
@@ -741,9 +757,22 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 .page-body { animation: fade var(--mid) var(--out); }
 [data-nav="go"] .page-body { animation: from-right var(--slow) var(--out); }
 [data-nav="back"] .page-body { animation: from-left var(--slow) var(--out); }
-.slide-in, .question { animation: from-right var(--slow) var(--out); }
+/* Đổi chặng trong cùng một màn: hiện lên tại chỗ. */
+.page-body.phase-in { animation: phase-in var(--slow) var(--out); transform-origin: 50% 30vh; }
+.bottom-nav.rise { animation: nav-up var(--mid) var(--out); }
+.ratings, .fade-in, .char-group { animation: fade var(--mid) var(--out); }
+/* Bản sao để lại lúc đóng / rời đi (ui/motion.tsx). */
+.ghost, .ghost * { pointer-events: none; }
+.ghost:not(.scrim, .toast, .bottom-nav) { z-index: 4; }
+.ghost.ghost.leave-left { animation: leave-left var(--mid) ease-in forwards; }
+.ghost.ghost.leave-down { animation: leave-down var(--fast) ease-in forwards; }
+.ghost.ghost.leave-sheet { animation: leave-sheet var(--mid) ease-in forwards; }
+.ghost.ghost.leave-fade, .ghost.ghost.leave-toast { animation: leave-fade var(--fast) ease-in forwards; }
+.ghost *, .ghost *::before, .ghost *::after { animation: none !important; }
+.slide-in { animation: from-right var(--slow) var(--out); }
 .slide-back { animation: from-left var(--slow) var(--out); }
 .review-card.front { animation: deal var(--slow) var(--out); }
+.review-card.front.undone { animation: from-left var(--slow) var(--out); }
 .review-card.back { animation: flip-in var(--slow) var(--out); }
 .option.correct { animation: right .3s var(--out); }
 .option.wrong { animation: shake .35s ease-out; }
@@ -873,3 +902,24 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 .hanzi-face:has(+ .icon-btn) { justify-content: flex-start; }
 .option:has(> .letter), .option.left { padding-left: 16px; }
 @media (max-width: 350px) { .bottom-nav button { font-size: 11px; } .nav-icon { width: 50px; } }
+
+/* ------------------------------------------------------------------ kho từ vựng */
+
+.scroll-row.pad { margin: 0; padding: 4px 16px; }
+/* Chip phủ bảng chọn của máy lên trên: iPhone hiện bánh xe chọn quen thuộc, không phải tự vẽ menu dài. */
+.chip.select { position: relative; padding-right: 8px; cursor: pointer; }
+.chip.select select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.chip.select:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.chip.select.plain { border-color: transparent; background: none; color: var(--primary); font-weight: 600; align-self: center; }
+.word-group { padding: 0; overflow: hidden; }
+.word-group > * + * { margin-top: 0; }
+.word-group .list-row { border-bottom: 0; border-top: 1px solid var(--outline-v); }
+.word-row .topic-zh { max-width: 148px; }
+.catalog { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
+.level-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.class-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mini-tile { display: flex; flex-direction: column; gap: 4px; padding: 10px; }
+.mini-tile > * + * { margin-top: 0; }
+.level-grid .title-s { font-size: 13.5px; white-space: nowrap; }
+@media (min-width: 560px) { .class-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 350px) { .level-grid { gap: 6px; } .level-grid .mini-tile { padding: 8px 7px; } .level-grid .title-s { font-size: 12px; } .level-grid .tiny { font-size: 11px; } }

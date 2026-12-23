@@ -9,7 +9,13 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import vn.hoctiengtrung.data.Backup
+import vn.hoctiengtrung.data.GroupBy
 import vn.hoctiengtrung.data.LessonWords
+import vn.hoctiengtrung.data.WordFilter
+import vn.hoctiengtrung.data.classLabel
+import vn.hoctiengtrung.data.content.WordBrief
+import vn.hoctiengtrung.data.groupOptions
+import vn.hoctiengtrung.data.groupWords
 import vn.hoctiengtrung.data.nextAfterFrontier
 import vn.hoctiengtrung.data.remapLessons
 import vn.hoctiengtrung.data.toSearchText
@@ -89,6 +95,19 @@ class LogicTest {
             assertEquals(c.getString("name"), lessons(c.getJSONArray("lessons")), r.lessons)
             assertEquals(c.getString("name"), c.getJSONArray("flags").objects().map { it.getString("key") to it.getLong("value") }, r.flags.map { it.key to it.value })
         }
+    }
+
+    @Test fun `Kho tu vung loc va chia nhom`() {
+        val b = vectors.getJSONObject("browse")
+        val rows = b.getJSONArray("words")
+        val words = (0 until rows.length()).map { rows.getJSONArray(it).let { w -> WordBrief(it + 1, w.getString(0), w.getString(1), w.getString(1), "", w.getInt(2), w.getInt(3), w.getString(4)) } }
+        b.getJSONArray("cases").objects().forEach { c ->
+            val f = WordFilter(c.getInt("level"), c.getString("cls"), c.getInt("topic"))
+            assertEquals(c.getJSONArray("options").strings(), groupOptions(f).map { it.name })
+            val want = c.getJSONArray("groups").objects().map { it.getString("key") to it.getJSONArray("words").strings() }
+            assertEquals(want, groupWords(words.filter(f::matches), GroupBy.valueOf(c.getString("by"))).map { g -> g.key to g.words.map { it.simplified } })
+        }
+        assertEquals("Danh từ, động từ", classLabel("n,v"))
     }
 
     @Test fun `Muc hoc tiep theo`() {

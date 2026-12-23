@@ -4,6 +4,7 @@ import * as R from '../data/repo'
 import { speak } from '../data/tts'
 import { Card, ExampleRow, Page, TtsWarning } from '../ui/components'
 import { AnswerSheet, answerFeedback, Celebrate } from '../ui/feedback'
+import { Step } from '../ui/motion'
 import { nav } from '../ui/router'
 
 interface GrammarExample { zh: string; tokens: string[]; pinyin: string; vi: string }
@@ -38,7 +39,7 @@ export function Grammar({ id }: { id: number }) {
 
   if (mode === 'done') {
     return (
-      <Page title={title}>
+      <Page phase="done" title={title}>
         <div class="result">
           <Celebrate />
           <div class="title-l center">Hoàn thành: {g.title}</div>
@@ -61,7 +62,7 @@ export function Grammar({ id }: { id: number }) {
   }
 
   return (
-    <Page title={title} footer={
+    <Page phase="read" title={title} footer={
       <button type="button" class="btn filled block lg" disabled={examples.length === 0} onClick={() => setMode('practice')}>Luyện tập: sắp xếp câu</button>
     }>
       <TtsWarning />
@@ -118,7 +119,8 @@ function OrderingPractice({ title, onBack, examples, onDone }: { title: string; 
       </AnswerSheet>
     )}>
       <h2 class="title-m">Sắp xếp thành câu đúng</h2>
-      <Card key={index} class="slide-in"><div class="title-m">{ex.vi}</div></Card>
+      <Step key={index}>
+      <Card><div class="title-m">{ex.vi}</div></Card>
       <div class="answer-box" aria-label="Câu đang ghép">
         {chosen.map((i) => (
           <button type="button" key={i} class="token outlined" lang="zh-CN" onClick={() => checked === null && setChosen(chosen.filter((x) => x !== i))}>{ex.tokens[i]}</button>
@@ -129,6 +131,7 @@ function OrderingPractice({ title, onBack, examples, onDone }: { title: string; 
           <button type="button" key={i} class="token filled" lang="zh-CN" onClick={() => { if (checked === null) { setChosen([...chosen, i]); speak(ex.tokens[i]) } }}>{ex.tokens[i]}</button>
         ))}
       </div>
+      </Step>
     </Page>
   )
 }

@@ -2,6 +2,20 @@
 
 Tải các bản cũ ở [Releases](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases). Bản 2.0 đến 2.3 không phát hành riêng, mọi thay đổi nằm trong 2.3.1.
 
+## 2.4
+
+- Tra từ có mục lục: chọn theo cấp HSK, theo 17 từ loại (danh từ, động từ, lượng từ, phó từ…) hoặc theo 28 chủ đề, thay cho một danh sách dài.
+- Kho từ vựng lọc được cùng lúc theo cấp, từ loại, chủ đề và đã học hay chưa. Từ luôn chia nhóm; nhóm nào quá 40 từ thì mở thành màn riêng để chia nhỏ tiếp, tới mức cuối thì xếp theo chữ cái đầu của pinyin.
+- Kết quả tìm kiếm lọc được theo cấp và từ loại, mỗi lần hiện 20 dòng. Mỗi từ ghi rõ từ loại, cả trong trang chi tiết.
+- Từ loại của 12.169 từ lấy theo đề cương HSK mới.
+- Soát lại chuyển động toàn app. Thứ gì mở ra êm thì đóng lại cũng êm: bảng đáp án, hộp thoại, chặng bài, bản dịch, thanh menu dưới, lời nhắn.
+- Đổi chặng trong cùng một màn (chọn → làm bài → kết quả) có chuyển cảnh, không còn đổi đột ngột. Câu kế tiếp trượt vào, bấm Trước thì trượt ngược lại, có ở mọi màn làm bài.
+- Ôn tập: thẻ vừa chấm trượt đi, Hoàn tác thì thẻ quay lại từ đúng phía đó.
+- Xoá hoặc bỏ một dòng thì các dòng dưới dồn lên. Viết đúng một nét thì nét mẫu hiện dần lên.
+- Hết loé: "Không tìm thấy" khi đang gõ, "Chưa có dữ liệu" khi mở chữ, điểm "0%" khi chấm câu.
+- Trang chủ: số từ mới từ hai chữ số trở lên ("12/10") không còn chạm vào vòng tiến độ.
+- Tra từ (Android) nhớ kết quả và chỗ đang cuộn khi quay lại. Bấm đúp "Câu tiếp" không còn nhảy hai câu.
+
 ## 2.3.1
 
 - Hình trong đề thi, chủ đề và huy hiệu dùng bộ Fluent Emoji đóng gói sẵn, máy nào cũng hiện giống nhau, dùng được khi không có mạng.

@@ -1,5 +1,7 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.Reveal
+import vn.hoctiengtrung.ui.components.NextContent
 import vn.hoctiengtrung.ui.theme.extraColors
 import android.app.Activity
 import android.content.Intent
@@ -256,13 +258,15 @@ fun SpeakingScreen(nav: Nav) {
                 Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 return@Column
             }
-            SectionCard {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    val res = result
-                    if (res != null) ColoredSentence(row.zh, res.first)
-                    else Text(row.zh, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp), textAlign = TextAlign.Center)
-                    if (showPinyin || res != null) PinyinText(row.pinyin, style = MaterialTheme.typography.bodyLarge)
-                    Text(row.translation, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            NextContent(row) { r ->
+                SectionCard {
+                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val res = result.takeIf { r == row }
+                        if (res != null) ColoredSentence(r.zh, res.first)
+                        else Text(r.zh, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp), textAlign = TextAlign.Center)
+                        if (showPinyin || res != null) PinyinText(r.pinyin, style = MaterialTheme.typography.bodyLarge)
+                        Text(r.translation, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    }
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -291,11 +295,10 @@ fun SpeakingScreen(nav: Nav) {
                 Text("Bấm để nói", style = MaterialTheme.typography.labelLarge)
             }
             error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-            result?.let { (_, score) ->
+            Reveal(result?.let { Triple(it.first, it.second, heard.orEmpty()) }) { (st, score, said) ->
                 SectionCard {
                     Text("$score điểm — ${verdict(score)}", style = MaterialTheme.typography.titleLarge, color = if (score >= 75) extraColors.ok else MaterialTheme.colorScheme.error)
-                    Text("Máy nghe được: ${heard ?: ""}", style = MaterialTheme.typography.bodyLarge)
-                    val st = result?.first.orEmpty()
+                    Text("Máy nghe được: $said", style = MaterialTheme.typography.bodyLarge)
                     val toneWrong = st.count { it == M_TONE }
                     Text("Xanh: đúng · Cam: đúng âm nhưng sai thanh · Đỏ: chưa nghe ra.", style = MaterialTheme.typography.bodySmall)
                     if (toneWrong > 0) Text("Có $toneWrong chữ sai thanh — nghe chậm câu mẫu và chú ý cao độ của những chữ màu cam.", style = MaterialTheme.typography.bodySmall, color = extraColors.hard)
@@ -313,6 +316,9 @@ fun SpeakingScreen(nav: Nav) {
 }
 
 // ====================================================================== Luyện viết câu
+
+/** Bài vừa chấm, giữ nguyên để thẻ kết quả thu lại gọn khi sang câu sau. */
+private data class Checked(val row: SentenceRow, val mode: Int, val input: String, val result: Pair<List<Int>, Int>?, val samples: List<String>)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -357,16 +363,18 @@ fun SentenceWritingScreen(nav: Nav) {
                 Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 return@Column
             }
-            SectionCard {
-                if (mode == 0) {
-                    Text("Dịch sang tiếng Trung:", style = MaterialTheme.typography.labelLarge)
-                    Text(row.translation, style = MaterialTheme.typography.titleLarge)
-                    Text("Gợi ý: câu có dùng từ ${row.word}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                } else {
-                    Text("Dùng từ sau để đặt một câu:", style = MaterialTheme.typography.labelLarge)
-                    Text(row.word, style = MaterialTheme.typography.displaySmall)
-                    PinyinText(row.wordPinyin)
-                    Text(row.wordMeaning.split(';').take(2).joinToString("; "), style = MaterialTheme.typography.bodyMedium)
+            NextContent(row to mode) { (r, m) ->
+                SectionCard {
+                    if (m == 0) {
+                        Text("Dịch sang tiếng Trung:", style = MaterialTheme.typography.labelLarge)
+                        Text(r.translation, style = MaterialTheme.typography.titleLarge)
+                        Text("Gợi ý: câu có dùng từ ${r.word}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    } else {
+                        Text("Dùng từ sau để đặt một câu:", style = MaterialTheme.typography.labelLarge)
+                        Text(r.word, style = MaterialTheme.typography.displaySmall)
+                        PinyinText(r.wordPinyin)
+                        Text(r.wordMeaning.split(';').take(2).joinToString("; "), style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
             }
             OutlinedTextField(
@@ -396,30 +404,33 @@ fun SentenceWritingScreen(nav: Nav) {
                 modifier = Modifier.fillMaxWidth(),
             ) { Text("Kiểm tra") }
 
-            if (checked) SectionCard {
-                if (mode == 0) {
-                    val (flags, score) = result ?: (emptyList<Int>() to 0)
-                    Text("$score% giống câu mẫu — ${verdict(score)}", style = MaterialTheme.typography.titleMedium, color = if (score >= 75) extraColors.ok else MaterialTheme.colorScheme.error)
-                    Text("Câu mẫu (chữ đỏ là chữ bạn thiếu hoặc viết khác):", style = MaterialTheme.typography.labelLarge)
-                    ColoredSentence(row.zh, flags)
-                    PinyinText(row.pinyin, style = MaterialTheme.typography.bodyMedium)
-                    Text("Câu dịch có thể đúng dù khác câu mẫu — hãy tự so sánh.", style = MaterialTheme.typography.bodySmall)
-                } else {
-                    val hasWord = input.contains(row.word)
-                    val longEnough = input.count(::isHan) >= row.word.length + 3
-                    Text(
-                        when {
-                            !hasWord -> "Câu chưa dùng từ ${row.word}."
-                            !longEnough -> "Câu hơi ngắn, hãy viết đầy đủ hơn (chủ ngữ, vị ngữ…)."
-                            else -> "Câu đã dùng đúng từ. Hãy so với các câu mẫu bên dưới."
-                        },
-                        style = MaterialTheme.typography.titleMedium,
-                        color = if (hasWord && longEnough) extraColors.ok else MaterialTheme.colorScheme.error,
-                    )
-                    Text("Câu mẫu:", style = MaterialTheme.typography.labelLarge)
-                    samples.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
+            // Dịch câu: chờ chấm xong mới mở, không để lộ "0%" trong lúc đang tính.
+            Reveal(if (checked && (mode == 1 || result != null)) Checked(row, mode, input, result, samples) else null) { c ->
+                SectionCard {
+                    if (c.result != null) {
+                        val (flags, score) = c.result
+                        Text("$score% giống câu mẫu — ${verdict(score)}", style = MaterialTheme.typography.titleMedium, color = if (score >= 75) extraColors.ok else MaterialTheme.colorScheme.error)
+                        Text("Câu mẫu (chữ đỏ là chữ bạn thiếu hoặc viết khác):", style = MaterialTheme.typography.labelLarge)
+                        ColoredSentence(c.row.zh, flags)
+                        PinyinText(c.row.pinyin, style = MaterialTheme.typography.bodyMedium)
+                        Text("Câu dịch có thể đúng dù khác câu mẫu — hãy tự so sánh.", style = MaterialTheme.typography.bodySmall)
+                    } else {
+                        val hasWord = c.input.contains(c.row.word)
+                        val longEnough = c.input.count(::isHan) >= c.row.word.length + 3
+                        Text(
+                            when {
+                                !hasWord -> "Câu chưa dùng từ ${c.row.word}."
+                                !longEnough -> "Câu hơi ngắn, hãy viết đầy đủ hơn (chủ ngữ, vị ngữ…)."
+                                else -> "Câu đã dùng đúng từ. Hãy so với các câu mẫu bên dưới."
+                            },
+                            style = MaterialTheme.typography.titleMedium,
+                            color = if (hasWord && longEnough) extraColors.ok else MaterialTheme.colorScheme.error,
+                        )
+                        Text("Câu mẫu:", style = MaterialTheme.typography.labelLarge)
+                        c.samples.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
+                    }
+                    FilledTonalButton(onClick = { speaker.speak(c.input) }) { Text("Nghe câu của bạn") }
                 }
-                FilledTonalButton(onClick = { speaker.speak(input) }) { Text("Nghe câu của bạn") }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton(onClick = { reset() }, enabled = checked) { Text("Làm lại") }

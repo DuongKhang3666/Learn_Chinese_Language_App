@@ -8,6 +8,7 @@ import { speakDialogue, stopSpeaking } from '../data/tts'
 import { Card, Chip, Dialog, Page, PinyinText, Progress, TtsWarning } from '../ui/components'
 import { answerFeedback, Celebrate, CountUp } from '../ui/feedback'
 import { hasPic, isPhoto, picOnly, PicText, tileSize } from '../ui/pic'
+import { Step } from '../ui/motion'
 import { nav, useKept } from '../ui/router'
 
 // Port 1:1 từ Android: ui/practice/ExamScreen.kt
@@ -188,6 +189,8 @@ export function Exam() {
     return { phase: 'setup', id: 101, mode: 'exam', section: 0, page: 0, answers: {}, self: {}, plays: {}, endsAt: 0 }
   })
   const [now, setNow] = useState(Date.now())
+  /** Vừa bấm Trước: nhóm câu trượt vào từ bên trái. */
+  const [back, setBack] = useState(false)
   const [ask, setAsk] = useState<'' | 'leave' | 'next'>('')
   const paper = papers.find((p) => p.id === st.id) ?? papers[0]
   const running = st.phase === 'run'
@@ -220,6 +223,7 @@ export function Exam() {
   const nextSection = () => {
     stopSpeaking()
     setAsk('')
+    setBack(false)
     if (st.section + 1 < paper.sections.length) {
       const s = st.section + 1
       setNow(Date.now())
@@ -232,7 +236,7 @@ export function Exam() {
   if (st.phase === 'setup') {
     const levels = [...new Set(papers.map((p) => p.level))]
     return (
-      <Page title="Thi thử HSK" onBack={() => nav.back()}>
+      <Page phase="setup" title="Thi thử HSK" onBack={() => nav.back()}>
         <p class="body-l">Đề soạn theo cấu trúc bài thi HSK mới (thi từ tháng 7/2026): đủ số câu, đúng dạng câu và thời gian từng phần. Đạt từ {X.PASS} điểm trở lên là đậu.</p>
         <TtsWarning />
         <div class="chips">
@@ -267,7 +271,7 @@ export function Exam() {
     const total = X.average(scores)
     const grading = st.phase === 'grade'
     return (
-      <Page title={title} onBack={() => (grading ? setAsk('leave') : set({ phase: 'setup' }))}
+      <Page phase={st.phase} title={title} onBack={() => (grading ? setAsk('leave') : set({ phase: 'setup' }))}
         footer={grading && <button type="button" class="btn filled block" onClick={() => finish(st.self)}>Xem kết quả</button>}>
         {grading ? <p class="body-l">So bài của bạn với bài mẫu rồi tự chấm. Phần trắc nghiệm app đã chấm xong.</p> : (
           <div class="result">
@@ -303,9 +307,9 @@ export function Exam() {
   const lastPage = st.page + 1 >= pages.length
   const lastSection = st.section + 1 >= paper.sections.length
   const blank = pages.reduce((n, x) => n + x.g.i.filter((_, ii) => x.p.k !== 'speak' && (st.answers[`${st.section}.${x.pi}.${x.gi}.${ii}`] ?? '') === '').length, 0)
-  const go = (page: number) => { stopSpeaking(); set({ page }); window.scrollTo(0, 0) }
+  const go = (page: number) => { stopSpeaking(); setBack(page < st.page); set({ page }); window.scrollTo(0, 0) }
   return (
-    <Page title={title} onBack={() => setAsk('leave')}
+    <Page phase="run" title={title} onBack={() => setAsk('leave')}
       right={timed && <span class={`title-m ${left < 60 ? 'accent-error' : ''}`} style={{ paddingRight: '12px' }}>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>}
       footer={(
         <div class="row gap">
@@ -319,8 +323,10 @@ export function Exam() {
         <span class="label">Nhóm {st.page + 1}/{pages.length}</span>
       </div>
       <Progress value={(st.page + 1) / pages.length} />
+      <Step key={`${st.section}.${st.page}`} back={back}>
       <p class="body-l">{cur.p.h}</p>
-      <GroupView key={`${st.section}.${st.page}`} listening={s.n === 'Nghe'} part={cur.p} group={cur.g} base={`${st.section}.${cur.pi}.${cur.gi}`} first={firstNumber(s, st.page)} st={st} set={set} reveal={false} />
+      <GroupView listening={s.n === 'Nghe'} part={cur.p} group={cur.g} base={`${st.section}.${cur.pi}.${cur.gi}`} first={firstNumber(s, st.page)} st={st} set={set} reveal={false} />
+      </Step>
       {ask === 'leave' && <Dialog title="Bỏ bài thi?" body="Bài làm sẽ không được chấm điểm." confirm="Bỏ bài" onConfirm={() => { setAsk(''); stopSpeaking(); set({ phase: 'setup' }) }} onCancel={() => setAsk('')} />}
       {ask === 'next' && <Dialog title={lastSection ? 'Nộp bài?' : 'Sang phần tiếp theo?'} body={`${blank > 0 ? `Còn ${blank} câu chưa làm. ` : ''}${lastSection ? 'Nộp rồi thì không sửa được nữa.' : 'Bạn sẽ không quay lại được phần này.'}`} confirm={lastSection ? 'Nộp bài' : 'Sang phần tiếp'} onConfirm={nextSection} onCancel={() => setAsk('')} />}
     </Page>

@@ -17,7 +17,9 @@ export interface StudyItem {
   customId?: number
 }
 
-export interface SearchHit { hanzi: string; pinyin: string; meaning: string; level: number | null; dictId: number | null }
+export interface SearchHit { hanzi: string; pinyin: string; meaning: string; level: number | null; dictId: number | null
+  /** Mã từ loại, chỉ có ở từ giáo trình. */
+  pos: string }
 
 export type PathItem =
   | { kind: 'vocab'; level: number; lesson: number; wordCount: number; title: string; unitNo: number; unit: string }
@@ -313,8 +315,8 @@ export function search(raw: string): SearchHit[] {
   const plain = toPlainPinyin(q)
   const hits = new Map<string, SearchHit>()
   const put = (h: SearchHit) => { if (!hits.has(h.hanzi)) hits.set(h.hanzi, h) }
-  const wordHit = (w: Word): SearchHit => ({ hanzi: w.simplified, pinyin: w.pinyin, meaning: w.meaningVi || w.meaningEn, level: w.level, dictId: null })
-  const dictHit = (d: DictEntry): SearchHit => ({ hanzi: d.simplified, pinyin: d.pinyin, meaning: d.meaningVi, level: null, dictId: d.id })
+  const wordHit = (w: Word): SearchHit => ({ hanzi: w.simplified, pinyin: w.pinyin, meaning: w.meaningVi || w.meaningEn, level: w.level, dictId: null, pos: w.pos })
+  const dictHit = (d: DictEntry): SearchHit => ({ hanzi: d.simplified, pinyin: d.pinyin, meaning: d.meaningVi, level: null, dictId: d.id, pos: '' })
   // Từ giáo trình đứng trước mục từ điển; gõ có dấu khớp đúng dấu trước, gõ không dấu ("hoc sinh") khớp cột đã bỏ dấu.
   const p = hasHan ? '\u0001' : plain
   const words = hasHan || q.length < 2 ? '' : toSearchText(q)
@@ -332,9 +334,9 @@ export function suggest(hanzi: string): SearchHit | null {
   const s = hanzi.trim()
   if (!s) return null
   const w = content.wordBySimplified(s)
-  if (w) return { hanzi: w.simplified, pinyin: w.pinyin, meaning: w.meaningVi || w.meaningEn, level: w.level, dictId: null }
+  if (w) return { hanzi: w.simplified, pinyin: w.pinyin, meaning: w.meaningVi || w.meaningEn, level: w.level, dictId: null, pos: w.pos }
   const d = content.dictExact(s)[0]
-  return d ? { hanzi: d.simplified, pinyin: d.pinyin, meaning: d.meaningVi, level: null, dictId: d.id } : null
+  return d ? { hanzi: d.simplified, pinyin: d.pinyin, meaning: d.meaningVi, level: null, dictId: d.id, pos: '' } : null
 }
 
 export function chars(text: string): CharInfo[] {

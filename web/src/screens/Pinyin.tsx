@@ -3,6 +3,7 @@ import { Volume2 } from 'lucide-preact'
 import { speak, speakSyllable } from '../data/tts'
 import { flags, setFlag, userVersion } from '../data/user'
 import { Card, Page, PinyinText, TtsWarning } from '../ui/components'
+import { Step } from '../ui/motion'
 
 /** Một âm mẫu: ký hiệu pinyin, chữ ví dụ, cách đọc ví dụ, mẹo phát âm cho người Việt. */
 type Sound = [symbol: string, hanzi: string, example: string, tip: string]
@@ -104,13 +105,15 @@ let lastTab = 0
 export function Pinyin() {
   userVersion.value
   const [tab, setTab] = useState(lastTab)
-  const select = (i: number) => { lastTab = i; setTab(i) }
+  const [back, setBack] = useState(false)
+  const select = (i: number) => { setBack(i < tab); lastTab = i; setTab(i) }
   return (
     <Page title="Nhập môn Pinyin">
       <div class="tabs" role="tablist">
         {TABS.map((t, i) => <button type="button" role="tab" aria-selected={tab === i} class={tab === i ? 'on' : ''} onClick={() => select(i)}>{t}</button>)}
       </div>
       <TtsWarning />
+      <Step key={tab} back={back}>
       {tab === 0 && (
         <>
           <Intro text='Tiếng Trung có 4 thanh điệu và 1 thanh nhẹ. Cùng một âm "ma" nhưng khác thanh là khác nghĩa: 妈 mẹ, 麻 cây gai, 马 ngựa, 骂 mắng.' />
@@ -133,6 +136,7 @@ export function Pinyin() {
         </Card>
       ))}
       {tab === 4 && <ToneListening />}
+      </Step>
       {!flags.has('pinyin_done') && (
         <button type="button" class="btn filled block mt12" onClick={() => setFlag('pinyin_done')}>Tôi đã nắm được Pinyin — vào học từ vựng</button>
       )}

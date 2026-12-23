@@ -4,8 +4,9 @@ import * as R from '../data/repo'
 import { settings } from '../data/settings'
 import { speak } from '../data/tts'
 import { userVersion } from '../data/user'
-import { Card, Page, PinyinText, TopBar, TtsWarning, Switch, WordDetails } from '../ui/components'
+import { Card, Page, PinyinText, TtsWarning, Switch, WordDetails } from '../ui/components'
 import { AnswerSheet, Celebrate } from '../ui/feedback'
+import { useStep } from '../ui/motion'
 import { forget, nav, useKept } from '../ui/router'
 import { buildQuestion, buildQuestions, QuestionView, WordLine, type Question } from './questions'
 
@@ -79,7 +80,7 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
   if (st.phase === 'learn') {
     const last = st.learnIndex + 1 >= st.words.length
     return (
-      <Page title={title} onBack={leave} step={[st.learnIndex + 1, st.words.length]} footer={
+      <Page phase="learn" title={title} onBack={leave} step={[st.learnIndex + 1, st.words.length]} footer={
         <div class="row gap">
           <button type="button" class="btn outlined grow" disabled={st.learnIndex === 0} onClick={() => set({ learnIndex: st.learnIndex - 1, learnBack: true })}>Trước</button>
           <button type="button" class="btn filled grow" onClick={() => (last ? startQuiz() : set({ learnIndex: st.learnIndex + 1, learnBack: false }))}>{last ? 'Làm bài kiểm tra' : 'Tiếp'}</button>
@@ -93,7 +94,7 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
     const q = st.questions[st.qIndex]
     const ok = st.chosen === q.answerIndex
     return (
-      <Page title={title} onBack={leave} step={[st.qIndex + 1, st.questions.length]} footer={st.chosen >= 0 && (
+      <Page phase="quiz" title={title} onBack={leave} step={[st.qIndex + 1, st.questions.length]} footer={st.chosen >= 0 && (
         <AnswerSheet ok={ok} next={st.qIndex + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'} onNext={nextQuestion}>
           {!ok && <WordLine item={q.item} />}
         </AnswerSheet>
@@ -106,7 +107,7 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
   const correct = [...st.results.values()].filter(Boolean).length
   const wrong = st.wrong.filter((w, i, a) => a.findIndex((x) => x.key === w.key) === i)
   return (
-    <Page title={title} onBack={leave}>
+    <Page phase="result" title={title} onBack={leave}>
       <div class="result">
         <Celebrate seal={correct === st.words.length ? '满分' : '完成'} />
         <div class="headline">Hoàn thành bài {lesson}!</div>
@@ -141,9 +142,12 @@ function Overview({ st, title, topic, setAll, onQuiz, onLearn, onBack }: { st: L
   const newToday = R.newToday()
   const fresh = st.all.length - st.known.size
   return (
-    <div class="page">
-      <TopBar title={title} onBack={onBack} />
-      <main class="page-body">
+    <Page phase="overview" title={title} onBack={onBack} footer={
+      <div class="row gap">
+        <button type="button" class="btn outlined grow" onClick={onQuiz}>Kiểm tra luôn</button>
+        <button type="button" class="btn filled grow" onClick={onLearn}>Bắt đầu học</button>
+      </div>
+    }>
         <TtsWarning />
         {!st.alreadyDone && newToday >= s.newPerDay && (
           <Card tone="tertiary">
@@ -175,18 +179,11 @@ function Overview({ st, title, topic, setAll, onQuiz, onLearn, onBack }: { st: L
             </button>
           ))}
         </div>
-      </main>
-      <div class="page-footer">
-        <div class="row gap">
-          <button type="button" class="btn outlined grow" onClick={onQuiz}>Kiểm tra luôn</button>
-          <button type="button" class="btn filled grow" onClick={onLearn}>Bắt đầu học</button>
-        </div>
-      </div>
-    </div>
+    </Page>
   )
 }
 
 function LearnCard({ item, back }: { item: R.StudyItem; back: boolean }) {
   useEffect(() => { if (settings.value.autoPlayAudio) speak(item.hanzi) }, [item.key])
-  return <Card class={back ? 'slide-back' : 'slide-in'}><WordDetails item={item} /></Card>
+  return <Card class={useStep(back)}><WordDetails item={item} /></Card>
 }

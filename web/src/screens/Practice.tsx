@@ -31,7 +31,7 @@ export function SentencePractice() {
 
   if (!st.started) {
     return (
-      <Page title="Luyện câu" onBack={leave} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu</button>}>
+      <Page phase="setup" title="Luyện câu" onBack={leave} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu</button>}>
         <p class="body-l">Luyện dùng từ trong câu: sắp xếp câu, điền từ, nghe hiểu và đọc hiểu — câu lấy từ hàng chục nghìn câu ví dụ biên soạn.</p>
         <Card>
           <div class="title-s">Nguồn câu</div>
@@ -55,7 +55,7 @@ export function SentencePractice() {
   if (st.index >= st.questions.length) {
     const total = st.questions.length
     return (
-      <Page title="Luyện câu" onBack={leave}>
+      <Page phase="result" title="Luyện câu" onBack={leave}>
         <div class="result">
           {total > 0 && <Celebrate seal={st.correct === total ? '满分' : '真棒'} party={st.correct * 10 >= total * 7} />}
           <div class="display"><CountUp value={st.correct} />/{total}</div>
@@ -72,7 +72,7 @@ export function SentencePractice() {
 
   const q = st.questions[st.index]
   return (
-    <Page title="Luyện câu" onBack={leave} step={[st.index + 1, st.questions.length]} footer={st.answered && (
+    <Page phase="run" title="Luyện câu" onBack={leave} step={[st.index + 1, st.questions.length]} footer={st.answered && (
       <AnswerSheet ok={!st.wrong.includes(q)} next={st.index + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'} onNext={() => set({ index: st.index + 1, answered: false, chosen: -1 })} />
     )}>
       <SentenceQuestionView key={st.index} q={q} answered={st.answered} chosen={st.chosen} reveal onAnswer={(c, ok) => set({
@@ -167,7 +167,7 @@ export function QuickTest() {
 
   if (st.phase === 'setup') {
     return (
-      <Page title="Kiểm tra nhanh" onBack={() => nav.back()} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu kiểm tra {R.levelName(st.level)}</button>}>
+      <Page phase="setup" title="Kiểm tra nhanh" onBack={() => nav.back()} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu kiểm tra {R.levelName(st.level)}</button>}>
         <p class="body-l">Đề ngắn gồm Nghe, Đọc và sắp xếp câu, câu lấy ngẫu nhiên nên mỗi lần một khác. Có tính giờ, nộp bài xong mới hiện đáp án.</p>
         {[1, 2, 3, 4, 5, 6, 7].map((l) => {
           const p = examPlan(l)
@@ -190,7 +190,7 @@ export function QuickTest() {
     const sc = totalScore(st)
     const wrong = st.flat.filter((_, i) => st.results[i] === false).map(([, q]) => q)
     return (
-      <Page title={`Kiểm tra ${R.levelName(st.level)}`} onBack={() => set({ phase: 'setup' })}>
+      <Page phase="result" title={`Kiểm tra ${R.levelName(st.level)}`} onBack={() => set({ phase: 'setup' })}>
         <div class="result">
           <Celebrate seal="通过" party={sc >= 60} />
           <div class="display accent-primary">{sc} điểm</div>
@@ -213,7 +213,7 @@ export function QuickTest() {
   const [si, q] = st.flat[st.index]
   return (
     <Page
-      title={`Kiểm tra ${R.levelName(st.level)}`}
+      phase="run" title={`Kiểm tra ${R.levelName(st.level)}`}
       onBack={() => setConfirm(true)}
       right={<span class={`title-m ${left < 60 ? 'accent-error' : ''}`} style={{ paddingRight: '12px' }}>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>}
       footer={<button type="button" class="btn text block" onClick={() => setConfirm(true)}>Nộp bài</button>}

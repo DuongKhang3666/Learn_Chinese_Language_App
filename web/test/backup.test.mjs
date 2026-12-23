@@ -56,6 +56,17 @@ test('File sao lưu bản cũ: thẻ giữ nguyên, bài được tính lại, X
   assert.equal(user.lessons.size, 1); assert.equal(xpInfo().total, xp)
 })
 
+test('Mọi từ có từ loại hợp lệ; chia nhỏ dần không còn nhóm dài', async () => {
+  const b = await app.load('browse')
+  const words = content.content.wordBriefs()
+  const codes = new Set(b.WORD_CLASSES.map((c) => c.code))
+  assert.deepEqual(words.filter((w) => b.classesOf(w).some((c) => !codes.has(c))), [])
+  for (const c of codes) assert.ok(words.some((w) => b.classesOf(w).includes(c)), c)
+  // Chọn đủ cấp, từ loại, chủ đề rồi thì mỗi chữ cái đầu không quá hai lần bấm "Xem thêm".
+  for (const l of b.groupWords(words, 'LEVEL')) for (const c of b.groupWords(l.words, 'CLASS')) for (const t of b.groupWords(c.words, 'TOPIC'))
+    for (const x of b.groupWords(t.words, 'LETTER')) assert.ok(x.words.length <= b.GROUP_LIMIT * 2, [l.key, c.key, t.key, x.key, x.words.length].join())
+})
+
 test('File lạ thì báo lỗi, không xoá tiến độ', async () => {
   const n = user.cards.size
   await assert.rejects(backup.importJson('{"app":"khac"}'))

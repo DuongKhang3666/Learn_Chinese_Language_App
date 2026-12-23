@@ -3,8 +3,10 @@ import { Ellipsis, House, Layers, Map as MapIcon, Search } from 'lucide-preact'
 import * as R from './data/repo'
 import { settings } from './data/settings'
 import { userVersion } from './data/user'
+import { useState } from 'preact/hooks'
 import { ToastHost } from './ui/components'
-import { match, nav, route, TABS } from './ui/router'
+import { useLeave } from './ui/motion'
+import { justNavigated, match, nav, route, TABS } from './ui/router'
 import { Course } from './screens/Course'
 import { Dict, WordPage } from './screens/Dict'
 import { Grammar } from './screens/Grammar'
@@ -21,7 +23,8 @@ import { Review } from './screens/Review'
 import { More, Settings } from './screens/Settings'
 import { Stats } from './screens/Stats'
 import { Leeches } from './screens/Leeches'
-import { Topics, TopicWords } from './screens/Topics'
+import { Browse } from './screens/Browse'
+import { Topics } from './screens/Topics'
 import { Writing } from './screens/Writing'
 
 type Screen = [string, (p: Record<string, string>) => ComponentChildren]
@@ -40,7 +43,7 @@ const SCREENS: Screen[] = [
   ['/writing/:text', (p) => <Writing key={p.text} initial={p.text} />],
   ['/add/:hanzi', (p) => <AddWord key={p.hanzi} initial={p.hanzi} />],
   ['/topics', () => <Topics />],
-  ['/topic/:id', (p) => <TopicWords key={p.id} id={Number(p.id)} />],
+  ['/words/:level/:cls/:topic', (p) => <Browse key={`${p.level}${p.cls}${p.topic}`} start={{ level: Number(p.level), cls: p.cls === '-' ? '' : p.cls, topic: Number(p.topic) }} />],
   ['/quiz', () => <Quiz />],
   ['/sentences', () => <SentencePractice />],
   ['/exam', () => <Exam />],
@@ -73,8 +76,11 @@ const NAV_ITEMS = [
 function BottomNav({ active }: { active: string }) {
   userVersion.value
   const due = R.dueCount()
+  const ref = useLeave<HTMLElement>('leave-down')
+  // Lúc mới mở app thanh có mặt sẵn; quay lại từ màn trong thì trượt lên.
+  const [rise] = useState(justNavigated)
   return (
-    <nav class="bottom-nav" aria-label="Điều hướng chính">
+    <nav ref={ref} class={`bottom-nav ${rise ? 'rise' : ''}`} aria-label="Điều hướng chính">
       {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
         <button
           type="button" key={path} class={active === path ? 'on' : ''} aria-current={active === path ? 'page' : undefined}

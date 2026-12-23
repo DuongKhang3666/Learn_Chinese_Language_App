@@ -33,8 +33,9 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audio_pack import pack_audio  # noqa: E402
 from exams import count_items, exam_files, parse_exam  # noqa: E402
-import polyphones
+import polyphones  # noqa: E402
 from topic_lessons import load_topics, topic_lessons  # noqa: E402
+from word_class import TIME_TOPIC, syllabus_codes, word_class  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_DIR = os.path.join(ROOT, "app", "schemas", "vn.hoctiengtrung.data.content.ContentDatabase")
@@ -43,8 +44,6 @@ CURATED_DIR = os.path.join(ROOT, "tools", "curated")
 SYLLABUS_DIR = os.path.join(ROOT, "tools", "syllabus")
 EXTRA_LEVEL = 8  # từ ngoài đề cương mới
 SYLLABUS_LEVEL = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7}
-POS_CODE = {"名": "n", "动": "v", "形": "a", "副": "d", "代": "r", "量": "q", "介": "p", "连": "c", "助": "u",
-            "叹": "e", "数": "m", "拟声": "o"}
 HAN_RE = re.compile(r"[㐀-鿿豈-﫿]")
 
 # ---------------------------------------------------------------- pinyin
@@ -499,8 +498,7 @@ def load_syllabus():
     out = {}
     for x in csv.DictReader(open(os.path.join(SYLLABUS_DIR, "words.csv"), encoding="utf-8-sig")):
         w = re.sub(r"\d", "", x["词语"])  # 本1, 点2: chữ số đánh dấu nghĩa
-        pos = [POS_CODE[p] for p in re.split("[、（）()]", x["词性"]) if p in POS_CODE]
-        out.setdefault(w, (SYLLABUS_LEVEL[x["级别"][0]], len(out), x["拼音"].split("/")[0], ",".join(pos)))
+        out.setdefault(w, (SYLLABUS_LEVEL[x["级别"][0]], len(out), x["拼音"].split("/")[0], []))[3].extend(syllabus_codes(x["词性"]))
     return out
 
 
@@ -628,7 +626,7 @@ def main(raw):
         words.append(dict(
             simplified=w["s"], traditional=trad, pinyin=y, pinyinPlain=plain(num),
             hanViet=" ".join(hv), meaningVi=meaning_vi,
-            meaningEn="; ".join(form.get("m", [])[:4]), pos=",".join(w.get("p", [])) or (syl[3] if syl else ""),
+            meaningEn="; ".join(form.get("m", [])[:4]), tags=w.get("p", []), pos=syl[3] if syl else [],
             level=syl[0] if syl else EXTRA_LEVEL, freq=w.get("q") or 0, num=num,
         ))
 
@@ -640,7 +638,9 @@ def main(raw):
     if lost:
         sys.exit(f"LỖI topics.tsv: chưa có chủ đề cho {lost}")
     for w in words:
-        w["topic"] = topic_id[topic_of[w["level"], w["simplified"]]]
+        topic = topic_of[w["level"], w["simplified"]]
+        w["topic"] = topic_id[topic]
+        w["pos"] = word_class(w["simplified"], w["level"] < EXTRA_LEVEL, w["pos"], w["tags"], topic == TIME_TOPIC)
     by_level = defaultdict(list)
     for w in words:
         by_level[w["level"]].append(w)

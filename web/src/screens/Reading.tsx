@@ -7,6 +7,7 @@ import { speak, speakDialogue, stopSpeaking } from '../data/tts'
 import { userVersion } from '../data/user'
 import { Card, Chip, Hanzi, LevelBadge, Page, PinyinText, SpeakButton, TtsWarning } from '../ui/components'
 import { answerFeedback, Celebrate } from '../ui/feedback'
+import { Fold, useLeave } from '../ui/motion'
 import { nav } from '../ui/router'
 
 type Tok = [string, string]
@@ -38,7 +39,7 @@ export function Reading({ id }: { id: number }) {
   if (done) {
     const correct = questions.filter((q, i) => answers[i] === q.a).length
     return (
-      <Page title={title}>
+      <Page phase="done" title={title}>
         <div class="result">
           <Celebrate />
           <div class="title-l center">Hoàn thành: {r.title}</div>
@@ -55,10 +56,10 @@ export function Reading({ id }: { id: number }) {
   const chars = paras.reduce((n, p) => n + [...paraText(p)].filter((c) => HAN.test(c)).length, 0)
 
   return (
-    <Page title={title} footer={
+    <Page phase="read" title={title} footer={
       <button
         type="button" class="btn filled block lg" disabled={!allAnswered}
-        onClick={() => { R.completeReading(r.id); setNext(R.nextItem()); setDone(true); window.scrollTo(0, 0) }}
+        onClick={() => { R.completeReading(r.id); setNext(R.nextItem()); setDone(true) }}
       >
         {allAnswered ? 'Hoàn thành bài đọc' : 'Trả lời hết câu hỏi để hoàn thành'}
       </button>
@@ -94,7 +95,7 @@ export function Reading({ id }: { id: number }) {
                 </div>
                 <button type="button" class="icon-btn" aria-label="Nghe đoạn này" onClick={() => speak(paraText(p))}><Volume2 size={20} /></button>
               </div>
-              {showVi && p.vi && <div class="reading-vi">{p.vi}</div>}
+              {p.vi && <Fold open={showVi}>{() => <div class="reading-vi">{p.vi}</div>}</Fold>}
             </div>
           ))}
         </div>
@@ -156,8 +157,9 @@ function WordLookup({ tok, onClose }: { tok: Tok; onClose: () => void }) {
   const hit = useMemo(() => R.suggest(tok[0]), [tok[0]])
   const word = useMemo(() => content.wordBySimplified(tok[0]), [tok[0]])
   const s = settings.value
+  const ref = useLeave<HTMLDivElement>('leave-fade')
   return (
-    <div class="scrim bottom" onClick={onClose}>
+    <div ref={ref} class="scrim bottom" onClick={onClose}>
       <div class="dialog" role="dialog" aria-modal="true" aria-label={tok[0]} onClick={(e) => e.stopPropagation()}>
         <div class="row gap between">
           <Hanzi text={tok[0]} small />

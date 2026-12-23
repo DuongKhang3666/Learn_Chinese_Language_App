@@ -1,21 +1,44 @@
-import { useEffect, useMemo, useState } from 'preact/hooks'
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { Check, Plus, Search, X } from 'lucide-preact'
+import { classesOf, classLabel, WORD_CLASSES } from '../data/browse'
 import { content } from '../data/content'
 import * as R from '../data/repo'
 import { userVersion } from '../data/user'
-import { Card, EmptyState, Hanzi, LevelBadge, Page, PinyinText, SpeakButton, WordDetails } from '../ui/components'
-import { nav } from '../ui/router'
+import { Card, Chip, EmptyState, Hanzi, LevelBadge, Page, PinyinText, SpeakButton, WordDetails } from '../ui/components'
+import { nav, useKept } from '../ui/router'
+import { Catalog, WordRow } from './Browse'
 
 let lastQuery = ''
+/** Mỗi lần hiện thêm chừng này kết quả. */
+const PAGE = 20
 
 export function Dict() {
   const [query, setQuery] = useState(lastQuery)
   const [results, setResults] = useState<R.SearchHit[]>(() => (lastQuery ? R.search(lastQuery) : []))
+  /** Đã tra xong ít nhất một lần kể từ lúc ô tìm trống: chưa tra thì đừng loé "Không tìm thấy". */
+  const [searched, setSearched] = useState(!!lastQuery)
+  // Lọc kết quả: cấp (0 = ngoài đề cương) và từ loại; null = tất cả. Gõ tiếp vẫn giữ, trừ khi kết quả mới không còn loại đó.
+  const [st, set] = useKept('dict', () => ({ level: null as number | null, cls: null as string | null, limit: PAGE }))
+  const levels = useMemo(() => {
+    const m = new Map<number, number>()
+    results.forEach((h) => m.set(h.level ?? 0, (m.get(h.level ?? 0) ?? 0) + 1))
+    return [...m].sort((a, b) => (a[0] || 99) - (b[0] || 99))
+  }, [results])
+  const level = levels.some(([l]) => l === st.level) ? st.level : null
+  const atLevel = level === null ? results : results.filter((h) => (h.level ?? 0) === level)
+  const classes = WORD_CLASSES.map((c) => ({ ...c, n: atLevel.filter((h) => classesOf(h).includes(c.code)).length })).filter((c) => c.n)
+  const cls = classes.some((c) => c.code === st.cls) ? st.cls : null
+  const filtered = cls === null ? atLevel : atLevel.filter((h) => classesOf(h).includes(cls))
+  const pick = (p: Partial<typeof st>) => { set({ ...p, limit: PAGE }); window.scrollTo(0, 0) }
 
+  const first = useRef(true)
   useEffect(() => {
     lastQuery = query
-    if (!query.trim()) { setResults([]); return }
-    const t = setTimeout(() => setResults(R.search(query)), 200)
+    const cameBack = first.current && !!query
+    first.current = false
+    if (cameBack) return // quay lại màn này: giữ kết quả và số dòng đang hiện
+    if (!query.trim()) { setResults([]); setSearched(false); set({ level: null, cls: null, limit: PAGE }); return }
+    const t = setTimeout(() => { setResults(R.search(query)); setSearched(true); set({ limit: PAGE }) }, 200)
     return () => clearTimeout(t)
   }, [query])
 
@@ -27,7 +50,7 @@ export function Dict() {
           <Search size={20} />
           <input
             type="search" value={query} enterKeyHint="search" autoComplete="off"
-            placeholder="Chữ Hán, pinyin (nihao) hoặc tiếng Việt" aria-label="Tìm từ"
+            placeholder="Chữ Hán, pinyin hoặc tiếng Việt" aria-label="Tìm từ"
             onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
           />
           {query && <button type="button" class="icon-btn sm" aria-label="Xoá" onClick={() => setQuery('')}><X size={18} /></button>}
@@ -35,21 +58,32 @@ export function Dict() {
       </header>
       <main class="page-body flush">
         {!query.trim() ? (
-          <EmptyState title="Từ điển Trung – Việt" body="Hơn 120.000 mục từ, tra được bằng chữ Hán, pinyin hoặc nghĩa tiếng Việt, gõ có dấu hay không dấu đều được. Hoạt động hoàn toàn offline." />
-        ) : results.length === 0 ? (
+          <Catalog />
+        ) : !searched ? null : results.length === 0 ? (
           <EmptyState title="Không tìm thấy" body={'Thử gõ pinyin không dấu, ví dụ "xuexi" cho 学习.'} />
         ) : (
-          <div class="list">
-            {results.map((h) => (
-              <button type="button" class="list-row" key={h.hanzi + '#' + (h.dictId ?? 0)} onClick={() => nav.go(`/word/${h.hanzi}`)}>
-                <span class="word-col title-l" lang="zh-CN">{h.hanzi}</span>
-                <span class="grow">
-                  <span class="row gap"><PinyinText pinyin={h.pinyin} /> <LevelBadge level={h.level} /></span>
-                  <span class="small muted clamp2 block">{h.meaning}</span>
-                </span>
-              </button>
-            ))}
-          </div>
+          <>
+            {results.length > 8 && levels.length > 1 && (
+              <div class="chips scroll-row pad">
+                <Chip selected={level === null} onClick={() => pick({ level: null })}>Mọi cấp</Chip>
+                {levels.map(([l, n]) => <Chip key={l} selected={level === l} onClick={() => pick({ level: level === l ? null : l })}>{l ? R.levelName(l) : 'Từ điển'} ({n})</Chip>)}
+              </div>
+            )}
+            {results.length > 8 && classes.length > 1 && (
+              <div class="chips scroll-row pad">
+                <Chip selected={cls === null} onClick={() => pick({ cls: null })}>Mọi từ loại</Chip>
+                {classes.map((c) => <Chip key={c.code} selected={cls === c.code} onClick={() => pick({ cls: cls === c.code ? null : c.code })}>{c.label} ({c.n})</Chip>)}
+              </div>
+            )}
+            <div class="list">
+              {filtered.slice(0, st.limit).map((h) => (
+                <WordRow key={h.hanzi + '#' + (h.dictId ?? 0)} hanzi={h.hanzi} pinyin={h.pinyin} meaning={h.meaning} level={h.level} cls={classLabel(h.pos)} />
+              ))}
+            </div>
+            {filtered.length > st.limit && (
+              <button type="button" class="btn text block" onClick={() => set({ limit: st.limit + PAGE })}>Xem thêm (còn {filtered.length - st.limit})</button>
+            )}
+          </>
         )}
       </main>
     </div>
@@ -61,7 +95,7 @@ export function WordPage({ hanzi }: { hanzi: string }) {
   userVersion.value
   const data = useMemo(() => {
     const w = content.wordBySimplified(hanzi)
-    return { item: w ? R.wordToItem(w) : null, dict: content.dictExact(hanzi), chars: R.chars(hanzi) }
+    return { item: w ? R.wordToItem(w) : null, pos: w?.pos ?? '', dict: content.dictExact(hanzi), chars: R.chars(hanzi) }
   }, [hanzi])
   const inReview = R.isInReview(R.wordKey(hanzi))
   const it = data.item
@@ -71,11 +105,11 @@ export function WordPage({ hanzi }: { hanzi: string }) {
       {it ? (
         <>
           <Card>
-            <div class="row end"><LevelBadge level={it.level} /></div>
+            <div class="row gap"><span class="grow label muted">{classLabel(data.pos)}</span><LevelBadge level={it.level} /></div>
             <WordDetails item={it} />
           </Card>
           {inReview ? (
-            <button type="button" class="btn outlined block" disabled><Check size={18} /> Đã có trong lịch ôn tập</button>
+            <button type="button" key="in" class="btn outlined block fade-in" disabled><Check size={18} /> Đã có trong lịch ôn tập</button>
           ) : (
             <button type="button" class="btn filled block" onClick={() => R.addToReview(it.key)}><Plus size={18} /> Thêm vào ôn tập</button>
           )}

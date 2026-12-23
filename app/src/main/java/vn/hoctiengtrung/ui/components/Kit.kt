@@ -3,11 +3,6 @@ package vn.hoctiengtrung.ui.components
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.animation.togetherWith
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -97,8 +92,9 @@ import vn.hoctiengtrung.ui.theme.extraColors
 // Button, FilledTonalButton, OutlinedButton, LinearProgressIndicator ở đây thay cho bản của Material
 // (cùng tham số): import từ package này, không import từ material3.
 
-/** Chuyển động: chạm 90–120ms, đổi trạng thái 220ms, đổi màn 280ms. */
+/** Chuyển động: chạm 120ms, đổi trạng thái 220ms, đổi màn 280ms. */
 object Motion {
+    const val FAST = 120
     const val MID = 220
     const val SLOW = 280
     val out = CubicBezierEasing(.2f, .8f, .2f, 1f)
@@ -306,6 +302,8 @@ fun AnswerSheet(ok: Boolean, next: String, onNext: () -> Unit, content: (@Compos
     val x = extraColors
     val up = remember { Animatable(1f) }
     LaunchedEffect(Unit) { up.animateTo(0f, tween(Motion.SLOW, easing = Motion.out)) }
+    // Bảng còn hiện thêm một nhịp lúc hạ xuống: bấm đúp không được tính hai lần.
+    val used = remember { booleanArrayOf(false) }
     val fg = if (ok) x.onOkContainer else cs.onErrorContainer
     val main = if (ok) x.ok else cs.error
     Column(
@@ -323,7 +321,7 @@ fun AnswerSheet(ok: Boolean, next: String, onNext: () -> Unit, content: (@Compos
                 }
             }
             Button(
-                onClick = onNext, modifier = Modifier.fillMaxWidth().height(56.dp),
+                onClick = { if (!used[0]) { used[0] = true; onNext() } }, modifier = Modifier.fillMaxWidth().height(56.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = main, contentColor = if (ok) x.onOk else cs.onError),
             ) { Text(next, style = MaterialTheme.typography.titleMedium) }
         }
@@ -349,11 +347,7 @@ fun StudyBar(title: String, step: Int, total: Int, onBack: () -> Unit, actions: 
 fun StepContent(step: Int, modifier: Modifier = Modifier, content: @Composable (Int) -> Unit) {
     AnimatedContent(
         step, modifier.fillMaxSize(), label = "step",
-        transitionSpec = {
-            val dir = if (targetState > initialState) 1 else -1
-            (slideInHorizontally(tween(Motion.SLOW, easing = Motion.out)) { it / 5 * dir } + fadeIn(tween(Motion.MID))) togetherWith
-                (slideOutHorizontally(tween(Motion.MID)) { -it / 5 * dir } + fadeOut(tween(120)))
-        },
+        transitionSpec = { stepTransform(targetState > initialState) },
     ) { i -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) { content(i) } }
 }
 

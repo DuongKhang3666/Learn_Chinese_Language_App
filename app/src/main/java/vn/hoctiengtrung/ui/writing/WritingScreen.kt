@@ -1,5 +1,9 @@
 package vn.hoctiengtrung.ui.writing
 
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import vn.hoctiengtrung.ui.components.rowMotion
+import vn.hoctiengtrung.ui.components.Chevron
+import vn.hoctiengtrung.ui.components.PhaseContent
 import vn.hoctiengtrung.ui.theme.extraColors
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
@@ -25,8 +29,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -73,14 +75,11 @@ import vn.hoctiengtrung.ui.components.SpeakButton
  * Luyện viết: không có chữ cụ thể thì hiện mục lục (theo bài HSK, số nét, từ đã học, đã luyện);
  * chọn một chữ thì sang phần xem thứ tự nét / tự viết.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WritingScreen(nav: Nav, initialText: String) {
     val repo = LocalContainer.current.repository
     var text by rememberSaveable { mutableStateOf(initialText) }
     var input by rememberSaveable { mutableStateOf(initialText) }
-    var chars by remember { mutableStateOf<List<CharEntity>>(emptyList()) }
-    var selected by rememberSaveable { mutableIntStateOf(0) }
     var index by remember { mutableStateOf<List<WritingChar>?>(null) }
     var learned by remember { mutableStateOf<Set<String>>(emptySet()) }
     val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
@@ -88,10 +87,6 @@ fun WritingScreen(nav: Nav, initialText: String) {
         flags.filterKeys { it.startsWith("wr:") }.mapKeys { it.key.removePrefix("wr:") }
     }
 
-    LaunchedEffect(text) {
-        chars = repo.chars(text).filter { it.strokes.isNotBlank() }
-        selected = 0
-    }
     LaunchedEffect(Unit) {
         index = repo.writingIndex()
         learned = repo.learnedChars()
@@ -102,54 +97,74 @@ fun WritingScreen(nav: Nav, initialText: String) {
     val backToIndex = { text = ""; input = "" }
     BackHandler(enabled = fromIndex) { backToIndex() }
     val pick: (String) -> Unit = { ch -> input = ch; text = ch }
+    // Mục lục nhớ thẻ đang mở và chỗ đang cuộn khi vào luyện một chữ rồi quay lại.
+    val holder = rememberSaveableStateHolder()
 
     Scaffold(topBar = {
         BackTopBar(if (text.isBlank()) "Luyện viết" else "Luyện viết · $text", onBack = { if (fromIndex) backToIndex() else nav.back() })
     }) { padding ->
-        if (text.isBlank()) {
-            WritingIndex(
-                index = index, practiced = practiced, learned = learned,
-                input = input, onInput = { input = it }, onSubmit = { text = input },
-                onPick = pick, contentPadding = padding,
+        PhaseContent(text) { t ->
+            if (t.isBlank()) holder.SaveableStateProvider("index") {
+                WritingIndex(
+                    index = index, practiced = practiced, learned = learned,
+                    input = input, onInput = { input = it }, onSubmit = { text = input },
+                    onPick = pick, contentPadding = padding,
+                )
+            }
+            else PracticePage(
+                t, index, practiced, input, onInput = { input = it }, onSubmit = { text = input }, onPick = pick,
+                onIndex = backToIndex, showIndexButton = initialText.isNotBlank(), modifier = Modifier.padding(padding),
             )
-            return@Scaffold
         }
-        Column(
-            Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            SearchRow(input, { input = it }, { text = input })
-            if (chars.isEmpty()) {
-                Text("Chưa có dữ liệu nét cho chữ này (chỉ hỗ trợ ~3.000 chữ trong HSK).", style = MaterialTheme.typography.bodyMedium)
-                OutlinedButton(onClick = backToIndex, modifier = Modifier.fillMaxWidth()) { Text("Xem mục lục chữ") }
-                return@Column
-            }
-            if (chars.size > 1) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    chars.forEachIndexed { i, c ->
-                        FilterChip(selected = i == selected, onClick = { selected = i }, label = { Text(c.ch, style = MaterialTheme.typography.titleLarge) })
-                    }
-                }
-            }
-            val ch = chars[selected.coerceIn(0, chars.size - 1)]
-            CharPractice(ch, practicedAt = practiced[ch.ch])
+    }
+}
 
-            // Đang luyện theo mục lục: sang chữ kế tiếp trong lộ trình.
-            val list = index
-            if (chars.size == 1 && list != null) {
-                val i = list.indexOfFirst { it.ch == ch.ch }
-                val next = list.getOrNull(i + 1)
-                if (i >= 0 && next != null) {
-                    Button(onClick = { pick(next.ch) }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Chữ tiếp theo: ${next.ch} ›", style = MaterialTheme.typography.titleSmall)
-                    }
+/** Luyện các chữ trong [text]. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PracticePage(
+    text: String, index: List<WritingChar>?, practiced: Map<String, Long>, input: String, onInput: (String) -> Unit, onSubmit: () -> Unit,
+    onPick: (String) -> Unit, onIndex: () -> Unit, showIndexButton: Boolean, modifier: Modifier,
+) {
+    val repo = LocalContainer.current.repository
+    var chars by remember { mutableStateOf<List<CharEntity>?>(null) }
+    var selected by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(text) { chars = repo.chars(text).filter { it.strokes.isNotBlank() } }
+    Column(
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        SearchRow(input, onInput, onSubmit)
+        val list = chars ?: return@Column
+        if (list.isEmpty()) {
+            Text("Chưa có dữ liệu nét cho chữ này (chỉ hỗ trợ ~3.000 chữ trong HSK).", style = MaterialTheme.typography.bodyMedium)
+            OutlinedButton(onClick = onIndex, modifier = Modifier.fillMaxWidth()) { Text("Xem mục lục chữ") }
+            return@Column
+        }
+        if (list.size > 1) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                list.forEachIndexed { i, c ->
+                    FilterChip(selected = i == selected, onClick = { selected = i }, label = { Text(c.ch, style = MaterialTheme.typography.titleLarge) })
                 }
             }
-            if (initialText.isNotBlank()) {
-                OutlinedButton(onClick = backToIndex, modifier = Modifier.fillMaxWidth()) { Text("Xem mục lục chữ") }
-            }
-            Spacer(Modifier.height(8.dp))
         }
+        val ch = list[selected.coerceIn(0, list.size - 1)]
+        CharPractice(ch, practicedAt = practiced[ch.ch])
+
+        // Đang luyện theo mục lục: sang chữ kế tiếp trong lộ trình.
+        if (list.size == 1 && index != null) {
+            val i = index.indexOfFirst { it.ch == ch.ch }
+            val next = index.getOrNull(i + 1)
+            if (i >= 0 && next != null) {
+                Button(onClick = { onPick(next.ch) }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Chữ tiếp theo: ${next.ch} ›", style = MaterialTheme.typography.titleSmall)
+                }
+            }
+        }
+        if (showIndexButton) {
+            OutlinedButton(onClick = onIndex, modifier = Modifier.fillMaxWidth()) { Text("Xem mục lục chữ") }
+        }
+        Spacer(Modifier.height(8.dp))
     }
 }
 
@@ -189,7 +204,7 @@ private fun WritingIndex(
     var tab by rememberSaveable { mutableIntStateOf(0) }
     // Mặc định mở cấp đang học dở (chữ đầu tiên chưa luyện).
     val firstTodo = remember(index, practiced.size) { index?.firstOrNull { it.ch !in practiced } }
-    var open by remember(index == null) { mutableStateOf(setOfNotNull(firstTodo?.let { "L${it.level}" })) }
+    var open by rememberSaveable(index == null) { mutableStateOf(setOfNotNull(firstTodo?.let { "L${it.level}" })) }
     val toggle = { key: String -> open = if (key in open) open - key else open + key }
 
     LazyColumn(
@@ -244,13 +259,13 @@ private fun LazyListScope.groupHeader(
     key: String, title: String, subtitle: String, done: Int, total: Int, isOpen: Boolean, onToggle: () -> Unit,
 ) {
     item(key = key) {
-        SectionCard(onClick = onToggle) {
+        SectionCard(rowMotion(), onClick = onToggle) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
                     Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Icon(if (isOpen) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = if (isOpen) "Thu gọn" else "Mở rộng")
+                Chevron(isOpen)
             }
             Spacer(Modifier.height(8.dp))
             LinearProgressIndicator(progress = { done / total.coerceAtLeast(1).toFloat() }, modifier = Modifier.fillMaxWidth())
@@ -262,7 +277,7 @@ private fun LazyListScope.groupHeader(
 
 private fun LazyListScope.subGroup(key: String, title: String, chars: List<WritingChar>, practiced: Map<String, Long>, onPick: (String) -> Unit) {
     item(key = key) {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(rowMotion(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             val done = chars.count { it.ch in practiced }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))

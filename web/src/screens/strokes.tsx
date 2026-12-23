@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'preact/hooks'
+import { reducedMotion } from '../ui/motion'
 
 /**
  * Nét chữ từ Make Me a Hanzi: mỗi nét là một đường SVG (hình nét) và một trung tuyến
@@ -183,8 +184,10 @@ export function StrokeQuiz({ data, resetKey, showOutline, onProgress }: {
   data: StrokeData; resetKey: number; showOutline: boolean; onProgress: (done: number, mistakes: number) => void
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
-  const s = useRef({ done: 0, mistakes: 0, misses: 0, drawing: [] as Pt[], hint: false, pointer: -1 })
+  const s = useRef({ done: 0, mistakes: 0, misses: 0, drawing: [] as Pt[], hint: false, pointer: -1, inkAt: 0 })
 
+  const raf = useRef(0)
+  useEffect(() => () => cancelAnimationFrame(raf.current), [])
   const draw = () => {
     const canvas = ref.current
     if (!canvas) return
@@ -197,7 +200,14 @@ export function StrokeQuiz({ data, resetKey, showOutline, onProgress }: {
     flip()
     if (showOutline) { ctx.fillStyle = c.outline; data.strokes.forEach((p) => ctx.fill(p)) }
     ctx.fillStyle = c.ink
-    for (let i = 0; i < st.done; i++) ctx.fill(data.strokes[i])
+    // Nét vừa viết đúng: nét mẫu hiện dần lên thay chỗ nét tay.
+    const settle = reducedMotion() ? 1 : Math.min(1, (performance.now() - st.inkAt) / 220)
+    for (let i = 0; i < st.done; i++) {
+      ctx.globalAlpha = i === st.done - 1 ? settle : 1
+      ctx.fill(data.strokes[i])
+    }
+    ctx.globalAlpha = 1
+    if (st.done && settle < 1) { cancelAnimationFrame(raf.current); raf.current = requestAnimationFrame(draw) }
     if (st.hint && st.done < data.strokes.length) { ctx.fillStyle = c.hint; ctx.fill(data.strokes[st.done]) }
     if (st.drawing.length > 1) {
       plain()
@@ -212,7 +222,7 @@ export function StrokeQuiz({ data, resetKey, showOutline, onProgress }: {
   }
 
   useEffect(() => {
-    s.current = { done: 0, mistakes: 0, misses: 0, drawing: [], hint: false, pointer: -1 }
+    s.current = { done: 0, mistakes: 0, misses: 0, drawing: [], hint: false, pointer: -1, inkAt: 0 }
     onProgress(0, 0)
     draw()
     const onResize = () => draw()
@@ -248,6 +258,7 @@ export function StrokeQuiz({ data, resetKey, showOutline, onProgress }: {
       const enough = pts.length >= 2 || length(med) < 120
       if (enough && strokeMatches(pts.length === 1 ? [pts[0], pts[0]] : pts, med)) {
         st.done++
+        st.inkAt = performance.now()
         st.misses = 0
       } else {
         st.mistakes++

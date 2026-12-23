@@ -3,12 +3,19 @@ import { Plus, Trash2 } from 'lucide-preact'
 import * as R from '../data/repo'
 import { customs, userVersion, type CustomWord } from '../data/user'
 import { Card, Dialog, EmptyState, LevelBadge, Page, PinyinText, SpeakButton, TextField, toast } from '../ui/components'
+import { Fold, reducedMotion } from '../ui/motion'
 import { nav } from '../ui/router'
 
 export function MyWords() {
   userVersion.value
   const words = [...customs.values()].sort((a, b) => b.createdAt - a.createdAt)
   const [toDelete, setToDelete] = useState<CustomWord | null>(null)
+  // Dòng bị xoá thu lại rồi mới gỡ, các dòng dưới dồn lên êm.
+  const [leaving, setLeaving] = useState<number | null>(null)
+  const remove = (id: number) => {
+    setLeaving(id)
+    setTimeout(() => { R.deleteCustom(id); setLeaving(null) }, reducedMotion() ? 0 : 200)
+  }
   return (
     <Page title="Từ của tôi" footer={<button type="button" class="btn filled block" onClick={() => nav.go('/add/')}><Plus size={18} /> Thêm từ</button>}>
       {words.length === 0 && (
@@ -16,7 +23,8 @@ export function MyWords() {
       )}
       <div class="list">
         {words.map((w) => (
-          <div class="list-row" key={w.id}>
+          <div class={`fold ${leaving === w.id ? 'closing' : ''}`} key={w.id}><div>
+          <div class="list-row">
             <span class="word-col title-l" lang="zh-CN">{w.simplified}</span>
             <span class="grow">
               <PinyinText pinyin={w.pinyin} />
@@ -26,13 +34,14 @@ export function MyWords() {
             <SpeakButton text={w.simplified} small />
             <button type="button" class="icon-btn" aria-label={`Xoá ${w.simplified}`} onClick={() => setToDelete(w)}><Trash2 size={20} /></button>
           </div>
+          </div></div>
         ))}
       </div>
       {toDelete && (
         <Dialog
           title={`Xoá "${toDelete.simplified}"?`} body="Từ này và lịch ôn của nó sẽ bị xoá." confirm="Xoá"
           onCancel={() => setToDelete(null)}
-          onConfirm={() => { R.deleteCustom(toDelete.id); setToDelete(null) }}
+          onConfirm={() => { remove(toDelete.id); setToDelete(null) }}
         />
       )}
     </Page>
@@ -68,7 +77,7 @@ export function AddWord({ initial }: { initial: string }) {
     <Page title="Thêm từ mới">
       <p class="muted">Nhập chữ Hán (bàn phím viết tay hoặc pinyin của điện thoại). App tự điền pinyin và nghĩa từ từ điển — bạn có thể sửa lại.</p>
       <TextField label="Chữ Hán / pinyin / nghĩa *" value={hanzi} onInput={val(setHanzi)} lang="zh-CN" />
-      {suggestions.length > 0 && suggestion?.hanzi !== hanzi.trim() && (
+      <Fold open={suggestions.length > 0 && suggestion?.hanzi !== hanzi.trim()}>{() => (
         <Card>
           <div class="label">Có phải bạn muốn tìm?</div>
           <div class="list">
@@ -81,7 +90,7 @@ export function AddWord({ initial }: { initial: string }) {
             ))}
           </div>
         </Card>
-      )}
+      )}</Fold>
       <TextField label="Pinyin" value={pinyin} onInput={val(setPinyin)} />
       <TextField label="Nghĩa *" value={meaning} onInput={val(setMeaning)} multiline />
       <TextField label="Ghi chú (gặp ở đâu, câu ví dụ…)" value={note} onInput={val(setNote)} multiline />

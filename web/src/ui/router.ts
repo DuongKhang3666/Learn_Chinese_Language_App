@@ -1,5 +1,6 @@
 import { signal } from '@preact/signals'
 import { useState } from 'preact/hooks'
+import { markEntering } from './motion'
 
 /** Định tuyến bằng hash (#/lesson/1/2) — chạy được trên GitHub Pages và khi offline. */
 
@@ -16,7 +17,14 @@ const scrolls = new Map<string, number>()
 history.scrollRestoration = 'manual'
 export const cameBack = () => document.documentElement.dataset.nav === 'back' && !!scrolls.get(route.value)
 
+let moving = false
+/** Đang dựng màn vừa chuyển tới (khác với chỉ đổi chặng trong cùng một màn). */
+export const justNavigated = () => moving
+
 window.addEventListener('hashchange', () => {
+  moving = true
+  markEntering()
+  requestAnimationFrame(() => requestAnimationFrame(() => { moving = false }))
   scrolls.set(route.value, window.scrollY)
   document.documentElement.dataset.nav = way
   way = 'back' // nút Back của máy không đi qua nav

@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { Check, X } from 'lucide-preact'
 import { settings } from '../data/settings'
+import { reducedMotion, useLeave } from './motion'
 
 /** Rung nhẹ khi trả lời / hoàn thành bài (Safari trên iPhone chưa hỗ trợ rung từ trang web nên sẽ bỏ qua). */
 function vibrate(pattern: number | number[]) {
@@ -10,8 +11,6 @@ function vibrate(pattern: number | number[]) {
 }
 
 export const answerFeedback = (ok: boolean) => vibrate(ok ? 12 : [28, 50, 28])
-
-export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
  * Con dấu đỏ đóng xuống ở màn hoàn thành. party = false (chưa đạt): ô vàng "加油", không đóng dấu.
@@ -34,8 +33,9 @@ export function Celebrate({ seal = '完成', party = true }: { seal?: string; pa
 export function AnswerSheet({ ok, children, next, onNext }: { ok: boolean; children?: ComponentChildren; next: string; onNext: () => void }) {
   // Đáp án đúng không được nằm khuất sau bảng này.
   useEffect(() => { document.querySelector('.option.correct')?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }) }, [])
+  const ref = useLeave<HTMLDivElement>('leave-sheet')
   return (
-    <div class={`answer-sheet ${ok ? 'ok' : 'bad'}`} role="status">
+    <div ref={ref} class={`answer-sheet ${ok ? 'ok' : 'bad'}`} role="status">
       <div class="answer-head">
         <span class="answer-icon">{ok ? <Check size={22} strokeWidth={3} /> : <X size={22} strokeWidth={3} />}</span>
         <div class="grow">

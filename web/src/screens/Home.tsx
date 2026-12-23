@@ -219,7 +219,7 @@ function TodayCard({ newToday, goal, due }: { newToday: number; goal: number; du
   return (
     <Card class="today">
       <Ring value={newToday / goal} size={92} width={10} color={newToday >= goal ? 'var(--secondary)' : undefined}>
-        <span class="today-num">{newToday}/{goal}</span><br /><span class="tiny">từ mới</span>
+        <span class={`today-num ${`${newToday}/${goal}`.length > 4 ? 'long' : ''}`}>{newToday}/{goal}</span><br /><span class="tiny">từ mới</span>
       </Ring>
       <div class="column gap">
         <div><span class="today-num">{due}</span> <span class="muted">từ cần ôn</span></div>

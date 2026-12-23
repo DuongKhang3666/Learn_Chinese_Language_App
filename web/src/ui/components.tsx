@@ -1,13 +1,14 @@
 import { signal } from '@preact/signals'
 import type { ComponentChildren, InputHTMLAttributes, TextareaHTMLAttributes } from 'preact'
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { ArrowLeft, PenLine, Volume2, X } from 'lucide-preact'
 import { content, type CharInfo, type Example } from '../data/content'
 import { chars as charsOf, levelName, type StudyItem } from '../data/repo'
 import { settings } from '../data/settings'
 import { speak, ttsStatus } from '../data/tts'
 import { pinyinParts } from './pinyin'
-import { nav } from './router'
+import { markEntering, useLeave } from './motion'
+import { justNavigated, nav } from './router'
 
 // ---------------------------------------------------------------- chữ & pinyin
 
@@ -75,11 +76,15 @@ export function TopBar({ title, onBack = () => nav.back(), right, step }: { titl
   )
 }
 
-export function Page({ title, children, right, footer, onBack, step }: { step?: StudyStep; title?: string; children: ComponentChildren; right?: ComponentChildren; footer?: ComponentChildren; onBack?: () => void }) {
+/** phase: chặng trong cùng một màn (chọn → làm bài → kết quả). Đổi chặng thì về đầu trang và nội dung mới hiện lên tại chỗ. */
+export function Page({ title, children, right, footer, onBack, step, phase }: { phase?: string; step?: StudyStep; title?: string; children: ComponentChildren; right?: ComponentChildren; footer?: ComponentChildren; onBack?: () => void }) {
+  const enter = useMemo(() => { markEntering(); return justNavigated() ? '' : 'phase-in' }, [phase])
+  const mounted = useRef(false)
+  useEffect(() => { if (mounted.current) window.scrollTo(0, 0); mounted.current = true }, [phase])
   return (
     <div class="page">
       {title !== undefined && <TopBar title={title} right={right} onBack={onBack} step={step} />}
-      <main class="page-body">{children}</main>
+      <main key={phase} class={`page-body ${enter}`}>{children}</main>
       {footer && <div class="page-footer">{footer}</div>}
     </div>
   )
@@ -98,7 +103,7 @@ export function Card({ children, class: cls = '', onClick, tone }: CardProps) {
 export function Progress({ value }: { value: number }) {
   return (
     <div class={`progress ${value >= 1 ? 'full' : ''}`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 100)}>
-      <div style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }} />
+      <div style={{ transform: `translateX(${(Math.max(0, Math.min(1, value)) - 1) * 100}%)` }} />
     </div>
   )
 }
@@ -186,12 +191,17 @@ export function toast(msg: string) {
   toastTimer = window.setTimeout(() => { toastMsg.value = null }, 3000)
 }
 export function ToastHost() {
-  return toastMsg.value ? <div class="toast" role="status">{toastMsg.value}</div> : null
+  return toastMsg.value ? <Toast key={toastMsg.value} text={toastMsg.value} /> : null
+}
+function Toast({ text }: { text: string }) {
+  const ref = useLeave<HTMLDivElement>('leave-toast')
+  return <div ref={ref} class="toast" role="status">{text}</div>
 }
 
 export function Dialog({ title, body, confirm, onConfirm, onCancel }: { title: string; body: string; confirm: string; onConfirm: () => void; onCancel: () => void }) {
+  const ref = useLeave<HTMLDivElement>('leave-fade')
   return (
-    <div class="scrim" onClick={onCancel}>
+    <div ref={ref} class="scrim" onClick={onCancel}>
       <div class="dialog" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div class="title-l">{title}</div>
         <p>{body}</p>

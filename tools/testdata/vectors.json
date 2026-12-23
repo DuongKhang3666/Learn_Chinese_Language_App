@@ -1087,6 +1087,241 @@
    "xi1"
   ]
  ],
+ "browse": {
+  "words": [
+   [
+    "爱",
+    "ai",
+    1,
+    3,
+    "v,n"
+   ],
+   [
+    "八",
+    "ba",
+    1,
+    24,
+    "m"
+   ],
+   [
+    "爸爸",
+    "baba",
+    1,
+    1,
+    "n"
+   ],
+   [
+    "安静",
+    "anjing",
+    2,
+    23,
+    "a"
+   ],
+   [
+    "比",
+    "bi",
+    2,
+    26,
+    "p,v"
+   ],
+   [
+    "安全",
+    "anquan",
+    3,
+    18,
+    "a,n"
+   ]
+  ],
+  "cases": [
+   {
+    "level": 0,
+    "cls": "",
+    "topic": 0,
+    "by": "LEVEL",
+    "options": [
+     "LEVEL",
+     "CLASS",
+     "TOPIC",
+     "LETTER"
+    ],
+    "groups": [
+     {
+      "key": "1",
+      "words": [
+       "爱",
+       "八",
+       "爸爸"
+      ]
+     },
+     {
+      "key": "2",
+      "words": [
+       "安静",
+       "比"
+      ]
+     },
+     {
+      "key": "3",
+      "words": [
+       "安全"
+      ]
+     }
+    ]
+   },
+   {
+    "level": 0,
+    "cls": "",
+    "topic": 0,
+    "by": "CLASS",
+    "options": [
+     "LEVEL",
+     "CLASS",
+     "TOPIC",
+     "LETTER"
+    ],
+    "groups": [
+     {
+      "key": "n",
+      "words": [
+       "爱",
+       "爸爸",
+       "安全"
+      ]
+     },
+     {
+      "key": "v",
+      "words": [
+       "爱",
+       "比"
+      ]
+     },
+     {
+      "key": "a",
+      "words": [
+       "安静",
+       "安全"
+      ]
+     },
+     {
+      "key": "m",
+      "words": [
+       "八"
+      ]
+     },
+     {
+      "key": "p",
+      "words": [
+       "比"
+      ]
+     }
+    ]
+   },
+   {
+    "level": 1,
+    "cls": "",
+    "topic": 0,
+    "by": "CLASS",
+    "options": [
+     "CLASS",
+     "TOPIC",
+     "LETTER"
+    ],
+    "groups": [
+     {
+      "key": "n",
+      "words": [
+       "爱",
+       "爸爸"
+      ]
+     },
+     {
+      "key": "v",
+      "words": [
+       "爱"
+      ]
+     },
+     {
+      "key": "m",
+      "words": [
+       "八"
+      ]
+     }
+    ]
+   },
+   {
+    "level": 0,
+    "cls": "n",
+    "topic": 0,
+    "by": "TOPIC",
+    "options": [
+     "LEVEL",
+     "TOPIC",
+     "LETTER"
+    ],
+    "groups": [
+     {
+      "key": "1",
+      "words": [
+       "爸爸"
+      ]
+     },
+     {
+      "key": "3",
+      "words": [
+       "爱"
+      ]
+     },
+     {
+      "key": "18",
+      "words": [
+       "安全"
+      ]
+     }
+    ]
+   },
+   {
+    "level": 0,
+    "cls": "",
+    "topic": 0,
+    "by": "LETTER",
+    "options": [
+     "LEVEL",
+     "CLASS",
+     "TOPIC",
+     "LETTER"
+    ],
+    "groups": [
+     {
+      "key": "A",
+      "words": [
+       "爱",
+       "安静",
+       "安全"
+      ]
+     },
+     {
+      "key": "B",
+      "words": [
+       "八",
+       "爸爸",
+       "比"
+      ]
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cls": "v",
+    "topic": 0,
+    "by": "TOPIC",
+    "options": [
+     "TOPIC",
+     "LETTER"
+    ],
+    "groups": []
+   }
+  ]
+ },
  "backup": {
   "app": "hoctiengtrung",
   "version": 1,

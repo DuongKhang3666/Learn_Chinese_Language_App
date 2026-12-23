@@ -1,5 +1,8 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.held
+import vn.hoctiengtrung.ui.components.SheetSlot
+import vn.hoctiengtrung.ui.components.PhaseContent
 import vn.hoctiengtrung.ui.components.countUp
 import vn.hoctiengtrung.ui.components.StepContent
 import vn.hoctiengtrung.ui.components.StudyBar
@@ -105,13 +108,23 @@ fun SentencePracticeScreen(nav: Nav) {
             else BackTopBar("Luyện câu", onBack = { nav.back() })
         },
         bottomBar = {
-            if (active && vm.answered) AnswerSheet(vm.questions[vm.index] !in vm.wrong, if (vm.index + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả", { vm.next() })
+            SheetSlot(if (active && vm.answered) {
+                val ok = vm.questions[vm.index] !in vm.wrong
+                val next = if (vm.index + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả"
+                ({ AnswerSheet(ok, next, { vm.next() }) })
+            } else null)
         },
     ) { padding ->
-        Box(Modifier.padding(padding).fillMaxSize()) {
-            when {
-                vm.loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                !vm.started -> Column(
+        val stage = when {
+            vm.loading -> "loading"
+            !vm.started -> "setup"
+            vm.index >= vm.questions.size -> "result"
+            else -> "run"
+        }
+        PhaseContent(stage, Modifier.padding(padding).fillMaxSize()) {
+            when (it) {
+                "loading" -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                "setup" -> Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -153,7 +166,7 @@ fun SentencePracticeScreen(nav: Nav) {
                     }
                     Button(onClick = { vm.start() }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Bắt đầu") }
                 }
-                vm.index >= vm.questions.size -> ResultView(
+                "result" -> ResultView(
                     title = "${countUp(vm.correct)}/${vm.questions.size}", seal = if (vm.correct == vm.questions.size) "满分" else "真棒",
                     passed = vm.questions.isNotEmpty() && vm.correct * 10 >= vm.questions.size * 7,
                     subtitle = when {
@@ -166,9 +179,9 @@ fun SentencePracticeScreen(nav: Nav) {
                     onAgain = { vm.start() },
                     onDone = { nav.back() },
                 )
-                else -> StepContent(vm.index) { i ->
+                else -> StepContent(vm.index.coerceAtMost(vm.questions.lastIndex)) { i ->
                     val now = i == vm.index
-                    SentenceQuestionView(vm.questions[i], now && vm.answered, if (now) vm.chosen else -1, reveal = true, onAnswer = vm::answer)
+                    SentenceQuestionView(vm.questions.getOrNull(i) ?: return@StepContent, held(now, vm.answered), held(now, vm.chosen), reveal = true, onAnswer = vm::answer)
                 }
             }
         }
@@ -353,9 +366,9 @@ fun QuickTestScreen(nav: Nav) {
             }
         })
     }) { padding ->
-        Box(Modifier.padding(padding).fillMaxSize()) {
-            when (vm.phase) {
-                "loading" -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+        PhaseContent(vm.phase, Modifier.padding(padding).fillMaxSize()) {
+            when (it) {
+                "loading" -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 "setup" -> Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -389,7 +402,7 @@ fun QuickTestScreen(nav: Nav) {
                 }
                 "run" -> {
                     LaunchedEffect(Unit) { while (true) { delay(1000); vm.tick() } }
-                    val (si, q) = vm.flat[vm.index]
+                    val si = vm.flat[vm.index].first
                     Column(Modifier.fillMaxSize()) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text("Phần ${si + 1}: ${vm.sections[si].name}", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
@@ -399,8 +412,9 @@ fun QuickTestScreen(nav: Nav) {
                             progress = { (vm.index + 1f) / vm.flat.size },
                             modifier = Modifier.fillMaxWidth().padding(16.dp, 6.dp),
                         )
-                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
-                            SentenceQuestionView(q, vm.answered, vm.chosen, reveal = false, onAnswer = vm::answer)
+                        StepContent(vm.index, Modifier.weight(1f)) { i ->
+                            val now = i == vm.index
+                            SentenceQuestionView(vm.flat[i].second, held(now, vm.answered), held(now, vm.chosen), reveal = false, onAnswer = vm::answer)
                         }
                         TextButton(onClick = { confirmQuit = true }, modifier = Modifier.align(Alignment.End).padding(8.dp)) { Text("Nộp bài") }
                     }

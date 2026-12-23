@@ -4,6 +4,7 @@ import { content, type SentenceRow } from '../data/content'
 import * as R from '../data/repo'
 import { speak, stopSpeaking } from '../data/tts'
 import { Card, Chip, Page, PinyinText } from '../ui/components'
+import { Fold, useStep } from '../ui/motion'
 import { nav } from '../ui/router'
 
 // Port 1:1 từ Android: ui/practice/SkillScreens.kt
@@ -118,6 +119,9 @@ function LevelPicker({ level, onPick }: { level: number; onPick: (l: number) => 
   )
 }
 
+/** Thẻ câu, trượt vào khi sang câu khác. */
+const StepCard = ({ children }: { children: preact.ComponentChildren }) => <Card class={useStep()}>{children}</Card>
+
 const loadRows = (level: number): SentenceRow[] => (level === 0 ? R.learnedSentences(20) : R.sentences(level, 20))
 
 function useRows(level: number) {
@@ -185,7 +189,7 @@ export function Speaking() {
       {!RecognitionCtor && <Card tone="error"><div class="small">Trình duyệt này không hỗ trợ nhận giọng nói. Trên iPhone hãy dùng Safari (iOS 14.5 trở lên); trên máy tính dùng Chrome hoặc Edge.</div></Card>}
       {!row ? <p>Chưa có câu phù hợp — hãy chọn cấp khác.</p> : (
         <>
-          <Card>
+          <StepCard key={row.zh}>
             {result ? <ColoredSentence text={row.zh} flags={result[0]} /> : <div class="title-l center" lang="zh-CN">{row.zh}</div>}
             {showPy && <PinyinText pinyin={row.pinyin} class="small" />}
             <div class="small center">{row.translation}</div>
@@ -194,13 +198,13 @@ export function Speaking() {
               <button type="button" class="btn outlined" onClick={() => speak(row.zh, true)}>Nghe chậm</button>
               <Chip selected={showPy} onClick={() => setShowPy(!showPy)}>Pinyin</Chip>
             </div>
-          </Card>
+          </StepCard>
           <div class="center">
             <button type="button" class={`icon-btn tonal xl ${listening ? 'on' : ''}`} aria-label="Bấm để nói" disabled={!RecognitionCtor || listening} onClick={listen}><Mic size={40} /></button>
             <div class="label">{listening ? 'Đang nghe…' : 'Bấm để nói'}</div>
           </div>
           {error && <div class="small accent-error center">{error}</div>}
-          {result && (
+          <Fold open={!!result}>{() => result && (
             <Card>
               <div class={`title-m ${result[1] >= 75 ? 'accent-ok' : 'accent-error'}`}>{result[1]} điểm — {verdict(result[1])}</div>
               <div class="body-l">Máy nghe được: <span lang="zh-CN">{heard}</span></div>
@@ -209,7 +213,7 @@ export function Speaking() {
                 <div class="small accent-tone">Có {result[0].filter((x) => x === M_TONE).length} chữ sai thanh — nghe chậm câu mẫu và chú ý cao độ của những chữ màu cam.</div>
               )}
             </Card>
-          )}
+          )}</Fold>
           <div class="row-c">
             <button type="button" class="btn outlined" disabled={!result} onClick={() => setHeard(null)}>Thử lại</button>
             <button type="button" class="btn filled" onClick={() => { setHeard(null); setError(''); next() }}>Câu tiếp</button>
@@ -257,7 +261,7 @@ export function SentenceWriting() {
       {stats.done > 0 && <div class="label accent-primary">Đã làm {stats.done} câu · đạt {stats.good}</div>}
       {!row ? <p>Chưa có câu phù hợp — hãy chọn cấp khác.</p> : (
         <>
-          <Card>
+          <StepCard key={`${mode}${row.zh}`}>
             {mode === 0 ? (
               <>
                 <div class="label">Dịch sang tiếng Trung:</div>
@@ -272,11 +276,11 @@ export function SentenceWriting() {
                 <div class="small">{row.wordMeaning.split(';')[0]}</div>
               </>
             )}
-          </Card>
+          </StepCard>
           <textarea class="text-input" lang="zh-CN" rows={3} placeholder="Câu tiếng Trung của bạn" value={input} disabled={checked}
             onInput={(e) => setInput((e.target as HTMLTextAreaElement).value)} />
           <button type="button" class="btn filled block" disabled={checked || !HAN.test(input)} onClick={check}>Kiểm tra</button>
-          {checked && (
+          <Fold open={checked}>{() => (
             <Card>
               {mode === 0 && result ? (
                 <>
@@ -297,7 +301,7 @@ export function SentenceWriting() {
               )}
               <button type="button" class="btn tonal" onClick={() => speak(input)}><Volume2 size={18} /> Nghe câu của bạn</button>
             </Card>
-          )}
+          )}</Fold>
           <div class="row-c">
             <button type="button" class="btn outlined" disabled={!checked} onClick={reset}>Làm lại</button>
             <button type="button" class="btn filled" onClick={() => { reset(); next() }}>Câu tiếp</button>

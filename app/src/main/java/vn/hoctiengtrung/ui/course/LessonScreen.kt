@@ -1,5 +1,8 @@
 package vn.hoctiengtrung.ui.course
 
+import vn.hoctiengtrung.ui.components.held
+import vn.hoctiengtrung.ui.components.SheetSlot
+import vn.hoctiengtrung.ui.components.PhaseContent
 import vn.hoctiengtrung.ui.quiz.WordLine
 import vn.hoctiengtrung.ui.components.StepContent
 import vn.hoctiengtrung.ui.components.StudyBar
@@ -13,7 +16,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -161,10 +163,11 @@ fun LessonScreen(nav: Nav, level: Int, lesson: Int) {
         },
         bottomBar = {
             val q = vm.questions.getOrNull(vm.qIndex)
-            if (vm.phase == LessonVM.Phase.QUIZ && vm.chosen >= 0 && q != null) {
+            SheetSlot(if (vm.phase == LessonVM.Phase.QUIZ && vm.chosen >= 0 && q != null) {
                 val ok = vm.chosen == q.answerIndex
-                AnswerSheet(ok, if (vm.qIndex + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả", { vm.nextQuestion() }, if (ok) null else ({ WordLine(q.item) }))
-            }
+                val next = if (vm.qIndex + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả"
+                ({ AnswerSheet(ok, next, { vm.nextQuestion() }, if (ok) null else ({ WordLine(q.item) })) })
+            } else null)
         },
     ) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
@@ -172,7 +175,7 @@ fun LessonScreen(nav: Nav, level: Int, lesson: Int) {
                 CircularProgressIndicator(Modifier.align(Alignment.Center))
                 return@Box
             }
-            AnimatedContent(vm.phase, label = "phase") { phase ->
+            PhaseContent(vm.phase) { phase ->
                 when (phase) {
                     LessonVM.Phase.OVERVIEW -> Overview(vm)
                     LessonVM.Phase.LEARN -> Learn(vm, onWrite = { nav.go(Routes.writing(it)) })
@@ -278,7 +281,7 @@ private fun Learn(vm: LessonVM, onWrite: (String) -> Unit) {
 @Composable
 private fun Quiz(vm: LessonVM) {
     StepContent(vm.qIndex) { i ->
-        vm.questions.getOrNull(i)?.let { q -> QuestionView(q, if (i == vm.qIndex) vm.chosen else -1, onChoose = { vm.choose(it) }) }
+        vm.questions.getOrNull(i)?.let { q -> QuestionView(q, held(i == vm.qIndex, vm.chosen), onChoose = { vm.choose(it) }) }
     }
 }
 

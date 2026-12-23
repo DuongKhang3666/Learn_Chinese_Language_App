@@ -1,5 +1,7 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.StepContent
+import vn.hoctiengtrung.ui.components.PhaseContent
 import vn.hoctiengtrung.ui.components.tileSize
 import vn.hoctiengtrung.ui.components.picOnly
 import androidx.compose.material.icons.filled.Close
@@ -59,7 +61,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -267,11 +268,18 @@ fun ExamScreen(nav: Nav) {
         },
     ) { padding ->
         Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()) {
-            when {
-                vm.papers.isEmpty() -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                vm.phase == "setup" || paper == null -> Setup(vm, nav)
-                vm.phase == "run" -> Run(vm)
-                else -> Review(vm)
+            val stage = when {
+                vm.papers.isEmpty() -> "loading"
+                paper == null -> "setup"
+                else -> vm.phase
+            }
+            PhaseContent(stage, Modifier.fillMaxSize()) {
+                when (it) {
+                    "loading" -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                    "setup" -> Setup(vm, nav)
+                    "run" -> Run(vm)
+                    else -> Review(vm, grading = it == "grade")
+                }
             }
         }
     }
@@ -340,33 +348,43 @@ private fun Setup(vm: ExamVM, nav: Nav) {
     }
 }
 
+/** Làm bài: tên phần và thanh tiến độ đứng yên, chỉ nhóm câu hỏi trượt khi chuyển nhóm. */
 @Composable
 private fun Run(vm: ExamVM) {
-    val s = vm.sections[vm.section]
-    val pages = remember(s) { pagesOf(s) }
-    val cur = pages[vm.page.coerceIn(pages.indices)]
-    key(vm.section, vm.page) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val sections = vm.sections
+    // Đánh số nhóm liền mạch qua các phần để sang phần mới cũng trượt đúng chiều.
+    val steps = remember(sections) { sections.flatMapIndexed { si, s -> pagesOf(s).indices.map { si to it } } }
+    val step = steps.indexOf(vm.section to vm.page).coerceAtLeast(0)
+    val (section, page) = steps.getOrNull(step) ?: return
+    val count = steps.count { it.first == section }
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(Modifier.fillMaxWidth()) {
-                Text("Phần ${vm.section + 1}: ${s.name}", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                Text("Nhóm ${vm.page + 1}/${pages.size}", style = MaterialTheme.typography.labelLarge)
+                Text("Phần ${section + 1}: ${sections[section].name}", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text("Nhóm ${page + 1}/$count", style = MaterialTheme.typography.labelLarge)
             }
-            LinearProgressIndicator(progress = { (vm.page + 1f) / pages.size }, modifier = Modifier.fillMaxWidth())
-            Text(cur.part.hint, style = MaterialTheme.typography.bodyLarge)
-            GroupView(vm, s.name == "Nghe", cur, vm.section, firstNumber(s, vm.page), reveal = false)
+            LinearProgressIndicator(progress = { (page + 1f) / count }, modifier = Modifier.fillMaxWidth())
+        }
+        StepContent(step, Modifier.weight(1f)) { i ->
+            val (si, pi) = steps.getOrNull(i) ?: return@StepContent
+            val s = sections[si]
+            val cur = remember(s, pi) { pagesOf(s)[pi] }
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(cur.part.hint, style = MaterialTheme.typography.bodyLarge)
+                GroupView(vm, s.name == "Nghe", cur, si, firstNumber(s, pi), reveal = false)
+            }
         }
     }
 }
 
 /** Màn tự chấm (grade) và màn kết quả (result). */
 @Composable
-private fun Review(vm: ExamVM) {
+private fun Review(vm: ExamVM, grading: Boolean) {
     val paper = vm.paper ?: return
-    val grading = vm.phase == "grade"
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (grading) Text("So bài của bạn với bài mẫu rồi tự chấm. Phần trắc nghiệm app đã chấm xong.", style = MaterialTheme.typography.bodyLarge)
         else {
-            val scores = remember(vm.phase) { vm.scores() }
+            val scores = remember { vm.scores() }
             val total = averageScore(scores)
             val passed = total >= EXAM_PASS
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {

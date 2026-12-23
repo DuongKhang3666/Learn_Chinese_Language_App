@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { Check, ChevronDown, ChevronUp } from 'lucide-preact'
+import { Check, ChevronDown } from 'lucide-preact'
 import type { CharInfo } from '../data/content'
 import * as R from '../data/repo'
 import { userVersion } from '../data/user'
@@ -145,7 +145,7 @@ function GroupSection({ title, subtitle, chars, practiced, open, onToggle, child
             <Progress value={done / Math.max(1, chars.length)} />
             <div class="label">Đã luyện {done}/{chars.length} chữ</div>
           </div>
-          {open ? <ChevronUp /> : <ChevronDown />}
+          <ChevronDown class="chev" />
         </button>
       </section>
       {open && children}

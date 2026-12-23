@@ -1,17 +1,26 @@
 # 学中文 · Học Tiếng Trung
 
-App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề cương HSK mới** (công bố 11/2025, thi từ 2026), cấp 1 đến 7–9. Có bản Android và bản web cho iPhone. Học được **khi không có mạng**, toàn bộ giao diện bằng tiếng Việt, không quảng cáo, không cần tài khoản.
+App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề cương HSK mới** (công bố 11/2025, thi từ 2026), cấp 1 đến 7–9. Có bản Android và bản web chạy trên iPhone, iPad, máy tính. Học được **khi không có mạng**, toàn bộ giao diện bằng tiếng Việt, không quảng cáo, không cần tài khoản.
 
-Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng.
+![Trang chủ, lộ trình, thẻ học từ, mục lục từ vựng và thi thử HSK](docs/screenshots/tong-quan.webp)
 
-| Thiết bị | Cách tải |
+| Thiết bị | Cách dùng |
 |---|---|
 | **Android** 8.0 trở lên | Tải APK ở [**Releases**](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases/latest) rồi cài lên máy |
 | **iPhone / iPad** | Mở [**bản web**](https://duongkhang3666.github.io/Learn_Chinese_Language_App/) bằng Safari → Chia sẻ → Thêm vào MH chính |
+| **Máy tính** | Mở [**bản web**](https://duongkhang3666.github.io/Learn_Chinese_Language_App/) bằng trình duyệt bất kỳ |
 
-![Trang chủ, lộ trình, thẻ học từ, thi thử HSK và nền tối](docs/screenshots/tong-quan.webp)
+**Trong app có gì**
 
-**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-231) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
+- 12.169 từ vựng, 770 bài ngữ pháp, 294 bài đọc và 10 đề thi thử, xếp sẵn thành một lộ trình.
+- Ôn tập ngắt quãng bằng thuật toán FSRS-5: từ nào sắp quên thì hỏi đúng lúc đó.
+- Giọng người thật cho khoảng 7.300 từ, pinyin tô màu theo thanh điệu, âm Hán Việt cho từng chữ.
+- Luyện đủ nghe, nói, đọc, viết và thứ tự nét chữ.
+- Tra từ theo cấp HSK, theo từ loại, theo chủ đề, kèm từ điển khoảng 122.600 mục.
+
+Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng. Ảnh trong trang này chụp từ bản web 2.4 với tiến độ học mẫu; bản Android có cùng giao diện.
+
+**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-24) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
 
 ## Nội dung
 
@@ -111,12 +120,17 @@ Số từ mới mỗi ngày chọn được từ 5 đến 40, mặc định là 
 - Phần viết và nói thì so với bài mẫu rồi tự chấm.
 - **Kiểm tra nhanh**: đề ngắn, câu lấy ngẫu nhiên, mỗi lần một khác.
 
-### Tra từ và chủ đề
+### Tra từ và kho từ vựng
 
-![Tra từ, chi tiết từ, 28 chủ đề, từ của một chủ đề](docs/screenshots/tra-tu.webp)
+![Mục lục từ vựng, từ chia theo từ loại, 28 chủ đề, lọc kết quả tìm, chi tiết từ](docs/screenshots/tra-tu.webp)
 
-- Tra theo chữ Hán, pinyin hoặc tiếng Việt, gõ không dấu cũng được. Từ nào cũng thêm được vào lịch ôn.
-- 28 chủ đề (ăn uống, đi lại, công việc, cảm xúc…), lọc theo cấp HSK và ẩn từ đã học.
+- **Mục lục**: chưa gõ gì thì thấy ngay 12.169 từ chia theo ba cách, không phải kéo một danh sách dài.
+  - Cấp HSK: 1 đến 6, 7–9 và Mở rộng, kèm tiến độ đã học.
+  - 17 từ loại: danh từ, động từ, tính từ, phó từ, lượng từ, giới từ, trợ từ, thành ngữ…
+  - 28 chủ đề: ăn uống, đi lại, công việc, cảm xúc…
+- **Lọc cùng lúc** cấp, từ loại, chủ đề và đã học hay chưa. Từ luôn nằm trong nhóm nhỏ; nhóm quá 40 từ mở thành màn riêng để chia nhỏ tiếp.
+- **Tìm** bằng chữ Hán, pinyin hoặc tiếng Việt, gõ không dấu cũng được. Kết quả lọc được theo cấp và từ loại.
+- **Chi tiết từ**: từ loại, âm Hán Việt, nghĩa từng chữ, câu ví dụ, luyện viết. Từ nào cũng thêm được vào lịch ôn.
 
 ### Thống kê, từ của tôi, cài đặt
 
@@ -129,13 +143,13 @@ Số từ mới mỗi ngày chọn được từ 5 đến 40, mặc định là 
 
 ### Nền tối
 
-![Lộ trình, bài học, ôn tập và thi thử ở nền tối](docs/screenshots/nen-toi.webp)
+![Trang chủ, lộ trình, ôn tập, tra từ và bài đọc ở nền tối](docs/screenshots/nen-toi.webp)
 
 Theo cài đặt của máy hoặc tự chọn. Mỗi màu chỉ mang một nghĩa: xanh là bấm được, ngọc là đúng, đỏ là sai, vàng là chuỗi ngày, tím là bài đọc và thi. Đúng sai luôn kèm biểu tượng, không chỉ dựa vào màu.
 
 ## Android và web khác gì nhau
 
-![Bản web trên iPhone: trang chủ, lộ trình, chủ đề, thi thử](docs/screenshots/iphone.webp)
+![Bản web trên máy tính: trang chủ và 28 chủ đề](docs/screenshots/may-tinh.webp)
 
 Hai bản dùng chung nội dung, thuật toán ôn tập và file sao lưu.
 
@@ -148,14 +162,15 @@ Hai bản dùng chung nội dung, thuật toán ôn tập và file sao lưu.
 | Rung khi trả lời | Có | Tuỳ trình duyệt, iPhone không có |
 | Tiến độ lưu ở | Bộ nhớ của app | Bộ nhớ của trình duyệt, nên sao lưu thường xuyên |
 
-## Có gì mới ở bản 2.3.1
+## Có gì mới ở bản 2.4
 
-- Chuyển toàn bộ sang đề cương HSK mới; bài học xếp theo chủ đề ở mọi cấp.
-- 10 đề thi thử, 294 bài đọc, 770 bài ngữ pháp, giọng người thật cho khoảng 7.300 từ.
-- Giao diện mới lấy cảm hứng từ men lam, có chuyển động và nền tối.
-- Hình trong app đóng gói sẵn, máy nào cũng hiện giống nhau; 20 câu trong đề thi dùng ảnh chụp thật.
+- Tra từ có mục lục theo cấp HSK, 17 từ loại và 28 chủ đề. Từ luôn chia nhóm nhỏ, lọc được cùng lúc nhiều tiêu chí, kết quả tìm kiếm cũng lọc được.
+- Chuyển cảnh liền mạch hơn ở mọi màn: chọn → làm bài → kết quả, câu kế tiếp, mở và đóng chặng bài, bảng đáp án, hộp thoại.
+- Ôn tập: thẻ vừa chấm trượt đi, Hoàn tác thì thẻ quay lại từ đúng phía đó.
+- Trang chủ: số từ mới từ hai chữ số trở lên không còn chạm vào vòng tiến độ.
+- Không còn loé "Không tìm thấy" khi đang gõ từ cần tra; bấm đúp "Câu tiếp" không nhảy hai câu.
 
-Nâng cấp từ 1.3 giữ nguyên thẻ ôn tập, XP và chuỗi ngày. Chi tiết từng bản ở [CHANGELOG.md](CHANGELOG.md).
+Cập nhật từ bản cũ giữ nguyên thẻ ôn tập, XP và chuỗi ngày. Chi tiết từng bản ở [CHANGELOG.md](CHANGELOG.md).
 
 ## Cài đặt
 

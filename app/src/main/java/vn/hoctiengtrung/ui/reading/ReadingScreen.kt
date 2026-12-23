@@ -1,5 +1,7 @@
 package vn.hoctiengtrung.ui.reading
 
+import vn.hoctiengtrung.ui.components.Reveal
+import vn.hoctiengtrung.ui.components.PhaseContent
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ExperimentalMaterial3Api
 import vn.hoctiengtrung.ui.components.SpeakButton
@@ -140,12 +142,12 @@ fun ReadingScreen(nav: Nav, id: Int) {
             Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             return@Scaffold
         }
-        Column(
-            Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        PhaseContent(finished, Modifier.padding(padding).fillMaxSize()) { end -> Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (finished) {
-                val correct = questions.indices.count { answers[it] == questions[it].answer }
+            if (end) {
+                val correct = remember { questions.indices.count { answers[it] == questions[it].answer } }
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Spacer(Modifier.height(24.dp))
                     Celebrate()
@@ -206,7 +208,7 @@ fun ReadingScreen(nav: Nav, id: Int) {
                 enabled = allAnswered,
                 modifier = Modifier.fillMaxWidth().height(52.dp),
             ) { Text(if (allAnswered) "Hoàn thành bài đọc" else "Trả lời hết câu hỏi để hoàn thành") }
-        }
+        } }
     }
 
     lookup?.let { t -> WordLookupDialog(t, onOpen = { lookup = null; nav.go(Routes.word(t.zh)) }, onDismiss = { lookup = null }) }
@@ -234,7 +236,7 @@ private fun ParagraphView(p: ReadingPara, showPinyin: Boolean, showVi: Boolean, 
             Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Nghe đoạn này", tint = MaterialTheme.colorScheme.primary)
         }
     }
-    if (showVi && p.vi.isNotBlank()) {
+    Reveal(p.vi.takeIf { showVi && it.isNotBlank() }) {
         Text(
             p.vi, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp, end = 40.dp),

@@ -13,8 +13,8 @@ android {
         applicationId = "vn.hoctiengtrung"
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "2.3.1"
+        versionCode = 10
+        versionName = "2.4"
     }
 
     buildTypes {

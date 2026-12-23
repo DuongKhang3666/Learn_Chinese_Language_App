@@ -173,6 +173,11 @@ data class WordPosRow(val simplified: String, val level: Int, val lesson: Int)
 
 data class WordTopicRow(val simplified: String, val topic: Int, val level: Int)
 
+/** Một từ trong kho từ vựng: chỉ các cột cần để lọc và hiện danh sách. */
+data class WordBrief(val id: Int, val simplified: String, val pinyin: String, val pinyinPlain: String, val meaningVi: String, val level: Int, val topic: Int, val pos: String) {
+    val classes: List<String> get() = pos.split(',')
+}
+
 data class ExamRow(val id: Int, val level: Int, val no: Int)
 
 @Dao
@@ -183,8 +188,8 @@ interface ContentDao {
     @Query("SELECT * FROM topics ORDER BY id")
     suspend fun topics(): List<TopicEntity>
 
-    @Query("SELECT * FROM words WHERE topic = :topic ORDER BY id")
-    suspend fun topicWords(topic: Int): List<WordEntity>
+    @Query("SELECT id, simplified, pinyin, pinyinPlain, meaningVi, level, topic, pos FROM words ORDER BY level, id")
+    suspend fun wordBriefs(): List<WordBrief>
 
     @Query("SELECT simplified, topic, level FROM words")
     suspend fun wordTopics(): List<WordTopicRow>
@@ -319,7 +324,7 @@ abstract class ContentDatabase : RoomDatabase() {
 
     companion object {
         /** Tăng số này mỗi khi tạo lại assets/content.db để app chép bản mới. */
-        const val VERSION = 14
+        const val VERSION = 15
 
         fun create(context: Context): ContentDatabase =
             Room.databaseBuilder(context, ContentDatabase::class.java, "content.db")

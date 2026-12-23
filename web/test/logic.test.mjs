@@ -58,6 +58,16 @@ test('Chuyển tiến độ sang cách xếp bài mới', () => {
   }
 })
 
+test('Kho từ vựng: lọc và chia nhóm', async () => {
+  const b = await app.load('browse')
+  const words = vectors.browse.words.map((w, i) => ({ id: i + 1, simplified: w[0], pinyin: w[1], pinyinPlain: w[1], meaningVi: '', level: w[2], topic: w[3], pos: w[4] }))
+  for (const { by, options, groups, ...f } of vectors.browse.cases) {
+    assert.deepEqual(b.groupOptions(f), options)
+    assert.deepEqual(b.groupWords(words.filter((w) => b.matches(f, w)), by).map((g) => ({ key: g.key, words: g.words.map((w) => w.simplified) })), groups)
+  }
+  assert.equal(b.classLabel('n,v'), 'Danh từ, động từ')
+})
+
 test('Mục học tiếp theo', () => {
   for (const c of vectors.next) {
     const got = layout.nextAfterFrontier(c.path, c.since, (x) => x.startsWith('v'), (x) => c.done[x] ?? null)

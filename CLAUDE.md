@@ -82,11 +82,16 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 - Màu khai báo hai nơi, sửa cả hai: Android `ui/theme/Theme.kt` (`extraColors`), web biến ở đầu `web/src/styles.css`.
 - Bộ thành phần chung: Android `ui/components/Kit.kt` ↔ web `ui/components.tsx` + `ui/feedback.tsx` (`StudyBar`, `AnswerOption`, `AnswerSheet`, `HanziTiles`, `Ring`…). Android: lấy `Button`, `FilledTonalButton`, `OutlinedButton`, `LinearProgressIndicator` từ `ui.components`, **không** import bản của material3.
 - Màn làm bài: `StudyBar` trên, một nút chính ở đáy, `AnswerSheet` để trong `bottomBar` của Scaffold.
+- Kho từ vựng (Tra từ lúc chưa gõ, `words/{cấp}/{từ loại}/{chủ đề}`): logic lọc và chia nhóm ở `data/Browse.kt` = `web/src/data/browse.ts`, màn hình `ui/dict/BrowseScreen.kt` = `screens/Browse.tsx`. Không hiện danh sách phẳng dài: nhóm > `GROUP_LIMIT` (40) từ thì mở thành màn hẹp hơn.
+- `words.pos` = mã từ loại do `tools/word_class.py` đặt (đề cương trước, nhãn tự động chỉ cho từ cấp 8; sửa từ xếp sai ở `FIXED`). Thêm mã thì thêm tên ở cả hai file Browse.
 - `TOPIC_ICONS` (theo id chủ đề) có ở `TopicScreen.kt` và `Topics.tsx`. Phông Lexend tạo bằng `tools/build_font.py` (tự ghép dấu pinyin thanh 3).
 
 ## Chuyển động và rung
 - Thời lượng ở `Motion` (Kit.kt) và biến `--fast/--mid/--slow` (styles.css): 120 / 220 / 280 ms. Chỉ chuyển động khi người dùng vừa làm gì đó, không có hiệu ứng lặp để trang trí.
-- Android `ui/components/Feedback.kt`, web `ui/feedback.tsx` + khối "chuyển động" trong `styles.css`. Tôn trọng cài đặt giảm chuyển động của máy; rung tắt được trong Cài đặt.
+- Mở ra êm thì đóng lại cũng phải êm. Dùng đồ có sẵn, đừng viết `AnimatedContent` / `@keyframes` riêng cho từng màn:
+  - Android `ui/components/Transitions.kt`: `PhaseContent` (đổi chặng trong một màn), `StepContent` (câu / trang kế, ở Kit.kt), `NextContent` (thẻ kế), `Reveal` (mở ra / thu lại), `SheetSlot` (chỗ của `AnswerSheet`), `rowMotion()` (dòng danh sách). Nội dung đang rời đi vẫn được vẽ lại, nên chỉ số phải chặn biên và trạng thái đã trả lời đọc qua `held()`.
+  - Web `ui/motion.tsx`: `Page phase=…`, `Step` / `useStep`, `Fold`, `useLeave` / `ghost` (Preact gỡ phần tử ngay nên để lại bản sao chạy nốt hiệu ứng rời đi).
+- Rung và phản hồi: Android `ui/components/Feedback.kt`, web `ui/feedback.tsx` + khối "chuyển động" trong `styles.css`. Tôn trọng cài đặt giảm chuyển động của máy; rung tắt được trong Cài đặt.
 
 ## Quy ước
 - Chuỗi hiển thị viết thẳng tiếng Việt trong code (app một ngôn ngữ, không cần strings.xml).

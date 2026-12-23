@@ -279,7 +279,9 @@ private fun TodayCard(nav: Nav, newToday: Int, goal: Int, due: Int, xp: XpInfo?,
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Ring(newToday.toFloat() / goal, size = 92.dp, width = 10.dp) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("$newToday/$goal", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    val num = "$newToday/$goal"
+                    // "12/10" trở lên dùng chữ nhỏ hơn để không chạm vòng.
+                    Text(num, style = if (num.length > 4) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     Text("từ mới", style = MaterialTheme.typography.labelSmall, color = muted)
                 }
             }

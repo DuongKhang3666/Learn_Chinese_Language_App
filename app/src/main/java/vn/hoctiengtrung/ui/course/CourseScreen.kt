@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.ui.course
 
+import vn.hoctiengtrung.ui.components.Chevron
 import androidx.compose.ui.zIndex
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -237,13 +238,6 @@ fun CourseScreen(nav: Nav) {
             }
         }
     }
-}
-
-/** Mũi tên mở / thu, xoay theo trạng thái. */
-@Composable
-private fun Chevron(open: Boolean) {
-    val turn by animateFloatAsState(if (open) 180f else 0f, tween(Motion.MID, easing = Motion.out), label = "chevron")
-    Icon(Icons.Filled.ExpandMore, contentDescription = if (open) "Thu gọn" else "Mở rộng", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.rotate(turn))
 }
 
 /** Chú thích màu các chấm trên lộ trình. */

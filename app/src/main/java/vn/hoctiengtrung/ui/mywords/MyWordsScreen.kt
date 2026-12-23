@@ -1,5 +1,7 @@
 package vn.hoctiengtrung.ui.mywords
 
+import vn.hoctiengtrung.ui.components.Reveal
+import vn.hoctiengtrung.ui.components.rowMotion
 import vn.hoctiengtrung.ui.theme.extraColors
 import vn.hoctiengtrung.reminder.levelName
 import androidx.compose.foundation.layout.Arrangement
@@ -61,7 +63,7 @@ import vn.hoctiengtrung.ui.components.SpeakButton
 @Composable
 fun MyWordsScreen(nav: Nav) {
     val repo = LocalContainer.current.repository
-    val words by remember { repo.customWords() }.collectAsState(initial = emptyList())
+    val words by remember { repo.customWords() }.collectAsState(initial = null)
     val scope = rememberCoroutineScope()
     var toDelete by remember { mutableStateOf<CustomWordEntity?>(null) }
 
@@ -75,7 +77,8 @@ fun MyWordsScreen(nav: Nav) {
             )
         },
     ) { padding ->
-        if (words.isEmpty()) {
+        val list = words ?: return@Scaffold
+        if (list.isEmpty()) {
             Column(Modifier.padding(padding)) {
                 EmptyState(
                     "Chưa có từ nào",
@@ -84,7 +87,8 @@ fun MyWordsScreen(nav: Nav) {
             }
         }
         LazyColumn(Modifier.padding(padding).fillMaxSize()) {
-            items(words, key = { it.id }) { w ->
+            items(list, key = { it.id }) { w ->
+                Column(rowMotion()) {
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(w.simplified, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.width(96.dp))
                     Column(Modifier.weight(1f)) {
@@ -96,6 +100,7 @@ fun MyWordsScreen(nav: Nav) {
                     IconButton(onClick = { toDelete = w }) { Icon(Icons.Filled.Delete, contentDescription = "Xoá") }
                 }
                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                }
             }
         }
     }
@@ -143,10 +148,10 @@ fun AddWordScreen(nav: Nav, initial: String) {
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             OutlinedTextField(hanzi, { hanzi = it }, label = { Text("Chữ Hán / pinyin / nghĩa *") }, singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp))
-            if (suggestions.isNotEmpty() && suggestion?.hanzi != hanzi.trim()) {
+            Reveal(suggestions.takeIf { it.isNotEmpty() && suggestion?.hanzi != hanzi.trim() }) { list ->
                 SectionCard {
                     Text("Có phải bạn muốn tìm?", style = MaterialTheme.typography.labelLarge)
-                    suggestions.forEach { s ->
+                    list.forEach { s ->
                         ClickableRow(onClick = { hanzi = s.hanzi; pinyin = s.pinyin; meaning = s.meaning }) {
                             Text(s.hanzi, style = MaterialTheme.typography.titleLarge, modifier = Modifier.width(80.dp))
                             Column(Modifier.weight(1f)) {

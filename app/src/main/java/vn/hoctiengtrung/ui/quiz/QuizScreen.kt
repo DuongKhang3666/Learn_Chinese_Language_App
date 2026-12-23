@@ -1,5 +1,8 @@
 package vn.hoctiengtrung.ui.quiz
 
+import vn.hoctiengtrung.ui.components.held
+import vn.hoctiengtrung.ui.components.SheetSlot
+import vn.hoctiengtrung.ui.components.PhaseContent
 import vn.hoctiengtrung.ui.components.countUp
 import vn.hoctiengtrung.ui.components.StepContent
 import vn.hoctiengtrung.ui.components.StudyBar
@@ -94,17 +97,24 @@ fun QuizScreen(nav: Nav) {
             else BackTopBar("Trắc nghiệm", onBack = { nav.back() })
         },
         bottomBar = {
-            if (active && vm.chosen >= 0) {
+            SheetSlot(if (active && vm.chosen >= 0) {
                 val q = vm.questions[vm.index]
                 val ok = vm.chosen == q.answerIndex
-                AnswerSheet(ok, if (vm.index + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả", { vm.next() }, if (ok) null else ({ WordLine(q.item) }))
-            }
+                val next = if (vm.index + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả"
+                ({ AnswerSheet(ok, next, { vm.next() }, if (ok) null else ({ WordLine(q.item) })) })
+            } else null)
         },
     ) { padding ->
-        Box(Modifier.padding(padding).fillMaxSize()) {
-            when {
-                vm.loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                !vm.started -> Column(
+        val stage = when {
+            vm.loading -> "loading"
+            !vm.started -> "setup"
+            vm.index >= vm.questions.size -> "result"
+            else -> "run"
+        }
+        PhaseContent(stage, Modifier.padding(padding).fillMaxSize()) {
+            when (it) {
+                "loading" -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                "setup" -> Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -133,7 +143,7 @@ fun QuizScreen(nav: Nav) {
                     }
                     Button(onClick = { vm.start() }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Bắt đầu") }
                 }
-                vm.index >= vm.questions.size -> Column(
+                "result" -> Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -164,8 +174,8 @@ fun QuizScreen(nav: Nav) {
                     OutlinedButton(onClick = { nav.back() }, modifier = Modifier.fillMaxWidth()) { Text("Xong") }
                 }
                 else -> {
-                    StepContent(vm.index) { i ->
-                        QuestionView(vm.questions[i], if (i == vm.index) vm.chosen else -1, onChoose = { vm.choose(it) })
+                    StepContent(vm.index.coerceAtMost(vm.questions.lastIndex)) { i ->
+                        QuestionView(vm.questions.getOrNull(i) ?: return@StepContent, held(i == vm.index, vm.chosen), onChoose = { vm.choose(it) })
                     }
                 }
             }

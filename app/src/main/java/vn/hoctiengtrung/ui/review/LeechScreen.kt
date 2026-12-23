@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.ui.review
 
+import vn.hoctiengtrung.ui.components.rowMotion
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -56,7 +57,7 @@ fun LeechScreen(nav: Nav) {
                 Text("Chưa có từ nào hay quên.", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 24.dp))
             }
             items(l.orEmpty(), key = { it.first.key }) { (card, item) ->
-                SectionCard(onClick = { nav.go(Routes.word(item.hanzi)) }) {
+                SectionCard(rowMotion(), onClick = { nav.go(Routes.word(item.hanzi)) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(item.hanzi, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.width(96.dp))
                         Column(Modifier.weight(1f)) {

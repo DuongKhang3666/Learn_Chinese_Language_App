@@ -95,6 +95,17 @@ const exam = {
 }
 const { syllableKey } = await app.load('audio')
 const syllables = [['mǎ', 'ma3'], ['lǜ', 'lv4'], ['nǚ', 'nv3'], ['ma', 'ma5'], ['ér', 'er2'], ['Xī', 'xi1']].map(([a, b]) => { if (syllableKey(a) !== b) throw Error(a); return [a, b] })
+// Kho từ vựng: [chữ, pinyin không dấu, cấp, chủ đề, từ loại]
+const { groupOptions, groupWords, matches } = await app.load('browse')
+const words = [['爱', 'ai', 1, 3, 'v,n'], ['八', 'ba', 1, 24, 'm'], ['爸爸', 'baba', 1, 1, 'n'], ['安静', 'anjing', 2, 23, 'a'], ['比', 'bi', 2, 26, 'p,v'], ['安全', 'anquan', 3, 18, 'a,n']]
+const brief = (w, i) => ({ id: i + 1, simplified: w[0], pinyin: w[1], pinyinPlain: w[1], meaningVi: '', level: w[2], topic: w[3], pos: w[4] })
+const browse = {
+  words,
+  cases: [[0, '', 0, 'LEVEL'], [0, '', 0, 'CLASS'], [1, '', 0, 'CLASS'], [0, 'n', 0, 'TOPIC'], [0, '', 0, 'LETTER'], [3, 'v', 0, 'TOPIC']].map(([level, cls, topic, by]) => {
+    const f = { level, cls, topic }
+    return { level, cls, topic, by, options: groupOptions(f), groups: groupWords(words.map(brief).filter((w) => matches(f, w)), by).map((g) => ({ key: g.key, words: g.words.map((w) => w.simplified) })) }
+  }),
+}
 const backup = {
   app: 'hoctiengtrung', version: 1, exportedAt: START,
   cards: [
@@ -106,5 +117,5 @@ const backup = {
   lessons: [{ level: 1, lesson: 1, completedAt: START, bestScore: 90 }],
   flags: [{ key: 'pinyin_done', value: START }, { key: 'g:1', value: START }],
 }
-writeFileSync(resolve(import.meta.dirname, '../../tools/testdata/vectors.json'), JSON.stringify({ fsrs, pinyin, search, remap, next, exam, syllables, backup }, null, 1) + '\n')
+writeFileSync(resolve(import.meta.dirname, '../../tools/testdata/vectors.json'), JSON.stringify({ fsrs, pinyin, search, remap, next, exam, syllables, browse, backup }, null, 1) + '\n')
 await app.close()

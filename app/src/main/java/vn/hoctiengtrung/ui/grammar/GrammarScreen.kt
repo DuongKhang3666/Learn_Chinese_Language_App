@@ -1,5 +1,7 @@
 package vn.hoctiengtrung.ui.grammar
 
+import vn.hoctiengtrung.ui.components.StepContent
+import vn.hoctiengtrung.ui.components.PhaseContent
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.runtime.key
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -109,21 +111,28 @@ fun GrammarScreen(nav: Nav, id: Int) {
         examples = g?.let { parseExamples(it.examples) } ?: emptyList()
     }
 
-    if (practicing && !finished) {
-        OrderingPractice(g?.title.orEmpty(), examples, onBack = { practicing = false }) {
+    PhaseContent(if (finished) "done" else if (practicing) "practice" else "read") { phase ->
+        if (phase == "practice") OrderingPractice(g?.title.orEmpty(), examples, onBack = { practicing = false }) {
             scope.launch {
                 g?.let { repo.completeGrammar(it.id) }
                 next = repo.nextItem()
                 finished = true
             }
         }
-        return
+        else GrammarPage(nav, g, examples, phase == "done", next, onPractice = { practicing = true }, onAgain = { finished = false; practicing = false })
     }
+}
+
+/** Trang đọc bài và trang hoàn thành. */
+@Composable
+private fun GrammarPage(
+    nav: Nav, g: GrammarEntity?, examples: List<GrammarExample>, finished: Boolean, next: PathItem?, onPractice: () -> Unit, onAgain: () -> Unit,
+) {
     Scaffold(
         topBar = { BackTopBar(g?.let { "Ngữ pháp · ${levelName(it.level)}" } ?: "Ngữ pháp", onBack = { nav.back() }) },
         bottomBar = {
             if (!finished && examples.isNotEmpty()) Button(
-                onClick = { practicing = true }, modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp).height(58.dp),
+                onClick = onPractice, modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp).height(58.dp),
             ) { Text("Luyện tập: sắp xếp câu", style = MaterialTheme.typography.titleMedium) }
         },
     ) { padding ->
@@ -151,7 +160,7 @@ fun GrammarScreen(nav: Nav, id: Int) {
                                 Text(Routes.nextLabel(n), maxLines = 1)
                             }
                         }
-                        OutlinedButton(onClick = { finished = false; practicing = false }, modifier = Modifier.fillMaxWidth()) { Text("Xem lại bài") }
+                        OutlinedButton(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Xem lại bài") }
                         OutlinedButton(onClick = { nav.back() }, modifier = Modifier.fillMaxWidth()) { Text("Xong") }
                     }
                 }
@@ -185,6 +194,18 @@ fun GrammarScreen(nav: Nav, id: Int) {
     }
 }
 
+/** Một câu trong bài sắp xếp: giữ riêng từng câu để câu cũ vẫn nguyên vẹn khi trượt ra. */
+private class OrderState(val ex: GrammarExample) {
+    val pool: List<IndexedValue<String>> = run {
+        var s = ex.tokens.withIndex().shuffled()
+        var tries = 0
+        while (s.map { it.index } == ex.tokens.indices.toList() && tries++ < 5 && ex.tokens.size > 1) s = ex.tokens.withIndex().shuffled()
+        s
+    }
+    val chosen = mutableStateListOf<Int>()
+    var checked by mutableStateOf<Boolean?>(null)
+}
+
 /** Bài tập: chạm các từ theo đúng thứ tự để tạo thành câu. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -192,58 +213,51 @@ private fun OrderingPractice(title: String, examples: List<GrammarExample>, onBa
     BackHandler(onBack = onBack)
     val speaker = LocalContainer.current.speaker
     // Chỉ dùng câu có từ 3 phần trở lên cho bài sắp xếp.
-    val items = remember(examples) { examples.filter { it.tokens.size >= 3 }.ifEmpty { examples } }
+    val items = remember(examples) { examples.filter { it.tokens.size >= 3 }.ifEmpty { examples }.map(::OrderState) }
     var index by remember { mutableIntStateOf(0) }
-    var mistakes by remember { mutableIntStateOf(0) }
-    val ex = items.getOrNull(index) ?: run { LaunchedEffect(Unit) { onDone() }; return }
-    val pool = remember(index) {
-        var s = ex.tokens.withIndex().shuffled()
-        var tries = 0
-        while (s.map { it.index } == ex.tokens.indices.toList() && tries++ < 5 && ex.tokens.size > 1) s = ex.tokens.withIndex().shuffled()
-        s
-    }
-    val chosen = remember(index) { mutableStateListOf<Int>() }
+    var left by remember { mutableStateOf(false) }
+    val now = items.getOrNull(index) ?: return
+    val ex = now.ex
     val haptic = rememberAnswerHaptic()
-    var checked by remember(index) { mutableStateOf<Boolean?>(null) }
 
     val check = {
-        val ok = chosen.joinToString("") { ex.tokens[it] } == ex.tokens.joinToString("")
-        checked = ok
+        val ok = now.chosen.joinToString("") { ex.tokens[it] } == ex.tokens.joinToString("")
+        now.checked = ok
         haptic(ok)
-        if (!ok) mistakes++
         speaker.speak(ex.zh)
     }
+    val advance: () -> Unit = { if (index + 1 < items.size) index++ else if (!left) { left = true; onDone() } }
     Scaffold(
         topBar = { StudyBar(title, index + 1, items.size, onBack = onBack) },
         bottomBar = {
-            val ok = checked
+            val ok = now.checked
             if (ok == null) Button(
-                onClick = check, enabled = chosen.size == ex.tokens.size,
+                onClick = check, enabled = now.chosen.size == ex.tokens.size,
                 modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp).height(58.dp),
             ) { Text("Kiểm tra", style = MaterialTheme.typography.titleMedium) }
-            else AnswerSheet(ok, if (index + 1 < items.size) "Câu tiếp" else "Hoàn thành", { index++ }) {
+            else AnswerSheet(ok, if (index + 1 < items.size) "Câu tiếp" else "Hoàn thành", advance) {
                 Text(ex.zh, style = MaterialTheme.typography.titleLarge)
                 Text(ex.pinyin, style = MaterialTheme.typography.bodyMedium)
                 if (!ok) Text(
                     "Xếp lại câu này", style = MaterialTheme.typography.labelLarge, textDecoration = TextDecoration.Underline,
-                    modifier = Modifier.clickable { chosen.clear(); checked = null }.padding(vertical = 8.dp),
+                    modifier = Modifier.clickable { now.chosen.clear(); now.checked = null }.padding(vertical = 8.dp),
                 )
             }
         },
     ) { padding ->
-        Column(
-            Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Text("Sắp xếp thành câu đúng", style = MaterialTheme.typography.titleMedium)
-            SectionCard { Text(ex.vi, style = MaterialTheme.typography.titleMedium) }
-            TokenTray { chosen.forEach { i -> key(i) { WordToken(ex.tokens[i], { chosen.remove(i) }, enabled = checked == null, placed = true) } } }
-            FlowRow(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                pool.forEach { (i, token) ->
-                    WordToken(token, { chosen.add(i); speaker.speak(token) }, enabled = checked == null, used = i in chosen)
+        StepContent(index, Modifier.padding(padding)) { i ->
+            val q = items[i]
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("Sắp xếp thành câu đúng", style = MaterialTheme.typography.titleMedium)
+                SectionCard { Text(q.ex.vi, style = MaterialTheme.typography.titleMedium) }
+                TokenTray { q.chosen.forEach { t -> key(t) { WordToken(q.ex.tokens[t], { q.chosen.remove(t) }, enabled = q.checked == null, placed = true) } } }
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    q.pool.forEach { (t, token) ->
+                        WordToken(token, { q.chosen.add(t); speaker.speak(token) }, enabled = q.checked == null, used = t in q.chosen)
+                    }
                 }
             }
         }

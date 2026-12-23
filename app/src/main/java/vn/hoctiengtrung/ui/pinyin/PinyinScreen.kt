@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.ui.pinyin
 
+import vn.hoctiengtrung.ui.components.StepContent
 import vn.hoctiengtrung.ui.theme.extraColors
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -161,12 +162,10 @@ fun PinyinScreen(nav: Nav) {
             ScrollableTabRow(selectedTabIndex = tab, edgePadding = 8.dp) {
                 titles.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t) }) }
             }
-            Column(
-                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
+            // Mỗi thẻ tự cuộn từ đầu, trượt theo chiều trái / phải của thẻ vừa chọn.
+            StepContent(tab, Modifier.weight(1f)) { shown -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 TtsWarning()
-                when (tab) {
+                when (shown) {
                     0 -> {
                         Intro("Tiếng Trung có 4 thanh điệu và 1 thanh nhẹ. Cùng một âm \"ma\" nhưng khác thanh là khác nghĩa: 妈 mẹ, 麻 cây gai, 马 ngựa, 骂 mắng.")
                         tones.forEach { SoundCard(it) }
@@ -188,7 +187,7 @@ fun PinyinScreen(nav: Nav) {
                         Text("Tôi đã nắm được Pinyin — vào học từ vựng")
                     }
                 }
-            }
+            } }
         }
     }
 }

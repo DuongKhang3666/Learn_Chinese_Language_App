@@ -5,6 +5,7 @@ import { speak } from '../data/tts'
 import { Hanzi, PinyinText, PlayIcon } from '../ui/components'
 import { answerFeedback } from '../ui/feedback'
 import { shortMeaning } from '../ui/pinyin'
+import { useStep } from '../ui/motion'
 
 export type QType = 'HANZI_TO_MEANING' | 'MEANING_TO_HANZI' | 'LISTEN_TO_HANZI' | 'HANZI_TO_PINYIN'
 export const QTYPES: { id: QType; title: string }[] = [
@@ -50,10 +51,11 @@ export const WordLine = ({ item }: { item: StudyItem }) => (
 
 /** Một câu hỏi trắc nghiệm. `chosen` = -1 khi chưa chọn. */
 export function QuestionView({ q, chosen, onChoose }: { q: Question; chosen: number; onChoose: (i: number) => void }) {
+  const step = useStep()
   useEffect(() => { if (q.type === 'LISTEN_TO_HANZI') speak(q.item.hanzi) }, [q])
   const title = QTYPES.find((t) => t.id === q.type)!.title
   return (
-    <div class="question">
+    <div class={`question ${step}`}>
       <h2 class="title-m">{title}</h2>
       <div class="q-prompt">
         {(q.type === 'HANZI_TO_MEANING' || q.type === 'HANZI_TO_PINYIN') && (

@@ -8,6 +8,7 @@ import { speak } from '../data/tts'
 import { Card, Hanzi, PlayIcon, Progress, TtsWarning, WordDetails } from '../ui/components'
 import { Celebrate, CountUp } from '../ui/feedback'
 import { shortMeaning } from '../ui/pinyin'
+import { ghost } from '../ui/motion'
 import { nav, useKept } from '../ui/router'
 
 interface Entry { card: SrsCard; item: R.StudyItem }
@@ -30,8 +31,13 @@ const RATINGS = [
 export function Review() {
   const [st, set] = useKept<ReviewState>('review', () => ({ queue: [], current: null, revealed: false, done: 0, previews: [], loaded: false, last: null, typed: null, hint: false }))
   const [menu, setMenu] = useState(false)
+  /** Vừa Hoàn tác: thẻ quay về từ bên trái thay vì nhô lên từ xấp. */
+  const [undone, setUndone] = useState(false)
   const mode = settings.value.reviewMode
   const typing = settings.value.typePinyin
+
+  /** Thẻ đang hiện rời đi, thẻ sau bắt đầu ở đầu trang. */
+  const leave = (how: string) => { ghost(document.querySelector<HTMLElement>('.review-card'), how); window.scrollTo(0, 0) }
 
   const advance = (queue: Entry[], extra: Partial<ReviewState> = {}) => {
     const [current = null, ...rest] = queue
@@ -45,6 +51,8 @@ export function Review() {
   const rate = (rating: number) => {
     const cur = st.current
     if (!cur) return
+    leave('leave-left')
+    setUndone(false)
     const updated = R.rate(cur.card, rating)
     const queue = [...st.queue]
     // Thẻ còn trong bước học (vài phút) được hỏi lại ngay trong phiên này.
@@ -56,6 +64,8 @@ export function Review() {
   const undo = () => {
     const last = st.last
     if (!last) return
+    leave('leave-down')
+    setUndone(true)
     R.undo(last.card)
     const queue = st.queue.filter((e) => e.card.key !== last.card.key)
     if (st.current) queue.unshift(st.current)
@@ -121,7 +131,7 @@ export function Review() {
           <main class="page-body">
             <TtsWarning />
             <div class={`deck ${remaining === 1 ? 'last' : remaining === 2 ? 'two' : ''}`}>
-            <Card key={`${cur.item.key}-${cur.card.reps}-${st.revealed}`} class={`review-card ${st.revealed ? 'back' : 'front'}`} onClick={st.revealed || typing ? undefined : () => set({ revealed: true })}>
+            <Card key={`${cur.item.key}-${cur.card.reps}-${st.revealed}`} class={`review-card ${st.revealed ? 'back' : undone ? 'front undone' : 'front'}`} onClick={st.revealed || typing ? undefined : () => set({ revealed: true })}>
               {!st.revealed ? (
                 <>
                   <Front item={cur.item} mode={curMode} hint={st.hint} onHint={() => set({ hint: true })} />

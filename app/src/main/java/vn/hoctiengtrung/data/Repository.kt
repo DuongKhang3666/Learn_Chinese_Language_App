@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.data
 
+import vn.hoctiengtrung.data.content.WordBrief
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -45,6 +46,8 @@ data class SearchHit(
     val meaning: String,
     val level: Int?,
     val dictId: Int?,
+    /** Mã từ loại, chỉ có ở từ giáo trình. */
+    val pos: String = "",
 )
 
 
@@ -210,7 +213,11 @@ class Repository(
         }
     }
 
-    suspend fun topicWords(topic: Int): List<WordEntity> = c.topicWords(topic)
+
+    @Volatile private var briefCache: List<WordBrief>? = null
+
+    /** Mọi từ vựng, theo cấp rồi theo thứ tự lộ trình. Nội dung không đổi nên giữ lại dùng chung. */
+    suspend fun wordBriefs(): List<WordBrief> = briefCache ?: c.wordBriefs().also { briefCache = it }
     suspend fun learnedWordKeys(): Set<String> = u.allCards().filter { it.state != Fsrs.STATE_NEW }.map { it.key }.toSet()
     suspend fun exams() = c.exams()
     suspend fun exam(id: Int) = c.exam(id)
@@ -389,7 +396,7 @@ class Repository(
         return hits.values.take(100)
     }
 
-    private fun WordEntity.toHit() = SearchHit(simplified, pinyin, meaningVi.ifBlank { meaningEn }, level, null)
+    private fun WordEntity.toHit() = SearchHit(simplified, pinyin, meaningVi.ifBlank { meaningEn }, level, null, pos)
     private fun DictEntity.toHit(level: Int?) = SearchHit(simplified, pinyin, meaningVi, level, id)
 
     suspend fun wordBySimplified(s: String): WordEntity? = c.wordBySimplified(s)

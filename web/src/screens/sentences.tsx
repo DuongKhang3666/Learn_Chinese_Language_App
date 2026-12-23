@@ -4,6 +4,7 @@ import * as R from '../data/repo'
 import { speak, speakDialogue } from '../data/tts'
 import { PinyinText, PlayIcon } from '../ui/components'
 import { answerFeedback } from '../ui/feedback'
+import { useStep } from '../ui/motion'
 
 // Port 1:1 từ Android: ui/practice/SentenceQuestions.kt
 
@@ -111,6 +112,7 @@ export const orderCorrect = (q: SQuestion, picked: string[]) => picked.join('') 
 export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: {
   q: SQuestion; answered: boolean; chosen: number; reveal: boolean; onAnswer: (choice: number, ok: boolean) => void
 }) {
+  const step = useStep()
   const passage = q.kind === 'PASSAGE_LISTEN' || q.kind === 'PASSAGE_READ'
   const listen = q.kind === 'LISTEN' || q.kind === 'LISTEN_FILL'
   useEffect(() => { if (listen) speak(q.row.zh) }, [q])
@@ -118,7 +120,7 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
   const show = answered && reveal
   const chinese = q.kind === 'FILL' || q.kind === 'LISTEN_FILL'
   return (
-    <div class="question">
+    <div class={`question ${step}`}>
       <h2 class="title-m">{kindInfo(q.kind).title}</h2>
       {q.kind === 'ORDER' ? <OrderView q={q} answered={answered} reveal={reveal} onAnswer={onAnswer} /> : (
         <>

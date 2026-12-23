@@ -1,5 +1,11 @@
 package vn.hoctiengtrung.ui
 
+import androidx.lifecycle.Lifecycle
+import vn.hoctiengtrung.data.WordFilter
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.asPaddingValues
@@ -94,14 +100,15 @@ object Routes {
     const val EXAM = "exam"
     const val QUICK_TEST = "quicktest"
     const val TOPICS = "topics"
-    const val TOPIC = "topic/{id}"
     const val SPEAKING = "speaking"
     const val SENTENCE_WRITING = "sentencewriting"
     const val LEECHES = "leeches"
 
     fun lesson(level: Int, lesson: Int) = "lesson/$level/$lesson"
     fun grammar(id: Int) = "grammar/$id"
-    fun topic(id: Int) = "topic/$id"
+    const val WORDS = "words/{level}/{cls}/{topic}"
+    fun topic(id: Int) = words(WordFilter(topic = id))
+    fun words(f: WordFilter) = "words/${f.level}/${f.cls.ifEmpty { "-" }}/${f.topic}"
     fun reading(id: Int) = "reading/$id"
     fun item(item: PathItem) = when (item) {
         is PathItem.Vocab -> lesson(item.level, item.lesson)
@@ -126,6 +133,10 @@ object Routes {
 class Nav(private val nav: NavHostController) {
     fun back() = nav.popBackStack()
     fun go(route: String) = nav.navigate(route) { launchSingleTop = true }
+    /** Mở thêm một màn cùng loại (kho từ vựng chia nhỏ dần): Back quay lại từng bước. Bấm đúp không mở hai lần. */
+    fun push(route: String) {
+        if (nav.currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) nav.navigate(route)
+    }
     fun tab(route: String) = nav.navigate(route) {
         popUpTo(nav.graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true
@@ -156,12 +167,18 @@ fun AppNav(startOnboarding: Boolean) {
     val dueFlow = remember(current) { repo.dueCount() }
     val due by dueFlow.collectAsState(initial = 0)
 
-    val onTab = tabs.any { it.route == current }
+    // Khung hình đầu chưa có màn nào: coi như đang ở tab để thanh điều hướng có mặt ngay lúc mở app.
+    val onTab = if (current == null) !startOnboarding else tabs.any { it.route == current }
     val line = MaterialTheme.colorScheme.outlineVariant
 
     Scaffold(
         bottomBar = {
-            if (onTab) {
+            // Vào màn trong: thanh hạ xuống; quay lại: thanh lên, cùng nhịp với màn đang trượt.
+            AnimatedVisibility(
+                onTab,
+                enter = slideInVertically(tween(Motion.MID, easing = Motion.out)) { it / 2 } + fadeIn(tween(Motion.MID)),
+                exit = slideOutVertically(tween(Motion.FAST)) { it / 2 } + fadeOut(tween(Motion.FAST)),
+            ) {
                 NavigationBar(
                     containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                     modifier = Modifier.drawBehind { drawLine(line, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) },
@@ -197,11 +214,14 @@ fun AppNav(startOnboarding: Boolean) {
             navController,
             startDestination = if (startOnboarding) Routes.ONBOARDING else Routes.HOME,
             // Màn trong có Scaffold riêng tự chừa lề dưới, nhờ vậy bảng đáp án phủ kín tới mép màn hình.
-            // Vào sâu: trượt từ phải; quay lại: từ trái; đổi tab: mờ dần.
+            // Vào sâu: trượt từ phải; quay lại: màn cũ lùi về phải; đổi tab: mờ dần.
             enterTransition = { if (isTab(targetState)) fadeIn(tween(Motion.MID)) else slideInHorizontally(tween(Motion.SLOW, easing = Motion.out)) { it / 6 } + fadeIn(tween(Motion.MID)) },
-            exitTransition = { fadeOut(tween(120)) },
+            exitTransition = { fadeOut(tween(Motion.FAST)) },
             popEnterTransition = { if (isTab(initialState)) fadeIn(tween(Motion.MID)) else slideInHorizontally(tween(Motion.SLOW, easing = Motion.out)) { -it / 6 } + fadeIn(tween(Motion.MID)) },
-            popExitTransition = { fadeOut(tween(120)) },
+            popExitTransition = {
+                if (isTab(initialState)) fadeOut(tween(Motion.FAST))
+                else slideOutHorizontally(tween(Motion.MID, easing = Motion.out)) { it / 6 } + fadeOut(tween(Motion.FAST))
+            },
         ) {
             composable(Routes.ONBOARDING) {
                 OnboardingScreen(onDone = {
@@ -241,8 +261,9 @@ fun AppNav(startOnboarding: Boolean) {
             composable(Routes.EXAM) { vn.hoctiengtrung.ui.practice.ExamScreen(nav) }
             composable(Routes.QUICK_TEST) { vn.hoctiengtrung.ui.practice.QuickTestScreen(nav) }
             composable(Routes.TOPICS) { vn.hoctiengtrung.ui.dict.TopicListScreen(nav) }
-            composable(Routes.TOPIC, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
-                vn.hoctiengtrung.ui.dict.TopicScreen(nav, e.arguments!!.getInt("id"))
+            composable(Routes.WORDS, arguments = listOf(navArgument("level") { type = NavType.IntType }, navArgument("topic") { type = NavType.IntType })) { e ->
+                val a = e.arguments!!
+                vn.hoctiengtrung.ui.dict.BrowseScreen(nav, WordFilter(a.getInt("level"), a.getString("cls").orEmpty().removePrefix("-"), a.getInt("topic")))
             }
             composable(Routes.SPEAKING) { vn.hoctiengtrung.ui.practice.SpeakingScreen(nav) }
             composable(Routes.SENTENCE_WRITING) { vn.hoctiengtrung.ui.practice.SentenceWritingScreen(nav) }

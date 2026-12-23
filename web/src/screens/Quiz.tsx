@@ -25,7 +25,7 @@ export function Quiz() {
 
   if (!st.started) {
     return (
-      <Page title="Trắc nghiệm" onBack={() => { set({ started: false }); nav.back() }} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu</button>}>
+      <Page phase="setup" title="Trắc nghiệm" onBack={() => { set({ started: false }); nav.back() }} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu</button>}>
         <p class="body-l">Ôn nhanh bằng câu hỏi ngẫu nhiên từ những từ bạn đã học.</p>
         <Card>
           <div class="title-s">Dạng câu hỏi</div>
@@ -45,7 +45,7 @@ export function Quiz() {
     const total = st.questions.length
     const wrong = st.wrong.filter((w, i, a) => a.findIndex((x) => x.key === w.key) === i)
     return (
-      <Page title="Trắc nghiệm" onBack={leave}>
+      <Page phase="result" title="Trắc nghiệm" onBack={leave}>
         <div class="result">
           <Celebrate seal={st.correct === total ? '满分' : '真棒'} party={st.correct * 10 >= total * 7} />
           <div class="display"><CountUp value={st.correct} />/{total}</div>
@@ -73,7 +73,7 @@ export function Quiz() {
 
   const q = st.questions[st.index]
   return (
-    <Page title="Trắc nghiệm" onBack={leave} step={[st.index + 1, st.questions.length]} footer={st.chosen >= 0 && (
+    <Page phase="run" title="Trắc nghiệm" onBack={leave} step={[st.index + 1, st.questions.length]} footer={st.chosen >= 0 && (
       <AnswerSheet ok={st.chosen === q.answerIndex} next={st.index + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'} onNext={() => set({ index: st.index + 1, chosen: -1 })}>
         {st.chosen !== q.answerIndex && <WordLine item={q.item} />}
       </AnswerSheet>

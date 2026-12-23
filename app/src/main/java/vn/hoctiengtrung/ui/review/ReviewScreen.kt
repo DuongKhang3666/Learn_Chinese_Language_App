@@ -1,5 +1,15 @@
 package vn.hoctiengtrung.ui.review
 
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.AnimatedContent
+import vn.hoctiengtrung.ui.components.PhaseContent
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.alpha
@@ -131,11 +141,19 @@ class ReviewVM(private val repo: Repository) : ViewModel() {
         previews = current?.let { fsrs?.preview(it.first, System.currentTimeMillis()) } ?: emptyList()
     }
 
+    /** Lần đổi thẻ gần nhất là Hoàn tác: thẻ quay về từ bên trái thay vì thẻ mới lên. */
+    var undone by mutableStateOf(false); private set
+    private var saving = false
+
     fun rate(rating: Int) {
         val (card, item) = current ?: return
+        // Nút đánh giá còn mờ dần một nhịp sau khi bấm: bấm đúp không được tính cho thẻ sau.
+        if (!revealed || saving) return
+        saving = true
         viewModelScope.launch {
             val updated = repo.rate(card, rating)
             lastRated = card to item
+            undone = false
             doneCount++
             // Thẻ còn trong bước học (vài phút) được hỏi lại ngay trong phiên này.
             if (updated.due - System.currentTimeMillis() < 20 * Fsrs.MIN_MS) {
@@ -143,6 +161,7 @@ class ReviewVM(private val repo: Repository) : ViewModel() {
                 queue.add(pos, updated to item)
             }
             advance()
+            saving = false
         }
     }
 
@@ -155,6 +174,7 @@ class ReviewVM(private val repo: Repository) : ViewModel() {
             current?.let { queue.addFirst(it) }
             queue.addFirst(before to item)
             lastRated = null
+            undone = true
             doneCount = (doneCount - 1).coerceAtLeast(0)
             advance()
         }
@@ -166,7 +186,6 @@ fun ReviewScreen(nav: Nav) {
     val container = LocalContainer.current
     val vm: ReviewVM = viewModel { ReviewVM(container.repository) }
     val settings = LocalSettings.current
-    val speaker = container.speaker
     val scope = rememberCoroutineScope()
     var modeMenu by remember { mutableStateOf(false) }
     // Quay lại tab sau khi học bài mới: nạp lại hàng đợi nếu đang trống.
@@ -214,64 +233,96 @@ fun ReviewScreen(nav: Nav) {
         if (cur != null && vm.doneCount > 0) LinearProgressIndicator(
             { vm.doneCount.toFloat() / (vm.doneCount + vm.remaining) }, Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
         )
-        when {
-            vm.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            cur == null -> Finished(vm, nav)
-            else -> {
-                val (card, item) = cur
-                val mode = effectiveMode(settings.reviewMode, item.key, card.reps)
-                LaunchedEffect(item.key, card.reps, vm.revealed) {
-                    val front = !vm.revealed
-                    val shouldSpeak = when (mode) {
-                        ReviewMode.LISTEN -> front
-                        else -> !front && settings.autoPlayAudio
-                    }
-                    if (shouldSpeak) speaker.speak(item.hanzi)
-                }
-                Column(
-                    Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
-                        .clickable(remember { MutableInteractionSource() }, null, enabled = !settings.typePinyin) { vm.revealed = true },
-                ) {
-                    TtsWarning(Modifier.padding(bottom = 12.dp))
-                    ReviewCard(vm.remaining, "${item.key}-${card.reps}-${card.due}", vm.revealed) {
-                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                            if (!vm.revealed) {
-                                Spacer(Modifier.height(48.dp))
-                                Front(item, mode, vm.hint, onHint = { vm.hint = true }) { speaker.speak(item.hanzi) }
-                                Spacer(Modifier.height(48.dp))
-                                if (!settings.typePinyin) Text("Chạm để xem đáp án", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.outline)
-                            } else {
-                                vm.typed?.let { TypedResult(it.first, it.second, item.pinyin) }
-                                WordDetails(item, Modifier.fillMaxWidth(), onWrite = { nav.go(Routes.writing(it)) })
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(16.dp))
-                }
-                if (!vm.revealed && settings.typePinyin) {
-                    PinyinInput(item.key) { text ->
-                        vm.typed = if (text.isBlank()) null else text to checkPinyin(text, item.pinyin)
-                        vm.revealed = true
-                    }
-                } else if (!vm.revealed) {
-                    Button(
-                        onClick = { vm.revealed = true },
-                        modifier = Modifier.fillMaxWidth().padding(16.dp).height(56.dp),
-                    ) { Text("Hiện đáp án") }
-                } else {
-                    RatingButtons(vm.previews) { vm.rate(it) }
-                }
+        PhaseContent(if (vm.loading) "loading" else if (cur == null) "done" else "card", Modifier.weight(1f)) { stage ->
+            when (stage) {
+                "loading" -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                "done" -> Finished(vm, nav)
+                else -> CardStage(vm, nav)
             }
         }
     }
 }
 
-/** Thẻ ôn: thẻ mới trượt lên, lật khi xem đáp án; mép các thẻ phía sau cho biết còn bao nhiêu. */
+/** Những gì thẻ đang hiện; giữ riêng để thẻ vừa đánh giá vẫn nguyên vẹn trong lúc trượt ra. */
+private data class Shown(val card: CardEntity, val item: StudyItem, val revealed: Boolean, val typed: Pair<String, PinyinVerdict>?, val remaining: Int) {
+    val key get() = "${item.key}-${card.reps}-${card.due}"
+}
+
 @Composable
-private fun ReviewCard(remaining: Int, key: String, revealed: Boolean, content: @Composable () -> Unit) {
+private fun CardStage(vm: ReviewVM, nav: Nav) {
+    val settings = LocalSettings.current
+    val speaker = LocalContainer.current.speaker
+    val last = remember { arrayOfNulls<Shown>(1) }
+    val shown = vm.current?.let { (c, i) -> Shown(c, i, vm.revealed, vm.typed, vm.remaining) } ?: last[0] ?: return
+    last[0] = shown
+    val mode = effectiveMode(settings.reviewMode, shown.item.key, shown.card.reps)
+    LaunchedEffect(shown.item.key, shown.card.reps, vm.revealed) {
+        val front = !vm.revealed
+        val shouldSpeak = when (mode) {
+            ReviewMode.LISTEN -> front
+            else -> !front && settings.autoPlayAudio
+        }
+        if (shouldSpeak && vm.current != null) speaker.speak(shown.item.hanzi)
+    }
+    Column(Modifier.fillMaxSize()) {
+        TtsWarning(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
+        // Thẻ vừa đánh giá trượt ra bên trái, thẻ sau từ dưới xấp nhô lên; Hoàn tác thì ngược lại. Mỗi thẻ tự cuộn từ đầu.
+        AnimatedContent(
+            shown, Modifier.weight(1f), contentKey = { it.key }, label = "card",
+            transitionSpec = {
+                val t = if (vm.undone) (slideInHorizontally(tween(Motion.SLOW, easing = Motion.out)) { -it / 2 } + fadeIn(tween(Motion.MID))) togetherWith
+                    (slideOutVertically(tween(Motion.MID)) { it / 40 } + fadeOut(tween(Motion.FAST)))
+                else (slideInVertically(tween(Motion.SLOW, easing = Motion.out)) { it / 40 } + scaleIn(tween(Motion.SLOW, easing = Motion.out), initialScale = .95f) + fadeIn(tween(Motion.MID))) togetherWith
+                    (slideOutHorizontally(tween(Motion.MID)) { -it / 2 } + fadeOut(tween(Motion.MID)))
+                t.apply { targetContentZIndex = -vm.doneCount.toFloat() }
+            },
+        ) { s ->
+            val m = effectiveMode(settings.reviewMode, s.item.key, s.card.reps)
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)
+                    .clickable(remember { MutableInteractionSource() }, null, enabled = !settings.typePinyin && s.key == shown.key) { vm.revealed = true },
+            ) {
+                ReviewCard(if (s.key == shown.key) s.remaining else 1, s.revealed) {
+                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (!s.revealed) {
+                            Spacer(Modifier.height(48.dp))
+                            Front(s.item, m, vm.hint, onHint = { vm.hint = true }) { speaker.speak(s.item.hanzi) }
+                            Spacer(Modifier.height(48.dp))
+                            if (!settings.typePinyin) Text("Chạm để xem đáp án", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.outline)
+                        } else {
+                            s.typed?.let { TypedResult(it.first, it.second, s.item.pinyin) }
+                            WordDetails(s.item, Modifier.fillMaxWidth(), onWrite = { nav.go(Routes.writing(it)) })
+                        }
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
+            }
+        }
+        AnimatedContent(
+            if (vm.revealed) "rate" else if (settings.typePinyin) "type" else "show", label = "footer",
+            transitionSpec = { fadeIn(tween(Motion.FAST, delayMillis = 40)) togetherWith fadeOut(tween(60)) },
+        ) { foot ->
+            when (foot) {
+                "rate" -> RatingButtons(vm.previews) { vm.rate(it) }
+                "type" -> PinyinInput(shown.item.key) { text ->
+                    vm.typed = if (text.isBlank()) null else text to checkPinyin(text, shown.item.pinyin)
+                    vm.revealed = true
+                }
+                else -> Button(
+                    onClick = { vm.revealed = true },
+                    modifier = Modifier.fillMaxWidth().padding(16.dp).height(56.dp),
+                ) { Text("Hiện đáp án") }
+            }
+        }
+    }
+}
+
+/** Thẻ ôn: lật khi xem đáp án; mép các thẻ phía sau cho biết còn bao nhiêu. */
+@Composable
+private fun ReviewCard(remaining: Int, revealed: Boolean, content: @Composable () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    val turn = remember(key, revealed) { Animatable(0f) }
-    LaunchedEffect(key, revealed) { turn.animateTo(1f, tween(Motion.SLOW, easing = Motion.out)) }
+    val turn = remember(revealed) { Animatable(if (revealed) 0f else 1f) }
+    LaunchedEffect(revealed) { turn.animateTo(1f, tween(Motion.SLOW, easing = Motion.out)) }
     val behind = (remaining - 1).coerceIn(0, 2)
     Box(Modifier.fillMaxWidth().padding(bottom = 14.dp)) {
         for (n in behind downTo 1) Box(
@@ -280,8 +331,7 @@ private fun ReviewCard(remaining: Int, key: String, revealed: Boolean, content: 
         )
         Box(Modifier.graphicsLayer {
             val t = turn.value
-            if (revealed) { cameraDistance = 14f * density; rotationY = -80f * (1 - t); alpha = .3f + .7f * t }
-            else { translationY = 14.dp.toPx() * (1 - t); val s = .95f + .05f * t; scaleX = s; scaleY = s; alpha = t }
+            cameraDistance = 14f * density; rotationY = -80f * (1 - t); alpha = .3f + .7f * t
         }) { SectionCard(Modifier.heightIn(min = 320.dp)) { content() } }
     }
 }

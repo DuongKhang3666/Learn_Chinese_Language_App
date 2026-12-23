@@ -1,11 +1,13 @@
 package vn.hoctiengtrung.ui.writing
 
+import vn.hoctiengtrung.ui.components.Motion
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.foundation.layout.Spacer
 import android.graphics.Matrix
 import android.graphics.PathMeasure
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.aspectRatio
@@ -75,10 +77,11 @@ private fun medianPath(points: List<Offset>, scale: Float): android.graphics.Pat
     return p
 }
 
+private val dash = PathEffect.dashPathEffect(floatArrayOf(12f, 10f))
+
 /** Vẽ khung ô chữ (米字格). */
 private fun DrawScope.grid(color: Color) {
     val w = size.width
-    val dash = PathEffect.dashPathEffect(floatArrayOf(12f, 10f))
     drawRect(color, style = Stroke(2f))
     drawLine(color, Offset(w / 2, 0f), Offset(w / 2, w), 1.5f, pathEffect = dash)
     drawLine(color, Offset(0f, w / 2), Offset(w, w / 2), 1.5f, pathEffect = dash)
@@ -109,22 +112,24 @@ fun StrokeAnimation(
         }
         current = data.strokes.size
     }
-    Canvas(modifier.fillMaxWidth().aspectRatio(1f)) {
+    // Phóng nét theo cỡ khung một lần rồi giữ lại; mỗi khung hình chỉ còn việc vẽ.
+    Spacer(modifier.fillMaxWidth().aspectRatio(1f).drawWithCache {
         val scale = size.width / 1024f
-        grid(gridColor)
-        data.strokes.forEach { drawPath(scaled(it, scale), outlineColor) }
-        for (i in 0 until minOf(current, data.strokes.size)) drawPath(scaled(data.strokes[i], scale), inkColor)
-        if (current < data.strokes.size) {
-            val shape = scaled(data.strokes[current], scale)
-            val med = medianPath(data.medians[current], scale)
-            val pm = PathMeasure(med, false)
-            val partial = android.graphics.Path()
-            pm.getSegment(0f, pm.length * progress.value, partial, true)
-            clipPath(shape) {
-                drawPath(partial.asComposePath(), inkColor, style = Stroke(width = 120f * scale, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        val shapes = data.strokes.map { scaled(it, scale) }
+        val lines = data.medians.map { PathMeasure(medianPath(it, scale), false) }
+        val pen = Stroke(width = 120f * scale, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val partial = android.graphics.Path()
+        onDrawBehind {
+            grid(gridColor)
+            shapes.forEach { drawPath(it, outlineColor) }
+            for (i in 0 until minOf(current, shapes.size)) drawPath(shapes[i], inkColor)
+            if (current < shapes.size) {
+                partial.rewind()
+                lines[current].getSegment(0f, lines[current].length * progress.value, partial, true)
+                clipPath(shapes[current]) { drawPath(partial.asComposePath(), inkColor, style = pen) }
             }
         }
-    }
+    })
 }
 
 private fun medianLength(points: List<Offset>): Float =
@@ -200,13 +205,15 @@ fun StrokeQuiz(
     var missesThisStroke by remember(resetKey, data) { mutableIntStateOf(0) }
     val drawing = remember(resetKey, data) { mutableStateListOf<Offset>() }
     var hint by remember(resetKey, data) { mutableStateOf(false) }
-    var canvasSize by remember { mutableStateOf(1f) }
+    // Nét vừa viết đúng: nét mẫu hiện dần lên thay chỗ nét tay.
+    val settle = remember(resetKey, data, done) { Animatable(if (done > 0) 0f else 1f) }
+    LaunchedEffect(settle) { settle.animateTo(1f, tween(Motion.MID)) }
 
     LaunchedEffect(hint) {
         if (hint) { delay(900); hint = false }
     }
 
-    Canvas(
+    Spacer(
         modifier.fillMaxWidth().aspectRatio(1f).pointerInput(resetKey, data) {
             // Tự bắt cảm ứng (thay vì detectDragGestures) để: nhận cả nét chấm rất ngắn,
             // và không để khung cuộn của màn hình "cướp" nét vẽ dọc.
@@ -223,7 +230,7 @@ fun StrokeQuiz(
                     if (!change.pressed) break
                 }
                 if (done < data.strokes.size) {
-                    val k = 1024f / canvasSize
+                    val k = 1024f / size.width
                     val pts = drawing.map { Offset(it.x * k, it.y * k) }
                     val enough = pts.size >= 2 || data.medians[done].let { medianLength(it) < 120f }
                     if (enough && strokeMatches(if (pts.size == 1) pts + pts else pts, data.medians[done])) {
@@ -238,18 +245,21 @@ fun StrokeQuiz(
                 }
                 drawing.clear()
             }
+        }.drawWithCache {
+            val scale = size.width / 1024f
+            val shapes = data.strokes.map { scaled(it, scale) }
+            val pen = Stroke(width = 56f * scale, cap = StrokeCap.Round, join = StrokeJoin.Round)
+            onDrawBehind {
+                grid(gridColor)
+                if (showOutline) shapes.forEach { drawPath(it, outlineColor) }
+                for (i in 0 until done) drawPath(shapes[i], inkColor, alpha = if (i == done - 1) settle.value else 1f)
+                if (hint && done < shapes.size) drawPath(shapes[done], hintColor)
+                if (drawing.size > 1) {
+                    val p = Path()
+                    drawing.forEachIndexed { i, o -> if (i == 0) p.moveTo(o.x, o.y) else p.lineTo(o.x, o.y) }
+                    drawPath(p, userColor, style = pen)
+                }
+            }
         },
-    ) {
-        canvasSize = size.width
-        val scale = size.width / 1024f
-        grid(gridColor)
-        if (showOutline) data.strokes.forEach { drawPath(scaled(it, scale), outlineColor) }
-        for (i in 0 until done) drawPath(scaled(data.strokes[i], scale), inkColor)
-        if (hint && done < data.strokes.size) drawPath(scaled(data.strokes[done], scale), hintColor)
-        if (drawing.size > 1) {
-            val p = Path()
-            drawing.forEachIndexed { i, o -> if (i == 0) p.moveTo(o.x, o.y) else p.lineTo(o.x, o.y) }
-            drawPath(p, userColor, style = Stroke(width = 28f * scale * 2, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        }
-    }
+    )
 }

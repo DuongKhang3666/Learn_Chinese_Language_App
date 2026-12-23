@@ -35,6 +35,8 @@ export interface AudioRow { text: string; pack: string; start: number; size: num
 export interface LevelCount { level: number; total: number }
 /** Chữ có dữ liệu nét; số nét = số đường "M " trong JSON của Make Me a Hanzi. */
 export interface WritingCharRow { ch: string; pinyin: string; hanViet: string; meaningVi: string; strokeCount: number; writeLevel: number }
+/** Một từ trong kho từ vựng: chỉ các cột cần để lọc và hiện danh sách. */
+export interface WordBrief { id: number; simplified: string; pinyin: string; pinyinPlain: string; meaningVi: string; level: number; topic: number; pos: string }
 export interface WordPos { simplified: string; level: number; lesson: number }
 
 const CACHE = 'hoctiengtrung-content'
@@ -133,7 +135,7 @@ function inChunks<T>(list: string[], f: (marks: string, chunk: string[]) => T[])
 export const content = {
   exams: () => all<ExamRow>('SELECT * FROM exams ORDER BY level, no'),
   topics: () => all<Topic>('SELECT * FROM topics ORDER BY id'),
-  topicWords: (topic: number) => all<Word>('SELECT * FROM words WHERE topic = ? ORDER BY id', [topic]),
+  wordBriefs: () => all<WordBrief>('SELECT id, simplified, pinyin, pinyinPlain, meaningVi, level, topic, pos FROM words ORDER BY level, id'),
   wordTopics: () => all<{ simplified: string; topic: number; level: number }>('SELECT simplified, topic, level FROM words'),
   audio: () => all<AudioRow>('SELECT * FROM audio'),
   lessons: () => all<LessonInfo>('SELECT * FROM lessons ORDER BY level, lesson'),
