@@ -1,5 +1,12 @@
 package vn.hoctiengtrung.ui.writing
 
+import vn.hoctiengtrung.ui.components.FoldCard
+import vn.hoctiengtrung.ui.components.FoldRow
+import vn.hoctiengtrung.ui.components.Folds
+import vn.hoctiengtrung.ui.components.rememberFolds
+import vn.hoctiengtrung.ui.components.Reveal
+import vn.hoctiengtrung.data.splitRound
+import androidx.compose.material3.HorizontalDivider
 import vn.hoctiengtrung.ui.components.AnswerMark
 import vn.hoctiengtrung.ui.components.answerMotion
 import vn.hoctiengtrung.ui.components.Segmented
@@ -82,14 +89,16 @@ fun WritingScreen(nav: Nav, initialText: String) {
     var input by rememberSaveable { mutableStateOf(initialText) }
     var index by remember { mutableStateOf<List<WritingChar>?>(null) }
     var learned by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var units by remember { mutableStateOf<Map<Pair<Int, Int>, String>>(emptyMap()) }
     val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
     val practiced = remember(flags) {
         flags.filterKeys { it.startsWith("wr:") }.mapKeys { it.key.removePrefix("wr:") }
     }
 
     LaunchedEffect(Unit) {
-        index = repo.writingIndex()
+        units = repo.lessons().associate { (it.level to it.lesson) to it.unit }
         learned = repo.learnedChars()
+        index = repo.writingIndex()
     }
 
     // Mở từ mục lục: nút quay lại trở về mục lục thay vì thoát màn hình.
@@ -106,7 +115,7 @@ fun WritingScreen(nav: Nav, initialText: String) {
         PhaseContent(text) { t ->
             if (t.isBlank()) holder.SaveableStateProvider("index") {
                 WritingIndex(
-                    index = index, practiced = practiced, learned = learned,
+                    index = index, practiced = practiced, learned = learned, units = units,
                     input = input, onInput = { input = it }, onSubmit = { text = input },
                     onPick = pick, contentPadding = padding,
                 )
@@ -195,6 +204,7 @@ private fun WritingIndex(
     index: List<WritingChar>?,
     practiced: Map<String, Long>,
     learned: Set<String>,
+    units: Map<Pair<Int, Int>, String>,
     input: String,
     onInput: (String) -> Unit,
     onSubmit: () -> Unit,
@@ -202,10 +212,15 @@ private fun WritingIndex(
     contentPadding: PaddingValues,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    // Mặc định mở cấp đang học dở (chữ đầu tiên chưa luyện).
     val firstTodo = remember(index, practiced.size) { index?.firstOrNull { it.ch !in practiced } }
-    var open by rememberSaveable(index == null) { mutableStateOf(setOfNotNull(firstTodo?.let { "L${it.level}" })) }
-    val toggle = { key: String -> open = if (key in open) open - key else open + key }
+    val byLevel = remember(index) { index.orEmpty().groupBy { it.level }.toList().map { (level, chars) -> level to lessonParts(level, chars, units) } }
+    // Mặc định mở cấp và chặng đang luyện dở (chữ đầu tiên chưa luyện).
+    val folds = rememberFolds(index == null) {
+        val c = firstTodo
+        if (c == null) emptyList() else listOf("L${c.level}") + byLevel.first { it.first == c.level }.second.flatMap { listOf(it) + it.parts }.filter { c in it.chars }.map { it.key }
+    }
+    val learnedFolds = rememberFolds(index == null) { index.orEmpty().filter { it.ch in learned }.take(1).map { "K${it.level}" } }
+    val doneFolds = rememberFolds { listOf("today", "earlier") }
 
     LazyColumn(
         Modifier.padding(contentPadding).fillMaxSize(),
@@ -224,11 +239,14 @@ private fun WritingIndex(
             }
         }
         when (tab) {
-            0 -> byLesson(index, practiced, open, toggle, onPick)
-            1 -> byHandwriting(index, practiced, open, toggle, onPick)
-            2 -> byStrokes(index, practiced, open, toggle, onPick)
-            3 -> byLearned(index, practiced, learned, onPick)
-            else -> byPracticed(index, practiced, onPick)
+            0 -> byLevel.forEach { (level, parts) ->
+                val chars = parts.flatMap { it.chars }
+                groupSection("L$level", levelName(level), "${chars.size} chữ mới, ${chars.distinctBy { it.lesson }.size} bài", chars, parts, practiced, folds, onPick)
+            }
+            1 -> byHandwriting(index, practiced, folds, onPick)
+            2 -> byStrokes(index, practiced, folds, onPick)
+            3 -> byLearned(index, practiced, learned, learnedFolds, onPick)
+            else -> byPracticed(index, practiced, doneFolds, onPick)
         }
     }
 }
@@ -255,60 +273,85 @@ private fun Summary(index: List<WritingChar>, practiced: Map<String, Long>, next
     }
 }
 
-private fun LazyListScope.groupHeader(
-    key: String, title: String, subtitle: String, done: Int, total: Int, isOpen: Boolean, onToggle: () -> Unit,
+/** Một phần nhỏ trong nhóm: vòng, chặng hoặc số nét. [byLesson]: chia tiếp theo bài. */
+private class Part(val key: String, val title: String, val sub: String, val chars: List<WritingChar>, val parts: List<Part> = emptyList(), val byLesson: Boolean = false)
+
+private fun lessonSpan(cs: List<WritingChar>) = if (cs.first().lesson == cs.last().lesson) "Bài ${cs.first().lesson}" else "Bài ${cs.first().lesson}–${cs.last().lesson}"
+
+/** Chữ của một cấp theo chặng trên lộ trình; từ HSK 4 thì vòng rồi mới tới chặng. */
+private fun lessonParts(level: Int, chars: List<WritingChar>, units: Map<Pair<Int, Int>, String>): List<Part> {
+    fun unit(c: WritingChar) = units[c.level to c.lesson].orEmpty()
+    return chars.groupBy { splitRound(unit(it))?.first ?: unit(it) }.map { (name, cs) ->
+        val key = "L$level-$name"
+        val inner = if (splitRound(unit(cs[0])) == null) emptyList() else cs.groupBy(::unit).map { (u, list) -> Part("$key-$u", splitRound(u)!!.second, lessonSpan(list), list) }
+        Part(key, name, lessonSpan(cs), cs, inner, byLesson = inner.isEmpty())
+    }
+}
+
+/** Thẻ của một cấp / nhóm số nét: bấm thì xổ ra các phần, mỗi phần xổ tiếp ra lưới chữ. */
+private fun LazyListScope.groupSection(
+    id: String, title: String, subtitle: String, chars: List<WritingChar>, parts: List<Part>, practiced: Map<String, Long>, folds: Folds, onPick: (String) -> Unit,
 ) {
-    item(key = key) {
-        SectionCard(rowMotion(), onClick = onToggle) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-                    Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    fun count(cs: List<WritingChar>) = cs.count { it.ch in practiced }
+    // Mở nhóm là thấy chữ ngay: mở luôn phần đầu tiên chưa luyện hết (kể cả phần con của nó), trừ khi đã có phần đang mở.
+    fun first(ps: List<Part>): List<String> {
+        if (ps.isEmpty() || ps.any { it.key in folds }) return emptyList()
+        val p = ps.firstOrNull { count(it.chars) < it.chars.size } ?: ps[0]
+        return listOf(p.key) + first(p.parts)
+    }
+    item(key = id) {
+        val cs = MaterialTheme.colorScheme
+        val done = count(chars)
+        SectionCard(rowMotion(), padding = PaddingValues(0.dp)) {
+            Column(Modifier.fillMaxWidth().clickable { folds.toggle(id, first(parts)) }.padding(16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(title, style = MaterialTheme.typography.titleLarge, color = cs.primary)
+                        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                    }
+                    Chevron(id in folds)
                 }
-                Chevron(isOpen)
+                Spacer(Modifier.height(8.dp))
+                LinearProgressIndicator(progress = { done / chars.size.coerceAtLeast(1).toFloat() }, modifier = Modifier.fillMaxWidth())
+                Spacer(Modifier.height(4.dp))
+                Text("Đã luyện $done/${chars.size} chữ", style = MaterialTheme.typography.labelMedium)
             }
-            Spacer(Modifier.height(8.dp))
-            LinearProgressIndicator(progress = { done / total.coerceAtLeast(1).toFloat() }, modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.height(4.dp))
-            Text("Đã luyện $done/$total chữ", style = MaterialTheme.typography.labelMedium)
+            Reveal(if (id in folds) Unit else null) { Column { parts.forEach { PartRow(it, practiced, folds, ::first, onPick) } } }
         }
     }
 }
 
-private fun LazyListScope.subGroup(key: String, title: String, chars: List<WritingChar>, practiced: Map<String, Long>, onPick: (String) -> Unit) {
-    item(key = key) {
-        Column(rowMotion(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            val done = chars.count { it.ch in practiced }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                Text("$done/${chars.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+@Composable
+private fun PartRow(p: Part, practiced: Map<String, Long>, folds: Folds, first: (List<Part>) -> List<String>, onPick: (String) -> Unit) {
+    val n = p.chars.count { it.ch in practiced }
+    val sub = listOf(p.sub, (if (n > 0) "đã luyện $n/" else "") + "${p.chars.size} chữ").filter { it.isNotEmpty() }.joinToString(", ").replaceFirstChar { it.uppercase() }
+    HorizontalDivider()
+    FoldRow(p.title, sub, p.key in folds, { folds.toggle(p.key, first(p.parts)) }, done = n == p.chars.size) {
+        if (p.parts.isNotEmpty()) Column(Modifier.padding(start = 8.dp)) { p.parts.forEach { PartRow(it, practiced, folds, first, onPick) } }
+        else Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!p.byLesson) CharGrid(p.chars, practiced, onPick)
+            else p.chars.groupBy { it.lesson }.forEach { (lesson, list) ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Bài $lesson", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    Text("${list.count { it.ch in practiced }}/${list.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                CharGrid(list, practiced, onPick)
             }
-            CharGrid(chars, practiced, onPick)
         }
     }
 }
 
-private fun LazyListScope.byLesson(
-    index: List<WritingChar>, practiced: Map<String, Long>, open: Set<String>, toggle: (String) -> Unit, onPick: (String) -> Unit,
-) {
-    index.groupBy { it.level }.forEach { (level, chars) ->
-        val key = "L$level"
-        val isOpen = key in open
-        groupHeader(
-            key, levelName(level), "${chars.size} chữ mới · ${chars.map { it.lesson }.distinct().size} bài",
-            chars.count { it.ch in practiced }, chars.size, isOpen,
-        ) { toggle(key) }
-        if (isOpen) {
-            chars.groupBy { it.lesson }.forEach { (lesson, list) ->
-                subGroup("$key-$lesson", "Bài $lesson · ${list.size} chữ", list, practiced, onPick)
-            }
-        }
+/** Nhóm chữ gập riêng thành một thẻ (chữ đã học, đã luyện). */
+private fun LazyListScope.charFold(id: String, title: String, chars: List<WritingChar>, practiced: Map<String, Long>, folds: Folds, onPick: (String) -> Unit) {
+    item(key = id) {
+        val done = chars.count { it.ch in practiced }
+        FoldCard(title, "Đã luyện $done/${chars.size} chữ", id in folds, { folds.toggle(id) }, rowMotion(), done = done == chars.size, pad = true) { CharGrid(chars, practiced, onPick) }
     }
 }
 
 /** Bảng chữ viết tay của đề cương HSK mới, theo cấp. */
 private fun LazyListScope.byHandwriting(
-    index: List<WritingChar>, practiced: Map<String, Long>, open: Set<String>, toggle: (String) -> Unit, onPick: (String) -> Unit,
+    index: List<WritingChar>, practiced: Map<String, Long>, folds: Folds, onPick: (String) -> Unit,
 ) {
     item {
         Text(
@@ -317,15 +360,13 @@ private fun LazyListScope.byHandwriting(
         )
     }
     index.filter { it.writeLevel > 0 }.groupBy { it.writeLevel }.toSortedMap().forEach { (level, chars) ->
-        val key = "W$level"
-        val isOpen = key in open
-        groupHeader(key, levelName(level), "${chars.size} chữ viết tay", chars.count { it.ch in practiced }, chars.size, isOpen) { toggle(key) }
-        if (isOpen) subGroup("$key-all", "${chars.size} chữ", chars, practiced, onPick)
+        val parts = STROKE_BUCKETS.map { r -> Part("W$level-${r.first}", bucketName(r), "", chars.filter { it.strokes in r }) }.filter { it.chars.isNotEmpty() }
+        groupSection("W$level", levelName(level), "${chars.size} chữ viết tay", chars, parts, practiced, folds, onPick)
     }
 }
 
 private fun LazyListScope.byStrokes(
-    index: List<WritingChar>, practiced: Map<String, Long>, open: Set<String>, toggle: (String) -> Unit, onPick: (String) -> Unit,
+    index: List<WritingChar>, practiced: Map<String, Long>, folds: Folds, onPick: (String) -> Unit,
 ) {
     item {
         Text(
@@ -337,17 +378,12 @@ private fun LazyListScope.byStrokes(
         val chars = index.filter { it.strokes in range }
         if (chars.isEmpty()) return@forEach
         val key = "S${range.first}"
-        val isOpen = key in open
-        groupHeader(key, bucketName(range), "${chars.size} chữ", chars.count { it.ch in practiced }, chars.size, isOpen) { toggle(key) }
-        if (isOpen) {
-            chars.groupBy { it.strokes }.toSortedMap().forEach { (n, list) ->
-                subGroup("$key-$n", "$n nét · ${list.size} chữ", list, practiced, onPick)
-            }
-        }
+        val parts = chars.groupBy { it.strokes }.toSortedMap().map { (n, list) -> Part("$key-$n", "$n nét", "", list) }
+        groupSection(key, bucketName(range), "${chars.size} chữ", chars, parts, practiced, folds, onPick)
     }
 }
 
-private fun LazyListScope.byLearned(index: List<WritingChar>, practiced: Map<String, Long>, learned: Set<String>, onPick: (String) -> Unit) {
+private fun LazyListScope.byLearned(index: List<WritingChar>, practiced: Map<String, Long>, learned: Set<String>, folds: Folds, onPick: (String) -> Unit) {
     val chars = index.filter { it.ch in learned }
     if (chars.isEmpty()) {
         item { EmptyState("Chưa có chữ nào", "Học xong bài từ vựng đầu tiên, các chữ trong bài sẽ xuất hiện ở đây để bạn luyện viết.") }
@@ -359,10 +395,10 @@ private fun LazyListScope.byLearned(index: List<WritingChar>, practiced: Map<Str
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
-    chars.groupBy { it.level }.forEach { (level, list) -> subGroup("K$level", levelName(level), list, practiced, onPick) }
+    chars.groupBy { it.level }.forEach { (level, list) -> charFold("K$level", levelName(level), list, practiced, folds, onPick) }
 }
 
-private fun LazyListScope.byPracticed(index: List<WritingChar>, practiced: Map<String, Long>, onPick: (String) -> Unit) {
+private fun LazyListScope.byPracticed(index: List<WritingChar>, practiced: Map<String, Long>, folds: Folds, onPick: (String) -> Unit) {
     val byCh = index.associateBy { it.ch }
     val list = practiced.entries.sortedByDescending { it.value }.mapNotNull { byCh[it.key] }
     if (list.isEmpty()) {
@@ -371,8 +407,8 @@ private fun LazyListScope.byPracticed(index: List<WritingChar>, practiced: Map<S
     }
     val startOfToday = java.time.LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
     val (today, earlier) = list.partition { (practiced[it.ch] ?: 0) >= startOfToday }
-    if (today.isNotEmpty()) subGroup("P-today", "Hôm nay", today, practiced, onPick)
-    if (earlier.isNotEmpty()) subGroup("P-earlier", "Trước đó (mới nhất trước)", earlier, practiced, onPick)
+    if (today.isNotEmpty()) charFold("today", "Hôm nay", today, practiced, folds, onPick)
+    if (earlier.isNotEmpty()) charFold("earlier", "Trước đó, mới nhất đứng trước", earlier, practiced, folds, onPick)
 }
 
 /** Lưới ô chữ: chữ + pinyin, ô đã luyện tô màu và có dấu ✓. */

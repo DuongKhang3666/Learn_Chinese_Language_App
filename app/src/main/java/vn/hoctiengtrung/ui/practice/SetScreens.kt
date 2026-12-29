@@ -1,5 +1,10 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.FoldCard
+import vn.hoctiengtrung.ui.components.rememberFolds
+import vn.hoctiengtrung.data.topicFamily
+import vn.hoctiengtrung.data.splitRound
+import androidx.compose.ui.graphics.vector.ImageVector
 import vn.hoctiengtrung.ui.components.pop
 import vn.hoctiengtrung.ui.components.rememberJust
 import vn.hoctiengtrung.ui.components.Tick
@@ -188,6 +193,8 @@ private fun Arrow() = Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, content
 
 // ====================================================================== chọn cấp, dạng bài, nhóm câu
 
+private fun passedText(passed: Int, sets: Int) = if (passed > 0) "Đạt $passed/$sets bài" else "$sets bài"
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SetHubScreen(nav: Nav, tool: String) {
@@ -213,7 +220,8 @@ fun SetHubScreen(nav: Nav, tool: String) {
     val typo = MaterialTheme.typography
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Scaffold(topBar = { BackTopBar(info.title, onBack = { nav.back() }) }) { padding ->
-        if (level == 0) return@Scaffold
+        // Có đủ danh sách rồi mới vẽ: quay lại từ một bài thì còn chỗ để cuộn về đúng dòng vừa bấm.
+        if (level == 0 || groups == null || flags == null) return@Scaffold
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(info.intro, style = typo.bodyMedium, color = muted)
             if (tool == "nc" || tool == "tv") TtsWarning()
@@ -236,19 +244,33 @@ fun SetHubScreen(nav: Nav, tool: String) {
             if (options.size > 1) Segmented(options.map { it.label }, options.indexOf(by)) { wantBy = options[it] }
             val done = flags
             if (done != null) groups?.let { got -> Swap(got.first * 10 + (got.second.firstOrNull()?.by?.ordinal ?: 0), got) { (lv, gs) ->
-                SectionCard(padding = PaddingValues(vertical = 4.dp)) {
-                    gs.forEachIndexed { i, g ->
-                        val passed = g.sets.indices.count { (done[setFlagKey(tool, lv, g.by, g.key, it + 1)] ?: -1) >= PASS }
-                        if (i > 0) HorizontalDivider()
-                        ClickableRow({ nav.go(Routes.sets(tool, lv, g.by.name, g.key)) }) {
-                            GroupMark(g.by, g.key)
-                            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                                Text(g.name, style = typo.titleMedium)
-                                Text(if (passed > 0) "Đạt $passed/${g.sets.size} bài" else "${g.sets.size} bài", style = typo.bodySmall, color = muted)
-                                if (passed > 0) LinearProgressIndicator({ passed.toFloat() / g.sets.size }, Modifier.fillMaxWidth().padding(top = 6.dp))
-                            }
-                            Tick("$tool$lv${g.by}${g.key}", passed == g.sets.size, "Đã đạt hết")
-                            if (passed < g.sets.size) Arrow()
+                val by1 = gs.firstOrNull()?.by
+                fun passed(g: GroupInfo) = g.sets.indices.count { (done[setFlagKey(tool, lv, g.by, g.key, it + 1)] ?: -1) >= PASS }
+                val row: @Composable (GroupInfo) -> Unit = { g ->
+                    val n = passed(g)
+                    ClickableRow({ nav.go(Routes.sets(tool, lv, g.by.name, g.key)) }) {
+                        GroupMark(g.by, g.key)
+                        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                            Text(if (g.by == SetBy.U) splitRound(g.name)?.second ?: g.name else g.name, style = typo.titleMedium)
+                            Text(passedText(n, g.sets.size), style = typo.bodySmall, color = muted)
+                            if (n > 0) LinearProgressIndicator({ n.toFloat() / g.sets.size }, Modifier.fillMaxWidth().padding(top = 6.dp))
+                        }
+                        Tick("$tool$lv${g.by}${g.key}", n == g.sets.size, "Đã đạt hết")
+                        if (n < g.sets.size) Arrow()
+                    }
+                }
+                // Danh sách theo chủ đề, và theo chặng từ HSK 4, dài tới 28 dòng nên gom thành nhóm lớn.
+                val families = gs.groupBy { if (it.by == SetBy.T) topicFamily(it.key.toInt()) else if (it.by == SetBy.U) splitRound(it.name)?.first.orEmpty() else "" }.toList()
+                val folds = rememberFolds(lv, by1) { listOfNotNull((families.firstOrNull { (_, l) -> l.any { passed(it) < it.sets.size } } ?: families.firstOrNull())?.first) }
+                if (families.size < 2) SectionCard(padding = PaddingValues(vertical = 4.dp)) {
+                    gs.forEachIndexed { i, g -> if (i > 0) HorizontalDivider(); row(g) }
+                } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    families.forEach { (name, l) ->
+                        val n = l.sumOf(::passed)
+                        val all = l.sumOf { it.sets.size }
+                        val mark: (@Composable () -> Unit)? = if (by1 == SetBy.T) ({ GroupMark(SetBy.T, l[0].key) }) else null
+                        FoldCard(name, "${l.size} ${if (by1 == SetBy.T) "chủ đề" else "chặng"}, ${passedText(n, all).lowercase()}", name in folds, { folds.toggle(name) }, done = n == all, mark = mark) {
+                            l.forEach { g -> HorizontalDivider(); Column(Modifier.padding(start = 8.dp)) { row(g) } }
                         }
                     }
                 }

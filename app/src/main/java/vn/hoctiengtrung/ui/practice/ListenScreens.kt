@@ -28,7 +28,7 @@ import vn.hoctiengtrung.ui.Routes
 import vn.hoctiengtrung.ui.components.BackTopBar
 import vn.hoctiengtrung.ui.components.EmptyState
 import vn.hoctiengtrung.ui.components.FoldGroup
-import vn.hoctiengtrung.ui.components.FoldRow
+import vn.hoctiengtrung.ui.components.FoldItem
 import vn.hoctiengtrung.ui.components.LevelChips
 import vn.hoctiengtrung.ui.components.LevelProgressCard
 import vn.hoctiengtrung.ui.components.LocalContainer
@@ -59,7 +59,7 @@ fun ListenListScreen(nav: Nav) {
     val open = rememberFold(level, if (rows.isEmpty() || f == null) null else next?.kind ?: "-")
     val groups = readingGroups(rows).map { (k, rs) ->
         FoldGroup(k.code, k.label, { Pic(k.icon, 40.dp) }, rs.size, rs.count(::passed), rs.map { r ->
-            FoldRow(listenFlag(r.id), r.title, best(r)?.let { "Cao nhất $it%" } ?: "Chưa nghe", passed(r), "Đã đạt") { nav.go(Routes.listen(r.id)) }
+            FoldItem(listenFlag(r.id), r.title, best(r)?.let { "Cao nhất $it%" } ?: "Chưa nghe", passed(r), "Đã đạt") { nav.go(Routes.listen(r.id)) }
         })
     }
     Scaffold(topBar = { BackTopBar("Nghe đoạn văn", onBack = { nav.back() }) }) { padding ->

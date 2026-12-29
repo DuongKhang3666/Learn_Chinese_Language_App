@@ -1,5 +1,14 @@
 package vn.hoctiengtrung.ui.stats
 
+import vn.hoctiengtrung.ui.components.FoldCard
+import vn.hoctiengtrung.ui.components.FoldRow
+import vn.hoctiengtrung.ui.components.rememberFolds
+import vn.hoctiengtrung.ui.components.IconCircle
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.EventNote
+import androidx.compose.material.icons.filled.School
 import androidx.compose.ui.Alignment
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.filled.Lock
@@ -50,7 +59,6 @@ import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.components.BackTopBar
 import vn.hoctiengtrung.ui.components.LocalContainer
 import vn.hoctiengtrung.ui.components.SectionCard
-import vn.hoctiengtrung.ui.components.SectionTitle
 import java.time.LocalDate
 
 @Composable
@@ -68,6 +76,9 @@ fun StatsScreen(nav: Nav) {
     val target = (vn.hoctiengtrung.ui.components.LocalSettings.current.retention * 100).toInt()
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val examPassed = remember { val p = ctx.getSharedPreferences("exam", android.content.Context.MODE_PRIVATE); (1..7).filter { p.getInt("best_$it", -1) >= 60 } }
+
+    val folds = rememberFolds { listOf("days") }
+    val cs = MaterialTheme.colorScheme
 
     val total = states.sumOf { it.n }
     val mature = states.filter { it.state == Fsrs.STATE_REVIEW }.sumOf { it.n }
@@ -95,33 +106,37 @@ fun StatsScreen(nav: Nav) {
                 Text("Xem danh sách, ôn riêng hoặc tạm ẩn", style = MaterialTheme.typography.bodySmall)
             }
 
-            SectionTitle("Thành tích")
-            SectionCard {
-                val badges = achievements(total, mature, streak, flags.keys.count { it.startsWith("g:") }, flags.keys.count { it.startsWith("r:") }, examPassed)
-                Text("Đã mở ${badges.count { it.done }}/${badges.size} huy hiệu", style = MaterialTheme.typography.labelLarge)
-                badges.forEach { b ->
-                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                        Box(Modifier.width(44.dp).height(34.dp), contentAlignment = Alignment.CenterStart) {
-                            if (b.done) Pic(b.icon, 32.dp)
-                            else Icon(Icons.Filled.Lock, contentDescription = "Chưa mở", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 6.dp).size(20.dp))
-                        }
-                        Column(Modifier.weight(1f)) {
-                            Text(b.title, style = MaterialTheme.typography.titleSmall, color = if (b.done) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(b.desc, style = MaterialTheme.typography.bodySmall)
-                            if (!b.done) LinearProgressIndicator(progress = { b.progress }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
-                        }
-                    }
+            val badges = achievements(total, mature, streak, flags.keys.count { it.startsWith("g:") }, flags.keys.count { it.startsWith("r:") }, examPassed)
+            FoldCard(
+                "Thành tích", "Đã mở ${badges.count { it.done }}/${badges.size} huy hiệu", "badges" in folds, { folds.toggle("badges") },
+                mark = { IconCircle(Icons.Filled.EmojiEvents, cs.tertiary, cs.tertiaryContainer) },
+            ) {
+                badges.groupBy { it.group }.forEach { (name, bs) ->
+                    val next = bs.firstOrNull { !it.done }
+                    HorizontalDivider()
+                    FoldRow(
+                        name, "Đã mở ${bs.count { it.done }}/${bs.size}" + if (next == null) "" else ", tiếp theo: ${next.title}", name in folds, { folds.toggle(name) },
+                        Modifier.padding(start = 8.dp), done = next == null, mark = { Pic(bs[0].icon, 32.dp) },
+                    ) { Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) { bs.forEach { BadgeRow(it) } } }
                 }
             }
 
-            SectionTitle("Lượt ôn 30 ngày qua")
-            SectionCard { ActivityChart(days) }
+            val reviews = days.sumOf { it.total }
+            FoldCard(
+                "Lượt ôn 30 ngày qua", if (reviews == 0) "Chưa ôn lượt nào" else "$reviews lượt, nhớ đúng ${days.sumOf { it.correct } * 100 / reviews}%", "days" in folds, { folds.toggle("days") },
+                pad = true, mark = { IconCircle(Icons.Filled.BarChart, cs.primary, cs.primaryContainer) },
+            ) { ActivityChart(days) }
 
-            SectionTitle("Dự báo số từ cần ôn (14 ngày tới)")
-            SectionCard { ForecastChart(forecast) }
+            FoldCard(
+                "Từ cần ôn 14 ngày tới", "Tổng ${forecast.sum()} lượt, ngày mai ${forecast.firstOrNull() ?: 0}", "forecast" in folds, { folds.toggle("forecast") },
+                pad = true, mark = { IconCircle(Icons.Filled.EventNote, cs.primary, cs.primaryContainer) },
+            ) { ForecastChart(forecast) }
 
-            SectionTitle("Tiến độ theo cấp")
-            SectionCard {
+            val now = levels.firstOrNull { it.learned < it.total } ?: levels.firstOrNull()
+            FoldCard(
+                "Tiến độ theo cấp", now?.let { "${levelName(it.level)}: ${it.learned}/${it.total} từ" }.orEmpty(), "levels" in folds, { folds.toggle("levels") },
+                pad = true, mark = { IconCircle(Icons.Filled.School, cs.primary, cs.primaryContainer) },
+            ) {
                 levels.forEach { lp ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                         Text(levelName(lp.level), style = MaterialTheme.typography.titleSmall, modifier = Modifier.width(80.dp))
@@ -132,6 +147,21 @@ fun StatsScreen(nav: Nav) {
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun BadgeRow(b: Badge) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        Box(Modifier.width(44.dp).height(34.dp), contentAlignment = Alignment.CenterStart) {
+            if (b.done) Pic(b.icon, 32.dp)
+            else Icon(Icons.Filled.Lock, contentDescription = "Chưa mở", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 6.dp).size(20.dp))
+        }
+        Column(Modifier.weight(1f)) {
+            Text(b.title, style = MaterialTheme.typography.titleSmall, color = if (b.done) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(b.desc, style = MaterialTheme.typography.bodySmall)
+            if (!b.done) LinearProgressIndicator(progress = { b.progress }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
         }
     }
 }
@@ -212,19 +242,19 @@ private fun ForecastChart(values: List<Int>) {
     }
 }
 
-data class Badge(val icon: String, val title: String, val desc: String, val value: Int, val goal: Int) {
+data class Badge(val group: String, val icon: String, val title: String, val desc: String, val value: Int, val goal: Int) {
     val done get() = value >= goal
     val progress get() = (value.toFloat() / goal).coerceIn(0f, 1f)
 }
 
 /** Huy hiệu tính từ dữ liệu sẵn có (không lưu riêng). Bản web: screens/Stats.tsx achievements(). */
 fun achievements(words: Int, mature: Int, streak: Int, grammar: Int, readings: Int, examPassed: List<Int>): List<Badge> =
-    listOf(10, 100, 500, 1000, 2500, 5000).map { Badge("📚", "Học $it từ", "Đã học $words/$it từ", words, it) } +
-        listOf(100, 1000, 3000).map { Badge("🧠", "Thuộc $it từ", "Từ ở trạng thái ôn tập: $mature/$it", mature, it) } +
-        listOf(3, 7, 30, 100, 365).map { Badge("🔥", "Chuỗi $it ngày", "Chuỗi hiện tại: $streak/$it ngày", streak, it) } +
-        listOf(10, 50, 200).map { Badge("📐", "$it bài ngữ pháp", "Đã xong $grammar/$it", grammar, it) } +
-        listOf(5, 20, 50).map { Badge("📖", "$it bài đọc", "Đã xong $readings/$it", readings, it) } +
-        (1..7).map { l -> Badge("🏆", "Đậu thi thử ${levelName(l)}", if (l in examPassed) "Đạt từ 60 điểm" else "Chưa đạt", if (l in examPassed) 1 else 0, 1) }
+    listOf(10, 100, 500, 1000, 2500, 5000).map { Badge("Từ đã học", "📚", "Học $it từ", "Đã học $words/$it từ", words, it) } +
+        listOf(100, 1000, 3000).map { Badge("Từ đã thuộc", "🧠", "Thuộc $it từ", "Từ ở trạng thái ôn tập: $mature/$it", mature, it) } +
+        listOf(3, 7, 30, 100, 365).map { Badge("Chuỗi ngày học", "🔥", "Chuỗi $it ngày", "Chuỗi hiện tại: $streak/$it ngày", streak, it) } +
+        listOf(10, 50, 200).map { Badge("Ngữ pháp", "📐", "$it bài ngữ pháp", "Đã xong $grammar/$it", grammar, it) } +
+        listOf(5, 20, 50).map { Badge("Bài đọc", "📖", "$it bài đọc", "Đã xong $readings/$it", readings, it) } +
+        (1..7).map { l -> Badge("Thi thử", "🏆", "Đậu thi thử ${levelName(l)}", if (l in examPassed) "Đạt từ 60 điểm" else "Chưa đạt", if (l in examPassed) 1 else 0, 1) }
 
 /**
  * Lời khuyên theo tỉ lệ nhớ thực tế (lượt ôn thẻ đã thuộc không bấm "Quên") so với mức mong muốn.

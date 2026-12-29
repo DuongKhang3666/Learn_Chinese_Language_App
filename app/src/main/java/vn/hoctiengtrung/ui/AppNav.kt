@@ -111,6 +111,8 @@ object Routes {
     const val ADD_WORD = "addword?hanzi={hanzi}"
     const val STATS = "stats"
     const val SETTINGS = "settings"
+    /** Mở Cài đặt với một phần mở sẵn: hoc, giong, dulieu. */
+    const val SETTINGS_PART = "settings/{part}"
     const val GUIDE = "guide"
     const val GRAMMAR = "grammar/{id}"
     const val READING = "reading/{id}"
@@ -308,6 +310,7 @@ fun AppNav(startOnboarding: Boolean) {
             }
             composable(Routes.STATS) { StatsScreen(nav) }
             composable(Routes.SETTINGS) { SettingsScreen(nav) }
+            composable(Routes.SETTINGS_PART) { e -> SettingsScreen(nav, e.arguments?.getString("part").orEmpty()) }
             composable(Routes.GUIDE) { GuideScreen(nav) }
             composable(Routes.GRAMMAR, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
                 GrammarScreen(nav, e.arguments!!.getInt("id"))

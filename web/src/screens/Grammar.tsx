@@ -2,6 +2,7 @@ import { useMemo, useState } from 'preact/hooks'
 import { content } from '../data/content'
 import * as R from '../data/repo'
 import { speak } from '../data/tts'
+import { splitRound } from '../data/folds'
 import { flags, userVersion } from '../data/user'
 import { Card, ExampleRow, Page, Progress, TtsWarning } from '../ui/components'
 import { AnswerSheet, answerFeedback, Celebrate } from '../ui/feedback'
@@ -159,7 +160,7 @@ export function GrammarList() {
         {next && <button type="button" class="btn filled block" onClick={() => nav.go(`/grammar/${next.id}`)}>Học tiếp: {next.title}</button>}
       </Card>
       <Swap on={level}><FoldGroups store="grammar" level={level} open={groups.find(([, g]) => next && g.rows.includes(next))?.[0].toString()} groups={groups.map(([no, g]) => ({
-        key: String(no), title: g.title, mark: <span class="icon-circle">{no}</span>, total: g.rows.length, done: g.rows.filter(isDone).length,
+        key: String(no), title: splitRound(g.title)?.[1] ?? g.title, family: splitRound(g.title)?.[0], mark: <span class="icon-circle">{no}</span>, total: g.rows.length, done: g.rows.filter(isDone).length,
         body: () => g.rows.map((r) => (
           <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/grammar/${r.id}`)}>
             <span class="grow"><span class="title-m block">{r.title}</span><span class="small muted block">{r.pattern}</span></span>

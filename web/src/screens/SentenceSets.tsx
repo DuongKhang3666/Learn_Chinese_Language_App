@@ -6,10 +6,12 @@ import { content, type SentenceRow } from '../data/content'
 import * as R from '../data/repo'
 import * as S from '../data/sets'
 import type { SetBy, Tool } from '../data/sets'
+import { groupInOrder, splitRound, topicFamily } from '../data/folds'
 import { flags, userVersion } from '../data/user'
 import { stopSpeaking } from '../data/tts'
 import { Card, Chip, EmptyState, Page, Progress, Segmented, TtsWarning } from '../ui/components'
 import { Celebrate, CountUp } from '../ui/feedback'
+import { FoldCard, useFolds } from '../ui/groups'
 import { LevelChips, useLevel } from '../ui/level'
 import { Swap, Tick, useJust } from '../ui/motion'
 import { Pic } from '../ui/pic'
@@ -89,6 +91,8 @@ function GroupMark({ by, k }: { by: SetBy; k: string }) {
 
 // ====================================================================== chọn cấp, dạng bài, nhóm câu
 
+const passedLabel = (passed: number, sets: number) => (passed > 0 ? `Đạt ${passed}/${sets} bài` : `${sets} bài`)
+
 export function SetHub({ tool }: { tool: Tool }) {
   userVersion.value
   const info = TOOLS[tool]
@@ -99,6 +103,27 @@ export function SetHub({ tool }: { tool: Tool }) {
   const options = byOptions(tool, refs)
   const by = options.includes(st.by) ? st.by : options[0]
   const groups = useMemo(() => S.groupRefs(refs, by).map((g) => ({ ...g, name: groupLabel(tool, level, by, g.key), sets: split(tool, g.ids).length })), [refs, by])
+  const rows = groups.map((g) => {
+    const passed = Array.from({ length: g.sets }, (_, i) => scoreOf(tool, level, by, g.key, i + 1)).filter((s) => s >= S.PASS).length
+    const round = by === 'U' ? splitRound(g.name) : null
+    return { ...g, passed, name: round ? round[1] : g.name, family: by === 'T' ? topicFamily(Number(g.key)) : round ? round[0] : '' }
+  })
+  type Row = (typeof rows)[number]
+  // Danh sách theo chủ đề, và theo chặng từ HSK 4, dài tới 28 dòng nên gom thành nhóm lớn.
+  const families = groupInOrder(rows, (g) => g.family)
+  const folds = useFolds(`sets${tool}${level}${by}`, () => [(families.find(([, gs]) => gs.some((g) => g.passed < g.sets)) ?? families[0])?.[0] ?? ''])
+  const row = (g: Row) => (
+    <button type="button" class="list-row" key={by + g.key} onClick={() => nav.go(setsPath(tool, level, by, g.key))}>
+      <GroupMark by={by} k={g.key} />
+      <span class="grow">
+        <span class="title-m block">{g.name}</span>
+        <span class="small muted block">{passedLabel(g.passed, g.sets)}</span>
+        {g.passed > 0 && <Progress value={g.passed / g.sets} />}
+      </span>
+      <Tick id={`${tool}${level}${by}${g.key}`} done={g.passed === g.sets} label="Đã đạt hết" />
+      {g.passed < g.sets && <ChevronRight size={20} class="muted" />}
+    </button>
+  )
   return (
     <Page title={info.title}>
       <p class="muted">{info.intro}</p>
@@ -127,23 +152,16 @@ export function SetHub({ tool }: { tool: Tool }) {
       </Card>
       <h2 class="section-title">Bài theo nhóm, {R.levelName(level)}</h2>
       {options.length > 1 && <Segmented value={by} options={options.map((id) => ({ id, label: S.SET_BY_LABEL[id] }))} onChange={(b) => set({ by: b })} />}
-      <Swap on={level * 10 + options.indexOf(by)}><Card class="word-group">
-        {groups.map((g) => {
-          const passed = Array.from({ length: g.sets }, (_, i) => scoreOf(tool, level, by, g.key, i + 1)).filter((s) => s >= S.PASS).length
-          return (
-            <button type="button" class="list-row" key={by + g.key} onClick={() => nav.go(setsPath(tool, level, by, g.key))}>
-              <GroupMark by={by} k={g.key} />
-              <span class="grow">
-                <span class="title-m block">{g.name}</span>
-                <span class="small muted block">{passed > 0 ? `Đạt ${passed}/${g.sets} bài` : `${g.sets} bài`}</span>
-                {passed > 0 && <Progress value={passed / g.sets} />}
-              </span>
-              <Tick id={`${tool}${level}${by}${g.key}`} done={passed === g.sets} label="Đã đạt hết" />
-              {passed < g.sets && <ChevronRight size={20} class="muted" />}
-            </button>
-          )
-        })}
-      </Card></Swap>
+      <Swap on={level * 10 + options.indexOf(by)}>{families.length < 2 ? <Card class="word-group">{rows.map(row)}</Card> : families.map(([name, gs]) => {
+        const passed = gs.reduce((n, g) => n + g.passed, 0)
+        const sets = gs.reduce((n, g) => n + g.sets, 0)
+        return (
+          <FoldCard
+            key={name} title={name} sub={`${gs.length} ${by === 'T' ? 'chủ đề' : 'chặng'}, ${passedLabel(passed, sets).toLowerCase()}`} done={passed === sets}
+            mark={by === 'T' ? <GroupMark by="T" k={gs[0].key} /> : undefined} on={folds.has(name)} onToggle={() => folds.toggle(name)}
+          >{() => <div class="fold-list">{gs.map(row)}</div>}</FoldCard>
+        )
+      })}</Swap>
     </Page>
   )
 }

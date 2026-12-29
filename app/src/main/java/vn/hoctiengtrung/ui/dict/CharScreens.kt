@@ -1,5 +1,8 @@
 package vn.hoctiengtrung.ui.dict
 
+import vn.hoctiengtrung.ui.components.FoldCard
+import vn.hoctiengtrung.ui.components.rememberFolds
+import vn.hoctiengtrung.data.evenRanges
 import vn.hoctiengtrung.ui.components.Reveal
 import vn.hoctiengtrung.ui.components.swapMotion
 import vn.hoctiengtrung.ui.components.Segmented
@@ -277,12 +280,15 @@ private fun CharGrid(chars: List<CharBrief>, onPick: (String) -> Unit) = Grid(ch
     }
 }
 
+/** Vài chữ đầu của nhóm, hiện ở dòng tiêu đề. */
+private fun preview(chars: List<String>) = chars.take(10).joinToString(" ") + if (chars.size > 10) " …" else ""
+
 // ====================================================================== 214 bộ thủ
 
 @Composable
 fun RadicalsScreen(nav: Nav) {
     val repo = LocalContainer.current.repository
-    val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
+    val flags by remember { repo.flags() }.collectAsState(initial = null)
     var all by remember { mutableStateOf<List<RadicalEntity>>(emptyList()) }
     var counts by remember { mutableStateOf<Map<Int, Int>>(emptyMap()) }
     /** level = theo cấp HSK, common = hay gặp, strokes = đủ 214 bộ. */
@@ -298,17 +304,23 @@ fun RadicalsScreen(nav: Nav) {
         ofLevel = level to all.filter { it.no in m }.sortedByDescending { m[it.no] }
     }
     val common = remember(all) { all.filter { (counts[it.no] ?: 0) >= COMMON_RADICAL }.sortedByDescending { counts[it.no] } }
+    fun chunk(rs: List<RadicalEntity>) = evenRanges(rs.size, 16).map { "Bộ ${it.first + 1}–${it.last + 1}" to rs.slice(it) }
+    // Danh sách của cấp trước còn hiện cho tới khi cấp mới đọc xong, nên nhóm mở sẵn tính theo cấp của danh sách.
+    val shownLevel = ofLevel?.first ?: 0
     val groups = when (mode) {
         "strokes" -> all.groupBy { it.strokes }.map { "${it.key} nét" to it.value }
-        "common" -> listOf("${common.size} bộ có nhiều chữ nhất" to common)
-        else -> ofLevel?.let { (l, rs) -> listOf("${rs.size} bộ có trong chữ ${levelName(l)}, bộ nhiều chữ đứng trước" to rs) }.orEmpty()
+        "common" -> chunk(common)
+        else -> ofLevel?.let { chunk(it.second) }.orEmpty()
     }
-    val known = all.count { radicalFlag(it.no) in flags }
+    fun got(r: RadicalEntity) = radicalFlag(r.no) in flags.orEmpty()
+    val known = all.count(::got)
     Scaffold(
         topBar = { BackTopBar("Bộ thủ", onBack = { nav.back() }) },
         bottomBar = { if (level > 0) BottomAction(if (mode == "level") "Luyện 10 câu ${levelName(level)}" else "Luyện 10 câu") { nav.go(Routes.radicalQuiz(if (mode == "level") "l$level" else mode)) } },
     ) { padding ->
-        if (all.isEmpty() || level == 0) return@Scaffold
+        if (all.isEmpty() || level == 0 || flags == null || groups.isEmpty()) return@Scaffold
+        // Mở sẵn nhóm có bộ chưa nhớ đầu tiên.
+        val folds = rememberFolds(mode, if (mode == "level") shownLevel else 0) { listOf((groups.firstOrNull { (_, rs) -> !rs.all(::got) } ?: groups[0]).first) }
         LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -318,14 +330,17 @@ fun RadicalsScreen(nav: Nav) {
                         Reveal(level.takeIf { mode == "level" }) { l -> LevelChips(l, modifier = Modifier.padding(top = 12.dp)) { pick.pick(it) } }
                     }
                     if (known > 0) Text("Đã trả lời đúng $known/214 bộ.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (mode != "strokes") Text(
+                        (if (mode == "level") "${ofLevel?.second.orEmpty().size} bộ có trong chữ ${levelName(shownLevel)}" else "${common.size} bộ có nhiều chữ nhất") + ", bộ nhiều chữ đứng trước.",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
-            items(groups, key = { it.first }) { (name, rs) ->
-                SectionCard(swapMotion()) {
-                    Text(name, style = MaterialTheme.typography.titleSmall)
-                    Spacer(Modifier.size(8.dp))
+            items(groups, key = { "$mode-${if (mode == "level") shownLevel else 0}-${it.first}" }) { (name, rs) ->
+                val n = rs.count(::got)
+                FoldCard(name, (if (n > 0) "Đã nhớ $n/${rs.size}: " else "") + preview(rs.map { it.ch }), name in folds, { folds.toggle(name) }, swapMotion(), done = n == rs.size, pad = true) {
                     Grid(rs, 4) { r, m ->
-                        val done = radicalFlag(r.no) in flags
+                        val done = got(r)
                         NamedTile(r.shown().take(2).joinToString(" "), m, done, "Bộ ${r.hanViet}, ${r.meaningVi}${if (done) ", đã nhớ" else ""}", { nav.go(Routes.radical(r.no)) }) {
                             Text(r.hanViet, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, maxLines = 1)
                             Text(r.meaningVi.split(';', ',', '(')[0].trim(), style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -348,6 +363,7 @@ fun RadicalScreen(nav: Nav, no: Int) {
         groups = repo.charsOfRadical(no).groupBy { it.level }.toList()
     }
     val r = radical ?: return
+    val folds = rememberFolds(groups == null) { groups.orEmpty().take(1).map { it.first.toString() } }
     val cs = MaterialTheme.colorScheme
     Scaffold(topBar = { BackTopBar("Bộ ${r.hanViet}", onBack = { nav.back() }) }) { padding ->
         LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -373,9 +389,8 @@ fun RadicalScreen(nav: Nav, no: Int) {
             groups?.let { gs ->
                 if (gs.isEmpty()) item { EmptyState("Chưa có chữ nào", "Đề cương HSK không có chữ nào thuộc bộ này.") }
                 items(gs, key = { it.first }) { (level, cs) ->
-                    SectionCard {
-                        Text("${if (level == 0) "Ngoài đề cương" else levelName(level)} (${cs.size} chữ)", style = MaterialTheme.typography.titleSmall)
-                        Spacer(Modifier.size(8.dp))
+                    val key = level.toString()
+                    FoldCard(if (level == 0) "Ngoài đề cương" else levelName(level), "${cs.size} chữ: ${preview(cs.map { it.ch })}", key in folds, { folds.toggle(key) }, pad = true) {
                         CharGrid(cs) { nav.push(Routes.char(it)) }
                     }
                 }

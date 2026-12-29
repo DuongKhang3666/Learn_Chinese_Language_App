@@ -1,5 +1,9 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.FoldCard
+import vn.hoctiengtrung.ui.components.rememberFolds
+import vn.hoctiengtrung.data.evenRanges
+import vn.hoctiengtrung.data.FOLD_FROM
 import vn.hoctiengtrung.ui.components.AnswerMark
 import vn.hoctiengtrung.ui.components.answerMotion
 import vn.hoctiengtrung.ui.components.Cloze
@@ -117,9 +121,11 @@ fun ConfuseListScreen(nav: Nav) {
             item { Text("${all.size} nhóm từ gần nghĩa hay dùng lẫn. Mỗi nhóm có cách phân biệt, ví dụ và câu điền từ.", style = typo.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             item { LevelChips(level, LEVELS) { pick.pick(it) } }
             item {
-                Swap(level, rows) { shown -> SectionCard(padding = PaddingValues(vertical = 4.dp)) {
-                    shown.forEachIndexed { i, (e, tip) ->
-                        if (i > 0) HorizontalDivider()
+                Swap(level, rows) { shown ->
+                    val parts = evenRanges(shown.size, if (shown.size > FOLD_FROM) 10 else FOLD_FROM).map { "Nhóm ${it.first + 1}–${it.last + 1}" to shown.slice(it) }
+                    // Mở sẵn phần có nhóm chưa làm đúng đầu tiên.
+                    val folds = rememberFolds(shown[0].first.level) { listOf((parts.firstOrNull { (_, es) -> es.any { it.first.flag !in seen } } ?: parts[0]).first) }
+                    val row: @Composable (ExtraEntity, String) -> Unit = { e, tip ->
                         ClickableRow({ nav.go(Routes.confuse(e.id)) }) {
                             Column(Modifier.weight(1f)) {
                                 Text(e.title, style = typo.titleLarge)
@@ -129,7 +135,16 @@ fun ConfuseListScreen(nav: Nav) {
                             Arrow()
                         }
                     }
-                } }
+                    if (parts.size == 1) SectionCard(padding = PaddingValues(vertical = 4.dp)) {
+                        shown.forEachIndexed { i, (e, tip) -> if (i > 0) HorizontalDivider(); row(e, tip) }
+                    } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        parts.forEach { (name, es) ->
+                            FoldCard(name, es.joinToString("，") { it.first.title }, name in folds, { folds.toggle(name) }, done = es.all { it.first.flag in seen }) {
+                                es.forEach { (e, tip) -> HorizontalDivider(); row(e, tip) }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

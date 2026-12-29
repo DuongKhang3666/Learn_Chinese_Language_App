@@ -1,11 +1,11 @@
 package vn.hoctiengtrung.ui.more
 
+import vn.hoctiengtrung.ui.components.FoldCard
+import vn.hoctiengtrung.ui.components.rememberFolds
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -26,9 +26,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,13 +37,10 @@ import vn.hoctiengtrung.data.parseGuide
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.Routes
 import vn.hoctiengtrung.ui.components.BackTopBar
-import vn.hoctiengtrung.ui.components.Chevron
 import vn.hoctiengtrung.ui.components.ClickableRow
 import vn.hoctiengtrung.ui.components.IconCircle
 import vn.hoctiengtrung.ui.components.LocalContainer
 import vn.hoctiengtrung.ui.components.PinyinText
-import vn.hoctiengtrung.ui.components.Reveal
-import vn.hoctiengtrung.ui.components.SectionCard
 
 private val icons = mapOf(
     "start" to Icons.Filled.Flag, "review" to Icons.Filled.Style, "pinyin" to Icons.Filled.GraphicEq, "practice" to Icons.Filled.FitnessCenter,
@@ -58,7 +53,7 @@ private val tabRoutes = setOf(Routes.HOME, Routes.COURSE, Routes.REVIEW, Routes.
 fun GuideScreen(nav: Nav) {
     val context = LocalContext.current
     val sections = remember { parseGuide(context.assets.open("guide.json").bufferedReader().use { it.readText() }) }
-    var open by rememberSaveable { mutableStateOf(listOf("start")) }
+    val folds = rememberFolds { listOf("start") }
     val cs = MaterialTheme.colorScheme
     Scaffold(topBar = { BackTopBar("Hướng dẫn sử dụng", onBack = { nav.back() }) }) { padding ->
         Column(
@@ -66,22 +61,9 @@ fun GuideScreen(nav: Nav) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             sections.forEach { s ->
-                val on = s.id in open
-                SectionCard(padding = PaddingValues(0.dp)) {
-                    ClickableRow({ open = if (on) open - s.id else open + s.id }) {
-                        IconCircle(icons.getValue(s.id), cs.primary, cs.primaryContainer)
-                        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                            Text(s.title, style = MaterialTheme.typography.titleMedium)
-                            Text(s.sub, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
-                        }
-                        Chevron(on)
-                    }
-                    Reveal(if (on) s else null) {
-                        Column(Modifier.fillMaxWidth()) {
-                            HorizontalDivider(Modifier.padding(bottom = 8.dp))
-                            it.blocks.forEach { b -> Block(b, nav) }
-                        }
-                    }
+                FoldCard(s.title, s.sub, s.id in folds, { folds.toggle(s.id) }, mark = { IconCircle(icons.getValue(s.id), cs.primary, cs.primaryContainer) }) {
+                    HorizontalDivider(Modifier.padding(bottom = 8.dp))
+                    s.blocks.forEach { b -> Block(b, nav) }
                 }
             }
         }

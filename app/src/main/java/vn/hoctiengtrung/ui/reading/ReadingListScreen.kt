@@ -23,7 +23,7 @@ import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.Routes
 import vn.hoctiengtrung.ui.components.BackTopBar
 import vn.hoctiengtrung.ui.components.FoldGroup
-import vn.hoctiengtrung.ui.components.FoldRow
+import vn.hoctiengtrung.ui.components.FoldItem
 import vn.hoctiengtrung.ui.components.LevelChips
 import vn.hoctiengtrung.ui.components.LevelProgressCard
 import vn.hoctiengtrung.ui.components.LocalContainer
@@ -48,7 +48,7 @@ fun ReadingListScreen(nav: Nav) {
     val open = rememberFold(level, if (rows.isEmpty() || f == null) null else next?.kind ?: "-")
     val groups = readingGroups(rows).map { (k, rs) ->
         FoldGroup(k.code, k.label, { Pic(k.icon, 40.dp) }, rs.size, rs.count(::isRead), rs.map { r ->
-            FoldRow(readingFlag(r.id), r.titleZh, "${r.title}, sau bài ${r.afterLesson}", isRead(r), "Đã đọc") { nav.go(Routes.reading(r.id)) }
+            FoldItem(readingFlag(r.id), r.titleZh, "${r.title}, sau bài ${r.afterLesson}", isRead(r), "Đã đọc") { nav.go(Routes.reading(r.id)) }
         })
     }
     Scaffold(topBar = { BackTopBar("Bài đọc", onBack = { nav.back() }) }) { padding ->

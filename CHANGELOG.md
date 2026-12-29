@@ -2,6 +2,13 @@
 
 Tải các bản cũ ở [Releases](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases). Bản 2.0 đến 2.3 không phát hành riêng, mọi thay đổi nằm trong 2.3.1.
 
+## 2.5.3
+
+- Các trang dài gom thành nhóm, bấm vào dòng tiêu đề thì nội dung xổ xuống: Thêm, Cài đặt, Thống kê, Từ vựng theo chủ đề, Bộ thủ, Từ dễ nhầm, Luyện viết, danh sách bài luyện tập. Dòng tiêu đề có tóm tắt bên trong, phần đang học dở mở sẵn.
+- Lộ trình và Ngữ pháp từ HSK 4: các chặng gom theo vòng.
+- Trang Thêm nhớ nhóm đang mở cả khi tắt app. Hướng dẫn sử dụng mở thẳng đúng phần của Cài đặt.
+- Android: làm xong một bài luyện rồi quay lại thì danh sách về đúng chỗ vừa bấm.
+
 ## 2.5.2
 
 - Thêm mục Hướng dẫn sử dụng ở tab Thêm, dưới Cài đặt: mỗi ngày học gì, khi nào chọn Quên, Khó, Được, Dễ, màu của từng thanh điệu, nên luyện mục nào, mẹo dùng nhanh, sao lưu và đổi máy, cách tải giọng đọc tiếng Trung. Từ hướng dẫn mở thẳng được các mục luyện tập.

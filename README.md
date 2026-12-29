@@ -20,7 +20,7 @@ App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề c�
 
 Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng. Ảnh trong trang này chụp từ bản web với tiến độ học mẫu; bản Android có cùng giao diện.
 
-**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-252) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
+**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-253) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
 
 ## Nội dung
 
@@ -208,7 +208,12 @@ Hai bản dùng chung nội dung, thuật toán ôn tập và file sao lưu.
 | Rung khi trả lời | Có | Tuỳ trình duyệt, iPhone không có |
 | Tiến độ lưu ở | Bộ nhớ của app | Bộ nhớ của trình duyệt, nên sao lưu thường xuyên |
 
-## Có gì mới ở bản 2.5.2
+## Có gì mới ở bản 2.5.3
+
+- **Trang dài gom thành nhóm**: bấm vào dòng tiêu đề thì nội dung xổ xuống, bấm lại thì thu lên. Áp dụng cho Thêm, Cài đặt, Thống kê, Từ vựng theo chủ đề, Bộ thủ, Từ dễ nhầm, Luyện viết và các danh sách bài. Dòng tiêu đề có tóm tắt, phần đang học dở mở sẵn.
+- **Lộ trình và Ngữ pháp từ HSK 4 gom theo vòng**, không còn danh sách mấy chục chặng.
+
+Các mục thêm từ bản 2.5.2:
 
 - **Hướng dẫn sử dụng** ngay trong app (tab Thêm, dưới Cài đặt): mỗi ngày học gì, khi nào chọn Quên, Khó, Được, Dễ, nên luyện mục nào, cách sao lưu và tải giọng đọc.
 
@@ -268,7 +273,7 @@ Từ có bản ghi thì app phát giọng người thật. Từ còn lại, câu
 Không. Trên Android, cài đè APK mới lên bản cũ. Trên iPhone, mở app khi có mạng, đóng hẳn rồi mở lại. Dù vậy nên sao lưu trước.
 
 **Chuyển tiến độ từ Android sang iPhone thế nào?**
-Vào **Cài đặt → Sao lưu** trên máy cũ, gửi file sang máy mới, rồi chọn **Khôi phục**. Khôi phục sẽ thay toàn bộ tiến độ đang có trên máy mới.
+Vào **Cài đặt → Dữ liệu → Sao lưu** trên máy cũ, gửi file sang máy mới, rồi chọn **Khôi phục**. Khôi phục sẽ thay toàn bộ tiến độ đang có trên máy mới.
 
 **Không có mạng thì học được không?**
 Được. Bài học, ôn tập, tra từ, bài đọc, luyện viết và thi thử đều chạy offline. Chỉ Luyện nói có thể cần mạng, vì máy phải nhận giọng nói tiếng Trung. Thi nói và Tình huống giao tiếp không cần mạng. Với bản web, hãy mở app một lần khi có mạng và chờ Cài đặt → Dữ liệu báo "Đã sẵn sàng dùng khi không có mạng".

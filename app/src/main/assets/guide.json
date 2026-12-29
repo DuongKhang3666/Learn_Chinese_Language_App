@@ -10,7 +10,7 @@
       ] },
       { "p": "Bận quá thì chỉ cần ôn tập. Bỏ bài mới vài hôm không sao, bỏ ôn thì từ cũ dồn lại và dễ quên." },
       { "p": "Đã biết một phần tiếng Trung? Vào Lộ trình, mở đúng cấp của bạn rồi học từ đó, các bài không bị khoá. Học xong bài nào thì app gợi ý tiếp từ bài đó." },
-      { "go": [["Nhập môn Pinyin", "Thanh điệu, thanh mẫu, vận mẫu", "/pinyin"], ["Lộ trình", "Chọn cấp và bài để học", "/course"], ["Đổi số từ mới mỗi ngày", "Cài đặt", "/settings"]] }
+      { "go": [["Nhập môn Pinyin", "Thanh điệu, thanh mẫu, vận mẫu", "/pinyin"], ["Lộ trình", "Chọn cấp và bài để học", "/course"], ["Đổi số từ mới mỗi ngày", "Cài đặt, phần Học tập", "/settings/hoc"]] }
     ]
   },
   {
@@ -85,14 +85,14 @@
       { "only": "web", "p": "Tiến độ nằm trong trình duyệt của máy này. Xoá dữ liệu trình duyệt hoặc xoá app khỏi màn hình chính là mất." },
       { "p": "Muốn chuyển sang máy khác:" },
       { "steps": [
-        "Ở máy cũ, vào Cài đặt, bấm Sao lưu để tạo một file.",
+        "Ở máy cũ, vào Cài đặt, mở phần Dữ liệu, bấm Sao lưu để tạo một file.",
         "Gửi file đó sang máy mới.",
-        "Ở máy mới, vào Cài đặt, bấm Khôi phục rồi chọn file."
+        "Ở máy mới, vào Cài đặt, mở phần Dữ liệu, bấm Khôi phục rồi chọn file."
       ] },
       { "p": "File dùng chung cho Android, iPhone và máy tính. Khôi phục sẽ thay toàn bộ tiến độ đang có trên máy đó. Điểm thi thử không nằm trong file." },
       { "only": "android", "p": "App học được khi không có mạng ngay sau khi cài. Riêng Luyện nói cần máy có gói nhận giọng nói tiếng Trung ngoại tuyến." },
       { "only": "web", "p": "Mở app lần đầu khi có mạng để tải dữ liệu, sau đó học được khi mất mạng. Luyện nói thường vẫn cần mạng. Trên iPhone nên thêm app vào màn hình chính bằng Safari." },
-      { "go": [["Sao lưu và khôi phục", "Cài đặt, phần Dữ liệu", "/settings"]] }
+      { "go": [["Sao lưu và khôi phục", "Cài đặt, phần Dữ liệu", "/settings/dulieu"]] }
     ]
   },
   {
@@ -100,17 +100,17 @@
     "blocks": [
       { "p": "Từ đơn phần lớn có giọng người thật. Câu và bài đọc dùng giọng đọc của máy, nên máy cần có giọng tiếng Trung." },
       { "only": "android", "steps": [
-        "Tăng âm lượng, rồi vào Cài đặt của app, bấm Nghe thử.",
+        "Tăng âm lượng, rồi vào Cài đặt của app, mở phần Phát âm, bấm Nghe thử.",
         "Không có tiếng thì bấm Tải giọng, chọn tiếng Trung phổ thông.",
         "Vẫn không được thì bấm Cài \"Dịch vụ lời nói của Google\", cài xong mở lại app."
       ] },
       { "only": "web", "steps": [
-        "Tăng âm lượng và tắt chế độ im lặng, rồi vào Cài đặt của app, bấm Nghe thử.",
+        "Tăng âm lượng và tắt chế độ im lặng, rồi vào Cài đặt của app, mở phần Phát âm, bấm Nghe thử.",
         "iPhone: mở Cài đặt của máy, vào Trợ năng, Nội dung được đọc, Giọng nói, Tiếng Trung rồi tải giọng Tingting.",
         "Android: cài giọng tiếng Trung phổ thông cho Dịch vụ lời nói của Google.",
         "Tải xong thì đóng hẳn app rồi mở lại."
       ] },
-      { "go": [["Mở Cài đặt", "Phần Phát âm", "/settings"]] }
+      { "go": [["Mở Cài đặt", "Phần Phát âm", "/settings/giong"]] }
     ]
   }
 ]

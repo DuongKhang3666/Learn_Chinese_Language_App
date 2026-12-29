@@ -919,10 +919,6 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 .block-text { display: block; }
 
 /* ---- Danh mục "Thêm", chủ đề ---- */
-.menu-list { padding: 4px 0; }
-.menu-list > * + * { margin-top: 0; }
-.menu-list .list-row { min-height: 68px; gap: 14px; }
-.menu-list .list-row:last-child { border-bottom: 0; }
 .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .topic-tile { display: flex; flex-direction: column; gap: 6px; padding: 14px; }
 .topic-tile > * + * { margin-top: 0; }
@@ -1015,6 +1011,15 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 .set-tile.done { background: var(--secondary-c); border-color: transparent; color: var(--on-secondary-c); }
 .set-tile.next { border-color: var(--primary); background: var(--primary-c); color: var(--on-primary-c); }
 .fold-list .list-row { border-bottom: 0; border-top: 1px solid var(--outline-v); padding-left: 24px; }
+.fold-list .fold-list .list-row { padding-left: 36px; }
+.fold-sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* Nội dung chữ, nút, biểu đồ xổ ra dưới tiêu đề. */
+.fold-pad { padding: 4px 16px 16px; }
+.fold-pad > * + * { margin-top: 10px; }
+.fold-pad > .topic-grid .topic-tile { background: var(--surface-low); box-shadow: none; }
+.round > .fold > div > .unit:first-child { border-top: 1px solid var(--outline-v); }
+.round .unit-head { padding-left: 28px; }
+.round > .unit-head { padding-left: 16px; }
 .turn { transition: transform var(--mid) var(--out); }
 .turn.on { transform: rotate(180deg); }
 

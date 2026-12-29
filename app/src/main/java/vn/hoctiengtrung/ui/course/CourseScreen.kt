@@ -1,16 +1,14 @@
 package vn.hoctiengtrung.ui.course
 
+import vn.hoctiengtrung.ui.components.FoldRow
+import vn.hoctiengtrung.data.splitRound
 import vn.hoctiengtrung.ui.components.Chevron
 import androidx.compose.ui.zIndex
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.draw.rotate
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.animateFloatAsState
 import vn.hoctiengtrung.ui.components.Ring
-import vn.hoctiengtrung.ui.components.Motion
 import vn.hoctiengtrung.ui.theme.extraColors
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -43,7 +41,6 @@ import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -86,19 +83,22 @@ private val levelDescriptions = mapOf(
 )
 
 /** Một chặng: vài bài từ vựng cùng chủ đề, kèm bài ngữ pháp / bài đọc đứng sau chúng. */
-private class PathUnit(val key: String, val no: Int, val title: String) {
+private class PathUnit(val key: String, val no: Int, val title: String, /** Từ HSK 4 các chặng gom thành vòng (HSK 7–9 có 60 chặng). */ val round: String) {
     val items = ArrayList<PathItem>()
-    val lessonRange: String
-        get() {
-            val ls = items.filterIsInstance<PathItem.Vocab>()
-            return if (ls.size > 1) "Bài ${ls.first().lesson}–${ls.last().lesson}" else "Bài ${ls.firstOrNull()?.lesson}"
-        }
+}
+
+private fun lessonRange(items: List<PathItem>): String {
+    val ls = items.filterIsInstance<PathItem.Vocab>()
+    return if (ls.size > 1) "Bài ${ls.first().lesson}–${ls.last().lesson}" else "Bài ${ls.firstOrNull()?.lesson}"
 }
 
 private fun unitsOf(items: List<PathItem>): List<PathUnit> {
     val out = ArrayList<PathUnit>()
     items.forEach { p ->
-        if (p is PathItem.Vocab && out.lastOrNull()?.no != p.unitNo) out += PathUnit("${p.level}-${p.unitNo}", p.unitNo, p.unit)
+        if (p is PathItem.Vocab && out.lastOrNull()?.no != p.unitNo) {
+            val r = splitRound(p.unit)
+            out += PathUnit("${p.level}-${p.unitNo}", p.unitNo, r?.second ?: p.unit, r?.first.orEmpty())
+        }
         out.lastOrNull()?.items?.add(p)
     }
     return out
@@ -119,6 +119,7 @@ fun CourseScreen(nav: Nav) {
     // null = theo mục học tiếp; -1 / "" = người dùng đã thu gọn.
     var levelChoice by rememberSaveable { mutableStateOf<Int?>(null) }
     var unitChoice by rememberSaveable { mutableStateOf<String?>(null) }
+    var roundChoice by rememberSaveable { mutableStateOf<String?>(null) }
     var scrolled by rememberSaveable { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val nextRow = remember { BringIntoViewRequester() }
@@ -132,6 +133,7 @@ fun CourseScreen(nav: Nav) {
     val nextUnit = remember(byLevel, next) { next?.let { n -> byLevel[n.level]?.firstOrNull { n in it.items } } }
     val expanded = levelChoice ?: next?.level ?: 1
     val openUnit = unitChoice ?: nextUnit?.key
+    val openRound = roundChoice ?: nextUnit?.takeIf { it.round.isNotEmpty() }?.let { "${next?.level}-${it.round}" }
 
     // Mở màn hình là thấy ngay chỗ đang học.
     LaunchedEffect(nextUnit) {
@@ -142,6 +144,8 @@ fun CourseScreen(nav: Nav) {
         runCatching { nextRow.bringIntoView() }
     }
 
+    // Có đủ danh sách rồi mới vẽ, để quay lại từ một bài thì còn đúng chỗ đang xem.
+    if (path.isEmpty()) return
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding(),
         state = listState,
@@ -211,25 +215,37 @@ fun CourseScreen(nav: Nav) {
                     }
                     Chevron(open)
                 }
+                val unitView: @Composable (PathUnit) -> Unit = { u ->
+                    val openU = openUnit == u.key
+                    HorizontalDivider()
+                    UnitHeader(u, u.items.count { repo.isDone(it, done, flagSet) }, isNext = u === nextUnit, open = openU) {
+                        unitChoice = if (openU) "" else u.key
+                    }
+                    AnimatedVisibility(openU) {
+                        Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 12.dp)) {
+                            u.items.forEachIndexed { i, p ->
+                                val isNext = p == next
+                                PathRow(
+                                    p, repo.isDone(p, done, flagSet), isNext, prevDone = u.items.getOrNull(i - 1)?.let { repo.isDone(it, done, flagSet) },
+                                    known = if (p is PathItem.Vocab) learned[p.level to p.lesson] ?: 0 else 0,
+                                    modifier = if (isNext) Modifier.bringIntoViewRequester(nextRow) else Modifier,
+                                ) { nav.go(Routes.item(p)) }
+                            }
+                        }
+                    }
+                }
                 AnimatedVisibility(open) {
                     Column {
                         PathLegend()
-                        units.forEach { u ->
-                            val openU = openUnit == u.key
-                            HorizontalDivider()
-                            UnitHeader(u, u.items.count { repo.isDone(it, done, flagSet) }, isNext = u === nextUnit, open = openU) {
-                                unitChoice = if (openU) "" else u.key
-                            }
-                            AnimatedVisibility(openU) {
-                                Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 12.dp)) {
-                                    u.items.forEachIndexed { i, p ->
-                                        val isNext = p == next
-                                        PathRow(
-                                            p, repo.isDone(p, done, flagSet), isNext, prevDone = u.items.getOrNull(i - 1)?.let { repo.isDone(it, done, flagSet) },
-                                            known = if (p is PathItem.Vocab) learned[p.level to p.lesson] ?: 0 else 0,
-                                            modifier = if (isNext) Modifier.bringIntoViewRequester(nextRow) else Modifier,
-                                        ) { nav.go(Routes.item(p)) }
-                                    }
+                        units.groupBy { it.round.ifEmpty { it.key } }.forEach { (name, us) ->
+                            if (us[0].round.isEmpty()) unitView(us[0])
+                            else {
+                                val key = "$level-$name"
+                                val items = us.flatMap { it.items }
+                                val n = items.count { repo.isDone(it, done, flagSet) }
+                                HorizontalDivider()
+                                FoldRow(name, "${lessonRange(items)} · ${us.size} chặng · xong $n/${items.size} mục", openRound == key, { roundChoice = if (openRound == key) "" else key }, done = n == items.size) {
+                                    Column(Modifier.padding(start = 8.dp)) { us.forEach { unitView(it) } }
                                 }
                             }
                         }
@@ -276,7 +292,7 @@ private fun UnitHeader(u: PathUnit, doneCount: Int, isNext: Boolean, open: Boole
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(u.title.ifEmpty { "Chặng ${u.no}" }, style = MaterialTheme.typography.titleSmall)
-            Text("${u.lessonRange} · xong $doneCount/${u.items.size} mục", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+            Text("${lessonRange(u.items)} · xong $doneCount/${u.items.size} mục", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
         }
         Chevron(open)
     }

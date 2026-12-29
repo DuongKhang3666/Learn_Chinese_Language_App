@@ -141,4 +141,18 @@ test('Hướng dẫn sử dụng: nút nào cũng mở được màn có thật'
   const links = guide.flatMap((s) => s.blocks).flatMap((b) => b.go ?? []).map((g) => g[2])
   assert.ok(links.length > 15)
   assert.deepEqual(links.filter((l) => !match(l)), [])
+  // Đường dẫn vào thẳng một phần của Cài đặt: phần đó phải có thật.
+  const { readFileSync } = await import('node:fs')
+  const settings = readFileSync(new URL('../src/screens/Settings.tsx', import.meta.url), 'utf8')
+  assert.deepEqual(links.filter((l) => l.startsWith('/settings/') && !settings.includes(`head('${l.slice(10)}')`)), [])
+})
+
+test('Gom danh sách: chủ đề, vòng, đoạn đều nhau', async () => {
+  const F = await app.load('folds')
+  assert.deepEqual([1, 4, 5, 9, 10, 13, 14, 18, 19, 22, 23, 28].map(F.topicFamily), ['Con người, cảm xúc', 'Đời sống hằng ngày', 'Học tập, công việc', 'Văn hoá, xã hội', 'Giao tiếp, hành động', 'Mô tả, nối ý'].flatMap((x) => [x, x]))
+  assert.deepEqual(F.splitRound('Vòng 2 · Đời sống hằng ngày'), ['Vòng 2', 'Đời sống hằng ngày'])
+  assert.equal(F.splitRound('Chào hỏi, làm quen'), null)
+  assert.deepEqual(F.evenRanges(38, 10), [[0, 9], [9, 19], [19, 28], [28, 38]])
+  assert.deepEqual(F.evenRanges(7, 10), [[0, 7]])
+  assert.deepEqual(F.groupInOrder([3, 1, 3, 2, 1], (x) => x), [[3, [3, 3]], [1, [1, 1]], [2, [2]]])
 })

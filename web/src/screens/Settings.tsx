@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { BookOpenText, ChartLine, CircleCheck, CircleHelp, ChevronRight, Bookmark, TriangleAlert, FileText, Tags, ListChecks, ListTree, Headphones, Shuffle, Trophy, PenLine, Shapes, Split, SearchX, Ear, MessagesSquare, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
+import { GraduationCap, Info, Palette, Save, UserRound, Volume2, BookOpenText, ChartLine, CircleCheck, CircleHelp, ChevronRight, Bookmark, TriangleAlert, FileText, Tags, ListChecks, ListTree, Headphones, Shuffle, Trophy, PenLine, Shapes, Split, SearchX, Ear, MessagesSquare, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
 import { audioPacks, refreshSavedPacks, savedPacks, savePack } from '../data/audio'
 import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
@@ -8,15 +8,23 @@ import { settings, updateSettings } from '../data/settings'
 import { refreshVoice, speak, ttsStatus, ttsVoiceName, zhVoiceList } from '../data/tts'
 import { persistent } from '../data/user'
 import { Card, Chip, Dialog, Page, Segmented, Slider, Switch, toast } from '../ui/components'
+import { FoldCard, useFolds } from '../ui/groups'
 import { nav } from '../ui/router'
 
 declare const __APP_VERSION__: string
 
-export function Settings() {
+const THEMES = [{ id: 0, label: 'Theo máy' }, { id: 1, label: 'Sáng' }, { id: 2, label: 'Tối' }]
+
+/** part: phần mở sẵn khi vào từ nơi khác (hoc, giong, dulieu). */
+export function Settings({ part = '' }: { part?: string }) {
   const s = settings.value
   const fileRef = useRef<HTMLInputElement>(null)
   const [pending, setPending] = useState<string | null>(null)
   const status = ttsStatus.value
+  const folds = useFolds(`settings${part}`, () => (part ? [part] : []))
+  const head = (id: string) => ({ on: folds.has(id), onToggle: () => folds.toggle(id), pad: true })
+  const backupDays = daysSinceBackup()
+  const voiceSub = status === 'ready' ? `Sẵn sàng, tốc độ ${s.ttsRate.toFixed(1).replace('.', ',')}×` : status === 'loading' ? 'Đang tìm giọng đọc…' : status === 'missing' ? 'Chưa có giọng tiếng Trung' : 'Trình duyệt không hỗ trợ đọc văn bản'
 
   const onFile = async (e: Event) => {
     const input = e.target as HTMLInputElement
@@ -27,8 +35,7 @@ export function Settings() {
 
   return (
     <Page title="Cài đặt">
-      <h2 class="section-title">Học tập</h2>
-      <Card>
+      <FoldCard {...head('hoc')} title="Học tập" sub={`${s.newPerDay} từ mới mỗi ngày, mức ghi nhớ ${Math.round(s.retention * 100)}%`} mark={<span class="icon-circle"><GraduationCap /></span>}>{() => <>
         <div>Số từ mới mỗi ngày: <b>{s.newPerDay}</b></div>
         <Slider label="Số từ mới mỗi ngày" value={s.newPerDay} min={5} max={40} step={5} onInput={(v) => updateSettings({ newPerDay: v })} />
         <div>Mức ghi nhớ mong muốn: <b>{Math.round(s.retention * 100)}%</b></div>
@@ -37,10 +44,9 @@ export function Settings() {
         <Switch label="Hiện âm Hán Việt" checked={s.showHanViet} onChange={(v) => updateSettings({ showHanViet: v })} />
         <Switch label="Tô màu pinyin theo thanh điệu" checked={s.toneColors} onChange={(v) => updateSettings({ toneColors: v })} />
         {'vibrate' in navigator && <Switch label="Rung nhẹ khi trả lời" checked={s.haptics} onChange={(v) => updateSettings({ haptics: v })} />}
-      </Card>
+      </>}</FoldCard>
 
-      <h2 class="section-title">Phát âm</h2>
-      <Card>
+      <FoldCard {...head('giong')} title="Phát âm" sub={voiceSub} mark={<span class={`icon-circle ${status === 'ready' || status === 'loading' ? '' : 'tertiary'}`}><Volume2 /></span>}>{() => <>
         <div class="row gap">
           {status === 'ready' && <><CircleCheck size={20} color="var(--ok, var(--secondary))" /> <span>Sẵn sàng · {ttsVoiceName.value}</span></>}
           {status === 'loading' && 'Đang tìm giọng đọc…'}
@@ -69,15 +75,13 @@ export function Settings() {
           Thiếu giọng? iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung → tải "Tingting" (bản Nâng cao nghe tự nhiên hơn).
           Android: cài giọng Trung (Phổ thông) cho "Dịch vụ lời nói của Google".
         </p>
-      </Card>
+      </>}</FoldCard>
 
-      <h2 class="section-title">Giao diện</h2>
-      <Card>
-        <Segmented value={s.theme} options={[{ id: 0, label: 'Theo máy' }, { id: 1, label: 'Sáng' }, { id: 2, label: 'Tối' }]} onChange={(v) => updateSettings({ theme: v })} />
-      </Card>
+      <FoldCard {...head('giaodien')} title="Giao diện" sub={THEMES[s.theme].label} mark={<span class="icon-circle"><Palette /></span>}>{() => (
+        <Segmented value={s.theme} options={THEMES} onChange={(v) => updateSettings({ theme: v })} />
+      )}</FoldCard>
 
-      <h2 class="section-title">Dữ liệu</h2>
-      <Card>
+      <FoldCard {...head('dulieu')} title="Dữ liệu" sub={backupDays === null ? 'Chưa sao lưu lần nào' : backupDays === 0 ? 'Đã sao lưu hôm nay' : `Sao lưu gần nhất: ${backupDays} ngày trước`} mark={<span class="icon-circle"><Save /></span>}>{() => <>
         <div class="row gap">
           {offlineReady.value
             ? <><CircleCheck size={20} color="var(--ok, var(--secondary))" /> <span class="grow">Đã sẵn sàng dùng khi không có mạng</span></>
@@ -89,7 +93,7 @@ export function Settings() {
         </p>
         <p class="small">
           {(() => {
-            const d = daysSinceBackup()
+            const d = backupDays
             if (d === null) return <b>Chưa sao lưu lần nào.</b>
             const when = new Date(s.lastBackupAt).toLocaleDateString('vi-VN')
             return <>Lần sao lưu gần nhất: <b>{when}</b> ({d === 0 ? 'hôm nay' : `${d} ngày trước`}).</>
@@ -105,13 +109,14 @@ export function Settings() {
           <button type="button" class="btn outlined" onClick={() => fileRef.current?.click()}>Khôi phục</button>
           <input ref={fileRef} type="file" accept="application/json,.json,text/plain" hidden onChange={onFile} />
         </div>
-      </Card>
+      </>}</FoldCard>
 
-      <h2 class="section-title">Nguồn dữ liệu</h2>
+      <FoldCard {...head('nguon')} title="Nguồn dữ liệu" sub="Đề cương, từ điển, câu, hình và giọng đọc" mark={<span class="icon-circle"><Info /></span>}>{() => (
       <p class="small muted">
         Đề cương HSK 2025: ofou/hsk (MIT), theo chinesetest.cn · Dữ liệu từ: complete-hsk-vocabulary (MIT) · Từ điển Trung–Việt: CVDICT (CC BY-SA 4.0) · Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan ·
         Hình minh hoạ: Fluent Emoji của Microsoft (MIT), ảnh chụp từ Wikimedia Commons (CC0, phạm vi công cộng) · Câu ví dụ: Tatoeba (CC BY 2.0 FR) · Nét viết: Make Me a Hanzi (Arphic Public License) · Cấu tạo chữ: Make Me a Hanzi, từ Unihan và CJKlib (LGPL) · Giọng người thật: audio-cmn của Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez (CC BY-SA 4.0) · Cấu trúc đề thi: 汉考国际 (chinesetest.cn), câu hỏi do app tự soạn · Ôn tập: thuật toán FSRS-5.
       </p>
+      )}</FoldCard>
       <p class="small muted center">Phiên bản {__APP_VERSION__}</p>
 
       {pending !== null && (
@@ -152,13 +157,14 @@ function VoicePacks() {
   )
 }
 
-const GROUPS: { title: string; tone: string; items: [ComponentChildren, string, string, string][] }[] = [
-  { title: 'Của tôi', tone: 'tertiary', items: [
+type Item = [icon: ComponentChildren, title: string, sub: string, to: string]
+const GROUPS: { title: string; tone: string; icon: ComponentChildren; items: Item[] }[] = [
+  { title: 'Của tôi', tone: 'tertiary', icon: <UserRound />, items: [
     [<ChartLine />, 'Thống kê', 'Chuỗi ngày học, số từ đã thuộc, huy hiệu', '/stats'],
     [<TriangleAlert />, 'Từ hay quên', 'Ôn riêng hoặc tạm ẩn từ đã quên nhiều lần', '/leeches'],
     [<Bookmark />, 'Từ của tôi', 'Từ bạn tự thêm khi gặp ngoài đời', '/mywords'],
   ] },
-  { title: 'Từ và chữ', tone: '', items: [
+  { title: 'Từ và chữ', tone: '', icon: <BookOpenText />, items: [
     [<Tags />, 'Từ vựng theo chủ đề', 'Ăn uống, công việc, cảm xúc… của mọi cấp', '/topics'],
     [<ListChecks />, 'Trắc nghiệm', 'Mọi từ của từng cấp chia thành bài 10 từ, nhớ điểm', '/quiz'],
     [<Shapes />, 'Bộ thủ', '214 bộ, chữ cùng bộ và bài luyện', '/radicals'],
@@ -167,45 +173,49 @@ const GROUPS: { title: string; tone: string; items: [ComponentChildren, string, 
     [<BookOpenText />, 'Ngữ pháp', 'Mục lục theo cấp HSK, từng chặng một', '/grammar'],
     [<Mic />, 'Nhập môn Pinyin', 'Thanh điệu, thanh mẫu, vận mẫu, luyện nghe', '/pinyin'],
   ] },
-  { title: 'Đọc và viết câu', tone: 'secondary', items: [
+  { title: 'Đọc và viết câu', tone: 'secondary', icon: <NotebookPen />, items: [
     [<FileText />, 'Bài đọc', '341 bài theo cấp HSK và thể loại, có câu hỏi', '/readings'],
     [<Shuffle />, 'Luyện câu', 'Theo cấp HSK, chủ đề: sắp xếp, điền từ, nghe, đọc', '/sentences'],
     [<ListTree />, 'Bài tập ngữ pháp', 'Điền từ, sắp xếp, đọc, nghe theo từng chặng', '/grammar-practice'],
     [<SearchX />, 'Tìm chỗ sai', '314 câu mắc lỗi thường gặp, kèm lý do', '/mistakes'],
     [<NotebookPen />, 'Viết câu', 'Theo cấp HSK, chủ đề: ghép gợi ý, dịch, đặt câu', '/sentencewriting'],
   ] },
-  { title: 'Nghe và nói', tone: 'secondary', items: [
+  { title: 'Nghe và nói', tone: 'secondary', icon: <Headphones />, items: [
     [<Headphones />, 'Nghe đoạn văn', '341 bài nghe theo cấp HSK và thể loại, có câu hỏi', '/listen'],
     [<Ear />, 'Nghe chép', 'Theo cấp HSK, chủ đề: nghe rồi viết lại câu', '/dictation'],
     [<MessagesSquare />, 'Tình huống giao tiếp', '94 hội thoại từ HSK 1 đến 7–9, có đóng vai', '/situations'],
     [<Speech />, 'Luyện nói', 'Theo cấp HSK, chủ đề: đọc to, máy chấm từng chữ', '/speaking'],
   ] },
-  { title: 'Thi và cài đặt', tone: 'plum', items: [
+  { title: 'Thi thử', tone: 'plum', icon: <Trophy />, items: [
     [<Trophy />, 'Thi thử HSK', 'Đề theo cấu trúc HSK mới, tính giờ, chấm điểm', '/exam'],
     [<Mic />, 'Thi nói', '12 đề HSK 3–6: tính giờ, ghi âm, tự chấm', '/speak-exam'],
-    [<SettingsIcon />, 'Cài đặt', 'Giọng đọc, sao lưu, giao diện', '/settings'],
-    [<CircleHelp />, 'Hướng dẫn sử dụng', 'Học mỗi ngày thế nào, nên luyện mục nào', '/guide'],
   ] },
 ]
+const LAST: Item[] = [
+  [<SettingsIcon />, 'Cài đặt', 'Giọng đọc, sao lưu, giao diện', '/settings'],
+  [<CircleHelp />, 'Hướng dẫn sử dụng', 'Học mỗi ngày thế nào, nên luyện mục nào', '/guide'],
+]
 
+const ItemRow = ({ item: [icon, title, sub, to], tone }: { item: Item; tone: string }) => (
+  <button type="button" class="list-row" onClick={() => nav.go(to)}>
+    <span class={`icon-circle ${tone}`}>{icon}</span>
+    <span class="grow"><span class="title-m block">{title}</span><span class="small muted block">{sub}</span></span>
+    <ChevronRight size={20} class="muted" aria-hidden="true" />
+  </button>
+)
+
+/** Mỗi nhóm một dòng, bấm thì xổ ra; nhóm hay dùng mở sẵn cho lần sau. */
 export function More() {
+  const folds = useFolds('more', () => [], true)
   return (
     <main class="page-body tab-page">
       <h1 class="headline">Thêm</h1>
       {GROUPS.map((g) => (
-        <section key={g.title}>
-          <h2 class="section-title">{g.title}</h2>
-          <Card class="menu-list mt8">
-            {g.items.map(([icon, title, sub, to]) => (
-              <button type="button" class="list-row" key={to} onClick={() => nav.go(to)}>
-                <span class={`icon-circle ${g.tone}`}>{icon}</span>
-                <span class="grow"><span class="title-m block">{title}</span><span class="small muted block">{sub}</span></span>
-                <ChevronRight size={20} class="muted" aria-hidden="true" />
-              </button>
-            ))}
-          </Card>
-        </section>
+        <FoldCard key={g.title} title={g.title} sub={g.items.map((x) => x[1]).join(', ')} mark={<span class={`icon-circle ${g.tone}`}>{g.icon}</span>} on={folds.has(g.title)} onToggle={() => folds.toggle(g.title)}>
+          {() => <div class="fold-list">{g.items.map((x) => <ItemRow key={x[3]} item={x} tone={g.tone} />)}</div>}
+        </FoldCard>
       ))}
+      <Card class="word-group">{LAST.map((x) => <ItemRow key={x[3]} item={x} tone="" />)}</Card>
     </main>
   )
 }

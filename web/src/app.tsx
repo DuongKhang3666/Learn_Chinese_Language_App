@@ -82,6 +82,7 @@ const SCREENS: Screen[] = [
   ['/stats', () => <Stats />],
   ['/leeches', () => <Leeches />],
   ['/settings', () => <Settings />],
+  ['/settings/:part', (p) => <Settings key={p.part} part={p.part} />],
   ['/guide', () => <Guide />],
 ]
 

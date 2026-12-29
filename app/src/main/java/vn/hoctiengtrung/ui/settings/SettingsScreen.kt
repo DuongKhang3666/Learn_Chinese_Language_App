@@ -1,5 +1,17 @@
 package vn.hoctiengtrung.ui.settings
 
+import vn.hoctiengtrung.ui.components.FoldCard
+import vn.hoctiengtrung.ui.components.Folds
+import vn.hoctiengtrung.ui.components.rememberFolds
+import vn.hoctiengtrung.ui.components.IconCircle
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.School
 import vn.hoctiengtrung.ui.components.Segmented
 import vn.hoctiengtrung.ui.theme.extraColors
 import androidx.compose.material3.Icon
@@ -51,13 +63,12 @@ import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.components.BackTopBar
 import vn.hoctiengtrung.ui.components.LocalContainer
 import vn.hoctiengtrung.ui.components.LocalSettings
-import vn.hoctiengtrung.ui.components.SectionCard
-import vn.hoctiengtrung.ui.components.SectionTitle
 import java.time.LocalDate
 
+/** [part]: phần mở sẵn khi vào từ nơi khác (hoc, giong, dulieu). */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-fun SettingsScreen(nav: Nav) {
+fun SettingsScreen(nav: Nav, part: String = "") {
     val container = LocalContainer.current
     val s = LocalSettings.current
     val scope = rememberCoroutineScope()
@@ -66,6 +77,9 @@ fun SettingsScreen(nav: Nav) {
     val ttsStatus by speaker.status.collectAsState()
     val engine by speaker.engineName.collectAsState()
     var pendingImport by remember { mutableStateOf<String?>(null) }
+
+    val networkOnly by speaker.networkOnly.collectAsState()
+    val folds = rememberFolds { listOfNotNull(part.ifEmpty { null }) }
 
     fun update(f: (AppSettings) -> AppSettings) = scope.launch { container.settings.update(f) }
 
@@ -94,10 +108,9 @@ fun SettingsScreen(nav: Nav) {
     Scaffold(topBar = { BackTopBar("Cài đặt", onBack = { nav.back() }) }) { padding ->
         Column(
             Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SectionTitle("Học tập")
-            SectionCard {
+            Part(folds, "hoc", "Học tập", "${s.newPerDay} từ mới mỗi ngày, mức ghi nhớ ${(s.retention * 100).toInt()}%", Icons.Filled.School) {
                 Text("Số từ mới mỗi ngày: ${s.newPerDay}", style = MaterialTheme.typography.bodyLarge)
                 Slider(s.newPerDay.toFloat(), { v -> update { it.copy(newPerDay = v.toInt()) } }, valueRange = 5f..40f, steps = 6)
                 Text("Mức ghi nhớ mong muốn: ${(s.retention * 100).toInt()}%", style = MaterialTheme.typography.bodyLarge)
@@ -111,10 +124,13 @@ fun SettingsScreen(nav: Nav) {
                 ToggleRow("Rung nhẹ khi trả lời", s.haptics) { v -> update { it.copy(haptics = v) } }
             }
 
-            SectionTitle("Phát âm")
-            SectionCard {
+            Part(folds, "giong", "Phát âm", when (ttsStatus) {
+                    Speaker.Status.READY -> if (networkOnly) "Giọng đọc đang cần mạng" else "Sẵn sàng, tốc độ ${"%.1f".format(s.ttsRate)}×"
+                    Speaker.Status.LOADING -> "Đang khởi động giọng đọc…"
+                    Speaker.Status.MISSING_DATA -> "Chưa có giọng tiếng Trung"
+                    Speaker.Status.UNAVAILABLE -> "Máy chưa có công cụ đọc văn bản"
+                }, Icons.AutoMirrored.Filled.VolumeUp) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    val networkOnly by speaker.networkOnly.collectAsState()
                     val ready = ttsStatus == Speaker.Status.READY && !networkOnly
                     if (ttsStatus != Speaker.Status.LOADING) Icon(
                         if (ready) Icons.Filled.CheckCircle else Icons.Filled.Warning, contentDescription = null,
@@ -122,7 +138,7 @@ fun SettingsScreen(nav: Nav) {
                     )
                 Text(
                     when (ttsStatus) {
-                        Speaker.Status.READY -> if (speaker.networkOnly.collectAsState().value) "Giọng đọc đang cần mạng · $engine" else "Sẵn sàng · $engine"
+                        Speaker.Status.READY -> if (networkOnly) "Giọng đọc đang cần mạng · $engine" else "Sẵn sàng · $engine"
                         Speaker.Status.LOADING -> "Đang khởi động giọng đọc…"
                         Speaker.Status.MISSING_DATA -> "Chưa có giọng tiếng Trung"
                         Speaker.Status.UNAVAILABLE -> "Máy chưa có công cụ đọc văn bản"
@@ -161,8 +177,7 @@ fun SettingsScreen(nav: Nav) {
                 TextButton(onClick = { speaker.openTtsSettings() }) { Text("Mở cài đặt giọng nói của máy") }
             }
 
-            SectionTitle("Nhắc học")
-            SectionCard {
+            Part(folds, "nhac", "Nhắc học", if (s.reminderEnabled) "Mỗi ngày lúc %02d:%02d".format(s.reminderHour, s.reminderMinute) else "Đang tắt", Icons.Filled.Notifications) {
                 ToggleRow("Nhắc học mỗi ngày", s.reminderEnabled) { v ->
                     if (v && Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                     update { it.copy(reminderEnabled = v) }
@@ -175,13 +190,11 @@ fun SettingsScreen(nav: Nav) {
                 }
             }
 
-            SectionTitle("Giao diện")
-            SectionCard {
-                Segmented(listOf("Theo máy", "Sáng", "Tối"), s.theme) { i -> update { it.copy(theme = i) } }
+            Part(folds, "giaodien", "Giao diện", THEMES[s.theme], Icons.Filled.Palette) {
+                Segmented(THEMES, s.theme) { i -> update { it.copy(theme = i) } }
             }
 
-            SectionTitle("Dữ liệu")
-            SectionCard {
+            Part(folds, "dulieu", "Dữ liệu", "Sao lưu, khôi phục, chuyển sang máy khác", Icons.Filled.Save) {
                 Text(
                     "Sao lưu tiến độ ra file để chuyển sang máy mới hoặc phòng khi cài lại app.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -192,7 +205,7 @@ fun SettingsScreen(nav: Nav) {
                 }
             }
 
-            SectionTitle("Nguồn dữ liệu")
+            Part(folds, "nguon", "Nguồn dữ liệu", "Đề cương, từ điển, câu, hình và giọng đọc", Icons.Filled.Info) {
             Text(
                 "Đề cương HSK 2025: ofou/hsk (MIT), theo chinesetest.cn · Dữ liệu từ: complete-hsk-vocabulary (MIT) · Từ điển Trung–Việt: CVDICT (CC BY-SA 4.0) · " +
                     "Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan · Câu ví dụ: Tatoeba (CC BY 2.0 FR) · " +
@@ -200,7 +213,7 @@ fun SettingsScreen(nav: Nav) {
                     "Cấu trúc đề thi: 汉考国际 (chinesetest.cn), câu hỏi do app tự soạn · Ôn tập: thuật toán FSRS-5.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Modifier.padding(8.dp))
+            }
         }
     }
 
@@ -222,6 +235,14 @@ fun SettingsScreen(nav: Nav) {
             dismissButton = { TextButton(onClick = { pendingImport = null }) { Text("Huỷ") } },
         )
     }
+}
+
+private val THEMES = listOf("Theo máy", "Sáng", "Tối")
+
+@Composable
+private fun Part(folds: Folds, id: String, title: String, sub: String, icon: ImageVector, content: @Composable ColumnScope.() -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    FoldCard(title, sub, id in folds, { folds.toggle(id) }, pad = true, mark = { IconCircle(icon, cs.primary, cs.primaryContainer) }, content = content)
 }
 
 @Composable

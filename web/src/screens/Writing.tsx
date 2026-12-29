@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import { Check, ChevronDown } from 'lucide-preact'
-import type { CharInfo } from '../data/content'
+import type { ComponentChildren } from 'preact'
+import { content, type CharInfo } from '../data/content'
+import { groupInOrder, splitRound } from '../data/folds'
 import * as R from '../data/repo'
 import { userVersion } from '../data/user'
 import { Card, Chip, EmptyState, Page, PinyinText, Progress, Segmented, SpeakButton, Switch } from '../ui/components'
+import { FoldCard, FoldRow, useFolds } from '../ui/groups'
+import { Fold } from '../ui/motion'
 import { nav, useKept } from '../ui/router'
 import { parseStrokes, StrokeAnimation, StrokeQuiz } from './strokes'
 
@@ -32,18 +36,12 @@ const TABS = ['Theo bài HSK', 'HSK viết tay', 'Theo số nét', 'Từ đã h�
 const STROKE_BUCKETS: [number, number][] = [[1, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14, 99]]
 const bucketName = ([a, b]: [number, number]) => (b >= 99 ? `Từ ${a} nét trở lên` : `${a}–${b} nét`)
 
-function groupBy<T, K>(list: T[], key: (t: T) => K): Map<K, T[]> {
-  const m = new Map<K, T[]>()
-  for (const x of list) {
-    const k = key(x)
-    const arr = m.get(k)
-    if (arr) arr.push(x)
-    else m.set(k, [x])
-  }
-  return m
-}
+type IndexState = { tab: number; scroll: number }
 
-type IndexState = { tab: number; open: string[] | null; scroll: number }
+/** Một phần nhỏ trong nhóm: chặng, vòng hoặc số nét. */
+interface Part { key: string; title: string; sub: string; chars: R.WritingChar[]; parts?: Part[]; body?: () => ComponentChildren }
+
+const lessonSpan = (cs: R.WritingChar[]) => (cs[0].lesson === cs[cs.length - 1].lesson ? `Bài ${cs[0].lesson}` : `Bài ${cs[0].lesson}–${cs[cs.length - 1].lesson}`)
 
 function WritingIndex() {
   const v = userVersion.value
@@ -51,14 +49,19 @@ function WritingIndex() {
   const practiced = useMemo(() => R.practicedChars(), [v])
   const learned = useMemo(() => R.learnedChars(), [v])
   const firstTodo = index.find((c) => !practiced.has(c.ch))
-  const [st, set] = useKept<IndexState>('writing-index', () => ({ tab: 0, open: null, scroll: 0 }))
-  // Mặc định mở cấp đang học dở.
-  const open = new Set(st.open ?? (firstTodo ? [`L${firstTodo.level}`] : []))
-  const toggle = (k: string) => {
-    if (open.has(k)) open.delete(k)
-    else open.add(k)
-    set({ open: [...open] })
-  }
+  const [st, set] = useKept<IndexState>('writing-index', () => ({ tab: 0, scroll: 0 }))
+  /** Chữ của một cấp theo chặng trên lộ trình; từ HSK 4 thì vòng rồi mới tới chặng. */
+  const parts = useMemo(() => {
+    const units = new Map(content.lessons().map((l) => [`${l.level}:${l.lesson}`, l] as const))
+    const unit = (c: R.WritingChar) => units.get(`${c.level}:${c.lesson}`)!.unit
+    return new Map(groupInOrder(index, (c) => c.level).map(([level, chars]) => [level, groupInOrder(chars, (c) => splitRound(unit(c))?.[0] ?? unit(c)).map(([name, cs]): Part => {
+      const key = `L${level}-${name}`
+      const inner = splitRound(unit(cs[0])) ? groupInOrder(cs, unit).map(([u, list]): Part => ({ key: `${key}-${u}`, title: splitRound(u)![1], sub: lessonSpan(list), chars: list })) : undefined
+      return { key, title: name, sub: lessonSpan(cs), chars: cs, parts: inner }
+    })] as const))
+  }, [index])
+  // Mặc định mở cấp và chặng đang luyện dở.
+  const folds = useFolds('writing', () => (firstTodo ? [`L${firstTodo.level}`, ...parts.get(firstTodo.level)!.flatMap((p) => [p, ...(p.parts ?? [])]).filter((p) => p.chars.includes(firstTodo)).map((p) => p.key)] : []))
   const pick = (ch: string) => { st.scroll = window.scrollY; nav.go(`/writing/${ch}`) }
 
   // Quay lại từ một chữ: trở về đúng chỗ đang xem.
@@ -82,45 +85,33 @@ function WritingIndex() {
       <div class="chips scroll-row" role="tablist">
         {TABS.map((t, i) => <Chip key={t} selected={st.tab === i} onClick={() => set({ tab: i })}>{t}</Chip>)}
       </div>
-      {st.tab === 0 && [...groupBy(index, (c) => c.level)].map(([level, chars]) => {
-        const key = `L${level}`
+      {st.tab === 0 && [...parts].map(([level, ps]) => {
+        const chars = ps.flatMap((p) => p.chars)
         return (
-          <GroupSection key={key} title={R.levelName(level)} subtitle={`${chars.length} chữ mới · ${new Set(chars.map((c) => c.lesson)).size} bài`}
-            chars={chars} practiced={practiced} open={open.has(key)} onToggle={() => toggle(key)}>
-            {[...groupBy(chars, (c) => c.lesson)].map(([lesson, list]) => (
-              <SubGroup key={lesson} title={`Bài ${lesson} · ${list.length} chữ`} chars={list} practiced={practiced} onPick={pick} />
-            ))}
-          </GroupSection>
+          <GroupSection key={level} id={`L${level}`} title={R.levelName(level)} subtitle={`${chars.length} chữ mới, ${new Set(chars.map((c) => c.lesson)).size} bài`}
+            chars={chars} practiced={practiced} folds={folds} onPick={pick}
+            parts={ps.map((p) => (p.parts ? p : { ...p, body: () => groupInOrder(p.chars, (c) => c.lesson).map(([lesson, list]) => (
+              <SubGroup key={lesson} title={`Bài ${lesson}`} chars={list} practiced={practiced} onPick={pick} />
+            )) }))} />
         )
       })}
       {st.tab === 1 && (
         <>
           <p class="small muted">1.200 chữ đề cương HSK mới yêu cầu viết được bằng tay (từ cấp 2). Chữ còn lại chỉ cần đọc và gõ được.</p>
-          {[...groupBy(index.filter((c) => c.writeLevel > 0), (c) => c.writeLevel)].sort((a, b) => a[0] - b[0]).map(([level, chars]) => {
-            const key = `W${level}`
-            return (
-              <GroupSection key={key} title={R.levelName(level)} subtitle={`${chars.length} chữ viết tay`}
-                chars={chars} practiced={practiced} open={open.has(key)} onToggle={() => toggle(key)}>
-                <CharGrid chars={chars} practiced={practiced} onPick={pick} />
-              </GroupSection>
-            )
-          })}
+          {groupInOrder(index.filter((c) => c.writeLevel > 0), (c) => c.writeLevel).sort((a, b) => a[0] - b[0]).map(([level, chars]) => (
+            <GroupSection key={level} id={`W${level}`} title={R.levelName(level)} subtitle={`${chars.length} chữ viết tay`} chars={chars} practiced={practiced} folds={folds} onPick={pick}
+              parts={STROKE_BUCKETS.map((b) => ({ key: `W${level}-${b[0]}`, title: bucketName(b), sub: '', chars: chars.filter((c) => c.strokes >= b[0] && c.strokes <= b[1]) })).filter((p) => p.chars.length > 0)} />
+          ))}
         </>
       )}
       {st.tab === 2 && (
         <>
           <p class="small muted">Chữ ít nét dễ viết hơn — nên bắt đầu từ nhóm đầu. Trong mỗi nhóm, chữ thông dụng (HSK thấp) đứng trước.</p>
-          {STROKE_BUCKETS.map((range) => {
-            const chars = index.filter((c) => c.strokes >= range[0] && c.strokes <= range[1])
-            if (!chars.length) return null
-            const key = `S${range[0]}`
-            return (
-              <GroupSection key={key} title={bucketName(range)} subtitle={`${chars.length} chữ`}
-                chars={chars} practiced={practiced} open={open.has(key)} onToggle={() => toggle(key)}>
-                {[...groupBy(chars, (c) => c.strokes)].sort((a, b) => a[0] - b[0]).map(([n, list]) => (
-                  <SubGroup key={n} title={`${n} nét · ${list.length} chữ`} chars={list} practiced={practiced} onPick={pick} />
-                ))}
-              </GroupSection>
+          {STROKE_BUCKETS.map((b) => {
+            const chars = index.filter((c) => c.strokes >= b[0] && c.strokes <= b[1])
+            return chars.length > 0 && (
+              <GroupSection key={b[0]} id={`S${b[0]}`} title={bucketName(b)} subtitle={`${chars.length} chữ`} chars={chars} practiced={practiced} folds={folds} onPick={pick}
+                parts={groupInOrder(chars, (c) => c.strokes).sort((x, y) => x[0] - y[0]).map(([n, list]) => ({ key: `S${b[0]}-${n}`, title: `${n} nét`, sub: '', chars: list }))} />
             )
           })}
         </>
@@ -131,25 +122,54 @@ function WritingIndex() {
   )
 }
 
-function GroupSection({ title, subtitle, chars, practiced, open, onToggle, children }: {
-  title: string; subtitle: string; chars: R.WritingChar[]; practiced: Map<string, number>; open: boolean; onToggle: () => void; children: preact.ComponentChildren
+/** Thẻ của một cấp / nhóm số nét: bấm thì xổ ra các phần, mỗi phần xổ tiếp ra lưới chữ. */
+function GroupSection({ id, title, subtitle, chars, parts, practiced, folds, onPick }: {
+  id: string; title: string; subtitle: string; chars: R.WritingChar[]; parts: Part[]; practiced: Map<string, number>; folds: ReturnType<typeof useFolds>; onPick: (ch: string) => void
 }) {
+  const count = (cs: R.WritingChar[]) => cs.filter((c) => practiced.has(c.ch)).length
+  const done = count(chars)
+  const open = folds.has(id)
+  // Mở nhóm là thấy chữ ngay: mở luôn phần đầu tiên chưa luyện hết (kể cả phần con của nó), trừ khi đã có phần đang mở.
+  const first = (ps?: Part[]): string[] => {
+    if (!ps || ps.some((p) => folds.has(p.key))) return []
+    const p = ps.find((x) => count(x.chars) < x.chars.length) ?? ps[0]
+    return [p.key, ...first(p.parts)]
+  }
+  const rows = (ps: Part[]) => (
+    <div class="fold-list">
+      {ps.map((p) => {
+        const n = count(p.chars)
+        return (
+          <FoldRow key={p.key} title={p.title} sub={`${p.sub && `${p.sub}, `}${n ? `đã luyện ${n}/` : ''}${p.chars.length} chữ`.replace(/^đ/, 'Đ')} done={n === p.chars.length} on={folds.has(p.key)} onToggle={() => folds.toggle(p.key, first(p.parts))}>
+            {() => (p.parts ? rows(p.parts) : <div class="fold-pad">{p.body?.() ?? <CharGrid chars={p.chars} practiced={practiced} onPick={onPick} />}</div>)}
+          </FoldRow>
+        )
+      })}
+    </div>
+  )
+  return (
+    <section class="card level-card">
+      <button type="button" class="level-head" aria-expanded={open} onClick={() => folds.toggle(id, first(parts))}>
+        <div class="grow">
+          <div class="level-name">{title}</div>
+          <div class="small muted">{subtitle}</div>
+          <Progress value={done / Math.max(1, chars.length)} />
+          <div class="label">Đã luyện {done}/{chars.length} chữ</div>
+        </div>
+        <ChevronDown class="chev" />
+      </button>
+      <Fold open={open}>{() => rows(parts)}</Fold>
+    </section>
+  )
+}
+
+/** Nhóm chữ gập riêng thành một thẻ (chữ đã học, đã luyện). */
+function CharFold({ id, title, chars, practiced, folds, onPick }: { id: string; title: string; chars: R.WritingChar[]; practiced: Map<string, number>; folds: ReturnType<typeof useFolds>; onPick: (ch: string) => void }) {
   const done = chars.filter((c) => practiced.has(c.ch)).length
   return (
-    <>
-      <section class="card level-card">
-        <button type="button" class="level-head" aria-expanded={open} onClick={onToggle}>
-          <div class="grow">
-            <div class="level-name">{title}</div>
-            <div class="small muted">{subtitle}</div>
-            <Progress value={done / Math.max(1, chars.length)} />
-            <div class="label">Đã luyện {done}/{chars.length} chữ</div>
-          </div>
-          <ChevronDown class="chev" />
-        </button>
-      </section>
-      {open && children}
-    </>
+    <FoldCard pad title={title} sub={`Đã luyện ${done}/${chars.length} chữ`} done={done === chars.length} on={folds.has(id)} onToggle={() => folds.toggle(id)}>
+      {() => <CharGrid chars={chars} practiced={practiced} onPick={onPick} />}
+    </FoldCard>
   )
 }
 
@@ -186,13 +206,13 @@ function CharGrid({ chars, practiced, onPick }: { chars: R.WritingChar[]; practi
 
 function LearnedTab({ index, learned, practiced, onPick }: { index: R.WritingChar[]; learned: Set<string>; practiced: Map<string, number>; onPick: (ch: string) => void }) {
   const chars = index.filter((c) => learned.has(c.ch))
+  const levels = groupInOrder(chars, (c) => c.level)
+  const folds = useFolds('writing-learned', () => levels.slice(0, 1).map(([l]) => `K${l}`))
   if (!chars.length) return <EmptyState title="Chưa có chữ nào" body="Học xong bài từ vựng đầu tiên, các chữ trong bài sẽ xuất hiện ở đây để bạn luyện viết." />
   return (
     <>
       <p class="small muted">{chars.length} chữ trong các từ bạn đã học. Chữ chưa có dấu ✓ là chữ chưa tự viết lần nào.</p>
-      {[...groupBy(chars, (c) => c.level)].map(([level, list]) => (
-        <SubGroup key={level} title={R.levelName(level)} chars={list} practiced={practiced} onPick={onPick} />
-      ))}
+      {levels.map(([level, list]) => <CharFold key={level} id={`K${level}`} title={R.levelName(level)} chars={list} practiced={practiced} folds={folds} onPick={onPick} />)}
     </>
   )
 }
@@ -200,14 +220,15 @@ function LearnedTab({ index, learned, practiced, onPick }: { index: R.WritingCha
 function PracticedTab({ index, practiced, onPick }: { index: R.WritingChar[]; practiced: Map<string, number>; onPick: (ch: string) => void }) {
   const byCh = new Map(index.map((c) => [c.ch, c]))
   const list = [...practiced].sort((a, b) => b[1] - a[1]).flatMap(([ch]) => (byCh.has(ch) ? [byCh.get(ch)!] : []))
-  if (!list.length) return <EmptyState title="Chưa luyện chữ nào" body={'Chọn một chữ, bấm "Tự viết" và viết hết các nét — chữ đó sẽ được lưu ở đây.'} />
   const startOfToday = new Date().setHours(0, 0, 0, 0)
   const today = list.filter((c) => practiced.get(c.ch)! >= startOfToday)
   const earlier = list.filter((c) => practiced.get(c.ch)! < startOfToday)
+  const folds = useFolds('writing-done', () => [today.length ? 'today' : 'earlier'])
+  if (!list.length) return <EmptyState title="Chưa luyện chữ nào" body={'Chọn một chữ, bấm "Tự viết" và viết hết các nét — chữ đó sẽ được lưu ở đây.'} />
   return (
     <>
-      {today.length > 0 && <SubGroup title="Hôm nay" chars={today} practiced={practiced} onPick={onPick} />}
-      {earlier.length > 0 && <SubGroup title="Trước đó (mới nhất trước)" chars={earlier} practiced={practiced} onPick={onPick} />}
+      {today.length > 0 && <CharFold id="today" title="Hôm nay" chars={today} practiced={practiced} folds={folds} onPick={onPick} />}
+      {earlier.length > 0 && <CharFold id="earlier" title="Trước đó, mới nhất đứng trước" chars={earlier} practiced={practiced} folds={folds} onPick={onPick} />}
     </>
   )
 }

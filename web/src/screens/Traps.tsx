@@ -4,7 +4,9 @@ import { content, type Extra } from '../data/content'
 import { confuseData, extraFlag, fillQuestions, isPunct, join, mistakeData, type FillQuestion, type Mistake } from '../data/extras'
 import * as R from '../data/repo'
 import { flags, setFlag, userVersion } from '../data/user'
+import { evenRanges, FOLD_FROM } from '../data/folds'
 import { Card, EmptyState, ExampleRow, Page, PinyinText, SpeakButton } from '../ui/components'
+import { FoldCard, useFolds } from '../ui/groups'
 import { LevelChips, useLevel } from '../ui/level'
 import { Cloze, Fold, Swap, Tick } from '../ui/motion'
 import { nav } from '../ui/router'
@@ -26,19 +28,25 @@ export function ConfuseList() {
   const [level, setLevel] = useLevel(LEVELS)
   const all = useMemo(() => content.extras('cf'), [])
   const rows = all.filter((e) => e.level === level)
+  const parts = evenRanges(rows.length, rows.length > FOLD_FROM ? 10 : FOLD_FROM).map(([a, b]) => ({ name: `Nhóm ${a + 1}–${b}`, rows: rows.slice(a, b) }))
+  // Mở sẵn phần có nhóm chưa làm đúng đầu tiên.
+  const folds = useFolds(`confuse${level}`, () => [(parts.find((p) => !p.rows.every(done)) ?? parts[0]).name])
+  const row = (e: Extra) => (
+    <button type="button" class="list-row" key={e.id} onClick={() => nav.go(`/confuse/${e.id}`)}>
+      <span class="grow"><span class="title-l block" lang="zh-CN">{e.title}</span><span class="small muted block">{confuseData(e).tip}</span></span>
+      <Tick id={extraFlag(e)} done={done(e)} label="Đã làm đúng" />
+      <ChevronRight size={20} class="muted" />
+    </button>
+  )
   return (
     <Page title="Từ dễ nhầm" footer={<button type="button" class="btn filled block lg" onClick={() => nav.go(`/confuse-quiz/l${level}`)}>Luyện 10 câu {R.levelName(level)}</button>}>
       <p class="muted">{all.length} nhóm từ gần nghĩa hay dùng lẫn. Mỗi nhóm có cách phân biệt, ví dụ và câu điền từ.</p>
       <LevelChips value={level} levels={LEVELS} onChange={setLevel} />
-      <Swap on={level}><Card class="word-group">
-        {rows.map((e) => (
-          <button type="button" class="list-row" key={e.id} onClick={() => nav.go(`/confuse/${e.id}`)}>
-            <span class="grow"><span class="title-l block" lang="zh-CN">{e.title}</span><span class="small muted block">{confuseData(e).tip}</span></span>
-            <Tick id={extraFlag(e)} done={done(e)} label="Đã làm đúng" />
-            <ChevronRight size={20} class="muted" />
-          </button>
-        ))}
-      </Card></Swap>
+      <Swap on={level}>{parts.length === 1 ? <Card class="word-group">{rows.map(row)}</Card> : parts.map((p) => (
+        <FoldCard key={p.name} title={p.name} sub={<span lang="zh-CN">{p.rows.map((e) => e.title).join('，')}</span>} done={p.rows.every(done)} on={folds.has(p.name)} onToggle={() => folds.toggle(p.name)}>
+          {() => <div class="fold-list">{p.rows.map(row)}</div>}
+        </FoldCard>
+      ))}</Swap>
     </Page>
   )
 }

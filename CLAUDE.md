@@ -97,6 +97,8 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 - `words.pos` = mã từ loại do `tools/word_class.py` đặt (đề cương trước, nhãn tự động chỉ cho từ cấp 8; sửa từ xếp sai ở `FIXED`). Thêm mã thì thêm tên ở cả hai file Browse.
 - `TOPIC_ICONS` (theo id chủ đề) có ở `TopicScreen.kt` và `Topics.tsx`. Phông Lexend tạo bằng `tools/build_font.py` (tự ghép dấu pinyin thanh 3).
 
+- **Trang dài thì gập lại**: quá khoảng 2 màn hình (danh sách trên 16 dòng) thì chia thành các dòng tiêu đề, bấm mới xổ nội dung. Dùng `FoldCard` / `FoldRow` + `rememberFolds` (`ui/components/Groups.kt`) = `useFolds` (`web/src/ui/groups.tsx`), chia nhóm bằng `data/Folds.kt` = `web/src/data/folds.ts` (nhóm lớn của chủ đề, vòng, đoạn đều nhau). Dòng tiêu đề phải có tóm tắt để biết bên trong có gì; mở sẵn phần đang học dở; mỗi phần mở / đóng riêng. Trang Thêm nhớ nhóm đang mở cả khi tắt app.
+- Mở thẳng một phần của Cài đặt: `/settings/<hoc|giong|dulieu>` (guide.json dùng).
 - Hướng dẫn sử dụng (Thêm → dưới Cài đặt): nội dung ở `app/src/main/assets/guide.json`, dùng chung cho cả hai bản (`only` = chỉ hiện ở một bản, đường dẫn viết theo web). Màn hình `ui/more/GuideScreen.kt` = `screens/Guide.tsx`. Đổi tên nút, đổi cách làm hoặc thêm mục luyện tập thì sửa file này.
 
 ## Chuyển động và rung

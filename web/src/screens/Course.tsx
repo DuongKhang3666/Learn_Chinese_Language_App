@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import { BookOpen, Check, ChevronDown, FileText, Mic, Network, Tags } from 'lucide-preact'
 import * as R from '../data/repo'
+import { groupInOrder, splitRound } from '../data/folds'
 import { flags, userVersion } from '../data/user'
 import { Card, Ring } from '../ui/components'
 import { Fold } from '../ui/motion'
@@ -17,26 +18,31 @@ const LEVEL_DESC: Record<number, string> = {
   8: 'Từ thông dụng ngoài đề cương HSK, học thêm nếu thích',
 }
 
-interface Unit { key: string; no: number; title: string; items: R.PathItem[] }
+/** round: từ HSK 4 các chặng gom thành vòng (HSK 7–9 có 60 chặng). */
+interface Unit { round: string; key: string; no: number; title: string; items: R.PathItem[] }
 
 /** Gom lộ trình của một cấp thành các chặng; bài ngữ pháp / bài đọc theo chặng của bài từ vựng đứng trước. */
 function unitsOf(level: number, items: R.PathItem[]): Unit[] {
   const out: Unit[] = []
   for (const p of items) {
-    if (p.kind === 'vocab' && out[out.length - 1]?.no !== p.unitNo) out.push({ key: `${level}-${p.unitNo}`, no: p.unitNo, title: p.unit, items: [] })
+    if (p.kind === 'vocab' && out[out.length - 1]?.no !== p.unitNo) {
+      const r = splitRound(p.unit)
+      out.push({ key: `${level}-${p.unitNo}`, no: p.unitNo, round: r?.[0] ?? '', title: r?.[1] ?? p.unit, items: [] })
+    }
     out[out.length - 1]?.items.push(p)
   }
   return out
 }
 
-const lessonRange = (u: Unit) => {
-  const ls = u.items.flatMap((p) => (p.kind === 'vocab' ? [p.lesson] : []))
+const lessonRange = (items: R.PathItem[]) => {
+  const ls = items.flatMap((p) => (p.kind === 'vocab' ? [p.lesson] : []))
   return ls.length > 1 ? `Bài ${ls[0]}–${ls[ls.length - 1]}` : `Bài ${ls[0]}`
 }
 
 // Giữ cấp và chặng đang mở khi vào bài rồi quay lại.
 let openLevel: number | null | undefined
 let openUnit: string | null | undefined
+let openRound: string | null | undefined
 
 export function Course() {
   const version = userVersion.value
@@ -52,6 +58,8 @@ export function Course() {
   const nextUnit = next && levels.get(next.level)?.find((u) => u.items.includes(next))
   const level = openLevel === undefined ? next?.level ?? 1 : openLevel
   const unit = openUnit === undefined ? nextUnit?.key ?? null : openUnit
+  const round = openRound === undefined ? (nextUnit?.round ? `${next!.level}-${nextUnit.round}` : null) : openRound
+  const setRound = (v: string | null) => { openRound = v; tick((t) => t + 1) }
   const setLevel = (v: number | null) => { openLevel = v; tick((t) => t + 1) }
   const setUnit = (v: string | null) => { openUnit = v; tick((t) => t + 1) }
 
@@ -97,6 +105,24 @@ export function Course() {
         const open = level === lv
         const words = ls.reduce((s, p) => s + (p.kind === 'vocab' ? p.wordCount : 0), 0)
         const known = ls.reduce((s, p) => s + (p.kind === 'vocab' ? learned.get(`${lv}:${p.lesson}`) ?? 0 : 0), 0)
+        const unitView = (u: Unit) => {
+          const doneU = u.items.filter(R.isDone).length
+          const openU = unit === u.key
+          const all = doneU === u.items.length
+          return (
+            <div class="unit" key={u.key}>
+              <button type="button" class="unit-head" aria-expanded={openU} onClick={() => setUnit(openU ? null : u.key)}>
+                <span class={`unit-no ${all ? 'done' : u === nextUnit ? 'next' : ''}`}>{all ? <Check size={18} aria-label="Đã xong" /> : u.no}</span>
+                <span class="grow">
+                  <span class="title-s block">{u.title || `Chặng ${u.no}`}</span>
+                  <span class="tiny muted">{lessonRange(u.items)} · xong {doneU}/{u.items.length} mục</span>
+                </span>
+                <ChevronDown size={20} class="chev" />
+              </button>
+              <Fold open={openU} class="path-list">{() => u.items.map((p) => <PathRow key={R.itemKey(p)} p={p} isNext={p === next} known={p.kind === 'vocab' ? learned.get(`${lv}:${p.lesson}`) ?? 0 : 0} />)}</Fold>
+            </div>
+          )
+        }
         return (
           <section class="card level-card" key={lv}>
             <button type="button" class="level-head" aria-expanded={open} onClick={() => setLevel(open ? null : lv)}>
@@ -113,21 +139,22 @@ export function Course() {
               </div>
               <ChevronDown class="chev" />
             </button>
-            <Fold open={open}>{() => <><Legend />{units.map((u) => {
-              const doneU = u.items.filter(R.isDone).length
-              const openU = unit === u.key
-              const all = doneU === u.items.length
+            <Fold open={open}>{() => <><Legend />{groupInOrder(units, (u) => u.round || u.key).map(([name, us]) => {
+              if (!us[0].round) return unitView(us[0])
+              const key = `${lv}-${name}`
+              const all = us.flatMap((u) => u.items)
+              const doneR = all.filter(R.isDone).length
               return (
-                <div class="unit" key={u.key}>
-                  <button type="button" class="unit-head" aria-expanded={openU} onClick={() => setUnit(openU ? null : u.key)}>
-                    <span class={`unit-no ${all ? 'done' : u === nextUnit ? 'next' : ''}`}>{all ? <Check size={18} aria-label="Đã xong" /> : u.no}</span>
+                <div class="unit round" key={key}>
+                  <button type="button" class="unit-head" aria-expanded={round === key} onClick={() => setRound(round === key ? null : key)}>
+                    {doneR === all.length && <span class="unit-no done"><Check size={18} aria-label="Đã xong" /></span>}
                     <span class="grow">
-                      <span class="title-s block">{u.title || `Chặng ${u.no}`}</span>
-                      <span class="tiny muted">{lessonRange(u)} · xong {doneU}/{u.items.length} mục</span>
+                      <span class="title-m block">{name}</span>
+                      <span class="tiny muted">{lessonRange(all)} · {us.length} chặng · xong {doneR}/{all.length} mục</span>
                     </span>
                     <ChevronDown size={20} class="chev" />
                   </button>
-                  <Fold open={openU} class="path-list">{() => u.items.map((p) => <PathRow key={R.itemKey(p)} p={p} isNext={p === next} known={p.kind === 'vocab' ? learned.get(`${lv}:${p.lesson}`) ?? 0 : 0} />)}</Fold>
+                  <Fold open={round === key}>{() => us.map(unitView)}</Fold>
                 </div>
               )
             })}</>}</Fold>

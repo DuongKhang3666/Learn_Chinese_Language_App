@@ -1,10 +1,13 @@
 package vn.hoctiengtrung.ui.dict
 
+import vn.hoctiengtrung.ui.components.FoldCard
+import vn.hoctiengtrung.ui.components.rememberFolds
+import vn.hoctiengtrung.data.topicFamily
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.lazy.LazyColumn
 import vn.hoctiengtrung.ui.components.Pic
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -50,24 +53,36 @@ fun TopicListScreen(nav: Nav) {
     var level by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(level) { topics = repo.topics(level) }
     Scaffold(topBar = { BackTopBar("Từ vựng theo chủ đề", onBack = { nav.back() }) }) { padding ->
-        LazyVerticalGrid(
-            GridCells.Adaptive(160.dp), Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            if (topics.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Chọn cấp HSK rồi chọn chủ đề để xem các từ của chủ đề đó.", style = MaterialTheme.typography.bodyLarge)
-                    LevelChips(level, listOf(0) + ALL_LEVELS) { level = it }
-                }
-            }
-            items(topics, key = { it.id }) { t ->
-                SectionCard(onClick = { nav.go(Routes.topic(t.id, level)) }, padding = PaddingValues(14.dp)) {
-                    Pic(topicIcon(t.id), 44.dp)
-                    Text(t.name, style = MaterialTheme.typography.titleSmall, minLines = 2, modifier = Modifier.padding(top = 4.dp))
-                    Text("${t.learned}/${t.total} từ", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    LinearProgressIndicator({ if (t.total == 0) 0f else t.learned.toFloat() / t.total }, Modifier.fillMaxWidth().padding(top = 6.dp))
+        if (topics.isEmpty()) return@Scaffold
+        val folds = rememberFolds { listOf(topicFamily(1)) }
+        LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item { Text("Chọn cấp HSK rồi chọn chủ đề để xem các từ của chủ đề đó.", style = MaterialTheme.typography.bodyLarge) }
+            item { LevelChips(level, listOf(0) + ALL_LEVELS) { level = it } }
+            items(topics.groupBy { topicFamily(it.id) }.toList(), key = { it.first }) { (name, ts) ->
+                FoldCard(name, ts.joinToString("; ") { it.name }, name in folds, { folds.toggle(name) }, pad = true, mark = { Pic(topicIcon(ts[0].id), 40.dp) }) {
+                    BoxWithConstraints {
+                        val cols = (maxWidth / 150.dp).toInt().coerceIn(2, 4)
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            ts.chunked(cols).forEach { row ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    row.forEach { t -> TopicTile(t, Modifier.weight(1f)) { nav.go(Routes.topic(t.id, level)) } }
+                                    repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun TopicTile(t: TopicStat, modifier: Modifier, onClick: () -> Unit) {
+    SectionCard(modifier, onClick, MaterialTheme.colorScheme.surfaceContainerLow, PaddingValues(14.dp)) {
+        Pic(topicIcon(t.id), 44.dp)
+        Text(t.name, style = MaterialTheme.typography.titleSmall, minLines = 2, modifier = Modifier.padding(top = 4.dp))
+        Text("${t.learned}/${t.total} từ", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        LinearProgressIndicator({ if (t.total == 0) 0f else t.learned.toFloat() / t.total }, Modifier.fillMaxWidth().padding(top = 6.dp))
     }
 }

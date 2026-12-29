@@ -18,6 +18,9 @@ import vn.hoctiengtrung.data.content.GrammarEntity
 import vn.hoctiengtrung.data.content.LessonInfo
 import vn.hoctiengtrung.data.grammarSentences
 import vn.hoctiengtrung.data.nearWords
+import vn.hoctiengtrung.data.topicFamily
+import vn.hoctiengtrung.data.splitRound
+import vn.hoctiengtrung.data.evenRanges
 import vn.hoctiengtrung.data.parseGuide
 import vn.hoctiengtrung.data.content.SentenceRef
 import vn.hoctiengtrung.data.groupRefs
@@ -255,6 +258,19 @@ class LogicTest {
         val routes = Regex("const val \\w+ = \"([^\"]+)\"").findAll(nav).map { it.groupValues[1] }.toSet()
         val links = guide.flatMap { it.blocks }.filterIsInstance<GuideBlock.Links>().flatMap { it.items }.map { it[2] }
         assertTrue(links.size > 15)
-        assertEquals(emptyList<String>(), links.filter { (if (it == "writing/") "writing/{text}" else it) !in routes })
+        assertEquals(emptyList<String>(), links.filter { (if (it == "writing/") "writing/{text}" else if (it.startsWith("settings/")) "settings/{part}" else it) !in routes })
+        // Đường dẫn vào thẳng một phần của Cài đặt: phần đó phải có thật.
+        val settings = java.io.File("src/main/java/vn/hoctiengtrung/ui/settings/SettingsScreen.kt").readText()
+        assertEquals(emptyList<String>(), links.filter { it.startsWith("settings/") && "Part(folds, \"${it.removePrefix("settings/")}\"" !in settings })
+    }
+
+    @Test
+    fun `gom danh sach theo chu de, vong, doan deu nhau`() {
+        val families = listOf("Con người, cảm xúc", "Đời sống hằng ngày", "Học tập, công việc", "Văn hoá, xã hội", "Giao tiếp, hành động", "Mô tả, nối ý")
+        assertEquals(families.flatMap { listOf(it, it) }, listOf(1, 4, 5, 9, 10, 13, 14, 18, 19, 22, 23, 28).map(::topicFamily))
+        assertEquals("Vòng 2" to "Đời sống hằng ngày", splitRound("Vòng 2 · Đời sống hằng ngày"))
+        assertEquals(null, splitRound("Chào hỏi, làm quen"))
+        assertEquals(listOf(0..8, 9..18, 19..27, 28..37), evenRanges(38, 10))
+        assertEquals(listOf(0..6), evenRanges(7, 10))
     }
 }

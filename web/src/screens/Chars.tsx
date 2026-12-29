@@ -3,8 +3,10 @@ import { Check, ChevronRight, Lightbulb, PenLine } from 'lucide-preact'
 import { content, type CharBrief, type Radical } from '../data/content'
 import { COMMON_RADICAL, forms, formsLabel, KIND_LABEL, parseParts, radicalQuestions, ROLE_LABEL, type RQuestion } from '../data/radicals'
 import * as R from '../data/repo'
+import { evenRanges } from '../data/folds'
 import { flags, setFlag, userVersion } from '../data/user'
 import { Card, EmptyState, LevelBadge, Page, PinyinText, Segmented, SpeakButton, Zi } from '../ui/components'
+import { FoldCard, useFolds } from '../ui/groups'
 import { LevelChips, useLevel } from '../ui/level'
 import { Fold, Swap } from '../ui/motion'
 import { nav, useKept } from '../ui/router'
@@ -129,9 +131,12 @@ export function Radicals() {
   const n = useMemo(() => new Map(content.radicalCounts().map((r) => [r.radical, r.n])), [])
   const common = useMemo(() => all.filter((r) => (n.get(r.no) ?? 0) >= COMMON_RADICAL).sort((a, b) => n.get(b.no)! - n.get(a.no)!), [])
   const ofLevel = useMemo(() => { const m = R.radicalsAt(level); return all.filter((r) => m.has(r.no)).sort((a, b) => m.get(b.no)! - m.get(a.no)!) }, [level])
-  const groups: [string, Radical[]][] = st.mode === 'level' ? [[`${ofLevel.length} bộ có trong chữ ${R.levelName(level)}, bộ nhiều chữ đứng trước`, ofLevel]] : st.mode === 'common'
-    ? [[`${common.length} bộ có nhiều chữ nhất`, common]]
-    : [...new Set(all.map((r) => r.strokes))].map((s) => [`${s} nét`, all.filter((r) => r.strokes === s)])
+  const chunk = (rs: Radical[]): [string, Radical[]][] => evenRanges(rs.length, 16).map(([a, b]) => [`Bộ ${a + 1}–${b}`, rs.slice(a, b)])
+  const groups = st.mode === 'level' ? chunk(ofLevel) : st.mode === 'common' ? chunk(common)
+    : [...new Set(all.map((r) => r.strokes))].map((s): [string, Radical[]] => [`${s} nét`, all.filter((r) => r.strokes === s)])
+  const got = (r: Radical) => flags.has(radicalFlag(r.no))
+  // Mở sẵn nhóm có bộ chưa nhớ đầu tiên.
+  const folds = useFolds(`radicals${st.mode}${st.mode === 'level' ? level : ''}`, () => [(groups.find(([, rs]) => !rs.every(got)) ?? groups[0])[0]])
   const known = all.filter((r) => flags.has(radicalFlag(r.no))).length
   return (
     <Page title="Bộ thủ" footer={<button type="button" class="btn filled block lg" onClick={() => nav.go(`/radical-quiz/${st.mode === 'level' ? `l${level}` : st.mode}`)}>Luyện 10 câu{st.mode === 'level' ? ` ${R.levelName(level)}` : ''}</button>}>
@@ -139,9 +144,10 @@ export function Radicals() {
       <Segmented value={st.mode} options={[{ id: 'level', label: 'Theo cấp' }, { id: 'common', label: 'Hay gặp' }, { id: 'strokes', label: 'Đủ 214 bộ' }]} onChange={(mode) => set({ mode })} />
       <Fold open={st.mode === 'level'}>{() => <LevelChips value={level} onChange={setLevel} />}</Fold>
       {known > 0 && <div class="small muted">Đã trả lời đúng {known}/214 bộ.</div>}
+      {st.mode !== 'strokes' && <div class="small muted">{st.mode === 'level' ? `${ofLevel.length} bộ có trong chữ ${R.levelName(level)}` : `${common.length} bộ có nhiều chữ nhất`}, bộ nhiều chữ đứng trước.</div>}
       <Swap on={['level', 'common', 'strokes'].indexOf(st.mode) * 10 + (st.mode === 'level' ? level : 0)}>{groups.map(([name, rs]) => (
-        <Card key={name}>
-          <div class="title-s">{name}</div>
+        <FoldCard key={name} pad title={name} done={rs.every(got)} on={folds.has(name)} onToggle={() => folds.toggle(name)}
+          sub={<>{rs.some(got) && `Đã nhớ ${rs.filter(got).length}/${rs.length}: `}<span lang="zh-CN">{rs.slice(0, 10).map((r) => r.ch).join(' ')}{rs.length > 10 && ' …'}</span></>}>{() => (
           <div class="char-grid radicals">
             {rs.map((r) => (
               <button type="button" key={r.no} class={`char-tile named ${flags.has(radicalFlag(r.no)) ? 'done' : ''}`} onClick={() => nav.go(`/radicals/${r.no}`)}
@@ -153,7 +159,7 @@ export function Radicals() {
               </button>
             ))}
           </div>
-        </Card>
+        )}</FoldCard>
       ))}</Swap>
     </Page>
   )
@@ -166,6 +172,7 @@ export function RadicalPage({ no }: { no: number }) {
     content.charsOfRadical(no).forEach((c) => m.set(c.level, [...(m.get(c.level) ?? []), c]))
     return [...m]
   }, [no])
+  const folds = useFolds(`radical${no}`, () => (groups.length ? [String(groups[0][0])] : []))
   if (!r) return <Page title="Bộ thủ"><EmptyState title="Không có bộ này" body="Số bộ thủ từ 1 đến 214." /></Page>
   return (
     <Page title={`Bộ ${r.hanViet}`}>
@@ -179,10 +186,8 @@ export function RadicalPage({ no }: { no: number }) {
       {r.tip && <Card tone="tertiary"><div class="row gap align-top"><Lightbulb size={20} /><div class="grow">{r.tip}.</div></div></Card>}
       {groups.length === 0 && <EmptyState title="Chưa có chữ nào" body="Đề cương HSK không có chữ nào thuộc bộ này." />}
       {groups.map(([level, cs]) => (
-        <Card key={level}>
-          <div class="title-s">{level ? R.levelName(level) : 'Ngoài đề cương'} <span class="muted small">{cs.length} chữ</span></div>
-          <CharGrid chars={cs} />
-        </Card>
+        <FoldCard key={level} pad title={level ? R.levelName(level) : 'Ngoài đề cương'} on={folds.has(String(level))} onToggle={() => folds.toggle(String(level))}
+          sub={<>{cs.length} chữ: <span lang="zh-CN">{cs.slice(0, 10).map((c) => c.ch).join(' ')}{cs.length > 10 && ' …'}</span></>}>{() => <CharGrid chars={cs} />}</FoldCard>
       ))}
     </Page>
   )
