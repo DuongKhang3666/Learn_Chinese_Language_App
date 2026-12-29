@@ -60,7 +60,11 @@ import vn.hoctiengtrung.ui.components.LocalContainer
 import vn.hoctiengtrung.ui.grammar.GrammarScreen
 import vn.hoctiengtrung.ui.course.CourseScreen
 import vn.hoctiengtrung.ui.course.LessonScreen
+import vn.hoctiengtrung.ui.dict.CharScreen
 import vn.hoctiengtrung.ui.dict.DictScreen
+import vn.hoctiengtrung.ui.dict.RadicalQuizScreen
+import vn.hoctiengtrung.ui.dict.RadicalScreen
+import vn.hoctiengtrung.ui.dict.RadicalsScreen
 import vn.hoctiengtrung.ui.dict.WordScreen
 import vn.hoctiengtrung.ui.home.HomeScreen
 import vn.hoctiengtrung.ui.home.OnboardingScreen
@@ -71,7 +75,20 @@ import vn.hoctiengtrung.ui.pinyin.PinyinScreen
 import vn.hoctiengtrung.ui.reading.ReadingListScreen
 import vn.hoctiengtrung.ui.reading.ReadingScreen
 import vn.hoctiengtrung.reminder.levelName
-import vn.hoctiengtrung.ui.quiz.QuizScreen
+import vn.hoctiengtrung.ui.practice.ConfuseListScreen
+import vn.hoctiengtrung.ui.grammar.GrammarListScreen
+import vn.hoctiengtrung.ui.practice.SetHubScreen
+import vn.hoctiengtrung.ui.practice.SetListScreen
+import vn.hoctiengtrung.ui.practice.SetRunScreen
+import vn.hoctiengtrung.ui.practice.RolePlayScreen
+import vn.hoctiengtrung.ui.practice.SituationListScreen
+import vn.hoctiengtrung.ui.practice.SituationScreen
+import vn.hoctiengtrung.ui.practice.SpeakExamListScreen
+import vn.hoctiengtrung.ui.practice.SpeakExamScreen
+import vn.hoctiengtrung.ui.practice.ConfuseQuizScreen
+import vn.hoctiengtrung.ui.practice.ConfuseScreen
+import vn.hoctiengtrung.ui.practice.MistakeDrillScreen
+import vn.hoctiengtrung.ui.practice.MistakeTopicsScreen
 import vn.hoctiengtrung.ui.review.ReviewScreen
 import vn.hoctiengtrung.ui.settings.SettingsScreen
 import vn.hoctiengtrung.ui.stats.StatsScreen
@@ -104,10 +121,45 @@ object Routes {
     const val SENTENCE_WRITING = "sentencewriting"
     const val LEECHES = "leeches"
 
+    const val CHAR = "char/{ch}"
+    const val RADICALS = "radicals"
+    const val RADICAL = "radicals/{no}"
+    const val RADICAL_QUIZ = "radicalquiz/{mode}"
+    const val CONFUSE_LIST = "confuse"
+    const val CONFUSE = "confuse/{id}"
+    const val CONFUSE_QUIZ = "confusequiz/{mode}"
+    const val DICTATION = "dictation"
+    const val GRAMMAR_PRACTICE = "grammarpractice"
+    const val LISTENS = "listen"
+    const val LISTEN = "listen/{id}"
+    fun listen(id: Int) = "listen/$id"
+    const val GRAMMARS = "grammar"
+    const val SETS = "sets/{tool}/{level}/{by}/{key}"
+    const val SET_RUN = "sets/{tool}/{level}/{by}/{key}/{no}"
+    const val SITUATIONS = "situations"
+    const val SITUATION = "situations/{id}"
+    const val ROLE_PLAY = "roleplay/{id}"
+    const val SPEAK_EXAMS = "speakexam"
+    const val SPEAK_EXAM = "speakexam/{id}"
+    /** [by] = tên [vn.hoctiengtrung.data.SetBy], hoặc "q" cho lượt làm nhanh. */
+    fun sets(tool: String, level: Int, by: String, key: String) = "sets/$tool/$level/$by/$key"
+    fun setRun(tool: String, level: Int, by: String, key: String, no: Int) = "sets/$tool/$level/$by/$key/$no"
+    fun situation(id: Int) = "situations/$id"
+    fun rolePlay(id: Int) = "roleplay/$id"
+    fun speakExam(id: Int) = "speakexam/$id"
+    const val MISTAKE_TOPICS = "mistakes"
+    const val MISTAKES = "mistakes/{code}"
+    fun confuse(id: Int) = "confuse/$id"
+    fun confuseQuiz(mode: String) = "confusequiz/$mode"
+    fun mistakes(code: String) = "mistakes/$code"
+    fun char(ch: String) = "char/${Uri.encode(ch)}"
+    fun radical(no: Int) = "radicals/$no"
+    fun radicalQuiz(mode: String) = "radicalquiz/$mode"
+
     fun lesson(level: Int, lesson: Int) = "lesson/$level/$lesson"
     fun grammar(id: Int) = "grammar/$id"
     const val WORDS = "words/{level}/{cls}/{topic}"
-    fun topic(id: Int) = words(WordFilter(topic = id))
+    fun topic(id: Int, level: Int = 0) = words(WordFilter(level = level, topic = id))
     fun words(f: WordFilter) = "words/${f.level}/${f.cls.ifEmpty { "-" }}/${f.topic}"
     fun reading(id: Int) = "reading/$id"
     fun item(item: PathItem) = when (item) {
@@ -136,6 +188,11 @@ class Nav(private val nav: NavHostController) {
     /** Mở thêm một màn cùng loại (kho từ vựng chia nhỏ dần): Back quay lại từng bước. Bấm đúp không mở hai lần. */
     fun push(route: String) {
         if (nav.currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) nav.navigate(route)
+    }
+    /** Thay màn đang mở bằng màn khác cùng loại (bài sau của nhóm câu): Back không quay lại bài cũ. */
+    fun replace(route: String) {
+        val here = nav.currentBackStackEntry ?: return
+        if (here.lifecycle.currentState == Lifecycle.State.RESUMED) nav.navigate(route) { popUpTo(here.destination.id) { inclusive = true } }
     }
     fun tab(route: String) = nav.navigate(route) {
         popUpTo(nav.graph.findStartDestination().id) { saveState = true }
@@ -241,7 +298,7 @@ fun AppNav(startOnboarding: Boolean) {
             }
             composable(Routes.WORD) { e -> WordScreen(nav, Uri.decode(e.arguments?.getString("hanzi") ?: "")) }
             composable(Routes.WRITING) { e -> WritingScreen(nav, Uri.decode(e.arguments?.getString("text") ?: "")) }
-            composable(Routes.QUIZ) { QuizScreen(nav) }
+            composable(Routes.QUIZ) { SetHubScreen(nav, "tv") }
             composable(Routes.PINYIN) { PinyinScreen(nav) }
             composable(Routes.MY_WORDS) { MyWordsScreen(nav) }
             composable(Routes.ADD_WORD, arguments = listOf(navArgument("hanzi") { defaultValue = "" })) { e ->
@@ -257,16 +314,43 @@ fun AppNav(startOnboarding: Boolean) {
             }
             composable(Routes.READINGS) { ReadingListScreen(nav) }
             composable(Routes.LEECHES) { vn.hoctiengtrung.ui.review.LeechScreen(nav) }
-            composable(Routes.SENTENCES) { vn.hoctiengtrung.ui.practice.SentencePracticeScreen(nav) }
+            composable(Routes.SENTENCES) { SetHubScreen(nav, "lc") }
             composable(Routes.EXAM) { vn.hoctiengtrung.ui.practice.ExamScreen(nav) }
             composable(Routes.QUICK_TEST) { vn.hoctiengtrung.ui.practice.QuickTestScreen(nav) }
+            composable(Routes.CHAR) { e -> CharScreen(nav, Uri.decode(e.arguments?.getString("ch") ?: "")) }
+            composable(Routes.RADICALS) { RadicalsScreen(nav) }
+            composable(Routes.RADICAL, arguments = listOf(navArgument("no") { type = NavType.IntType })) { e -> RadicalScreen(nav, e.arguments!!.getInt("no")) }
+            composable(Routes.RADICAL_QUIZ) { e -> RadicalQuizScreen(nav, e.arguments?.getString("mode") ?: "common") }
+            composable(Routes.CONFUSE_LIST) { ConfuseListScreen(nav) }
+            composable(Routes.CONFUSE, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> ConfuseScreen(nav, e.arguments!!.getInt("id")) }
+            composable(Routes.CONFUSE_QUIZ) { e -> ConfuseQuizScreen(nav, e.arguments?.getString("mode") ?: "l1") }
+            composable(Routes.MISTAKE_TOPICS) { MistakeTopicsScreen(nav) }
+            composable(Routes.MISTAKES) { e -> MistakeDrillScreen(nav, e.arguments?.getString("code") ?: "all") }
+            composable(Routes.DICTATION) { SetHubScreen(nav, "nc") }
+            composable(Routes.GRAMMAR_PRACTICE) { SetHubScreen(nav, "np") }
+            composable(Routes.LISTENS) { vn.hoctiengtrung.ui.practice.ListenListScreen(nav) }
+            composable(Routes.LISTEN, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> vn.hoctiengtrung.ui.practice.ListenRunScreen(nav, e.arguments!!.getInt("id")) }
+            composable(Routes.SETS, arguments = listOf(navArgument("level") { type = NavType.IntType })) { e ->
+                val a = e.arguments!!
+                SetListScreen(nav, a.getString("tool").orEmpty(), a.getInt("level"), a.getString("by").orEmpty(), a.getString("key").orEmpty())
+            }
+            composable(Routes.SET_RUN, arguments = listOf(navArgument("level") { type = NavType.IntType }, navArgument("no") { type = NavType.IntType })) { e ->
+                val a = e.arguments!!
+                SetRunScreen(nav, a.getString("tool").orEmpty(), a.getInt("level"), a.getString("by").orEmpty(), a.getString("key").orEmpty(), a.getInt("no"))
+            }
+            composable(Routes.GRAMMARS) { GrammarListScreen(nav) }
+            composable(Routes.SITUATIONS) { SituationListScreen(nav) }
+            composable(Routes.SITUATION, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> SituationScreen(nav, e.arguments!!.getInt("id")) }
+            composable(Routes.ROLE_PLAY, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> RolePlayScreen(nav, e.arguments!!.getInt("id")) }
+            composable(Routes.SPEAK_EXAMS) { SpeakExamListScreen(nav) }
+            composable(Routes.SPEAK_EXAM, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> SpeakExamScreen(nav, e.arguments!!.getInt("id")) }
             composable(Routes.TOPICS) { vn.hoctiengtrung.ui.dict.TopicListScreen(nav) }
             composable(Routes.WORDS, arguments = listOf(navArgument("level") { type = NavType.IntType }, navArgument("topic") { type = NavType.IntType })) { e ->
                 val a = e.arguments!!
                 vn.hoctiengtrung.ui.dict.BrowseScreen(nav, WordFilter(a.getInt("level"), a.getString("cls").orEmpty().removePrefix("-"), a.getInt("topic")))
             }
-            composable(Routes.SPEAKING) { vn.hoctiengtrung.ui.practice.SpeakingScreen(nav) }
-            composable(Routes.SENTENCE_WRITING) { vn.hoctiengtrung.ui.practice.SentenceWritingScreen(nav) }
+            composable(Routes.SPEAKING) { SetHubScreen(nav, "ln") }
+            composable(Routes.SENTENCE_WRITING) { SetHubScreen(nav, "vc") }
         }
     }
 }

@@ -1,0 +1,343 @@
+// Câu sai để người học tìm lỗi, tự soạn. Cú pháp: xem đầu file tools/extras.py. Không đánh lại id.
+@ le | Trợ từ 了
+1 | 2 | 我 昨天 没 去 [了] 学校 。 | 我 昨天 没 去 学校 。 | Hôm qua tôi không đến trường. | Đã có 没 (phủ định quá khứ) thì bỏ 了.
+2 | 2 | 我 每 天 都 吃 [了] 早饭 。 | 我 每 天 都 吃 早饭 。 | Ngày nào tôi cũng ăn sáng. | Thói quen lặp lại (每天, 常常) không dùng 了.
+3 | 2 | 他 以前 常常 来 [了] 我 家 。 | 他 以前 常常 来 我 家 。 | Trước đây anh ấy hay đến nhà tôi. | Việc quá khứ nhưng lặp lại nhiều lần (常常) thì không dùng 了.
+4 | 3 | 我 吃 饭 [了] 就 去 找 你 。 | 我 吃 了 饭 就 去 找 你 。 | Tôi ăn cơm xong sẽ đi tìm bạn. | Làm xong việc này mới làm việc kia: đặt 了 ngay sau động từ đầu, 吃了饭就….
+5 | 3 | 我 学 汉语 学 了 两 年 [过] 。 | 我 学 汉语 学 了 两 年 。 | Tôi đã học tiếng Trung hai năm. | Đã có 了 chỉ khoảng thời gian thì không thêm 过.
+6 | 3 | 他 决定 [了] 去 中国 留学 。 | 他 决定 去 中国 留学 。 | Anh ấy quyết định sang Trung Quốc du học. | Sau động từ có tân ngữ là cả một việc (决定去…) không đặt 了 ở giữa.
+7 | 2 | 我 很 喜欢 [了] 这 本 书 。 | 我 很 喜欢 这 本 书 。 | Tôi rất thích quyển sách này. | Động từ chỉ tình cảm như 喜欢, 爱, có 很 đứng trước, không đi với 了.
+8 | 3 | 小 时候 我 是 [了] 一 个 很 安静 的 孩子 。 | 小 时候 我 是 一 个 很 安静 的 孩子 。 | Hồi nhỏ tôi là đứa trẻ rất trầm. | 是, 在, 有时候 nói trạng thái, không dùng 了 dù là chuyện quá khứ.
+9 | 3 | 我 到 北京 的 时候 ， 天 [已经] [黑] 。 | 我 到 北京 的 时候 ， 天 已经 黑 了 。 | Khi tôi đến Bắc Kinh, trời đã tối rồi. | 已经 thường đi với 了 ở cuối để nói tình hình đã đổi.
+10 | 3 | 下 个 月 我 就 回国 [过] 。 | 下 个 月 我 就 回国 了 。 | Tháng sau là tôi về nước rồi. | Việc sắp xảy ra: 就…了. 过 chỉ nói chuyện đã từng.
+11 | 3 | 他 高兴 [了] 地 说 ： “ 谢谢 ！ ” | 他 高兴 地 说 ： “ 谢谢 ！ ” | Anh ấy vui vẻ nói: "Cảm ơn!" | Từ chỉ cách làm nối thẳng với 地, không có 了.
+12 | 4 | 我 看 [了] 过 这 部 电影 。 | 我 看 过 这 部 电影 。 | Tôi đã xem bộ phim này. | Chọn một: 看过 (đã từng) hoặc 看了 (đã xem).
+13 | 4 | 上 个 月 他 打算 [了] 换 工作 。 | 上 个 月 他 打算 换 工作 。 | Tháng trước anh ấy định đổi việc. | 打算, 希望, 准备 nói dự định, không dùng 了.
+@ ba | Câu chữ 把
+14 | 3 | 我 [把] 很 多 书 买 了 。 | 我 买 了 很 多 书 。 | Tôi đã mua rất nhiều sách. | Vật sau 把 phải là vật đã biết rõ. Vật chưa xác định (很多书) thì để sau động từ.
+15 | 3 | 请 把 门 [关] 。 | 请 把 门 关 上 。 | Xin đóng cửa lại. | Động từ trong câu 把 không đứng trơ một mình, phải có kết quả: 关上, 关好.
+16 | 3 | 我 把 作业 [没] 做 完 。 | 我 没 把 作业 做 完 。 | Tôi chưa làm xong bài tập. | 没, 不, 别 đứng trước 把.
+17 | 3 | 他 [把] 这 件 事 [知道] 了 。 | 他 知道 这 件 事 了 。 | Anh ấy biết chuyện này rồi. | 知道, 喜欢, 认识, 觉得 không tác động lên vật nên không dùng với 把.
+18 | 3 | 你 把 这 个 句子 [能] 翻译 成 越南语 吗 ？ | 你 能 把 这 个 句子 翻译 成 越南语 吗 ？ | Bạn dịch được câu này sang tiếng Việt không? | 能, 会, 想, 应该 đứng trước 把.
+19 | 4 | 我 [把] 飞机 坐 到 上海 了 。 | 我 坐 飞机 到 上海 了 。 | Tôi đã đi máy bay đến Thượng Hải. | 坐飞机 là cách đi, không xử lý vật nên không dùng 把.
+20 | 4 | 我 [把] 汉语 学 得 很 努力 。 | 我 学 汉语 学 得 很 努力 。 | Tôi học tiếng Trung rất chăm. | Phần sau 得 nói về người học chứ không phải vật bị đổi, nên không dùng 把.
+21 | 4 | 他 把 房间 [打扫] 。 | 他 把 房间 打扫 干净 了 。 | Anh ấy đã quét dọn phòng sạch sẽ. | Câu 把 cần nói kết quả: 打扫干净了.
+22 | 3 | 妈妈 把 水果 [在] 桌子 上 。 | 妈妈 把 水果 放 在 桌子 上 。 | Mẹ đặt hoa quả lên bàn. | Câu 把 phải có động từ: 放在.
+23 | 4 | 我 已经 把 钥匙 [找] 了 。 | 我 已经 把 钥匙 找 到 了 。 | Tôi đã tìm thấy chìa khóa rồi. | 找 chỉ là đi tìm; tìm thấy là 找到.
+24 | 4 | 别 把 这 件 事 [告诉] 。 | 别 把 这 件 事 告诉 他 。 | Đừng nói chuyện này cho anh ấy. | 告诉 cần người nghe theo sau.
+25 | 4 | 老师 把 本子 [发] 学生 了 。 | 老师 把 本子 发 给 学生 了 。 | Thầy đã phát vở cho học sinh. | Đưa cho ai: động từ + 给 + người.
+@ bei | Câu bị động 被
+26 | 3 | 我 的 手机 被 [偷] 。 | 我 的 手机 被 偷 了 。 | Điện thoại của tôi bị lấy trộm rồi. | Sau động từ của câu 被 phải có 了 hoặc kết quả.
+27 | 3 | 蛋糕 [把] 弟弟 吃 完 了 。 | 蛋糕 被 弟弟 吃 完 了 。 | Bánh bị em trai ăn hết rồi. | Bánh là vật chịu tác động nên dùng 被; 把 đứng trước vật bị tác động.
+28 | 4 | 他 被 老师 [没] 批评 。 | 他 没 被 老师 批评 。 | Anh ấy không bị thầy phê bình. | 没, 不 đứng trước 被.
+29 | 4 | 这 本 书 [被] 我 很 喜欢 。 | 我 很 喜欢 这 本 书 。 | Tôi rất thích quyển sách này. | Động từ tình cảm như 喜欢 không dùng trong câu bị động.
+30 | 4 | 作业 [被] 做 完 了 。 | 作业 做 完 了 。 | Bài tập làm xong rồi. | Vật vốn không tự làm được, nghĩa đã rõ thì bỏ 被.
+31 | 4 | 窗户 被 风 [吹] 。 | 窗户 被 风 吹 开 了 。 | Cửa sổ bị gió thổi mở. | Phải nói kết quả: 吹开了.
+32 | 4 | 他 [把] 车 撞 伤 了 ， 现在 在 医院 。 | 他 被 车 撞 伤 了 ， 现在 在 医院 。 | Anh ấy bị xe đâm bị thương, giờ đang ở bệnh viện. | Người chịu tác động đứng đầu câu thì dùng 被.
+33 | 5 | 这 座 桥 [被] 1990 年 建成 。 | 这 座 桥 建成 于 1990 年 。 | Cây cầu này xây xong năm 1990. | Sau 被 là người, vật gây ra, không phải thời gian. Mốc thời gian dùng 于.
+34 | 4 | 他 被 大家 [选] 班长 。 | 他 被 大家 选 为 班长 。 | Anh ấy được mọi người bầu làm lớp trưởng. | Bầu làm: 选为 hoặc 选成.
+@ order | Trật tự từ
+35 | 1 | 我 学习 汉语 [在] 学校 。 | 我 在 学校 学习 汉语 。 | Tôi học tiếng Trung ở trường. | Nơi chốn 在… đứng trước động từ, ngược với tiếng Việt.
+36 | 1 | 我 去 学校 [明天] 。 | 我 明天 去 学校 。 | Ngày mai tôi đến trường. | Thời gian đứng trước động từ, sau hoặc trước chủ ngữ.
+37 | 1 | [也] 他 是 学生 。 | 他 也 是 学生 。 | Anh ấy cũng là học sinh. | 也 luôn đứng sau chủ ngữ.
+38 | 1 | [都] 我们 是 越南 人 。 | 我们 都 是 越南 人 。 | Chúng tôi đều là người Việt Nam. | 都 đứng sau chủ ngữ số nhiều.
+39 | 2 | 我 跟 朋友 [去] [一起] 看 电影 。 | 我 跟 朋友 一起 去 看 电影 。 | Tôi đi xem phim cùng bạn. | 一起 đứng trước động từ đầu tiên.
+40 | 2 | 他 给 我 打 电话 [昨天] 。 | 他 昨天 给 我 打 电话 。 | Hôm qua anh ấy gọi điện cho tôi. | Thứ tự: ai + khi nào + 给 ai + làm gì.
+41 | 2 | 我们 见面 [明天] 八 点 。 | 我们 明天 八 点 见面 。 | Tám giờ mai chúng ta gặp nhau. | Thời gian đi trước động từ, từ lớn đến nhỏ.
+42 | 2 | 我 住 在 [三] [号] 中山路 。 | 我 住 在 中山路 三 号 。 | Tôi ở số 3 đường Trung Sơn. | Địa chỉ nói từ lớn đến nhỏ: đường trước, số nhà sau.
+43 | 2 | 今天 是 [五号] 三月 。 | 今天 是 三月 五号 。 | Hôm nay là ngày mồng 5 tháng 3. | Ngày tháng nói tháng trước, ngày sau.
+44 | 2 | 他 坐 飞机 [明天] 去 北京 。 | 他 明天 坐 飞机 去 北京 。 | Ngày mai anh ấy đi máy bay đến Bắc Kinh. | Thời gian đứng trước cả cụm "đi bằng gì, đến đâu".
+45 | 3 | 我 对 中国 文化 [兴趣] 很 感 。 | 我 对 中国 文化 很 感 兴趣 。 | Tôi rất hứng thú với văn hóa Trung Quốc. | Cụm cố định: 对…很感兴趣.
+46 | 3 | 他 比 我 [快] 跑 。 | 他 比 我 跑 得 快 。 | Anh ấy chạy nhanh hơn tôi. | Mức độ đứng sau: động từ + 得 + tính từ.
+47 | 3 | 你 [常常] 不 应该 迟到 。 | 你 不 应该 常常 迟到 。 | Bạn không nên hay đi muộn. | Ý phủ định là "không nên", nên 不应该 đứng trước 常常.
+48 | 4 | 我 连 [知道] 他 的 名字 都 不 。 | 我 连 他 的 名字 都 不 知道 。 | Đến tên anh ấy tôi cũng không biết. | 连 + danh từ + 都 / 也 + động từ.
+49 | 4 | 只要 你 努力 ， [就] 你 会 成功 。 | 只要 你 努力 ， 你 就 会 成功 。 | Chỉ cần bạn cố gắng, bạn sẽ thành công. | 就 là phó từ, đứng sau chủ ngữ của vế hai.
+50 | 4 | 虽然 他 很 忙 ， [却] 他 每 天 运动 。 | 虽然 他 很 忙 ， 他 却 每 天 运动 。 | Tuy rất bận, ngày nào anh ấy cũng tập thể thao. | 却 đứng sau chủ ngữ; đầu vế thì dùng 但是.
+@ de | 的, 地, 得
+51 | 1 | 这 是 [我] [书] 。 | 这 是 我 的 书 。 | Đây là sách của tôi. | "Của" nối người với vật cần 的: 我的书.
+52 | 2 | 他 是 一 个 很 [好] 老师 。 | 他 是 一 个 很 好 的 老师 。 | Anh ấy là một giáo viên rất tốt. | 很 + tính từ đứng trước danh từ phải có 的.
+53 | 2 | 她 唱歌 唱 [的] 很 好 。 | 她 唱歌 唱 得 很 好 。 | Cô ấy hát rất hay. | Sau động từ nói mức độ dùng 得.
+54 | 2 | 孩子 们 高兴 [得] 跑 过来 。 | 孩子 们 高兴 地 跑 过来 。 | Bọn trẻ vui vẻ chạy lại. | Từ chỉ cách làm đứng trước động từ dùng 地.
+55 | 2 | 他 说 汉语 [得] 很 流利 。 | 他 说 汉语 说 得 很 流利 。 | Anh ấy nói tiếng Trung rất lưu loát. | Có tân ngữ thì nhắc lại động từ rồi mới đến 得.
+56 | 2 | 我 昨天 买 [衣服] 很 漂亮 。 | 我 昨天 买 的 衣服 很 漂亮 。 | Quần áo tôi mua hôm qua rất đẹp. | Cả cụm "tôi mua hôm qua" bổ nghĩa cho 衣服, cần 的.
+57 | 3 | 他 跑 得 [快快] 。 | 他 跑 得 很 快 。 | Anh ấy chạy rất nhanh. | Sau 得 dùng 很 + tính từ, không lặp tính từ trơ.
+58 | 3 | 我 累 [的] 不 想 说话 。 | 我 累 得 不 想 说话 。 | Tôi mệt đến mức không muốn nói. | "Đến mức" là 得.
+59 | 3 | 请 仔细 [的] 看 一 遍 。 | 请 仔细 地 看 一 遍 。 | Xin xem kỹ một lượt. | Trước động từ 看 phải dùng 地, không phải 的.
+60 | 3 | 他 写 得 很 漂亮 [字] 。 | 他 字 写 得 很 漂亮 。 | Anh ấy viết chữ rất đẹp. | Sau 得 chỉ có phần đánh giá; tân ngữ 字 phải đưa lên trước.
+61 | 3 | 这 是 [最好] 办法 。 | 这 是 最 好 的 办法 。 | Đây là cách tốt nhất. | 最 + tính từ đứng trước danh từ phải có 的.
+62 | 3 | 她 有 [长长] 头发 。 | 她 有 长长 的 头发 。 | Cô ấy có mái tóc dài. | Tính từ lặp lại đứng trước danh từ phải có 的.
+@ measure | Lượng từ và số đếm
+63 | 1 | 我 有 [二] 个 哥哥 。 | 我 有 两 个 哥哥 。 | Tôi có hai anh trai. | Trước lượng từ dùng 两.
+64 | 1 | 我 买 三 [书] 。 | 我 买 三 本 书 。 | Tôi mua ba quyển sách. | Giữa số và danh từ phải có lượng từ, sách dùng 本.
+65 | 1 | 我们 班 有 十五 个 [学生们] 。 | 我们 班 有 十五 个 学生 。 | Lớp chúng tôi có mười lăm học sinh. | Đã có số lượng thì không thêm 们.
+66 | 2 | 我 学 了 三 [个] 年 汉语 。 | 我 学 了 三 年 汉语 。 | Tôi học tiếng Trung ba năm. | 年, 天, 分钟 tự nó là đơn vị, không thêm 个.
+67 | 2 | 我 在 上海 住 了 三 [月] 。 | 我 在 上海 住 了 三 个 月 。 | Tôi ở Thượng Hải ba tháng. | Ba tháng là 三个月; 三月 là tháng Ba.
+68 | 2 | 他 买 了 一 [个] 衣服 。 | 他 买 了 一 件 衣服 。 | Anh ấy mua một cái áo. | Áo dùng lượng từ 件.
+69 | 2 | 这 [书] 很 有意思 。 | 这 本 书 很 有意思 。 | Quyển sách này rất hay. | 这, 那 + lượng từ + danh từ.
+70 | 2 | 我 家 有 三 [只] 人 。 | 我 家 有 三 口 人 。 | Nhà tôi có ba người. | Đếm người trong nhà dùng 口; 只 để đếm con vật.
+71 | 3 | 我 等 了 他 一 小时 [半] 。 | 我 等 了 他 一 个 半 小时 。 | Tôi đợi anh ấy một tiếng rưỡi. | Một tiếng rưỡi: 一个半小时.
+72 | 3 | 他 有 一 [张] 裤子 。 | 他 有 一 条 裤子 。 | Anh ấy có một cái quần. | Quần, váy, đường, sông (dài) dùng 条.
+73 | 3 | 参加 会议 的 有 二十 多 [个] 位 客人 。 | 参加 会议 的 有 二十 多 位 客人 。 | Có hơn hai mươi vị khách dự họp. | Một danh từ chỉ dùng một lượng từ: 二十多位.
+74 | 3 | 每 [人们] 都 要 带 护照 。 | 每 个 人 都 要 带 护照 。 | Mỗi người đều phải mang hộ chiếu. | 每 + 个 + 人, không dùng 们.
+@ compare | So sánh
+75 | 2 | 我 比 他 [很] 高 。 | 我 比 他 高 。 | Tôi cao hơn anh ấy. | Câu 比 không dùng 很, 非常. Muốn nhấn thì nói 高得多, 更高.
+76 | 2 | 今天 [比] 昨天 一样 冷 。 | 今天 跟 昨天 一样 冷 。 | Hôm nay lạnh như hôm qua. | "Giống, khác" dùng 跟…一样, không dùng 比.
+77 | 2 | 我 没有 他 [更] 高 。 | 我 没有 他 高 。 | Tôi không cao bằng anh ấy. | A 没有 B + tính từ, không thêm 更, 很.
+78 | 3 | 他 比 我 [两岁] 大 。 | 他 比 我 大 两 岁 。 | Anh ấy lớn hơn tôi hai tuổi. | Số chênh lệch đứng sau tính từ.
+79 | 3 | 这 个 比 那 个 贵 [很] 。 | 这 个 比 那 个 贵 得 多 。 | Cái này đắt hơn cái kia nhiều. | Hơn nhiều: tính từ + 得多 hoặc 多了.
+80 | 3 | 我 的 汉语 [不] [比] 你 那么 好 。 | 我 的 汉语 没有 你 那么 好 。 | Tiếng Trung của tôi không giỏi bằng bạn. | Kém hơn: 没有…那么….
+81 | 3 | 天气 越来越 [很] 热 。 | 天气 越来越 热 。 | Trời càng ngày càng nóng. | 越来越 đã chỉ mức độ, không thêm 很.
+82 | 3 | 他 越 吃 [很] 胖 。 | 他 越 吃 越 胖 。 | Anh ấy càng ăn càng béo. | Cặp 越…越….
+83 | 4 | 坐 地铁 [没有] 坐 公共 汽车 快 多 了 。 | 坐 地铁 比 坐 公共 汽车 快 多 了 。 | Đi tàu điện ngầm nhanh hơn đi xe buýt nhiều. | 多了 chỉ đi với 比, không đi với 没有.
+84 | 4 | 与其 坐 着 等 ， [也] 出去 走走 。 | 与其 坐 着 等 ， 不如 出去 走走 。 | Thay vì ngồi đợi, chi bằng ra ngoài đi dạo. | Cặp 与其…不如….
+85 | 3 | 我 跟 哥哥 一样 [很] 喜欢 足球 。 | 我 跟 哥哥 一样 喜欢 足球 。 | Tôi thích bóng đá như anh trai. | Sau 一样 đi thẳng động từ hoặc tính từ, không thêm 很.
+@ complement | Bổ ngữ
+86 | 2 | 我 没 听 [到] 懂 你 的 话 。 | 我 没 听 懂 你 的 话 。 | Tôi không hiểu lời bạn. | Chỉ một kết quả sau động từ: 听懂 (nghe hiểu) hoặc 听到 (nghe thấy).
+87 | 3 | 字 太 小 ， 我 [不] 看 清楚 。 | 字 太 小 ， 我 看 不 清楚 。 | Chữ nhỏ quá, tôi nhìn không rõ. | "Không làm được": động từ + 不 + kết quả.
+88 | 3 | 我 学 了 汉语 [两年] 。 | 我 学 了 两 年 汉语 。 | Tôi đã học tiếng Trung hai năm. | Khoảng thời gian đứng giữa động từ và tân ngữ.
+89 | 3 | 我 去 过 [两次] 他 那儿 。 | 我 去 过 他 那儿 两 次 。 | Tôi đã đến chỗ anh ấy hai lần. | Tân ngữ là nơi có đại từ thì số lần đứng sau.
+90 | 3 | 他 走 [进去] 教室 了 。 | 他 走 进 教室 去 了 。 | Anh ấy đi vào lớp rồi. | Nơi chốn đứng giữa: 走进 + nơi + 去 / 来.
+91 | 3 | 外面 冷 ， 你 快 [进来] [屋里] 。 | 外面 冷 ， 你 快 进 屋里 来 。 | Ngoài kia lạnh, bạn mau vào nhà đi. | Nơi chốn đứng trước 来, 去.
+92 | 3 | 作业 太 多 ， 我 做 不 [好了] 。 | 作业 太 多 ， 我 做 不 完 。 | Bài tập nhiều quá, tôi làm không xong. | Không xong vì nhiều quá là 做不完; 做不好 là làm không tốt.
+93 | 3 | 我 每 天 睡 [到] 八 个 小时 。 | 我 每 天 睡 八 个 小时 。 | Mỗi ngày tôi ngủ tám tiếng. | 到 đi với mốc giờ (睡到八点); khoảng thời gian thì đi thẳng sau động từ.
+94 | 3 | 他 [高兴] [跳] 起来 了 。 | 他 高兴 得 跳 起来 了 。 | Anh ấy vui đến mức nhảy cẫng lên. | Nêu mức độ cần 得.
+95 | 4 | 我 记 得 [不] 他 的 名字 。 | 我 记 不 得 他 的 名字 。 | Tôi không nhớ được tên anh ấy. | 不 đứng giữa: 记不得, 记不住.
+96 | 4 | 这 个 箱子 太 重 ， 我 搬 [没] 动 。 | 这 个 箱子 太 重 ， 我 搬 不 动 。 | Cái vali này nặng quá, tôi không khiêng nổi. | Phủ định khả năng luôn dùng 不 ở giữa: 搬不动.
+97 | 3 | 你 等 我 一下 [门口] 。 | 你 在 门口 等 我 一下 。 | Bạn đợi tôi ở cửa một chút. | Nơi chốn có 在 đứng trước động từ.
+98 | 4 | 他 把 衣服 洗 [得很] 干净 了 。 | 他 把 衣服 洗 干净 了 。 | Anh ấy đã giặt sạch quần áo. | Nói kết quả đã xong dùng 洗干净了, không dùng 得很 cùng 了.
+@ question | Câu hỏi
+99 | 1 | 你 叫 什么 名字 [吗] ？ | 你 叫 什么 名字 ？ | Bạn tên là gì? | Đã có từ để hỏi (什么, 谁, 哪儿) thì không dùng 吗.
+100 | 1 | 你 是 不 是 学生 [吗] ？ | 你 是 不 是 学生 ？ | Bạn có phải học sinh không? | Dạng 是不是, 去不去 đã là câu hỏi, bỏ 吗.
+101 | 1 | [哪儿] 你 去 ？ | 你 去 哪儿 ？ | Bạn đi đâu? | Từ để hỏi đứng đúng chỗ của câu trả lời.
+102 | 2 | 你 喝 茶 [或者] 咖啡 ？ | 你 喝 茶 还是 咖啡 ？ | Bạn uống trà hay cà phê? | Trong câu hỏi lựa chọn dùng 还是.
+103 | 2 | 你 会 [不] 说 汉语 ？ | 你 会 不 会 说 汉语 ？ | Bạn có biết nói tiếng Trung không? | Lặp lại động từ: 会不会.
+104 | 2 | 你 是 [什么] 国 人 ？ | 你 是 哪 国 人 ？ | Bạn là người nước nào? | Hỏi quốc tịch dùng 哪国人.
+105 | 2 | 这 件 衣服 [几] 钱 ？ | 这 件 衣服 多少 钱 ？ | Cái áo này bao nhiêu tiền? | Hỏi giá dùng 多少钱.
+106 | 2 | 你 [多] 岁 了 ？ | 你 多 大 了 ？ | Bạn bao nhiêu tuổi rồi? | Hỏi tuổi người lớn: 多大; trẻ em: 几岁.
+107 | 3 | 我 不 知道 他 来 [吗] 。 | 我 不 知道 他 来 不 来 。 | Tôi không biết anh ấy có đến không. | Câu hỏi nằm trong câu khác không dùng 吗, dùng A不A.
+108 | 3 | 你 学 了 [几] 长 时间 汉语 ？ | 你 学 了 多 长 时间 汉语 ？ | Bạn học tiếng Trung bao lâu rồi? | Hỏi độ dài thời gian: 多长时间.
+109 | 3 | 你 怎么 [了] 去 学校 ？ 坐 车 吗 ？ | 你 怎么 去 学校 ？ 坐 车 吗 ？ | Bạn đến trường bằng gì? Đi xe à? | Hỏi cách làm: 怎么 + động từ. 怎么了 là "sao thế".
+@ verb | Dùng động từ
+110 | 1 | 我 [是] 很 高兴 。 | 我 很 高兴 。 | Tôi rất vui. | Trước tính từ dùng 很, không dùng 是.
+111 | 1 | 我 今年 [有] 二十 岁 。 | 我 今年 二十 岁 。 | Năm nay tôi hai mươi tuổi. | Nói tuổi không cần 有.
+112 | 2 | 我 想 [见面] 你 。 | 我 想 见 你 。 | Tôi muốn gặp bạn. | 见面 không có tân ngữ: nói 见你 hoặc 跟你见面.
+113 | 2 | 他 [结婚] 她 了 。 | 他 跟 她 结婚 了 。 | Anh ấy cưới cô ấy rồi. | 结婚 không có tân ngữ: 跟…结婚.
+114 | 2 | 我 要 [帮忙] 妈妈 。 | 我 要 帮 妈妈 。 | Tôi phải giúp mẹ. | 帮忙 không có tân ngữ: 帮妈妈 hoặc 帮妈妈的忙.
+115 | 3 | 他 去年 [毕业] 大学 了 。 | 他 去年 大学 毕业 了 。 | Năm ngoái anh ấy tốt nghiệp đại học. | 毕业 không có tân ngữ: 大学毕业, 从…毕业.
+116 | 3 | 我 昨天 [睡觉] 了 八 个 小时 。 | 我 昨天 睡 了 八 个 小时 。 | Hôm qua tôi ngủ tám tiếng. | 睡觉 tách được: 睡了八个小时(的觉).
+117 | 3 | 他 [生气] 我 了 。 | 他 生 我 的 气 了 。 | Anh ấy giận tôi rồi. | Giận ai: 生…的气 hoặc 对…生气.
+118 | 3 | 我们 [聊天] 了 一 个 晚上 。 | 我们 聊 了 一 个 晚上 。 | Chúng tôi trò chuyện cả tối. | 聊天 tách ra: 聊了一个晚上(的天).
+119 | 3 | 请 [介绍] 我 一下 你 的 朋友 。 | 请 给 我 介绍 一下 你 的 朋友 。 | Xin giới thiệu bạn của bạn cho tôi. | Giới thiệu cho ai: 给 + người + 介绍.
+120 | 2 | 我 [能] 游泳 ， 是 爸爸 教 我 的 。 | 我 会 游泳 ， 是 爸爸 教 我 的 。 | Tôi biết bơi, bố dạy tôi. | Biết làm nhờ học dùng 会.
+121 | 2 | 我 [不] 有 时间 。 | 我 没有 时间 。 | Tôi không có thời gian. | Phủ định của 有 luôn là 没有.
+122 | 3 | 我 [服务] 你们 。 | 我 为|wèi 你们 服务 。 | Tôi phục vụ các bạn. | Phục vụ ai: 为…服务.
+123 | 4 | 我 [道歉] 你 。 | 我 向 你 道歉 。 | Tôi xin lỗi bạn. | 道歉 không có tân ngữ: 向…道歉.
+124 | 4 | 这 件 衣服 很 [合适] 你 。 | 这 件 衣服 很 适合 你 。 | Cái áo này rất hợp với bạn. | 合适 là tính từ, không có tân ngữ; 适合 mới có.
+@ prep | Giới từ
+125 | 2 | 我 家 [从] 学校 很 近 。 | 我 家 离 学校 很 近 。 | Nhà tôi cách trường rất gần. | Khoảng cách giữa hai nơi dùng 离.
+126 | 2 | 我 [离] 北京 来 。 | 我 从 北京 来 。 | Tôi từ Bắc Kinh đến. | Điểm xuất phát dùng 从.
+127 | 2 | 我 [对] 他 打 了 电话 。 | 我 给 他 打 了 电话 。 | Tôi đã gọi điện cho anh ấy. | Gọi điện, viết thư cho ai dùng 给.
+128 | 3 | 他 [给] 我 很 好 。 | 他 对 我 很 好 。 | Anh ấy rất tốt với tôi. | Thái độ với ai dùng 对.
+129 | 3 | 我 [对于] 他 说 了 这 件 事 。 | 我 对 他 说 了 这 件 事 。 | Tôi đã nói việc này với anh ấy. | Nói với ai chỉ dùng 对, 跟; 对于 không dùng cho hành động hướng tới người.
+130 | 3 | [关于] 我 来说 ， 汉语 不 难 。 | 对 我 来说 ， 汉语 不 难 。 | Đối với tôi, tiếng Trung không khó. | Cụm cố định 对…来说.
+131 | 3 | 我 在 [朋友] 住 了 两 天 。 | 我 在 朋友 那儿 住 了 两 天 。 | Tôi ở chỗ bạn hai ngày. | Sau 在 phải là nơi chốn: người + 那儿 / 这儿 / 家.
+132 | 2 | 书 在 [桌子] 。 | 书 在 桌子 上 。 | Sách ở trên bàn. | Đồ vật thành nơi chốn phải thêm 上, 里, 下.
+133 | 3 | 他 住 在 中国 [里] 。 | 他 住 在 中国 。 | Anh ấy sống ở Trung Quốc. | Sau tên nước, thành phố không thêm 里.
+134 | 4 | [通过] 天气 不 好 ， 飞机 晚点 了 。 | 由于 天气 不 好 ， 飞机 晚点 了 。 | Do thời tiết xấu, máy bay trễ giờ. | Nêu nguyên nhân dùng 由于, 因为; 通过 là cách thức.
+135 | 4 | [根据] 老师 的 帮助 ， 我 进步 了 。 | 在 老师 的 帮助 下 ， 我 进步 了 。 | Nhờ thầy cô giúp đỡ, tôi tiến bộ. | Cụm cố định 在…的帮助下.
+136 | 5 | [自从] 明天 起 ， 我 不 再 熬夜 。 | 从 明天 起 ， 我 不 再 熬夜 。 | Từ mai tôi không thức khuya nữa. | 自从 chỉ dùng cho mốc trong quá khứ.
+@ conj | Từ nối
+137 | 3 | 因为 下雨 ， [但是] 我 没 去 。 | 因为 下雨 ， 所以 我 没 去 。 | Vì trời mưa nên tôi không đi. | Cặp 因为…所以….
+138 | 3 | 虽然 很 贵 ， [所以] 我 买 了 。 | 虽然 很 贵 ， 但是 我 买 了 。 | Tuy rất đắt nhưng tôi vẫn mua. | Cặp 虽然…但是….
+139 | 3 | 他 不但 聪明 ， [但是] 很 努力 。 | 他 不但 聪明 ， 而且 很 努力 。 | Anh ấy không những thông minh mà còn chăm chỉ. | Cặp 不但…而且….
+140 | 3 | 只有 多 练习 ， [就] 能 学 好 。 | 只有 多 练习 ， 才 能 学 好 。 | Chỉ có luyện tập nhiều mới học tốt được. | Cặp 只有…才…; 只要 mới đi với 就.
+141 | 3 | 我 吃 米饭 ， [和] 他 吃 面条 。 | 我 吃 米饭 ， 他 吃 面条 。 | Tôi ăn cơm, anh ấy ăn mì. | 和 không nối hai câu; dùng dấu phẩy hoặc 而.
+142 | 4 | 不管 天气 [很] 冷 ， 他 都 去 跑步 。 | 不管 天气 多 冷 ， 他 都 去 跑步 。 | Dù trời lạnh đến đâu, anh ấy đều chạy bộ. | Sau 不管 phải có ý hỏi: 多冷, 冷不冷, 怎么样.
+143 | 4 | [不管] 他 很 累 ， 但是 他 还 在 工作 。 | 尽管 他 很 累 ， 但是 他 还 在 工作 。 | Mặc dù rất mệt, anh ấy vẫn làm việc. | Nêu sự thật "mặc dù" dùng 尽管.
+144 | 4 | 即使 下雨 ， 我 [就] 去 。 | 即使 下雨 ， 我 也 去 。 | Dù mưa tôi cũng đi. | Cặp 即使…也….
+145 | 4 | 既然 你 不 舒服 ， [才] 回家 休息 吧 。 | 既然 你 不 舒服 ， 就 回家 休息 吧 。 | Đã không khỏe thì bạn về nhà nghỉ đi. | Cặp 既然…就….
+146 | 5 | 除非 你 去 ， [就] 我 不 去 。 | 除非 你 去 ， 否则 我 不 去 。 | Trừ khi bạn đi, nếu không tôi không đi. | Cặp 除非…否则….
+147 | 5 | 与其 花钱 买 新 的 ， [宁可] 修 一下 旧 的 。 | 与其 花钱 买 新 的 ， 不如 修 一下 旧 的 。 | Thay vì mua mới, chi bằng sửa cái cũ. | Cặp 与其…不如…; 宁可 đi với 也不.
+@ redundant | Thừa hoặc thiếu ý
+148 | 4 | 我 大约 等 了 三十 分钟 [左右] 。 | 我 大约 等 了 三十 分钟 。 | Tôi đợi khoảng ba mươi phút. | 大约 và 左右 cùng nghĩa "khoảng", chỉ dùng một.
+149 | 4 | 我 [非常] 很 喜欢 这里 。 | 我 非常 喜欢 这里 。 | Tôi vô cùng thích nơi này. | 非常 và 很 cùng chỉ mức độ, chỉ dùng một.
+150 | 4 | 他 的 [病] 已经 恢复 了 健康 。 | 他 已经 恢复 了 健康 。 | Anh ấy đã khỏe lại. | Người mới "hồi phục sức khỏe", bệnh thì không: chủ ngữ phải là 他.
+151 | 5 | 我们 要 提高 汉语 [能力] 的 水平 。 | 我们 要 提高 汉语 水平 。 | Chúng ta phải nâng cao trình độ tiếng Trung. | 能力 và 水平 chồng ý, giữ một.
+152 | 5 | 通过 这 次 旅行 ， [使] 我 了解 了 中国 。 | 通过 这 次 旅行 ， 我 了解 了 中国 。 | Qua chuyến đi này, tôi hiểu Trung Quốc hơn. | Có cả 通过 và 使 thì câu mất chủ ngữ, bỏ một trong hai.
+153 | 5 | 他 的 讲话 受到 了 大家 的 [欢乐] 。 | 他 的 讲话 受到 了 大家 的 欢迎 。 | Bài nói của anh ấy được mọi người hoan nghênh. | Kết hợp đúng là 受到欢迎.
+154 | 5 | 防止 [不] 再 发生 事故 。 | 防止 再 发生 事故 。 | Ngăn không để xảy ra tai nạn nữa. | 防止 đã có ý "không để", thêm 不 thành nghĩa ngược.
+155 | 5 | 参加 会议 的 人数 [超过] [大约] 三百 人 。 | 参加 会议 的 人数 超过 三百 人 。 | Số người dự họp vượt quá ba trăm. | 超过 (vượt) và 大约 (khoảng) mâu thuẫn, bỏ một.
+156 | 6 | 这 篇 文章 的 [作者] 写 得 很 好 。 | 这 篇 文章 写 得 很 好 。 | Bài viết này viết rất hay. | Khen bài viết thì chủ ngữ là 文章, không phải 作者.
+157 | 6 | 能否 坚持 锻炼 ， 是 身体 [健康] 的 保证 。 | 坚持 锻炼 ， 是 身体 健康 的 保证 。 | Kiên trì tập luyện là bảo đảm cho sức khỏe. | 能否 có hai mặt, vế sau chỉ có một mặt nên không khớp.
+158 | 6 | 他 忍不住 [不] 哭 了 起来 。 | 他 忍不住 哭 了 起来 。 | Anh ấy không nhịn được mà bật khóc. | 忍不住 nghĩa là không nhịn được, thêm 不 là thừa.
+159 | 6 | 这 次 活动 [丰富] 了 我们 的 [眼光] 。 | 这 次 活动 开阔 了 我们 的 眼界 。 | Hoạt động lần này mở rộng tầm mắt chúng tôi. | Kết hợp đúng: 开阔眼界; 丰富 đi với 知识, 生活.
+160 | 6 | 我 的 [家乡] 是 一 个 美丽 的 季节 。 | 我 家乡 的 秋天 是 一 个 美丽 的 季节 。 | Mùa thu quê tôi là một mùa đẹp. | 家乡 là nơi chốn, không thể "là mùa"; chủ ngữ phải là 秋天.
+@ order | Trật tự từ
+161 | 1 | 我 [很] 也 高兴 。 | 我 也 很 高兴 。 | Tôi cũng rất vui. | 也 đứng trước 很.
+162 | 1 | 我 吃饭 [八] [点] 。 | 我 八 点 吃饭 。 | Tôi ăn cơm lúc tám giờ. | Giờ giấc đứng trước động từ.
+163 | 1 | [一起] 我们 吃饭 吧 。 | 我们 一起 吃饭 吧 。 | Chúng ta cùng ăn cơm nhé. | 一起 đứng sau chủ ngữ, trước động từ.
+164 | 2 | 我 [给] 想 妈妈 买 礼物 。 | 我 想 给 妈妈 买 礼物 。 | Tôi muốn mua quà cho mẹ. | 想, 要, 能 đứng trước cụm 给 + người.
+165 | 2 | 我 去 学校 [坐] [车] 。 | 我 坐 车 去 学校 。 | Tôi đi xe đến trường. | Cách đi đứng trước nơi đến.
+166 | 2 | 请 你 说 一 遍 [再] 。 | 请 你 再 说 一 遍 。 | Mời bạn nói lại một lần nữa. | 再 đứng trước động từ.
+167 | 3 | 这 件 事 我 [告诉] 已经 他 了 。 | 这 件 事 我 已经 告诉 他 了 。 | Việc này tôi đã nói với anh ấy rồi. | 已经 đứng trước động từ.
+168 | 4 | 我 没 [从来] 见 过 他 。 | 我 从来 没 见 过 他 。 | Tôi chưa từng gặp anh ấy. | Thứ tự cố định: 从来 + 没 + động từ + 过.
+169 | 4 | 他 的 话 [几乎] 我 都 听 不 懂 。 | 他 的 话 我 几乎 都 听 不 懂 。 | Lời anh ấy tôi hầu như không hiểu gì. | 几乎 là phó từ, đứng sau chủ ngữ.
+170 | 5 | 这 两 年 来 ， 变化 很 大 [这] [座] [城市] 。 | 这 两 年 来 ， 这 座 城市 变化 很 大 。 | Hai năm nay thành phố này thay đổi rất nhiều. | Chủ đề (thành phố này) đứng trước phần nói về nó.
+171 | 5 | 我们 应该 养成 良好 的 [从小] 习惯 。 | 我们 应该 从小 养成 良好 的 习惯 。 | Chúng ta nên tập thói quen tốt từ nhỏ. | 从小 bổ nghĩa cho 养成 nên đứng trước động từ.
+172 | 5 | 他 [不仅] 会 唱歌 ， 他 妹妹 也 会 唱歌 。 | 不仅 他 会 唱歌 ， 他 妹妹 也 会 唱歌 。 | Không chỉ anh ấy biết hát, em gái anh ấy cũng biết hát. | Hai vế khác chủ ngữ thì 不仅 đứng trước chủ ngữ thứ nhất.
+173 | 6 | 博物馆 里 展出 了 [两千] [年] [前] 新 出土 的 文物 。 | 博物馆 里 展出 了 新 出土 的 两千 年 前 的 文物 。 | Bảo tàng trưng bày những cổ vật hai nghìn năm trước mới khai quật. | "Hai nghìn năm trước" nói về cổ vật, không phải lúc khai quật.
+@ question | Câu hỏi
+174 | 1 | 他 [吗] 是 老师 ？ | 他 是 老师 吗 ？ | Anh ấy là giáo viên à? | 吗 luôn đứng cuối câu.
+175 | 1 | 你 家 有 [多少] 口 人 ？ | 你 家 有 几 口 人 ？ | Nhà bạn có mấy người? | Số nhỏ, có lượng từ đi kèm thì hỏi bằng 几.
+176 | 1 | 今天 星期 [什么] ？ | 今天 星期 几 ？ | Hôm nay thứ mấy? | Hỏi thứ trong tuần dùng 星期几.
+177 | 2 | 你 [怎么样] 去 北京 ？ 坐 飞机 吗 ？ | 你 怎么 去 北京 ？ 坐 飞机 吗 ？ | Bạn đi Bắc Kinh bằng gì? Đi máy bay à? | 怎么 + động từ hỏi cách làm; 怎么样 hỏi nhận xét.
+178 | 2 | [怎么] 你 觉得 这 本 书 ？ | 你 觉得 这 本 书 怎么样 ？ | Bạn thấy quyển sách này thế nào? | Hỏi nhận xét: … 怎么样 ở cuối câu.
+179 | 3 | 我 问 他 什么 时候 回来 [吗] 。 | 我 问 他 什么 时候 回来 。 | Tôi hỏi anh ấy bao giờ về. | Câu hỏi nằm trong câu kể, lại có 什么时候, nên không dùng 吗.
+180 | 4 | 你 到底 去 [吗] ？ | 你 到底 去 不 去 ？ | Rốt cuộc bạn có đi không? | 到底 đi với dạng 去不去 hoặc từ để hỏi, không đi với 吗.
+181 | 4 | 难道 你 不 知道 [呢] ？ | 难道 你 不 知道 吗 ？ | Chẳng lẽ bạn không biết? | 难道 đi với 吗.
+182 | 4 | 谁 [不] 都 想 成功 。 | 谁 都 想 成功 。 | Ai cũng muốn thành công. | 谁都 nghĩa là "ai cũng", không cần 不.
+183 | 6 | 何必 [不] 为 这 点 小事 生气 呢 ？ | 何必 为 这 点 小事 生气 呢 ？ | Cần gì phải giận vì chuyện nhỏ này? | 何必 đã mang nghĩa "không cần", thêm 不 thì thành ngược ý.
+@ verb | Dùng động từ
+184 | 1 | 他 [在] 老师 。 | 他 是 老师 。 | Anh ấy là giáo viên. | 是 nối hai danh từ; 在 nói đang ở đâu.
+185 | 1 | 我 [去] 在 家 。 | 我 在 家 。 | Tôi ở nhà. | 在 đã có nghĩa "ở", không thêm 去.
+186 | 1 | 他 [很] 中国 人 。 | 他 是 中国 人 。 | Anh ấy là người Trung Quốc. | 很 đứng trước tính từ; trước danh từ dùng 是.
+187 | 1 | 我 [是] 叫 小明 。 | 我 叫 小明 。 | Tôi tên là Tiểu Minh. | 叫 đã có nghĩa "tên là", không cần 是.
+188 | 2 | 我 喜欢 [看] 音乐 。 | 我 喜欢 听 音乐 。 | Tôi thích nghe nhạc. | Âm nhạc thì 听, phim thì 看.
+189 | 2 | 我 [坐] 自行车 去 上班 。 | 我 骑 自行车 去 上班 。 | Tôi đi làm bằng xe đạp. | Xe đạp, xe máy, ngựa dùng 骑.
+190 | 2 | 他 每 天 下午 [打] 足球 。 | 他 每 天 下午 踢 足球 。 | Chiều nào anh ấy cũng đá bóng. | Bóng đá dùng 踢; bóng rổ, cầu lông dùng 打.
+191 | 3 | 我 [游泳] 了 一 个 小时 。 | 我 游 了 一 个 小时 泳 。 | Tôi đã bơi một tiếng. | 游泳 là từ ly hợp: thời gian chen vào giữa 游 và 泳.
+192 | 3 | 他 昨天 [请假] 老师 了 。 | 他 昨天 向 老师 请假 了 。 | Hôm qua anh ấy đã xin phép thầy nghỉ. | 请假 không có tân ngữ chỉ người; dùng 向 + người + 请假.
+193 | 4 | 我 很 感谢 [对] 你 的 帮助 。 | 我 很 感谢 你 的 帮助 。 | Tôi rất cảm ơn sự giúp đỡ của bạn. | 感谢 đi thẳng với tân ngữ, không cần 对.
+194 | 4 | 我 打算 [旅行] 中国 。 | 我 打算 去 中国 旅行 。 | Tôi định đi du lịch Trung Quốc. | 旅行 không có tân ngữ: 去 + nơi + 旅行.
+195 | 4 | 他 [失望] 这 个 结果 。 | 他 对 这 个 结果 很 失望 。 | Anh ấy thất vọng về kết quả này. | 失望 là tính từ: 对 … 很失望.
+196 | 5 | 他 [出生] 一 个 农民 家庭 。 | 他 出生 在 一 个 农民 家庭 。 | Anh ấy sinh ra trong một gia đình nông dân. | 出生 + 在 + nơi.
+197 | 5 | 这 家 公司 位于 [在] 市 中心 。 | 这 家 公司 位于 市 中心 。 | Công ty này nằm ở trung tâm thành phố. | 于 đã có nghĩa "ở", bỏ 在.
+198 | 7 | 他 一直 [致力] 环境 保护 。 | 他 一直 致力 于 环境 保护 。 | Anh ấy luôn dốc sức cho việc bảo vệ môi trường. | 致力 phải đi với 于.
+199 | 7 | 他 把 一生 都 [献身] 给 了 教育 事业 。 | 他 把 一生 都 献 给 了 教育 事业 。 | Ông ấy cống hiến cả đời cho sự nghiệp giáo dục. | 献身 đã gồm "thân mình", không thể có thêm 一生; dùng 把…献给….
+@ measure | Lượng từ và số đếm
+200 | 1 | 我 有 三 [本] 中国 朋友 。 | 我 有 三 个 中国 朋友 。 | Tôi có ba người bạn Trung Quốc. | Người dùng 个; 本 dùng cho sách vở.
+201 | 1 | 他 喝 了 两 [水] 。 | 他 喝 了 两 杯 水 。 | Anh ấy uống hai cốc nước. | Nước đếm theo cốc: 两杯水.
+202 | 2 | 他 家 有 两 [个] 猫 。 | 他 家 有 两 只 猫 。 | Nhà anh ấy có hai con mèo. | Mèo, chim dùng 只.
+203 | 3 | 我 买 了 一 [条] 鞋 。 | 我 买 了 一 双 鞋 。 | Tôi mua một đôi giày. | Giày, tất, đũa đi theo đôi: 双.
+204 | 3 | 请 把 这 [张] 信 寄 给 他 。 | 请 把 这 封 信 寄 给 他 。 | Xin gửi bức thư này cho anh ấy. | Thư dùng 封.
+205 | 4 | 他 写 了 三 [张] 文章 。 | 他 写 了 三 篇 文章 。 | Anh ấy viết ba bài văn. | Bài viết dùng 篇; 张 dùng cho giấy, bàn, vé.
+206 | 4 | 许多 [学生] [们] 参加 了 比赛 。 | 许多 学生 参加 了 比赛 。 | Rất nhiều học sinh tham gia thi đấu. | Đã có 许多, 很多 thì không thêm 们.
+207 | 5 | 价格 降低 了 [两] [倍] 。 | 价格 降低 了 一半 。 | Giá giảm một nửa. | 倍 chỉ dùng khi tăng; giảm thì nói 一半, 百分之….
+208 | 5 | 山 上 有 一 [间] 古老 的 寺庙 。 | 山 上 有 一 座 古老 的 寺庙 。 | Trên núi có một ngôi chùa cổ. | Công trình lớn, núi, cầu, chùa dùng 座.
+209 | 6 | 他 的 发言 引起 了 一 [顿] 热烈 的 掌声 。 | 他 的 发言 引起 了 一 阵 热烈 的 掌声 。 | Bài phát biểu của anh ấy nhận được một tràng pháo tay nồng nhiệt. | Tiếng vỗ tay, mưa, gió dùng 阵; 顿 dùng cho bữa ăn, trận mắng.
+@ de | 的, 地, 得
+210 | 2 | 这 是 昨天 [买] 苹果 。 | 这 是 昨天 买 的 苹果 。 | Đây là táo mua hôm qua. | Cụm có động từ đứng trước danh từ phải có 的.
+211 | 3 | 他 慢慢 [的] 走 了 过来 。 | 他 慢慢 地 走 了 过来 。 | Anh ấy từ từ đi tới. | Trước động từ dùng 地.
+212 | 3 | 雨 下 [地] 越来越 大 。 | 雨 下 得 越来越 大 。 | Mưa rơi ngày càng to. | Sau động từ, nói mức độ dùng 得.
+213 | 4 | 这 是 一 个 值得 [去] 地方 。 | 这 是 一 个 值得 去 的 地方 。 | Đây là một nơi đáng đến. | Cụm 值得去 bổ nghĩa cho 地方, phải có 的.
+214 | 5 | 我们 要 认真 [得] 对待 每 一 个 问题 。 | 我们 要 认真 地 对待 每 一 个 问题 。 | Chúng ta phải nghiêm túc với từng vấn đề. | Trước động từ 对待 dùng 地.
+215 | 5 | 他 激动 [地] 说 不 出 话 来 。 | 他 激动 得 说 不 出 话 来 。 | Anh ấy xúc động đến mức không nói nên lời. | "Đến mức" sau tính từ dùng 得.
+@ compare | So sánh
+216 | 2 | 我 比 [高] 他 。 | 我 比 他 高 。 | Tôi cao hơn anh ấy. | A 比 B + tính từ, ngược với tiếng Việt.
+217 | 3 | 他 比 我 [非常] 努力 。 | 他 比 我 努力 得 多 。 | Anh ấy chăm hơn tôi nhiều. | Câu 比 không dùng 非常; nhấn bằng 得多, 多了.
+218 | 3 | 我 的 想法 [比] 他 不 一样 。 | 我 的 想法 跟 他 不 一样 。 | Suy nghĩ của tôi khác anh ấy. | 不一样 đi với 跟, không đi với 比.
+219 | 4 | 他 的 汉语 水平 比 以前 [很] 提高 了 。 | 他 的 汉语 水平 比 以前 提高 了 很多 。 | Trình độ tiếng Trung của anh ấy cao hơn trước nhiều. | Mức chênh lệch đặt sau động từ: 提高了很多.
+220 | 5 | 我 的 成绩 不如 他 [差] 。 | 我 的 成绩 不如 他 好 。 | Thành tích của tôi không bằng anh ấy. | 不如 đi với tính từ nghĩa tốt: 不如…好.
+@ complement | Bổ ngữ
+221 | 2 | 我 没 看 [了] 见 他 。 | 我 没 看 见 他 。 | Tôi không nhìn thấy anh ấy. | 看见 là một khối; đã có 没 thì bỏ 了.
+222 | 3 | 我 找 了 很 久 ， 还是 没 [找] 钥匙 。 | 我 找 了 很 久 ， 还是 没 找 到 钥匙 。 | Tôi tìm rất lâu mà vẫn không thấy chìa khóa. | 找 là tìm, 找到 mới là tìm thấy.
+223 | 4 | 请 你 把 名字 写 [进来] 这 张 纸 上 。 | 请 你 把 名字 写 在 这 张 纸 上 。 | Xin bạn viết tên lên tờ giấy này. | Viết lên đâu: 写在…上.
+224 | 4 | 他 从 口袋 里 拿 [起来] 一 张 照片 。 | 他 从 口袋 里 拿 出 一 张 照片 。 | Anh ấy lấy từ trong túi ra một tấm ảnh. | Từ trong ra ngoài dùng 出; 起来 là đi lên.
+225 | 5 | 听 了 他 的 解释 ， 我 才 明白 [起来] 。 | 听 了 他 的 解释 ， 我 才 明白 过来 。 | Nghe anh ấy giải thích tôi mới hiểu ra. | Từ chưa hiểu chuyển sang hiểu dùng 过来.
+226 | 5 | 教室 里 慢慢 安静 [起来] 了 。 | 教室 里 慢慢 安静 下来 了 。 | Trong lớp dần dần yên lặng lại. | Từ ồn sang yên, từ nhanh sang chậm dùng 下来.
+227 | 5 | 这 个 传统 从 古代 保留 [下去] 了 。 | 这 个 传统 从 古代 保留 下来 了 。 | Truyền thống này được giữ lại từ thời cổ. | Từ xưa đến nay dùng 下来; từ nay về sau mới dùng 下去.
+228 | 6 | 他 的 心事 被 我 看 [出去] 了 。 | 他 的 心事 被 我 看 出来 了 。 | Tôi đã nhận ra nỗi lòng của anh ấy. | Nhận ra điều đang ẩn dùng 看出来.
+229 | 7 | 事情 已经 到 了 无法 收拾 的 [地方] 。 | 事情 已经 到 了 无法 收拾 的 地步 。 | Sự việc đã đến mức không thể cứu vãn. | Mức độ (thường xấu) là 地步; 地方 là nơi chốn.
+@ le | Trợ từ 了
+230 | 1 | 明天 我 去 [了] 学校 。 | 明天 我 去 学校 。 | Ngày mai tôi đến trường. | Việc chưa xảy ra không dùng 了 sau động từ.
+231 | 2 | 我 认识 他 三 年 [过] 。 | 我 认识 他 三 年 了 。 | Tôi quen anh ấy ba năm rồi. | Việc kéo dài đến nay dùng 了 ở cuối câu.
+232 | 3 | 他 刚 来 [了] 北京 ， 还 没 找 到 工作 。 | 他 刚 来 北京 ， 还 没 找 到 工作 。 | Anh ấy vừa đến Bắc Kinh, chưa tìm được việc. | 刚 + động từ thì không dùng 了.
+233 | 3 | 他 一边 走 ， 一边 唱 [了] 歌 。 | 他 一边 走 ， 一边 唱 歌 。 | Anh ấy vừa đi vừa hát. | Hai việc đang song song, chưa xong, không dùng 了.
+234 | 4 | 每 次 听 到 这 首 歌 ， 我 都 会 想起 [了] 她 。 | 每 次 听 到 这 首 歌 ， 我 都 会 想起 她 。 | Mỗi lần nghe bài này tôi lại nhớ đến cô ấy. | Việc lặp lại nhiều lần không dùng 了.
+235 | 4 | 经过 努力 ， 他 终于 [成功] 。 | 经过 努力 ， 他 终于 成功 了 。 | Sau bao cố gắng, cuối cùng anh ấy đã thành công. | 终于 báo kết quả đã có, câu cần 了.
+236 | 5 | 会议 进行 [着] 三 个 小时 。 | 会议 进行 了 三 个 小时 。 | Cuộc họp diễn ra ba tiếng. | Có khoảng thời gian cụ thể thì dùng 了, không dùng 着.
+@ ba | Câu chữ 把
+237 | 4 | 他 把 这 部 小说 翻译 [得] 越南语 了 。 | 他 把 这 部 小说 翻译 成 越南语 了 。 | Anh ấy đã dịch tiểu thuyết này sang tiếng Việt. | Biến thành cái khác: 把 A + động từ + 成 B.
+238 | 5 | 我 一直 把 他 [看] 最 好 的 朋友 。 | 我 一直 把 他 看 作 最 好 的 朋友 。 | Tôi luôn coi anh ấy là bạn thân nhất. | Coi A là B: 把 A 看作 / 当作 B.
+239 | 5 | 请 [不] 把 这 件 事 放 在 心 上 。 | 请 别 把 这 件 事 放 在 心 上 。 | Xin đừng để bụng chuyện này. | Khuyên đừng làm dùng 别 hoặc 不要, đứng trước 把.
+240 | 5 | 我们 必须 [把] 困难 克服 。 | 我们 必须 克服 困难 。 | Chúng ta phải vượt qua khó khăn. | Sau 把 động từ không đứng trơ; không có kết quả thì nói thẳng 克服困难.
+@ bei | Câu bị động 被
+241 | 3 | 我 [被] 妈妈 的 礼物 很 高兴 。 | 我 收到 妈妈 的 礼物 很 高兴 。 | Tôi rất vui khi nhận được quà của mẹ. | "Được tặng, được nhận" trong tiếng Việt là 收到, không phải 被.
+242 | 5 | 他 的 建议 [被] 大家 同意 。 | 他 的 建议 得到 了 大家 的 同意 。 | Đề nghị của anh ấy được mọi người đồng ý. | "Được" theo nghĩa tốt: 得到 / 受到 + 的 + danh từ.
+243 | 5 | 他 [被] 受 大家 的 尊敬 。 | 他 深 受 大家 的 尊敬 。 | Ông ấy được mọi người rất kính trọng. | 受 đã có nghĩa bị động, không dùng thêm 被.
+244 | 6 | 会议 [被] 定 于 下 周 举行 。 | 会议 定 于 下 周 举行 。 | Cuộc họp được ấn định vào tuần sau. | Lịch trình, việc do người sắp xếp không cần 被.
+245 | 7 | 大家 都 被 他 的 故事 所 感动 [了] 。 | 大家 都 被 他 的 故事 所 感动 。 | Mọi người đều cảm động vì câu chuyện của anh ấy. | Mẫu 被 / 为…所 + động từ: sau động từ không thêm gì nữa.
+@ prep | Giới từ
+246 | 1 | 我 [在] 去 商店 买 东西 。 | 我 去 商店 买 东西 。 | Tôi đi cửa hàng mua đồ. | 去 + nơi chốn, không cần 在.
+247 | 1 | 谢谢 [对] 你 。 | 谢谢 你 。 | Cảm ơn bạn. | 谢谢 đi thẳng với người.
+248 | 2 | 我 [跟] 他 一 本 书 。 | 我 给 他 一 本 书 。 | Tôi đưa cho anh ấy một quyển sách. | Đưa cho ai dùng 给.
+249 | 3 | 我 明天 [给] 他 见面 。 | 我 明天 跟 他 见面 。 | Ngày mai tôi gặp anh ấy. | 见面 cần hai bên: 跟 … 见面.
+250 | 4 | [对于] 天气 的 原因 ， 比赛 取消 了 。 | 由于 天气 的 原因 ， 比赛 取消 了 。 | Vì lý do thời tiết, trận đấu đã bị hủy. | Nêu nguyên nhân dùng 由于.
+251 | 4 | 他 [往] 我 笑 了 笑 。 | 他 对 我 笑 了 笑 。 | Anh ấy cười với tôi. | 往 chỉ đi với nơi chốn, phương hướng; với người dùng 对.
+252 | 5 | 在 他 的 帮助 [上] ， 我 通过 了 考试 。 | 在 他 的 帮助 下 ， 我 通过 了 考试 。 | Nhờ anh ấy giúp, tôi đã thi đỗ. | Điều kiện, sự giúp đỡ: 在…下. 在…上 là "về mặt".
+253 | 5 | [据] 我 看来 ， 这 个 办法 不行 。 | 在 我 看来 ， 这 个 办法 不行 。 | Theo tôi, cách này không được. | Cụm cố định: 在我看来.
+254 | 5 | 他 出生 [从] 1990 年 。 | 他 出生 于 1990 年 。 | Anh ấy sinh năm 1990. | Mốc năm trong văn viết: 出生于.
+255 | 6 | 我们 要 [以] 实际 出发 ， 解决 问题 。 | 我们 要 从 实际 出发 ， 解决 问题 。 | Chúng ta phải xuất phát từ thực tế để giải quyết vấn đề. | Cụm cố định: 从…出发.
+256 | 7 | 公司 应当 [凭] 员工 的 利益 为 重 。 | 公司 应当 以 员工 的 利益 为 重 。 | Công ty phải coi trọng lợi ích của nhân viên. | Cụm cố định: 以…为重.
+@ conj | Từ nối
+257 | 1 | 他 很 高兴 ， 我 [和] 很 高兴 。 | 他 很 高兴 ， 我 也 很 高兴 。 | Anh ấy rất vui, tôi cũng rất vui. | 和 nối danh từ; "cũng" là 也.
+258 | 2 | 因为 他 生病 了 ， [因为] 没 来 上课 。 | 因为 他 生病 了 ， 所以 没 来 上课 。 | Vì bị ốm nên anh ấy không đi học. | Cặp 因为…所以….
+259 | 2 | 我 喜欢 茶 ， [和] 不 喜欢 咖啡 。 | 我 喜欢 茶 ， 但是 不 喜欢 咖啡 。 | Tôi thích trà nhưng không thích cà phê. | 和 không nối hai vế câu; ý trái ngược dùng 但是.
+260 | 4 | 无论 他 [来] ， 我们 都 要 出发 。 | 无论 他 来 不 来 ， 我们 都 要 出发 。 | Dù anh ấy có đến hay không, chúng ta vẫn phải đi. | Sau 无论, 不管 phải có từ để hỏi hoặc dạng 来不来.
+261 | 4 | [只要] 你 亲自 去 ， 他 才 会 同意 。 | 只有 你 亲自 去 ， 他 才 会 同意 。 | Chỉ khi bạn đích thân đi, anh ấy mới đồng ý. | 只有 đi với 才; 只要 đi với 就.
+262 | 5 | 他 不是 医生 ， [而且] 是 作家 。 | 他 不是 医生 ， 而 是 作家 。 | Anh ấy không phải bác sĩ mà là nhà văn. | Cặp 不是…而是….
+263 | 5 | 假如 你 有 困难 ， [才] 告诉 我 。 | 假如 你 有 困难 ， 就 告诉 我 。 | Nếu có khó khăn thì cứ nói với tôi. | 假如, 如果 đi với 就.
+264 | 5 | 他 宁可 自己 吃亏 ， [就] 不 让 别人 吃亏 。 | 他 宁可 自己 吃亏 ， 也 不 让 别人 吃亏 。 | Anh ấy thà mình chịu thiệt chứ không để người khác thiệt. | Cặp 宁可…也不….
+265 | 6 | 他 之所以 成功 ， [所以] 他 一直 很 努力 。 | 他 之所以 成功 ， 是 因为 他 一直 很 努力 。 | Sở dĩ anh ấy thành công là vì luôn rất cố gắng. | Cặp 之所以…是因为….
+266 | 6 | [固然] 这 个 办法 好 ， 但 花费 太 大 。 | 这 个 办法 固然 好 ， 但 花费 太 大 。 | Cách này tất nhiên là tốt, nhưng tốn kém quá. | 固然 đứng sau chủ ngữ.
+267 | 6 | 请 提前 通知 我 ， [以免] 我 做 好 准备 。 | 请 提前 通知 我 ， 以便 我 做 好 准备 。 | Xin báo trước cho tôi để tôi tiện chuẩn bị. | 以便 là để tiện làm việc tốt; 以免 là để tránh việc xấu.
+268 | 6 | 他 不但 没有 道歉 ， [而且] 责怪 起 我 来 。 | 他 不但 没有 道歉 ， 反而 责怪 起 我 来 。 | Anh ta không những không xin lỗi mà còn quay ra trách tôi. | Trái với điều đáng lẽ phải có: 不但没…反而….
+269 | 7 | 纵然 困难 重重 ， 我们 [却] 要 坚持 到底 。 | 纵然 困难 重重 ， 我们 也 要 坚持 到底 。 | Dù khó khăn chồng chất, chúng ta vẫn phải kiên trì đến cùng. | 纵然, 即使, 哪怕 đi với 也.
+270 | 7 | 倘若 你 早 点 来 ， [才] 能 见 到 他 。 | 倘若 你 早 点 来 ， 就 能 见 到 他 了 。 | Nếu bạn đến sớm hơn thì đã gặp được anh ấy. | 倘若 là giả thiết, đi với 就.
+@ redundant | Thừa hoặc thiếu ý
+271 | 3 | 他 [最] 比较 喜欢 红色 。 | 他 比较 喜欢 红色 。 | Anh ấy khá thích màu đỏ. | 最 và 比较 là hai mức khác nhau, chỉ chọn một.
+272 | 3 | 我 想 再 [又] 试 一 次 。 | 我 想 再 试 一 次 。 | Tôi muốn thử lại một lần nữa. | Việc chưa làm dùng 再; 又 cho việc đã lặp lại.
+273 | 5 | 这 是 我 第 一 次 [首次] 来 北京 。 | 这 是 我 第 一 次 来 北京 。 | Đây là lần đầu tôi đến Bắc Kinh. | 首次 nghĩa là lần đầu, trùng với 第一次.
+274 | 5 | 他 每 天 至少 学习 两 个 小时 [以上] 。 | 他 每 天 至少 学习 两 个 小时 。 | Mỗi ngày anh ấy học ít nhất hai tiếng. | 至少 và 以上 trùng ý, chỉ dùng một.
+275 | 5 | 他 学 汉语 的 目的 是 [为了] 找 工作 。 | 他 学 汉语 的 目的 是 找 工作 。 | Mục đích học tiếng Trung của anh ấy là tìm việc. | Văn viết chuẩn: 目的是… hoặc 是为了…, không dùng cả hai.
+276 | 6 | 他 迟到 的 原因 是 [因为] 堵车 。 | 他 迟到 的 原因 是 堵车 。 | Lý do anh ấy đến muộn là tắc đường. | 原因 và 因为 trùng ý.
+277 | 6 | 会场 里 坐 了 [近] 一千 多 人 。 | 会场 里 坐 了 一千 多 人 。 | Trong hội trường có hơn một nghìn người ngồi. | 近 là chưa tới, 多 là hơn: mâu thuẫn, chọn một.
+278 | 6 | 谁 也 不 能 否认 ， 他 [不] 是 一 个 好 老师 。 | 谁 也 不 能 否认 ， 他 是 一 个 好 老师 。 | Không ai có thể phủ nhận anh ấy là một giáo viên giỏi. | 不能否认 đã là khẳng định, thêm 不 thì ngược ý.
+279 | 6 | 他 失败 是 由于 缺乏 经验 [不足] 。 | 他 失败 是 由于 缺乏 经验 。 | Anh ấy thất bại vì thiếu kinh nghiệm. | 缺乏 và 不足 trùng ý: 缺乏经验 hoặc 经验不足.
+280 | 7 | 他 [亲眼] 目睹 了 事故 的 全 过程 。 | 他 目睹 了 事故 的 全 过程 。 | Anh ấy đã chứng kiến toàn bộ vụ tai nạn. | 目睹 đã có nghĩa "tận mắt thấy".
+281 | 7 | 我们 要 尽量 减少 [不必要] 的 浪费 。 | 我们 要 尽量 减少 浪费 。 | Chúng ta phải cố giảm lãng phí. | Lãng phí vốn đã là không cần thiết.
+282 | 7 | 该 产品 深 受 广大 消费者 [所] 喜爱 。 | 该 产品 深 受 广大 消费者 喜爱 。 | Sản phẩm này rất được người tiêu dùng yêu thích. | 所 đi với 为 hoặc 被, không đi với 受.
+@ match | Kết hợp từ
+283 | 2 | 老师 ， 我 想 [做] 一 个 问题 。 | 老师 ， 我 想 问 一 个 问题 。 | Thưa thầy, em muốn hỏi một câu. | Câu hỏi thì 问 hoặc 提.
+284 | 2 | 外面 [来] 雨 了 。 | 外面 下 雨 了 。 | Ngoài trời mưa rồi. | Mưa, tuyết dùng 下.
+285 | 3 | 他 [穿] 着 一 副 眼镜 。 | 他 戴 着 一 副 眼镜 。 | Anh ấy đeo kính. | Kính, mũ, đồng hồ dùng 戴; quần áo, giày dùng 穿.
+286 | 3 | 我 给 你 [打] 一 张 照片 吧 。 | 我 给 你 拍 一 张 照片 吧 。 | Để tôi chụp cho bạn một tấm ảnh. | Chụp ảnh là 拍 hoặc 照.
+287 | 3 | 明天 我们 要 [做] 一 个 会 。 | 明天 我们 要 开 一 个 会 。 | Ngày mai chúng tôi phải họp. | Họp là 开会.
+288 | 4 | 他 [做] 了 一 个 很 大 的 错误 。 | 他 犯 了 一 个 很 大 的 错误 。 | Anh ấy đã phạm một sai lầm lớn. | Phạm lỗi là 犯错误.
+289 | 4 | 他 的 话 给 我 [送] 下 了 很 深 的 印象 。 | 他 的 话 给 我 留 下 了 很 深 的 印象 。 | Lời anh ấy để lại cho tôi ấn tượng rất sâu. | Để lại ấn tượng: 留下…印象.
+290 | 4 | 大家 对 这 个 计划 [提出] 同意 。 | 大家 对 这 个 计划 表示 同意 。 | Mọi người bày tỏ đồng ý với kế hoạch này. | 表示 + 同意 / 感谢 / 欢迎; 提出 + 意见 / 问题.
+291 | 5 | 他 [造成] 了 优秀 的 成绩 。 | 他 取得 了 优秀 的 成绩 。 | Anh ấy đạt thành tích xuất sắc. | Kết quả tốt dùng 取得; 造成 chỉ hậu quả xấu.
+292 | 5 | 政府 [采用] 了 有效 的 措施 。 | 政府 采取 了 有效 的 措施 。 | Chính phủ đã áp dụng biện pháp hiệu quả. | 采取 + 措施 / 行动; 采用 + 技术 / 方法.
+293 | 5 | 这 件 事 [引发] 了 我 的 注意 。 | 这 件 事 引起 了 我 的 注意 。 | Việc này đã thu hút sự chú ý của tôi. | Cụm cố định: 引起注意.
+294 | 5 | 他 [担任] 着 很 大 的 压力 。 | 他 承受 着 很 大 的 压力 。 | Anh ấy đang chịu áp lực rất lớn. | Áp lực dùng 承受; 担任 + chức vụ.
+295 | 5 | 大家 的 生活 水平 有 了 很 大 的 [增加] 。 | 大家 的 生活 水平 有 了 很 大 的 提高 。 | Mức sống của mọi người được nâng lên nhiều. | 水平 đi với 提高; 增加 đi với số lượng.
+296 | 6 | 两 国 [成立] 了 外交 关系 。 | 两 国 建立 了 外交 关系 。 | Hai nước đã thiết lập quan hệ ngoại giao. | 建立 + 关系; 成立 + tổ chức, công ty.
+297 | 6 | 他 努力 工作 ， 终于 [执行] 了 自己 的 梦想 。 | 他 努力 工作 ， 终于 实现 了 自己 的 梦想 。 | Anh ấy nỗ lực làm việc, cuối cùng đã thực hiện được ước mơ. | 实现 + 梦想 / 目标; 执行 + 任务 / 命令.
+298 | 6 | 经过 治疗 ， 他 的 病情 得到 了 [改正] 。 | 经过 治疗 ， 他 的 病情 得到 了 改善 。 | Sau điều trị, bệnh tình của anh ấy đã khá lên. | 改善 + tình trạng; 改正 + lỗi sai.
+299 | 6 | 科学家 在 这 方面 [进行] 了 重大 突破 。 | 科学家 在 这 方面 取得 了 重大 突破 。 | Các nhà khoa học đã đạt bước đột phá lớn về mặt này. | 突破, 进展, 成就 đi với 取得.
+300 | 6 | 经过 谈判 ， 双方 [达到] 了 协议 。 | 经过 谈判 ， 双方 达成 了 协议 。 | Sau đàm phán, hai bên đã đạt được thỏa thuận. | 达成 + 协议 / 共识; 达到 + 目标 / 水平.
+301 | 7 | 这 种 做法 只 会 [激动] 矛盾 。 | 这 种 做法 只 会 激化 矛盾 。 | Cách làm này chỉ khiến mâu thuẫn thêm gay gắt. | 激化 + 矛盾; 激动 chỉ cảm xúc của người.
+302 | 7 | 我们 要 [吸收] 教训 ， 避免 再 犯 同样 的 错误 。 | 我们 要 吸取 教训 ， 避免 再 犯 同样 的 错误 。 | Chúng ta phải rút kinh nghiệm để không phạm lại lỗi cũ. | 吸取 + 教训 / 经验; 吸收 + 营养 / 水分.
+303 | 7 | 这 项 技术 [弥补] 了 国内 的 空白 。 | 这 项 技术 填补 了 国内 的 空白 。 | Công nghệ này lấp chỗ trống trong nước. | 填补 + 空白; 弥补 + 损失 / 不足.
+304 | 7 | 这 起 事件 [敲响] 了 人们 的 警惕 。 | 这 起 事件 引起 了 人们 的 警惕 。 | Sự việc này khiến mọi người cảnh giác. | 引起 + 警惕; 敲响 + 警钟.
+@ idiom | Dùng thành ngữ
+305 | 6 | 他 [兴高采烈] 地 哭 了 起来 。 | 他 伤心 地 哭 了 起来 。 | Anh ấy buồn bã bật khóc. | 兴高采烈 là hớn hở vui mừng, không đi với 哭.
+306 | 6 | 老师 讲 得 很 生动 ， 同学 们 听 得 [自言自语] 。 | 老师 讲 得 很 生动 ， 同学 们 听 得 津津有味 。 | Thầy giảng rất sinh động, cả lớp nghe say sưa. | 津津有味 là say sưa thích thú; 自言自语 là nói một mình.
+307 | 6 | 出发 前 一 天 ， 孩子 们 已经 [不慌不忙] 地 收拾 好 了 行李 ， 恨不得 马上 走 。 | 出发 前 一 天 ， 孩子 们 已经 迫不及待 地 收拾 好 了 行李 ， 恨不得 马上 走 。 | Một ngày trước khi đi, bọn trẻ đã háo hức xếp xong hành lý, chỉ muốn đi ngay. | 迫不及待 là nóng lòng không chờ được; 不慌不忙 là thong thả.
+308 | 7 | 他 的 演讲 [夸夸其谈] ， 赢得 了 热烈 的 掌声 。 | 他 的 演讲 生动 有趣 ， 赢得 了 热烈 的 掌声 。 | Bài nói của anh ấy sinh động thú vị, được vỗ tay nhiệt liệt. | 夸夸其谈 là nói khoác rỗng tuếch, mang ý chê.
+309 | 7 | 看 到 朋友 遇到 困难 ， 他 [无动于衷] 地 伸出 了 援手 。 | 看 到 朋友 遇到 困难 ， 他 毫不犹豫 地 伸出 了 援手 。 | Thấy bạn gặp khó, anh ấy chìa tay giúp không chút do dự. | 无动于衷 là dửng dưng, trái hẳn với việc giúp đỡ.
+310 | 7 | 两 个 团队 [狼狈为奸] ， 共同 完成 了 科研 项目 。 | 两 个 团队 齐心协力 ， 共同 完成 了 科研 项目 。 | Hai nhóm đồng lòng hoàn thành đề tài nghiên cứu. | 狼狈为奸 là cấu kết làm việc xấu.
+311 | 7 | 她 的 房间 [琳琅满目] ， 一 点 灰尘 也 没有 。 | 她 的 房间 一尘不染 ， 一 点 灰尘 也 没有 。 | Phòng cô ấy sạch bong, không một hạt bụi. | 琳琅满目 là hàng đẹp bày la liệt; sạch là 一尘不染.
+312 | 7 | 他 说话 [很] 言简意赅 。 | 他 说话 言简意赅 。 | Anh ấy nói năng ngắn gọn mà đủ ý. | Thành ngữ loại này tự nó đã đủ mức độ, không thêm 很.
+313 | 7 | 我们 两 个 已经 [萍水相逢] 二十 年 了 。 | 我们 两 个 已经 相识 二十 年 了 。 | Hai chúng tôi quen nhau đã hai mươi năm. | 萍水相逢 là tình cờ gặp người lạ, không đi với thời gian dài.
+314 | 7 | 经理 [处心积虑] 地 为 员工 解决 困难 。 | 经理 尽心尽力 地 为 员工 解决 困难 。 | Quản lý tận tâm giải quyết khó khăn cho nhân viên. | 处心积虑 là mưu tính lâu ngày để làm việc xấu.

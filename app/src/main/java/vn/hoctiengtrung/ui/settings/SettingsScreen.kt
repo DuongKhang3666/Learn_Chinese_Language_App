@@ -206,7 +206,7 @@ fun SettingsScreen(nav: Nav) {
             Text(
                 "Đề cương HSK 2025: ofou/hsk (MIT), theo chinesetest.cn · Dữ liệu từ: complete-hsk-vocabulary (MIT) · Từ điển Trung–Việt: CVDICT (CC BY-SA 4.0) · " +
                     "Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan · Câu ví dụ: Tatoeba (CC BY 2.0 FR) · " +
-                    "Hình minh hoạ: Fluent Emoji của Microsoft (MIT), ảnh chụp từ Wikimedia Commons (CC0, phạm vi công cộng) · Nét viết: Make Me a Hanzi (Arphic Public License) · Giọng người thật: audio-cmn của Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez (CC BY-SA 4.0) · " +
+                    "Hình minh hoạ: Fluent Emoji của Microsoft (MIT), ảnh chụp từ Wikimedia Commons (CC0, phạm vi công cộng) · Nét viết: Make Me a Hanzi (Arphic Public License) · Cấu tạo chữ: Make Me a Hanzi, từ Unihan và CJKlib (LGPL) · Giọng người thật: audio-cmn của Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez (CC BY-SA 4.0) · " +
                     "Cấu trúc đề thi: 汉考国际 (chinesetest.cn), câu hỏi do app tự soạn · Ôn tập: thuật toán FSRS-5.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

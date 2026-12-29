@@ -1,0 +1,1059 @@
+// Hội thoại theo tình huống, tự soạn. Cú pháp: xem đầu file tools/extras.py. Vai B là người học. Không đánh lại id.
+# 1 | 1 | 👦 | Làm quen | 认识新朋友 | Gặp bạn mới ở lớp học | Bạn mới | Bạn
+A: 你好 ！ 你 叫 什么 名字 ？ | Chào bạn! Bạn tên là gì?
+B: 我 叫 小明|Xiǎo_Míng ， 你 呢 ？ | Mình tên Tiểu Minh, còn bạn?
+A: 我 叫 王|Wáng 朋|Péng 。 你 是 哪 国 人 ？ | Mình tên Vương Bằng. Bạn là người nước nào?
+B: 我 是 越南 人 。 你 是 中国 人 吗 ？ | Mình là người Việt Nam. Bạn là người Trung Quốc à?
+A: 是 ， 我 是 北京 人 。 你 是 学生 吗 ？ | Đúng, mình là người Bắc Kinh. Bạn là học sinh à?
+B: 是 的 ， 我 在 这儿 学 汉语 。 | Ừ, mình học tiếng Trung ở đây.
+A: 认识 你 很 高兴 ！ | Rất vui được quen bạn!
+B: 认识 你 我 也 很 高兴 ！ | Mình cũng rất vui được quen bạn!
+* 你 是 哪 国 人 ？ | Bạn là người nước nào?
+* 认识 你 很 高兴 。 | Rất vui được quen bạn.
+# 2 | 1 | 🍎 | Mua hoa quả | 买水果 | Ở cửa hàng hoa quả | Người bán | Khách mua
+A: 你好 ， 你 要 什么 ？ | Chào bạn, bạn cần gì?
+B: 我 想 买 苹果 。 苹果 多少 钱 一 斤 ？ | Tôi muốn mua táo. Táo bao nhiêu một cân ta?
+A: 五 块 钱 一 斤 。 | Năm tệ một cân ta.
+B: 我 要 三 斤 。 | Cho tôi ba cân ta.
+A: 好 ， 还 要 别的 吗 ？ | Vâng, còn cần gì khác không?
+B: 不 要 了 ， 谢谢 。 一共 多少 钱 ？ | Không ạ, cảm ơn. Tổng cộng bao nhiêu?
+A: 一共 十五 块 。 | Tổng cộng mười lăm tệ.
+B: 给 你 钱 。 再见 ！ | Gửi bạn tiền. Tạm biệt!
+* …… 多少 钱 一 斤 ？ | … bao nhiêu tiền một cân ta (nửa ký)?
+* 一共 多少 钱 ？ | Tổng cộng bao nhiêu tiền?
+# 3 | 1 | 🍜 | Gọi món | 点菜 | Trong quán ăn nhỏ | Nhân viên | Khách
+A: 您好 ， 几 位 ？ | Xin chào, mấy người ạ?
+B: 两 位 。 | Hai người.
+A: 请 坐 。 你们 想 吃 什么 ？ | Mời ngồi. Các bạn muốn ăn gì?
+B: 我 要 一 碗 面条 ， 她 要 米饭 和 鸡蛋 。 | Tôi một bát mì, cô ấy cơm với trứng.
+A: 喝 什么 ？ | Uống gì ạ?
+B: 两 杯 茶 ， 谢谢 。 | Hai cốc trà, cảm ơn.
+A: 好 的 ， 请 等 一下 。 | Vâng, xin đợi một chút.
+B: 这个 面条 真 好吃 ！ | Mì này ngon thật!
+* 我 要 一 碗 …… 。 | Cho tôi một bát ….
+* 请 等 一下 。 | Xin đợi một chút.
+# 4 | 1 | 📱 | Gọi điện hẹn gặp | 打电话 | Rủ bạn đi xem phim | Bạn | Bạn (người gọi)
+A: 喂 ， 你好 ！ | A lô, chào bạn!
+B: 喂 ， 你 今天 下午 有 时间 吗 ？ | A lô, chiều nay bạn có thời gian không?
+A: 有 ， 什么 事 ？ | Có, việc gì thế?
+B: 我们 去 看 电影 ， 好 吗 ？ | Mình đi xem phim nhé?
+A: 太 好 了 ！ 几 点 见 ？ | Hay quá! Mấy giờ gặp?
+B: 三 点 在 学校 见 。 | Ba giờ gặp ở trường.
+A: 好 ， 下午 见 ！ | Được, chiều gặp!
+B: 下午 见 ！ | Chiều gặp nhé!
+* 你 …… 有 时间 吗 ？ | … bạn có thời gian không?
+* 几 点 见 ？ | Mấy giờ gặp?
+# 5 | 2 | 🚕 | Đi taxi | 坐出租车 | Trên xe taxi | Tài xế | Khách
+A: 您好 ， 您 去 哪儿 ？ | Chào anh, anh đi đâu?
+B: 你好 ， 我 去 火车站 。 | Chào anh, tôi đến ga tàu.
+A: 好 的 。 您 几 点 的 火车 ？ | Vâng. Tàu của anh mấy giờ?
+B: 十 点 的 。 从 这儿 到 火车站 要 多 长 时间 ？ | Mười giờ. Từ đây đến ga mất bao lâu?
+A: 二十 分钟 就 到 了 。 | Hai mươi phút là đến.
+B: 太 好 了 ， 请 开 快 一点儿 。 | Tốt quá, xin chạy nhanh một chút.
+A: 到 了 ， 一共 三十五 块 。 | Đến rồi, tổng cộng ba mươi lăm tệ.
+B: 可以 用 手机 付 钱 吗 ？ | Trả bằng điện thoại được không?
+A: 可以 ， 请 扫 这里 。 | Được, mời quét ở đây.
+B: 好 了 ， 谢谢 师傅 ！ | Xong rồi, cảm ơn bác tài!
+* 从 这儿 到 …… 要 多 长 时间 ？ | Từ đây đến … mất bao lâu?
+* 可以 用 手机 付 钱 吗 ？ | Trả bằng điện thoại được không?
+# 6 | 2 | 🧭 | Hỏi đường | 问路 | Trên phố, tìm ngân hàng | Người đi đường | Bạn
+B: 请问 ， 银行 在 哪儿 ？ | Xin hỏi, ngân hàng ở đâu ạ?
+A: 你 一直 往 前 走 ， 到 路口 往 左 走 。 | Bạn cứ đi thẳng, đến ngã tư thì rẽ trái.
+B: 离 这儿 远 吗 ？ | Cách đây có xa không?
+A: 不 远 ， 走路 十 分钟 就 到 。 | Không xa, đi bộ mười phút là đến.
+B: 银行 旁边 有 什么 ？ | Bên cạnh ngân hàng có gì ạ?
+A: 旁边 有 一 个 大 超市 。 | Bên cạnh có một siêu thị lớn.
+B: 我 知道 了 ， 谢谢 您 ！ | Tôi biết rồi, cảm ơn anh!
+A: 不 客气 。 | Không có gì.
+* 请问 ， …… 在 哪儿 ？ | Xin hỏi, … ở đâu?
+* 离 这儿 远 吗 ？ | Cách đây có xa không?
+# 7 | 2 | 👕 | Mua quần áo | 买衣服 | Ở cửa hàng quần áo | Người bán | Khách
+A: 欢迎 光临 ！ 您 想 买 什么 ？ | Chào mừng quý khách! Bạn muốn mua gì?
+B: 我 想 看看 那 件 白色 的 衬衫 。 | Tôi muốn xem cái sơ mi trắng kia.
+A: 您 穿 多 大 的 ？ | Bạn mặc cỡ nào?
+B: 我 穿 中号 的 。 可以 试试 吗 ？ | Tôi mặc cỡ vừa. Thử được không?
+A: 当然 可以 ， 试衣间 在 那边 。 | Tất nhiên được, phòng thử ở đằng kia.
+B: 这 件 有点儿 小 ， 有 大 一点儿 的 吗 ？ | Cái này hơi chật, có cái to hơn không?
+A: 有 ， 您 试试 这 件 。 | Có, bạn thử cái này.
+B: 这 件 很 好 。 多少 钱 ？ 能 便宜 一点儿 吗 ？ | Cái này rất vừa. Bao nhiêu tiền? Bớt chút được không?
+A: 一百 五十 块 ， 今天 可以 打 八 折 。 | Một trăm năm mươi tệ, hôm nay giảm 20%.
+B: 好 ， 我 买 了 。 | Được, tôi mua.
+* 可以 试试 吗 ？ | Thử được không?
+* 能 便宜 一点儿 吗 ？ | Bớt chút được không?
+# 8 | 2 | 🩺 | Khám bệnh | 看医生 | Ở phòng khám | Bác sĩ | Bệnh nhân
+A: 你 哪儿 不 舒服 ？ | Bạn khó chịu ở đâu?
+B: 医生 ， 我 头 疼 ， 还 有点儿 发烧 。 | Bác sĩ ơi, tôi đau đầu, còn hơi sốt.
+A: 什么 时候 开始 的 ？ | Bắt đầu từ khi nào?
+B: 昨天 晚上 开始 的 。 | Từ tối qua ạ.
+A: 你 感冒 了 。 吃 点儿 药 ， 多 喝 热水 。 | Bạn bị cảm rồi. Uống chút thuốc, uống nhiều nước ấm.
+B: 这 个 药 一 天 吃 几 次 ？ | Thuốc này ngày uống mấy lần?
+A: 一 天 三 次 ， 饭 后 吃 。 | Ngày ba lần, uống sau ăn.
+B: 我 明天 可以 上班 吗 ？ | Mai tôi đi làm được không?
+A: 最好 在 家 休息 两 天 。 | Tốt nhất ở nhà nghỉ hai ngày.
+B: 好 的 ， 谢谢 医生 。 | Vâng, cảm ơn bác sĩ.
+* 我 头 疼 ， 还 有点儿 发烧 。 | Tôi đau đầu, còn hơi sốt.
+* 一 天 吃 几 次 ？ | Ngày uống mấy lần?
+# 9 | 2 | 🎂 | Mời sinh nhật | 生日快乐 | Mời bạn đến nhà | Bạn | Người mời
+B: 这 个 星期六 是 我 的 生日 ， 你 来 我 家 吃饭 吧 。 | Thứ bảy này sinh nhật mình, bạn đến nhà mình ăn cơm nhé.
+A: 好 啊 ！ 几 点 ？ | Hay quá! Mấy giờ?
+B: 晚上 六 点 。 小红|Xiǎo_Hóng 和 大卫 也 来 。 | Sáu giờ tối. Tiểu Hồng và David cũng đến.
+A: 你 喜欢 什么 礼物 ？ | Bạn thích quà gì?
+B: 不用 买 礼物 ， 你 来 我 就 很 高兴 了 。 | Không cần mua quà, bạn đến là mình vui rồi.
+A: 那 我 带 一 个 蛋糕 吧 。 | Vậy mình mang bánh ngọt nhé.
+B: 谢谢 ！ 我 家 在 三 楼 ， 别 走 错 了 。 | Cảm ơn! Nhà mình ở tầng ba, đừng đi nhầm nhé.
+A: 放心 吧 ， 星期六 见 ！ | Yên tâm, thứ bảy gặp!
+* 你 来 我 家 吃饭 吧 。 | Bạn đến nhà mình ăn cơm nhé.
+* 不用 买 礼物 。 | Không cần mua quà.
+# 10 | 3 | 🛌 | Nhận phòng khách sạn | 住酒店 | Ở quầy lễ tân | Lễ tân | Khách
+A: 您好 ， 请问 您 预订 房间 了 吗 ？ | Xin chào, anh đã đặt phòng chưa ạ?
+B: 我 在 网上 订 了 一 个 单人间 ， 住 两 个 晚上 。 | Tôi đã đặt một phòng đơn trên mạng, ở hai đêm.
+A: 请 给 我 看 一下 您 的 护照 。 | Xin cho tôi xem hộ chiếu của anh.
+B: 给 您 。 房间 里 可以 上网 吗 ？ | Đây ạ. Trong phòng có mạng không?
+A: 可以 ， 密码 在 桌子 上 。 | Có ạ, mật khẩu ở trên bàn.
+B: 早饭 几 点 开始 ？ | Bữa sáng bắt đầu lúc mấy giờ?
+A: 早上 七 点 到 九 点 半 ， 在 二 楼 。 | Từ bảy giờ đến chín rưỡi sáng, ở tầng hai.
+B: 能 给 我 一 个 安静 一点儿 的 房间 吗 ？ | Cho tôi phòng yên tĩnh một chút được không?
+A: 没 问题 。 这 是 您 的 房卡 ， 八 楼 806 。 | Được ạ. Đây là thẻ phòng, tầng tám, phòng 806.
+B: 谢谢 。 | Cảm ơn.
+* 我 在 网上 订 了 一 个 …… 。 | Tôi đã đặt … trên mạng.
+* 能 给 我 一 个 安静 一点儿 的 房间 吗 ？ | Cho tôi phòng yên tĩnh một chút được không?
+# 11 | 3 | 🛫 | Ở sân bay | 在机场 | Làm thủ tục bay | Nhân viên | Hành khách
+A: 您好 ， 请 出示 您 的 护照 。 | Xin chào, xin cho xem hộ chiếu.
+B: 给 您 。 我 想 要 一 个 靠 窗户 的 座位 。 | Đây ạ. Tôi muốn ghế cạnh cửa sổ.
+A: 好 的 。 您 有 几 件 行李 ？ | Vâng. Anh có mấy kiện hành lý?
+B: 一 个 大 箱子 ， 这 个 小 包 我 自己 带 。 | Một vali to, túi nhỏ này tôi tự mang.
+A: 箱子 里 有 电池 吗 ？ | Trong vali có pin không?
+B: 没有 ， 只有 衣服 和 礼物 。 | Không, chỉ có quần áo và quà.
+A: 这 是 您 的 登机牌 ， 十二 号 登机口 。 | Đây là thẻ lên máy bay, cửa số mười hai.
+B: 什么 时候 开始 登机 ？ | Khi nào bắt đầu lên máy bay?
+A: 两 点 二十 。 祝 您 旅途 愉快 ！ | Hai giờ hai mươi. Chúc anh đi vui vẻ!
+B: 谢谢 ！ | Cảm ơn!
+* 我 想 要 一 个 靠 窗户 的 座位 。 | Tôi muốn ghế cạnh cửa sổ.
+* 什么 时候 开始 登机 ？ | Khi nào bắt đầu lên máy bay?
+# 12 | 3 | 💰 | Ở ngân hàng | 在银行 | Đổi tiền và mở thẻ | Nhân viên | Khách
+A: 您好 ， 您 办 什么 业务 ？ | Xin chào, anh cần làm gì ạ?
+B: 我 想 换 一些 人民币 。 | Tôi muốn đổi một ít nhân dân tệ.
+A: 您 想 换 多少 ？ | Anh muốn đổi bao nhiêu?
+B: 换 五百 美元 。 今天 能 换 多少 人民币 ？ | Đổi năm trăm đô la. Hôm nay được bao nhiêu nhân dân tệ?
+A: 我 帮 您 看 一下 。 请 先 填 这 张 表 。 | Để tôi xem giúp anh. Xin điền tờ này trước.
+B: 这里 要 写 中文 名字 吗 ？ | Chỗ này phải viết tên tiếng Trung à?
+A: 不用 ， 写 护照 上 的 名字 就 可以 了 。 | Không cần, viết tên trên hộ chiếu là được.
+B: 我 还 想 办 一 张 银行卡 。 | Tôi còn muốn làm một thẻ ngân hàng.
+A: 好 的 ， 请 把 护照 给 我 。 | Vâng, xin đưa tôi hộ chiếu.
+B: 麻烦 您 了 。 | Phiền chị quá.
+* 我 想 换 一些 人民币 。 | Tôi muốn đổi một ít nhân dân tệ.
+* 麻烦 您 了 。 | Phiền anh/chị quá.
+# 13 | 3 | 📦 | Nhận hàng giao đến | 取快递 | Người giao hàng gọi điện | Người giao hàng | Bạn
+A: 您好 ， 您 的 快递 到 了 。 您 在 家 吗 ？ | Chào chị, hàng của chị đến rồi. Chị có nhà không?
+B: 对不起 ， 我 现在 在 公司 ， 不 在 家 。 | Xin lỗi, bây giờ tôi ở công ty, không có nhà.
+A: 那 我 把 东西 放 在 门口 ， 可以 吗 ？ | Vậy tôi để đồ ở cửa được không?
+B: 放 在 楼下 的 超市 吧 ， 我 下班 后 去 取 。 | Để ở siêu thị dưới nhà nhé, tan làm tôi đến lấy.
+A: 好 的 ， 超市 几 点 关门 ？ | Được, siêu thị mấy giờ đóng cửa?
+B: 晚上 十 点 ， 没 问题 。 | Mười giờ tối, không sao.
+A: 取 的 时候 告诉 他们 手机 号码 就 行 。 | Lúc lấy cứ nói số điện thoại là được.
+B: 知道 了 ， 辛苦 您 了 ！ | Tôi biết rồi, anh vất vả quá!
+* 我 把 东西 放 在 …… ， 可以 吗 ？ | Tôi để đồ ở … được không?
+* 辛苦 您 了 ！ | Anh/chị vất vả rồi!
+# 14 | 3 | 🏡 | Thuê nhà | 租房子 | Xem nhà cho thuê | Chủ nhà | Người thuê
+A: 请 进 ， 这 就 是 我 说 的 那 套 房子 。 | Mời vào, đây là căn nhà tôi đã nói.
+B: 房间 不 大 ， 但是 很 干净 。 离 地铁站 远 吗 ？ | Phòng không lớn nhưng rất sạch. Cách ga tàu điện có xa không?
+A: 走路 五 分钟 ， 非常 方便 。 | Đi bộ năm phút, rất tiện.
+B: 一 个 月 多少 钱 ？ | Một tháng bao nhiêu tiền?
+A: 两千 八 ， 水电费 自己 付 。 | Hai nghìn tám, tiền điện nước tự trả.
+B: 空调 和 洗衣机 都 能 用 吗 ？ | Điều hòa và máy giặt đều dùng được chứ?
+A: 都 是 新 的 ， 坏 了 我 来 修 。 | Đều mới cả, hỏng thì tôi sửa.
+B: 如果 租 一 年 ， 能 便宜 一点儿 吗 ？ | Nếu thuê một năm thì bớt chút được không?
+A: 那 就 两千 六 吧 。 | Vậy thì hai nghìn sáu nhé.
+B: 好 ， 我 考虑 一下 ， 明天 给 您 打 电话 。 | Vâng, tôi suy nghĩ thêm, mai gọi cho anh.
+* 一 个 月 多少 钱 ？ | Một tháng bao nhiêu tiền?
+* 我 考虑 一下 。 | Tôi suy nghĩ thêm.
+# 15 | 3 | 💇‍♂ | Cắt tóc | 理发 | Ở tiệm cắt tóc | Thợ cắt tóc | Khách
+A: 您 想 怎么 剪 ？ | Anh muốn cắt thế nào?
+B: 剪 短 一点儿 ， 但是 前面 别 太 短 。 | Cắt ngắn một chút, nhưng đằng trước đừng ngắn quá.
+A: 要 先 洗头 吗 ？ | Có gội đầu trước không?
+B: 好 ， 洗 一下 吧 。 | Vâng, gội đi ạ.
+A: 水 热 不 热 ？ | Nước có nóng không?
+B: 正好 ， 很 舒服 。 | Vừa đúng, rất dễ chịu.
+A: 剪 好 了 ， 您 看 怎么样 ？ | Cắt xong rồi, anh xem thế nào?
+B: 两边 再 短 一点儿 就 更 好 了 。 | Hai bên ngắn thêm chút nữa thì đẹp hơn.
+A: 没 问题 。 现在 呢 ？ | Được ạ. Giờ thì sao?
+B: 很 好 ， 我 很 满意 。 | Rất đẹp, tôi rất hài lòng.
+* 剪 短 一点儿 。 | Cắt ngắn một chút.
+* 再 …… 一点儿 就 更 好 了 。 | … thêm chút nữa thì tốt hơn.
+# 16 | 4 | 💼 | Phỏng vấn xin việc | 面试 | Phỏng vấn ở công ty | Người phỏng vấn | Ứng viên
+A: 请 先 介绍 一下 你 自己 。 | Xin giới thiệu về bản thân bạn trước.
+B: 我 去年 大学 毕业 ， 专业 是 经济 ， 会 说 汉语 和 英语 。 | Tôi tốt nghiệp đại học năm ngoái, chuyên ngành kinh tế, nói được tiếng Trung và tiếng Anh.
+A: 你 有 工作 经验 吗 ？ | Bạn có kinh nghiệm làm việc không?
+B: 我 在 一 家 旅行社 实习 过 半 年 。 | Tôi từng thực tập nửa năm ở một công ty du lịch.
+A: 你 为什么 想 来 我们 公司 ？ | Vì sao bạn muốn vào công ty chúng tôi?
+B: 贵 公司 发展 很 快 ， 我 希望 能 在 这里 学 到 更 多 东西 。 | Quý công ty phát triển nhanh, tôi mong học được nhiều hơn ở đây.
+A: 你 觉得 自己 最 大 的 优点 是 什么 ？ | Bạn thấy ưu điểm lớn nhất của mình là gì?
+B: 我 做事 认真 ， 遇到 困难 不 会 放弃 。 | Tôi làm việc nghiêm túc, gặp khó khăn không bỏ cuộc.
+A: 如果 需要 加班 ， 你 能 接受 吗 ？ | Nếu cần tăng ca, bạn chấp nhận được không?
+B: 可以 。 请问 ， 我 什么 时候 能 知道 结果 ？ | Được ạ. Xin hỏi, khi nào tôi biết kết quả?
+A: 下 周 我们 会 通知 你 。 | Tuần sau chúng tôi sẽ báo cho bạn.
+* 我 的 专业 是 …… 。 | Chuyên ngành của tôi là ….
+* 我 什么 时候 能 知道 结果 ？ | Khi nào tôi biết kết quả?
+# 17 | 4 | 🛍 | Đổi, trả hàng | 退换商品 | Quay lại cửa hàng | Nhân viên | Khách
+B: 你好 ， 这 双 鞋 是 我 昨天 买 的 ， 我 想 换 一下 。 | Chào chị, đôi giày này tôi mua hôm qua, tôi muốn đổi.
+A: 有 什么 问题 吗 ？ | Có vấn đề gì không ạ?
+B: 穿 着 有点儿 紧 ， 而且 这里 破 了 。 | Đi hơi chật, hơn nữa chỗ này bị rách.
+A: 不好意思 。 您 带 小票 了 吗 ？ | Xin lỗi anh. Anh có mang hóa đơn không?
+B: 带 了 ， 在 这儿 。 | Có, đây ạ.
+A: 这 个 颜色 没有 大 一 号 的 了 ， 黑色 的 可以 吗 ？ | Màu này hết cỡ lớn hơn rồi, màu đen được không?
+B: 我 不 太 喜欢 黑色 ， 能 退 钱 吗 ？ | Tôi không thích màu đen lắm, trả lại tiền được không?
+A: 可以 ， 七 天 之内 都 可以 退 。 | Được ạ, trong bảy ngày đều trả lại được.
+B: 那 麻烦 你 帮 我 退 了 吧 。 | Vậy phiền chị trả giúp tôi.
+A: 好 的 ， 钱 会 退 到 您 的 手机 上 。 | Vâng, tiền sẽ hoàn về điện thoại của anh.
+* 我 想 换 一下 。 | Tôi muốn đổi.
+* 能 退 钱 吗 ？ | Trả lại tiền được không?
+# 18 | 4 | 🎒 | Báo mất đồ | 丢东西 | Ở phòng bảo vệ nhà ga | Nhân viên | Bạn
+B: 您好 ， 我 的 包 丢 了 ， 不 知道 有 没有 人 送 来 。 | Chào anh, tôi bị mất túi, không biết có ai mang đến không.
+A: 别 着急 ， 是 什么样 的 包 ？ | Đừng sốt ruột, túi thế nào ạ?
+B: 是 一 个 蓝色 的 双肩包 ， 不 太 大 。 | Là ba lô màu xanh dương, không to lắm.
+A: 里面 有 什么 东西 ？ | Bên trong có gì?
+B: 有 我 的 护照 、 眼镜 和 一 本 书 。 | Có hộ chiếu, kính và một quyển sách của tôi.
+A: 你 最后 一 次 看到 它 是 在 哪儿 ？ | Lần cuối bạn thấy nó là ở đâu?
+B: 好像 是 在 二 号 出口 旁边 的 咖啡馆 。 | Hình như ở quán cà phê cạnh cửa ra số hai.
+A: 你 等 一下 ， 我 打 个 电话 问问 。 …… 找 到 了 ！ | Bạn đợi chút, tôi gọi điện hỏi xem. … Tìm thấy rồi!
+B: 真 的 吗 ？ 太 感谢 您 了 ！ | Thật ạ? Cảm ơn anh rất nhiều!
+A: 不 客气 ， 以后 小心 一点儿 。 | Không có gì, lần sau cẩn thận hơn nhé.
+* 我 的 …… 丢 了 。 | Tôi bị mất ….
+* 最后 一 次 看到 它 是 在 …… 。 | Lần cuối thấy nó là ở ….
+# 19 | 4 | 🏖 | Lên kế hoạch du lịch | 计划旅行 | Hai người bạn bàn đi chơi | Bạn | Bạn (đề nghị)
+A: 放假 你 打算 去 哪儿 玩儿 ？ | Nghỉ lễ bạn định đi đâu chơi?
+B: 我 想 去 海边 ， 你 有 兴趣 吗 ？ | Mình muốn đi biển, bạn có hứng không?
+A: 好 主意 ！ 不过 现在 去 海边 的 人 一定 很 多 。 | Ý hay! Nhưng giờ người đi biển chắc đông lắm.
+B: 那 我们 可以 早 一点儿 订 票 ， 避开 周末 。 | Vậy mình đặt vé sớm, tránh cuối tuần.
+A: 坐 火车 还是 坐 飞机 ？ | Đi tàu hay đi máy bay?
+B: 坐 高铁 吧 ， 又 快 又 便宜 ， 还 能 看 风景 。 | Đi tàu cao tốc đi, vừa nhanh vừa rẻ, lại ngắm cảnh được.
+A: 住 的 地方 你 来 找 ？ | Chỗ ở bạn tìm nhé?
+B: 行 ， 我 找 一 家 离 海边 近 的 。 你 负责 买 票 。 | Được, mình tìm chỗ gần biển. Bạn lo mua vé.
+A: 没 问题 ， 就 这么 定 了 ！ | Không vấn đề, quyết định thế nhé!
+* 你 有 兴趣 吗 ？ | Bạn có hứng không?
+* 就 这么 定 了 ！ | Quyết định thế nhé!
+# 20 | 4 | 🍽 | Mời cơm, nói lời khách sáo | 请客吃饭 | Đến nhà đồng nghiệp ăn cơm | Chủ nhà | Khách
+A: 欢迎 欢迎 ！ 快 请 进 ， 不用 换 鞋 。 | Chào mừng! Mời vào, không cần thay giày.
+B: 打扰 了 。 这 是 我 从 越南 带 来 的 咖啡 ， 请 收 下 。 | Làm phiền anh chị. Đây là cà phê tôi mang từ Việt Nam, xin nhận giúp.
+A: 你 太 客气 了 ！ 来 ， 坐 ， 菜 马上 就 好 。 | Bạn khách sáo quá! Lại đây ngồi, đồ ăn sắp xong rồi.
+B: 哇 ， 这么 多 菜 ！ 都 是 你 做 的 ？ | Ồ, nhiều món thế! Đều do anh nấu à?
+A: 随便 做 了 几 个 ， 你 尝尝 合 不 合 口味 。 | Nấu qua vài món, bạn nếm xem có hợp khẩu vị không.
+B: 这 个 鱼 味道 好 极 了 ！ | Món cá này ngon tuyệt!
+A: 喜欢 就 多 吃 点儿 ， 别 客气 。 | Thích thì ăn nhiều vào, đừng khách sáo.
+B: 谢谢 ， 我 已经 吃 饱 了 。 下次 请 你们 来 我 家 。 | Cảm ơn, tôi no rồi. Lần sau mời anh chị đến nhà tôi.
+A: 好 啊 ， 一 言 为 定 ！ | Hay quá, quyết định thế nhé!
+* 打扰 了 。 | Làm phiền rồi.
+* 味道 好 极 了 ！ | Ngon tuyệt!
+# 21 | 5 | 📈 | Trao đổi trong cuộc họp | 开会讨论 | Bàn kế hoạch bán hàng | Trưởng phòng | Nhân viên
+A: 这 个 季度 的 销售 情况 不 太 理想 ， 大家 有 什么 看法 ？ | Tình hình bán hàng quý này không lý tưởng lắm, mọi người có ý kiến gì?
+B: 我 认为 主要 原因 是 我们 的 宣传 不够 。 | Tôi cho rằng nguyên nhân chính là quảng bá chưa đủ.
+A: 能 具体 说说 吗 ？ | Nói cụ thể được không?
+B: 年轻人 都 在 网上 买 东西 ， 可是 我们 的 广告 还 是 以 报纸 为|wéi 主 。 | Người trẻ đều mua đồ trên mạng, mà quảng cáo của ta vẫn chủ yếu trên báo.
+A: 有 道理 。 那 你 有 什么 建议 ？ | Có lý. Vậy bạn có đề xuất gì?
+B: 我 建议 先 拍 几 个 短 视频 ， 看看 效果 再 决定 。 | Tôi đề nghị quay vài video ngắn trước, xem hiệu quả rồi quyết định.
+A: 费用 大概 需要 多少 ？ | Chi phí khoảng bao nhiêu?
+B: 我 估计 不 会 超过 两 万 ， 具体 数字 周五 之前 给 您 。 | Tôi ước tính không quá hai vạn, con số cụ thể sẽ gửi anh trước thứ sáu.
+A: 好 ， 这 件 事 就 由 你 负责 。 | Được, việc này do bạn phụ trách.
+B: 没 问题 ， 我 会 尽快 准备 方案 。 | Vâng, tôi sẽ chuẩn bị phương án sớm nhất.
+* 我 认为 主要 原因 是 …… 。 | Tôi cho rằng nguyên nhân chính là ….
+* 这 件 事 由 …… 负责 。 | Việc này do … phụ trách.
+# 22 | 5 | 📞 | Khiếu nại dịch vụ | 投诉 | Gọi tổng đài mạng | Tổng đài | Khách hàng
+A: 您好 ， 很 高兴 为|wèi 您 服务 ， 请问 有 什么 可以 帮 您 ？ | Xin chào, rất vui được phục vụ, tôi có thể giúp gì ạ?
+B: 我 家 的 网络 从 昨天 晚上 开始 就 断 了 ， 一直 没 恢复 。 | Mạng nhà tôi mất từ tối qua, đến giờ chưa có lại.
+A: 非常 抱歉 给 您 带来 不便 。 您 重新 启动 过 设备 吗 ？ | Rất xin lỗi vì sự bất tiện. Anh đã khởi động lại thiết bị chưa?
+B: 试 过 好 几 次 了 ， 没有 用 。 | Thử mấy lần rồi, không được.
+A: 我 查 了 一下 ， 您 那个 小区 的 线路 正在 维修 。 | Tôi vừa kiểm tra, đường dây khu anh đang được sửa.
+B: 那 为什么 没有 提前 通知 我们 ？ 我 在 家 办公 ， 损失 很 大 。 | Thế sao không báo trước? Tôi làm việc ở nhà, thiệt hại rất lớn.
+A: 您 说 得 对 ， 这 是 我们 的 责任 。 预计 下午 三 点 恢复 。 | Anh nói đúng, đây là trách nhiệm của chúng tôi. Dự kiến ba giờ chiều có lại.
+B: 希望 你们 能 减免 这 几 天 的 费用 。 | Mong bên anh giảm phí mấy ngày này.
+A: 我 会 把 您 的 要求 反映 上去 ， 今天 之内 给 您 答复 。 | Tôi sẽ báo yêu cầu của anh lên trên, trong hôm nay trả lời anh.
+B: 好 ， 那 我 等 你们 的 电话 。 | Được, tôi đợi điện thoại.
+* 给 您 带来 不便 ， 非常 抱歉 。 | Rất xin lỗi vì sự bất tiện.
+* 希望 你们 能 …… 。 | Mong bên anh/chị có thể ….
+# 23 | 5 | 🩺 | Tư vấn sức khỏe | 健康咨询 | Khám tổng quát xong | Bác sĩ | Bạn
+A: 你 的 检查 结果 出来 了 ， 血压 有点儿 偏高 。 | Kết quả khám có rồi, huyết áp hơi cao.
+B: 严重 吗 ？ 需要 吃 药 吗 ？ | Có nặng không ạ? Có cần uống thuốc không?
+A: 暂时 不用 ， 但是 必须 改变 生活 习惯 。 你 平时 几 点 睡 ？ | Tạm thời chưa cần, nhưng phải đổi thói quen sinh hoạt. Bình thường bạn ngủ lúc mấy giờ?
+B: 工作 压力 大 ， 经常 熬夜 到 一 两 点 。 | Áp lực công việc lớn, tôi hay thức đến một hai giờ.
+A: 这 就 是 问题 所在 。 长期 睡眠 不足 对 身体 伤害 很 大 。 | Vấn đề nằm ở đó. Thiếu ngủ lâu ngày hại sức khỏe lắm.
+B: 除了 早睡 ， 我 还 应该 注意 什么 ？ | Ngoài ngủ sớm, tôi còn phải chú ý gì?
+A: 少 吃 咸 的 和 油腻 的 ， 每 周 至少 运动 三 次 。 | Ăn ít mặn, ít dầu mỡ, mỗi tuần vận động ít nhất ba lần.
+B: 我 尽量 做到 。 什么 时候 再 来 复查 ？ | Tôi sẽ cố làm được. Khi nào khám lại ạ?
+A: 三 个 月 以后 。 | Ba tháng sau.
+* 严重 吗 ？ | Có nặng không?
+* 我 还 应该 注意 什么 ？ | Tôi còn phải chú ý gì?
+# 24 | 5 | 💬 | Khuyên nhủ, an ủi bạn | 安慰朋友 | Bạn thi trượt | Bạn | Bạn (người an ủi)
+A: 唉 ， 这 次 考试 我 又 没 通过 。 | Haizz, lần thi này mình lại trượt.
+B: 别 灰心 ， 离 及格 只 差 三 分 ， 已经 比 上次 进步 多 了 。 | Đừng nản, chỉ thiếu ba điểm, tiến bộ hơn lần trước nhiều rồi.
+A: 可是 我 花 了 那么 多 时间 ， 真 觉得 没有 希望 了 。 | Nhưng mình tốn bao nhiêu thời gian, thấy chẳng còn hy vọng.
+B: 我 理解 你 的 心情 。 你 有 没有 想 过 是 方法 的 问题 ？ | Mình hiểu tâm trạng của bạn. Bạn có nghĩ là do phương pháp không?
+A: 你 的 意思 是 …… ？ | Ý bạn là …?
+B: 你 每 天 背 很 多 单词 ， 却 很 少 开口 说 。 | Ngày nào bạn cũng học thuộc nhiều từ mà ít khi mở miệng nói.
+A: 你 说 得 有 道理 ， 我 确实 不 敢 说 。 | Bạn nói có lý, đúng là mình không dám nói.
+B: 以后 我们 每 天 用 汉语 聊 十 分钟 ， 怎么样 ？ | Từ nay mỗi ngày mình trò chuyện mười phút bằng tiếng Trung nhé?
+A: 谢谢 你 ， 有 你 这 个 朋友 真 好 。 | Cảm ơn bạn, có người bạn như bạn thật tốt.
+* 别 灰心 。 | Đừng nản lòng.
+* 我 理解 你 的 心情 。 | Mình hiểu tâm trạng của bạn.
+# 25 | 6 | ⚖ | Đàm phán hợp đồng | 商务谈判 | Bàn giá với đối tác | Đối tác | Bạn
+A: 贵方 的 报价 比 我们 预期 的 高 了 不少 。 | Báo giá của bên anh cao hơn chúng tôi dự kiến khá nhiều.
+B: 我们 的 价格 虽然 略 高 ， 但 质量 和 售后 服务 都 有 保障 。 | Giá chúng tôi tuy hơi cao nhưng chất lượng và hậu mãi đều bảo đảm.
+A: 如果 我们 长期 合作 ， 价格 上 能 不 能 再 让 一步 ？ | Nếu hợp tác lâu dài, giá có nhượng thêm được không?
+B: 假如 订货量 超过 一万 件 ， 我们 可以 优惠 百分之五 。 | Nếu lượng đặt trên một vạn chiếc, chúng tôi có thể giảm năm phần trăm.
+A: 百分之五 恐怕 很 难 说服 我们 的 董事会 。 | Năm phần trăm e khó thuyết phục hội đồng quản trị của chúng tôi.
+B: 这样 吧 ， 百分之七 ， 但 货款 必须 在 三十 天 内 付清 。 | Thế này nhé, bảy phần trăm, nhưng tiền hàng phải trả đủ trong ba mươi ngày.
+A: 这 个 条件 可以 考虑 。 交货 时间 呢 ？ | Điều kiện này có thể cân nhắc. Thời gian giao hàng thì sao?
+B: 合同 签订 后 四十五 天 之内 。 | Trong vòng bốn mươi lăm ngày sau khi ký hợp đồng.
+A: 好 ， 那 我们 就 按 这 个 方案 起草 合同 。 | Được, vậy ta soạn hợp đồng theo phương án này.
+B: 预祝 我们 合作 愉快 ！ | Chúc chúng ta hợp tác vui vẻ!
+* 价格 上 能 不 能 再 让 一步 ？ | Giá có nhượng thêm được không?
+* 预祝 我们 合作 愉快 ！ | Chúc chúng ta hợp tác vui vẻ!
+# 26 | 6 | 🎤 | Trả lời phỏng vấn báo chí | 接受采访 | Nói về việc bảo vệ môi trường | Phóng viên | Người được phỏng vấn
+A: 您 是 从 什么 时候 开始 关注 环保 问题 的 ？ | Anh bắt đầu quan tâm vấn đề môi trường từ khi nào?
+B: 十 年 前 ， 家乡 的 小河 被 污染 了 ， 那 件 事 对 我 触动 很 大 。 | Mười năm trước, con sông nhỏ quê tôi bị ô nhiễm, việc đó tác động rất lớn đến tôi.
+A: 您 认为 普通 人 能 做 些 什么 ？ | Anh cho rằng người bình thường làm được gì?
+B: 改变 往往 从 小事 开始 ， 比如 少 用 一次性 塑料袋 。 | Thay đổi thường bắt đầu từ việc nhỏ, ví dụ ít dùng túi nhựa dùng một lần.
+A: 也 有人 觉得 个人 的 力量 微不足道 。 | Cũng có người thấy sức một cá nhân không đáng kể.
+B: 我 不 这么 看 。 如果 人人 都 行动 起来 ， 影响 是 巨大 的 。 | Tôi không nghĩ vậy. Nếu mọi người cùng hành động, ảnh hưởng sẽ rất lớn.
+A: 在 推广 过程 中 ， 您 遇到 的 最 大 阻力 是 什么 ？ | Trong quá trình vận động, trở ngại lớn nhất của anh là gì?
+B: 不 是 资金 ， 而 是 人们 长期 形成 的 习惯 。 | Không phải tiền, mà là thói quen hình thành lâu ngày của mọi người.
+A: 最后 ， 您 想 对 年轻人 说 点儿 什么 ？ | Cuối cùng, anh muốn nói gì với người trẻ?
+B: 地球 只有 一 个 ， 保护 它 就 是 保护 我们 自己 。 | Trái Đất chỉ có một, bảo vệ nó là bảo vệ chính chúng ta.
+* 那 件 事 对 我 触动 很 大 。 | Việc đó tác động rất lớn đến tôi.
+* 不 是 …… ， 而 是 …… 。 | Không phải …, mà là ….
+# 27 | 1 | 👩‍🏫 | Chào thầy cô | 老师好 | Gặp cô giáo ở cổng trường | Cô giáo | Học sinh
+B: 老师 ， 您好 ！ | Em chào cô ạ!
+A: 你好 ！ 你 今天 几 点 来 学校 ？ | Chào em! Hôm nay em đến trường lúc mấy giờ?
+B: 我 七 点 半 来 。 | Em đến lúc bảy rưỡi ạ.
+A: 你 吃 早饭 了 吗 ？ | Em ăn sáng chưa?
+B: 吃 了 ， 谢谢 老师 。 | Em ăn rồi, em cảm ơn cô.
+A: 我们 八 点 上课 ， 你 去 教室 吧 。 | Tám giờ mình vào học, em vào lớp đi.
+B: 好 ， 老师 再见 ！ | Vâng, em chào cô!
+* 您好 ！ | Xin chào (kính trọng).
+* 我们 …… 点 上课 。 | … giờ chúng ta vào học.
+# 28 | 1 | 🏡 | Hỏi về gia đình | 你家有几口人 | Xem ảnh gia đình của bạn | Bạn | Bạn (chủ ảnh)
+A: 这 是 你 家 人 吗 ？ | Đây là gia đình bạn à?
+B: 是 ， 我 家 有 四 口 人 。 | Ừ, nhà mình có bốn người.
+A: 他 是 谁 ？ | Anh ấy là ai?
+B: 他 是 我 哥哥 ， 他 是 医生 。 | Đó là anh trai mình, anh ấy là bác sĩ.
+A: 你 爸爸 做 什么 工作 ？ | Bố bạn làm nghề gì?
+B: 我 爸爸 是 老师 ， 妈妈 在 商店 工作 。 | Bố mình là giáo viên, mẹ làm ở cửa hàng.
+A: 你们 家 真 好 ！ | Gia đình bạn thật tuyệt!
+B: 谢谢 ！ 你 家 有 几 口 人 ？ | Cảm ơn! Nhà bạn có mấy người?
+* 我 家 有 …… 口 人 。 | Nhà tôi có … người.
+* 你 爸爸 做 什么 工作 ？ | Bố bạn làm nghề gì?
+# 29 | 1 | ⏰ | Hỏi giờ, hỏi ngày | 现在几点 | Hai người bạn trước giờ học | Bạn | Bạn
+B: 请问 ， 现在 几 点 ？ | Cho mình hỏi, bây giờ là mấy giờ?
+A: 现在 九 点 十 分 。 | Bây giờ là chín giờ mười.
+B: 今天 星期 几 ？ | Hôm nay thứ mấy?
+A: 今天 星期三 。 | Hôm nay thứ Tư.
+B: 我们 今天 有 汉语 课 吗 ？ | Hôm nay mình có tiết tiếng Trung không?
+A: 有 ， 十 点 上课 。 | Có, mười giờ vào học.
+B: 谢谢 你 ！ | Cảm ơn bạn!
+A: 不 客气 。 | Không có gì.
+* 现在 几 点 ？ | Bây giờ mấy giờ?
+* 今天 星期 几 ？ | Hôm nay thứ mấy?
+# 30 | 1 | 🥛 | Mua đồ uống | 买喝的 | Ở quầy đồ uống | Người bán | Khách
+A: 你好 ， 你 喝 什么 ？ | Chào bạn, bạn uống gì?
+B: 有 牛奶 吗 ？ | Có sữa không ạ?
+A: 有 。 你 要 几 杯 ？ | Có. Bạn lấy mấy cốc?
+B: 我 要 两 杯 。 多少 钱 ？ | Mình lấy hai cốc. Bao nhiêu tiền?
+A: 十 块 钱 。 | Mười tệ.
+B: 给 你 。 | Tiền đây ạ.
+A: 谢谢 ， 再见 ！ | Cảm ơn, tạm biệt!
+* 有 …… 吗 ？ | Có … không?
+* 我 要 两 杯 。 | Tôi lấy hai cốc.
+# 31 | 1 | ❄️ | Nói chuyện thời tiết | 今天很冷 | Gặp hàng xóm trước cửa | Hàng xóm | Bạn
+A: 今天 真 冷 ！ | Hôm nay lạnh thật!
+B: 是 啊 ， 今天 很 冷 。 您 去 哪儿 ？ | Vâng, hôm nay lạnh lắm. Bác đi đâu ạ?
+A: 我 去 商店 买 菜 。 你 呢 ？ | Bác ra cửa hàng mua thức ăn. Còn cháu?
+B: 我 去 学校 。 | Cháu đến trường ạ.
+A: 明天 天气 怎么样 ？ | Ngày mai thời tiết thế nào nhỉ?
+B: 明天 下雨 ， 您 别 出去 了 。 | Mai mưa, bác đừng ra ngoài ạ.
+A: 好 ， 谢谢 你 ！ | Ừ, cảm ơn cháu!
+* 今天 真 冷 ！ | Hôm nay lạnh thật!
+* 明天 天气 怎么样 ？ | Ngày mai thời tiết thế nào?
+# 32 | 1 | 📖 | Mượn sách của bạn | 看书 | Hai bạn cùng lớp trong lớp học | Bạn cùng lớp | Bạn
+B: 这 是 谁 的 书 ？ | Đây là sách của ai?
+A: 这 是 我 的 汉语 书 。 | Đây là sách tiếng Trung của mình.
+B: 我 可以 看 一下 吗 ？ | Mình xem một chút được không?
+A: 可以 ， 你 看 吧 。 | Được, bạn xem đi.
+B: 这个 字 怎么 读 ？ | Chữ này đọc thế nào?
+A: 这个 字 读 “ 爱|ài ” 。 | Chữ này đọc là "ài".
+B: 谢谢 ， 你 的 汉语 真 好 ！ | Cảm ơn, tiếng Trung của bạn giỏi thật!
+* 我 可以 看 一下 吗 ？ | Tôi xem một chút được không?
+* 这个 字 怎么 读 ？ | Chữ này đọc thế nào?
+# 33 | 1 | 🏠 | Bạn đến nhà chơi | 来我家 | Mở cửa đón bạn | Khách | Chủ nhà
+B: 你 来 了 ！ 请 进 。 | Bạn đến rồi! Mời vào.
+A: 谢谢 ！ 你 的 家 真 大 。 | Cảm ơn! Nhà bạn rộng thật.
+B: 请 坐 ， 你 想 喝 茶 吗 ？ | Mời ngồi, bạn uống trà không?
+A: 我 喝 水 ， 谢谢 。 | Mình uống nước, cảm ơn.
+B: 这 是 我 妈妈 。 | Đây là mẹ mình.
+A: 阿姨|āyí 好 ！ 认识 您 很 高兴 。 | Cháu chào cô ạ! Rất vui được gặp cô.
+B: 我们 看 电视 吧 。 | Mình xem ti vi nhé.
+A: 好 啊 ！ | Được đó!
+* 请 进 ， 请 坐 。 | Mời vào, mời ngồi.
+* 你 想 喝 …… 吗 ？ | Bạn muốn uống … không?
+# 34 | 1 | 💊 | Nghỉ học vì ốm | 我生病了 | Gọi cho bạn cùng lớp | Bạn cùng lớp | Bạn (bị ốm)
+A: 喂 ， 你 今天 怎么 没 来 学校 ？ | A lô, sao hôm nay bạn không đến trường?
+B: 我 生病 了 ， 在 家 呢 。 | Mình ốm rồi, đang ở nhà.
+A: 你 去 看 医生 了 吗 ？ | Bạn đi khám chưa?
+B: 去 了 ， 医生 说 要 多 喝 水 。 | Đi rồi, bác sĩ bảo phải uống nhiều nước.
+A: 你 明天 来 吗 ？ | Mai bạn có đến không?
+B: 我 明天 也 不 去 。 | Mai mình cũng chưa đi.
+A: 好 ， 你 在 家 好好 休息 。 | Ừ, bạn ở nhà nghỉ ngơi cho khoẻ nhé.
+B: 谢谢 你 ！ | Cảm ơn bạn!
+* 我 生病 了 。 | Tôi bị ốm rồi.
+* 好好 休息 。 | Nghỉ ngơi cho khoẻ nhé.
+# 35 | 2 | 🚌 | Đi xe buýt | 坐公共汽车 | Hỏi tài xế ở bến xe | Tài xế | Khách
+B: 请问 ， 这 车 去 火车站 吗 ？ | Cho hỏi, xe này có đến ga tàu không ạ?
+A: 不 去 ， 你 要 坐 八 路 车 。 | Không, bạn phải đi xe số 8.
+B: 八 路 车 在 哪儿 坐 ？ | Xe số 8 đón ở đâu ạ?
+A: 在 路 对面 ， 走 两 分钟 就 到 。 | Ở bên kia đường, đi bộ hai phút là tới.
+B: 要 坐 几 站 ？ | Phải đi mấy bến ạ?
+A: 坐 五 站 就 到 了 。 | Đi năm bến là tới.
+B: 谢谢 您 ！ | Cảm ơn bác!
+A: 不 客气 ， 慢 走 。 | Không có gì, đi cẩn thận nhé.
+* 这 车 去 …… 吗 ？ | Xe này có đến … không?
+* 要 坐 几 站 ？ | Phải đi mấy bến?
+# 36 | 2 | 🚉 | Mua vé tàu | 买火车票 | Ở quầy bán vé | Nhân viên | Khách
+B: 你好 ， 我 要 一 张 去 北京 的 票 。 | Chào chị, cho tôi một vé đi Bắc Kinh.
+A: 您 要 哪 天 的 ？ | Anh lấy vé ngày nào?
+B: 明天 上午 的 ， 有 吗 ？ | Sáng mai, còn không ạ?
+A: 有 ， 九 点 和 十一 点 的 ， 您 要 几 点 的 ？ | Còn, chuyến chín giờ và mười một giờ, anh lấy chuyến nào?
+B: 我 要 九 点 的 。 多少 钱 ？ | Tôi lấy chuyến chín giờ. Bao nhiêu tiền?
+A: 一百 二十 块 。 | Một trăm hai mươi tệ.
+B: 几 点 能 到 北京 ？ | Mấy giờ đến Bắc Kinh?
+A: 下午 两 点 到 。 | Hai giờ chiều đến.
+* 我 要 一 张 去 …… 的 票 。 | Cho tôi một vé đi ….
+* 几 点 能 到 ？ | Mấy giờ thì đến?
+# 37 | 2 | ⚽ | Rủ bạn chơi thể thao | 一起运动 | Cuối tuần, nhắn gọi cho bạn | Bạn | Bạn (rủ)
+B: 星期天 你 忙 吗 ？ | Chủ nhật bạn bận không?
+A: 不 忙 ， 怎么 了 ？ | Không bận, sao thế?
+B: 我们 一起 去 踢 足球 吧 。 | Mình cùng đi đá bóng đi.
+A: 好 啊 ， 可是 我 踢 得 不 好 。 | Được đấy, nhưng mình đá không giỏi.
+B: 没 关系 ， 我 也 刚 开始 学 。 | Không sao, mình cũng mới bắt đầu học.
+A: 几 点 去 ？ 在 哪儿 见 ？ | Mấy giờ đi? Gặp ở đâu?
+B: 早上 八 点 ， 在 学校 门口 见 。 | Tám giờ sáng, gặp ở cổng trường.
+A: 好 ， 星期天 见 ！ | Được, chủ nhật gặp!
+* 我们 一起 去 …… 吧 。 | Mình cùng đi … đi.
+* 在 哪儿 见 ？ | Gặp ở đâu?
+# 38 | 2 | ☕ | Ở quán cà phê | 在咖啡店 | Gọi đồ uống mang đi | Nhân viên | Khách
+A: 您好 ， 想 喝 点儿 什么 ？ | Xin chào, anh uống gì ạ?
+B: 我 要 一 杯 咖啡 ， 不 要 糖 。 | Cho tôi một cà phê, không đường.
+A: 要 热 的 还是 冷 的 ？ | Nóng hay lạnh ạ?
+B: 热 的 。 再 要 一 个 面包 。 | Nóng. Thêm một cái bánh mì.
+A: 在 这儿 喝 还是 带走 ？ | Uống tại đây hay mang đi ạ?
+B: 带走 。 一共 多少 钱 ？ | Mang đi. Tổng cộng bao nhiêu?
+A: 一共 三十 块 ， 请 等 一下 。 | Tổng cộng ba mươi tệ, xin đợi một chút.
+B: 好 的 ， 谢谢 。 | Vâng, cảm ơn.
+* 要 热 的 还是 冷 的 ？ | Nóng hay lạnh?
+* 在 这儿 喝 还是 带走 ？ | Uống tại đây hay mang đi?
+# 39 | 2 | 📚 | Ở thư viện | 在图书馆 | Mượn sách ở quầy | Thủ thư | Bạn
+B: 您好 ， 我 想 借 这 两 本 书 。 | Chào cô, em muốn mượn hai quyển này.
+A: 好 ， 你 有 学生证|xuéshēngzhèng 吗 ？ | Được, em có thẻ sinh viên không?
+B: 有 ， 给 您 。 可以 借 多 长 时间 ？ | Có ạ, đây ạ. Em được mượn bao lâu?
+A: 可以 借 两 个 星期 。 | Được mượn hai tuần.
+B: 要是 没 看完 怎么 办 ？ | Nếu chưa đọc xong thì làm sao ạ?
+A: 你 可以 再 借 一 次 。 | Em có thể mượn thêm một lần nữa.
+B: 太 好 了 。 这儿 晚上 几 点 关门 ？ | Tốt quá. Ở đây tối mấy giờ đóng cửa ạ?
+A: 九 点 关门 。 | Chín giờ đóng cửa.
+* 可以 借 多 长 时间 ？ | Được mượn bao lâu?
+* 晚上 几 点 关门 ？ | Tối mấy giờ đóng cửa?
+# 40 | 2 | 🎁 | Chọn quà | 买礼物 | Hỏi ý bạn đi cùng | Bạn đi cùng | Bạn
+B: 明天 是 我 姐姐 的 生日 ， 买 什么 好 呢 ？ | Mai là sinh nhật chị mình, mua gì bây giờ nhỉ?
+A: 你 姐姐 喜欢 什么 ？ | Chị bạn thích gì?
+B: 她 喜欢 看 书 ， 也 喜欢 喝 茶 。 | Chị ấy thích đọc sách, cũng thích uống trà.
+A: 你 看 ， 这个 杯子 真 漂亮 ！ | Nhìn này, cái cốc này đẹp ghê!
+B: 是 啊 ， 可是 有点儿 贵 。 | Ừ, nhưng hơi đắt.
+A: 旁边 那个 比 这个 便宜 。 | Cái bên cạnh rẻ hơn cái này.
+B: 那个 也 不错 ， 就 买 那个 吧 。 | Cái đó cũng được, mua cái đó vậy.
+A: 你 姐姐 一定 会 喜欢 的 。 | Chị bạn nhất định sẽ thích.
+* 买 什么 好 呢 ？ | Mua gì bây giờ nhỉ?
+* …… 比 …… 便宜 。 | … rẻ hơn ….
+# 41 | 2 | 📱 | Quên điện thoại | 找手机 | Bạn tìm điện thoại trong lớp | Bạn cùng lớp | Bạn
+B: 你 看见 我 的 手机 了 吗 ？ | Bạn có thấy điện thoại của mình không?
+A: 没 看见 。 你 什么 时候 用 的 ？ | Không thấy. Bạn dùng lúc nào?
+B: 中午 在 饭馆 用 过 。 | Trưa mình có dùng ở quán ăn.
+A: 你 给 饭馆 打 个 电话 吧 。 | Bạn gọi cho quán đi.
+B: 可以 用 一下 你 的 手机 吗 ？ | Cho mình dùng điện thoại bạn một chút được không?
+A: 没 问题 ， 给 你 。 | Không vấn đề gì, đây.
+B: 他们 说 手机 在 那儿 ！ 太 好 了 ！ | Họ nói điện thoại ở đó! Hay quá!
+A: 走 ， 我 和 你 一起 去 。 | Đi, mình đi cùng bạn.
+* 你 看见 …… 了 吗 ？ | Bạn có thấy … không?
+* 可以 用 一下 …… 吗 ？ | Cho tôi dùng … một chút được không?
+# 42 | 2 | 📖 | Nói về việc học | 学汉语 | Một bạn Trung Quốc hỏi chuyện | Bạn Trung Quốc | Bạn
+A: 你 学 汉语 多 长 时间 了 ？ | Bạn học tiếng Trung bao lâu rồi?
+B: 学 了 半 年 了 。 | Được nửa năm rồi.
+A: 你 说 得 真 好 ！ | Bạn nói giỏi thật!
+B: 哪里 ， 我 还 有 很 多 不 懂 的 。 | Đâu có, mình còn nhiều chỗ chưa hiểu lắm.
+A: 你 觉得 汉语 难 吗 ？ | Bạn thấy tiếng Trung khó không?
+B: 说话 不 太 难 ， 写 汉字 有点儿 难 。 | Nói thì không khó lắm, viết chữ Hán hơi khó.
+A: 你 每天 学习 几 个 小时 ？ | Mỗi ngày bạn học mấy tiếng?
+B: 一 个 小时 左右|zuǒyòu 。 | Khoảng một tiếng.
+* 你 学 …… 多 长 时间 了 ？ | Bạn học … bao lâu rồi?
+* 哪里 ， 哪里 。 | Đâu có, đâu có (đáp lời khen).
+# 43 | 2 | 🐱 | Nói về thú nuôi | 我的小猫 | Bạn thấy ảnh mèo của bạn | Bạn | Bạn (nuôi mèo)
+A: 这 是 你 的 猫 吗 ？ 真 可爱 ！ | Mèo của bạn à? Đáng yêu quá!
+B: 是 的 ， 它 叫 小白|Xiǎobái 。 | Ừ, nó tên Tiểu Bạch.
+A: 它 几 岁 了 ？ | Nó mấy tuổi rồi?
+B: 两 岁 了 。 它 最 爱 吃 鱼 。 | Hai tuổi rồi. Nó thích ăn cá nhất.
+A: 你 上班 的 时候 ， 它 在 家 做 什么 ？ | Lúc bạn đi làm nó ở nhà làm gì?
+B: 它 每天 都 在 睡觉 。 | Ngày nào nó cũng ngủ.
+A: 我 能 去 看看 它 吗 ？ | Mình đến thăm nó được không?
+B: 当然 可以 ， 星期六 来 吧 ！ | Tất nhiên rồi, thứ Bảy đến nhé!
+* 它 几 岁 了 ？ | Nó mấy tuổi rồi?
+* 当然 可以 ！ | Tất nhiên là được!
+# 44 | 3 | 💊 | Mua thuốc | 在药店 | Ở hiệu thuốc | Dược sĩ | Khách
+A: 您好 ， 哪里 不 舒服 ？ | Chào anh, anh khó chịu ở đâu?
+B: 我 有点儿 发烧 ， 还 一直 咳嗽 。 | Tôi hơi sốt, lại ho suốt.
+A: 多 长 时间 了 ？ | Bao lâu rồi?
+B: 从 昨天 晚上 开始 的 。 | Từ tối qua.
+A: 这 种 药 一 天 吃 三 次 ， 饭 后 吃 。 | Thuốc này uống ngày ba lần, sau bữa ăn.
+B: 一 次 吃 几 片 ？ | Mỗi lần uống mấy viên?
+A: 一 次 两 片 。 要是 三 天 还 不 好 ， 就 去 医院 检查 一下 。 | Mỗi lần hai viên. Nếu ba ngày chưa đỡ thì đi bệnh viện khám.
+B: 好 的 ， 我 记住 了 ， 谢谢 您 。 | Vâng, tôi nhớ rồi, cảm ơn chị.
+* 一 天 吃 三 次 ， 饭 后 吃 。 | Uống ngày ba lần, sau bữa ăn.
+* 从 …… 开始 的 。 | Bắt đầu từ ….
+# 45 | 3 | 📞 | Gọi điện đặt bàn | 订位子 | Gọi cho nhà hàng | Nhân viên | Khách
+A: 您好 ， 这里 是 北京 饭店 。 | Xin chào, nhà hàng Bắc Kinh nghe ạ.
+B: 你好 ， 我 想 订 一 张 桌子 。 | Chào bạn, tôi muốn đặt một bàn.
+A: 请问 什么 时间 ， 几 位 ？ | Xin hỏi vào lúc nào, mấy người ạ?
+B: 星期五 晚上 七 点 ， 六 个 人 。 | Bảy giờ tối thứ Sáu, sáu người.
+A: 您 想 坐 在 大厅|dàtīng 还是 包间|bāojiān ？ | Anh muốn ngồi sảnh hay phòng riêng?
+B: 包间 吧 ， 我们 想 安静 一点儿 。 | Phòng riêng đi, chúng tôi muốn yên tĩnh một chút.
+A: 好 的 ， 请 留 一下 您 的 电话 。 | Vâng, xin anh để lại số điện thoại.
+B: 我 姓 李 ， 电话 是 一 三 八 …… | Tôi họ Lý, số điện thoại là một ba tám…
+A: 李 先生 ， 位子 给 您 留 好 了 。 | Anh Lý, bàn đã giữ cho anh rồi ạ.
+* 我 想 订 一 张 桌子 。 | Tôi muốn đặt một bàn.
+* 请 留 一下 您 的 电话 。 | Xin để lại số điện thoại của anh/chị.
+# 46 | 3 | 🚇 | Hỏi đường tàu điện ngầm | 坐地铁 | Ở lối vào ga | Người đi đường | Bạn
+B: 请问 ， 去 动物园 怎么 坐 地铁 ？ | Cho hỏi, đi vườn thú thì đi tàu điện thế nào ạ?
+A: 先 坐 二 号 线|xiàn ， 然后 换 四 号 线 。 | Đi tuyến số 2 trước, sau đó đổi sang tuyến số 4.
+B: 在 哪 一 站 换 ？ | Đổi ở ga nào ạ?
+A: 在 西直门|Xīzhímén 站 换 。 | Đổi ở ga Tây Trực Môn.
+B: 大概 需要 多 长 时间 ？ | Khoảng bao lâu thì đến ạ?
+A: 半 个 小时 左右 吧 。 | Chừng nửa tiếng.
+B: 出 站 以后 还 要 走 很 远 吗 ？ | Ra ga rồi còn phải đi xa không?
+A: 不 远 ， 出口 旁边 就是 。 | Không xa, ngay cạnh lối ra.
+* 先 坐 …… ， 然后 换 …… 。 | Đi … trước, rồi đổi sang ….
+* 大概 需要 多 长 时间 ？ | Khoảng bao lâu?
+# 47 | 3 | 💼 | Xin nghỉ phép | 请假 | Gặp quản lý ở văn phòng | Quản lý | Nhân viên
+B: 经理 ， 我 想 请 两 天 假 。 | Thưa quản lý, em muốn xin nghỉ hai ngày.
+A: 怎么 了 ？ 家里 有 事 吗 ？ | Sao thế? Nhà có việc à?
+B: 我 奶奶 生病 住院 了 ， 我 想 回去 看看 她 。 | Bà em ốm phải nằm viện, em muốn về thăm bà.
+A: 哦 ， 那 你 哪 天 走 ？ | Ồ, vậy hôm nào em đi?
+B: 明天 早上 走 ， 星期四 就 回来 。 | Sáng mai đi, thứ Năm em về ạ.
+A: 你 的 工作 都 做完 了 吗 ？ | Việc của em làm xong hết chưa?
+B: 差不多 了 ， 剩下 的 小王|Xiǎo_Wáng 会 帮 我 。 | Gần xong rồi ạ, phần còn lại Tiểu Vương sẽ giúp em.
+A: 好 ， 你 放心 去 吧 ， 祝 奶奶 早日 健康 。 | Được, em cứ yên tâm đi, chúc bà mau khoẻ.
+* 我 想 请 两 天 假 。 | Em muốn xin nghỉ hai ngày.
+* 你 放心 去 吧 。 | Em cứ yên tâm đi.
+# 48 | 3 | 🏃 | Đăng ký phòng tập | 去健身 | Ở quầy phòng tập | Nhân viên | Khách
+B: 你好 ， 我 想 了解 一下 你们 的 健身卡|jiànshēnkǎ 。 | Chào bạn, tôi muốn tìm hiểu thẻ tập ở đây.
+A: 好 的 ， 我们 有 月卡|yuèkǎ 和 年卡|niánkǎ 。 | Vâng, bên em có thẻ tháng và thẻ năm.
+B: 月卡 多少 钱 ？ | Thẻ tháng bao nhiêu?
+A: 三百 块 ， 可以 用 所有 的 机器 。 | Ba trăm tệ, dùng được mọi máy tập.
+B: 有 游泳池|yóuyǒngchí 吗 ？ | Có bể bơi không?
+A: 有 ， 在 地下 一 层 ， 每天 早上 六 点 开门 。 | Có, ở tầng hầm một, sáu giờ sáng mở cửa mỗi ngày.
+B: 我 可以 先 试 一 次 吗 ？ | Tôi tập thử một buổi trước được không?
+A: 当然 可以 ， 第一 次 是 免费 的 。 | Tất nhiên được, buổi đầu miễn phí ạ.
+* 我 想 了解 一下 …… 。 | Tôi muốn tìm hiểu về ….
+* 可以 先 试 一 次 吗 ？ | Thử một lần trước được không?
+# 49 | 3 | 📸 | Nhờ chụp ảnh | 帮我拍照 | Ở điểm du lịch | Người qua đường | Bạn
+B: 您好 ， 可以 帮 我 拍 张 照片 吗 ？ | Chào anh, anh chụp giúp em tấm ảnh được không?
+A: 可以 啊 ， 你 想 在 哪儿 拍 ？ | Được chứ, bạn muốn chụp ở đâu?
+B: 就 在 这 棵 大 树 下面 。 | Ngay dưới cái cây to này ạ.
+A: 站 近 一点儿 ， 笑 一 笑 ！ | Đứng gần lại chút, cười lên nào!
+B: 请 把 后面 的 山 也 拍 进去 。 | Anh lấy cả ngọn núi phía sau giúp em.
+A: 好 ， 一 、 二 、 三 ！ 你 看看 怎么样 ？ | Được, một, hai, ba! Bạn xem được chưa?
+B: 拍 得 真 好 ！ 需要 我 帮 您 拍 吗 ？ | Anh chụp đẹp quá! Anh có cần em chụp cho không?
+A: 好 啊 ， 谢谢 ！ | Được, cảm ơn bạn!
+* 可以 帮 我 拍 张 照片 吗 ？ | Chụp giúp tôi tấm ảnh được không?
+* 笑 一 笑 ！ | Cười lên nào!
+# 50 | 3 | 🛌 | Báo hỏng đồ trong phòng | 空调坏了 | Gọi lễ tân khách sạn | Lễ tân | Khách
+A: 您好 ， 这里 是 服务台|fúwùtái ， 有 什么 可以 帮 您 ？ | Xin chào, lễ tân đây ạ, em có thể giúp gì ạ?
+B: 你好 ， 我 房间 的 空调 坏 了 。 | Chào em, điều hoà phòng tôi hỏng rồi.
+A: 真 对不起 ， 您 住 哪个 房间 ？ | Thật xin lỗi, anh ở phòng nào ạ?
+B: 五零二 。 房间 里 太 热 了 。 | Phòng 502. Trong phòng nóng quá.
+A: 我 马上 请 人 上去 看看 。 | Em cho người lên xem ngay ạ.
+B: 要是 修 不 好 ， 可以 换 房间 吗 ？ | Nếu không sửa được thì đổi phòng được không?
+A: 可以 ， 我们 有 空 房间 。 | Được ạ, bên em còn phòng trống.
+B: 好 ， 那 麻烦 你 了 。 | Được, vậy phiền em nhé.
+* …… 坏 了 。 | … hỏng rồi.
+* 可以 换 房间 吗 ？ | Đổi phòng được không?
+# 51 | 3 | 🎬 | Bàn xem phim gì | 看什么电影 | Hai người bạn chọn phim | Bạn | Bạn
+A: 周末 去 看 电影 怎么样 ？ | Cuối tuần đi xem phim nhé?
+B: 好 啊 ， 最近 有 什么 好看 的 ？ | Được đấy, dạo này có phim gì hay?
+A: 有 一 部 新 的 中国 电影 ， 听说 很 感人|gǎnrén 。 | Có phim Trung Quốc mới, nghe nói cảm động lắm.
+B: 有 没有 字幕|zìmù ？ 我 怕 听 不 懂 。 | Có phụ đề không? Mình sợ nghe không hiểu.
+A: 有 中文 和 英文 字幕 。 | Có phụ đề tiếng Trung và tiếng Anh.
+B: 那 太 好 了 ！ 几 点 的 ？ | Thế thì tốt quá! Suất mấy giờ?
+A: 晚上 七 点 半 ， 我 先 在 网上 买 票 。 | Bảy rưỡi tối, mình mua vé trên mạng trước.
+B: 好 ， 看完 电影 我 请 你 吃 饭 。 | Được, xem xong mình mời bạn ăn cơm.
+* 最近 有 什么 好看 的 ？ | Dạo này có gì hay?
+* 我 怕 听 不 懂 。 | Tôi sợ nghe không hiểu.
+# 52 | 3 | 🚲 | Hẹn mà đến muộn | 对不起，我迟到了 | Bạn đang chờ ở cổng công viên | Bạn (đang chờ) | Bạn (đến muộn)
+B: 真 对不起 ， 我 迟到 了 ！ | Thật xin lỗi, mình đến muộn!
+A: 我 等 了 你 半 个 小时 了 。 | Mình đợi bạn nửa tiếng rồi đấy.
+B: 路上 自行车 坏 了 ， 我 只好 走 过来 。 | Giữa đường xe đạp hỏng, mình đành đi bộ tới.
+A: 你 怎么 不 给 我 打 电话 ？ | Sao bạn không gọi cho mình?
+B: 我 的 手机 没 电 了 。 | Điện thoại mình hết pin.
+A: 没 关系 ， 你 没 事 就 好 。 | Không sao, bạn không sao là được.
+B: 为了 道歉 ， 我 请 你 喝 奶茶 。 | Để xin lỗi, mình mời bạn trà sữa.
+A: 那 我 要 大 杯 的 ！ | Thế mình lấy cốc to nhé!
+* 对不起 ， 我 迟到 了 。 | Xin lỗi, tôi đến muộn.
+* 手机 没 电 了 。 | Điện thoại hết pin rồi.
+# 53 | 4 | 💻 | Gọi hỗ trợ máy tính | 电脑出问题了 | Gọi cho kỹ thuật viên | Kỹ thuật viên | Khách
+A: 您好 ， 请问 您 的 电脑 有 什么 问题 ？ | Xin chào, máy tính của anh gặp vấn đề gì ạ?
+B: 我 的 电脑 突然 打 不 开 了 。 | Máy tính của tôi tự nhiên không mở được.
+A: 您 最近 安装|ānzhuāng 过 什么 软件 吗 ？ | Gần đây anh có cài phần mềm gì không?
+B: 昨天 装|zhuāng 了 一 个 游戏 ， 然后 就 这样 了 。 | Hôm qua tôi cài một trò chơi, xong thì bị vậy.
+A: 您 先 关机|guānjī ， 等 一 分钟 再 打开 试试 。 | Anh tắt máy trước, đợi một phút rồi mở lại thử xem.
+B: 能 打开 了 ， 但是 速度 很 慢 。 | Mở được rồi, nhưng rất chậm.
+A: 那 您 把 那个 游戏 删|shān 了 ， 应该 就 没 问题 了 。 | Vậy anh xoá trò chơi đó đi, chắc là ổn.
+B: 好 的 ， 如果 还 不 行 ， 我 再 联系 你们 。 | Được, nếu vẫn chưa được tôi sẽ liên hệ lại.
+* …… 打 不 开 了 。 | … không mở được nữa.
+* 如果 还 不 行 ， 我 再 联系 你们 。 | Nếu vẫn chưa được, tôi sẽ liên hệ lại.
+# 54 | 4 | 🏫 | Họp phụ huynh | 家长会 | Trao đổi với cô chủ nhiệm | Cô giáo | Phụ huynh
+B: 老师 ， 我 是 小明 的 爸爸 。 他 最近 表现 怎么样 ？ | Thưa cô, tôi là bố Tiểu Minh. Dạo này cháu thế nào ạ?
+A: 他 很 聪明 ， 数学 成绩 特别 好 。 | Cháu rất thông minh, điểm toán đặc biệt tốt.
+B: 那 语文|yǔwén 呢 ？ | Còn môn ngữ văn ạ?
+A: 语文 稍微 差 一些 ， 他 不 太 爱 阅读 。 | Ngữ văn hơi kém một chút, cháu không thích đọc lắm.
+B: 他 在 家 总是 玩儿 手机 ， 我 很 担心 。 | Ở nhà cháu cứ chơi điện thoại, tôi rất lo.
+A: 建议 您 每天 陪 他 看 半 小时 书 。 | Tôi khuyên anh mỗi ngày đọc sách cùng cháu nửa tiếng.
+B: 好 主意 ， 我 从 今天 就 开始 。 | Ý hay đấy, tôi bắt đầu từ hôm nay luôn.
+A: 您 别 着急 ， 慢慢 就 会 养成 习惯 。 | Anh đừng sốt ruột, dần dần sẽ thành thói quen.
+* …… 最近 表现 怎么样 ？ | Dạo này … thể hiện thế nào?
+* 建议 您 …… 。 | Tôi khuyên anh/chị nên ….
+# 55 | 4 | 🍳 | Học nấu một món | 学做菜 | Bạn dạy nấu món trứng cà chua | Bạn (biết nấu) | Bạn (đang học)
+B: 西红柿 炒 鸡蛋|jīdàn 难 做 吗 ？ | Món trứng xào cà chua khó làm không?
+A: 很 简单 ， 先 把 西红柿 洗 干净 ， 切|qiē 成 小 块 。 | Dễ lắm, trước hết rửa sạch cà chua, cắt miếng nhỏ.
+B: 鸡蛋 要 放 几 个 ？ | Cho mấy quả trứng?
+A: 三 个 就 够 了 。 先 炒 鸡蛋 ， 再 放 西红柿 。 | Ba quả là đủ. Xào trứng trước, rồi cho cà chua vào.
+B: 盐 什么 时候 放 ？ | Muối cho lúc nào?
+A: 最后 放 ， 别 放 太 多 。 | Cho cuối cùng, đừng cho nhiều quá.
+B: 你 尝尝 ， 味道 怎么样 ？ | Bạn nếm thử xem, vị thế nào?
+A: 真 香 ！ 第一 次 做 就 这么 好吃 ， 你 真 厉害 。 | Thơm quá! Lần đầu nấu mà ngon thế này, bạn giỏi thật.
+* 先 …… ， 再 …… 。 | … trước, rồi ….
+* 你 尝尝 ， 味道 怎么样 ？ | Bạn nếm thử xem, vị thế nào?
+# 56 | 4 | ✈️ | Lỡ chuyến bay | 误机了 | Ở quầy hãng bay | Nhân viên | Hành khách
+B: 对不起 ， 路上 堵车 ， 我 没 赶上 飞机 。 | Xin lỗi, đường tắc quá, tôi không kịp chuyến bay.
+A: 请 给 我 看 一下 您 的 护照 和 机票 。 | Xin cho tôi xem hộ chiếu và vé của anh.
+B: 给 您 。 我 可以 换 下 一 趟|tàng 航班 吗 ？ | Đây ạ. Tôi đổi sang chuyến sau được không?
+A: 下 一 趟 是 晚上 八 点 ， 还 有 三 个 座位 。 | Chuyến sau là tám giờ tối, còn ba chỗ.
+B: 需要 另外 付 钱 吗 ？ | Có phải trả thêm tiền không?
+A: 需要 付 两百 块 的 手续费|shǒuxùfèi 。 | Phải trả hai trăm tệ phí đổi vé.
+B: 没 问题 ， 请 帮 我 换 一下 。 | Không vấn đề gì, đổi giúp tôi.
+A: 换 好 了 ， 请 您 提前 一 个 小时 到 登机口|dēngjīkǒu 。 | Đổi xong rồi, mời anh đến cửa lên máy bay trước một tiếng.
+* 我 没 赶上 …… 。 | Tôi không kịp ….
+* 需要 另外 付 钱 吗 ？ | Có phải trả thêm tiền không?
+# 57 | 4 | 🏠 | Nói chuyện với hàng xóm ồn ào | 邻居太吵 | Gõ cửa nhà bên cạnh lúc khuya | Hàng xóm | Bạn
+B: 不好意思 ， 打扰 一下 ， 我 住 在 你 楼下 。 | Xin lỗi, làm phiền một chút, tôi ở tầng dưới.
+A: 你好 ， 有 什么 事 吗 ？ | Chào bạn, có việc gì không?
+B: 你们 的 音乐 声音 有点儿 大 ， 我 孩子 睡 不 着 。 | Nhạc bên bạn hơi to, con tôi không ngủ được.
+A: 啊 ， 真 抱歉 ！ 我 没 注意 到 时间 。 | Ôi, xin lỗi quá! Tôi không để ý giờ giấc.
+B: 没 关系 ， 能 不能 小 一点儿 声 ？ | Không sao, bạn vặn nhỏ một chút được không?
+A: 当然 ， 我 马上 关 掉 。 以后 一定 注意 。 | Tất nhiên, tôi tắt ngay. Lần sau tôi sẽ chú ý.
+B: 谢谢 你 的 理解 。 | Cảm ơn bạn đã thông cảm.
+A: 应该 的 ， 晚安|wǎn'ān ！ | Phải thế mà, chúc ngủ ngon!
+* 不好意思 ， 打扰 一下 。 | Xin lỗi, làm phiền một chút.
+* 能 不能 小 一点儿 声 ？ | Có thể nhỏ tiếng một chút không?
+# 58 | 4 | 🎓 | Hỏi về du học | 申请留学 | Ở văn phòng tư vấn du học | Tư vấn viên | Sinh viên
+A: 你 打算 去 中国 学 什么 专业 ？ | Bạn định sang Trung Quốc học ngành gì?
+B: 我 想 学 国际 经济 。 需要 什么 条件 ？ | Em muốn học kinh tế quốc tế. Cần điều kiện gì ạ?
+A: 汉语 水平 要 达到 四 级 ， 还 要 大学 成绩单|chéngjìdān 。 | Tiếng Trung phải đạt cấp bốn, còn cần bảng điểm đại học.
+B: 可以 申请 奖学金 吗 ？ | Có xin học bổng được không ạ?
+A: 可以 ， 但是 竞争 比较 激烈|jīliè 。 | Được, nhưng cạnh tranh khá gay gắt.
+B: 什么 时候 开始 报名 ？ | Khi nào bắt đầu đăng ký ạ?
+A: 每年 三月 。 你 最好 现在 就 准备 材料 。 | Tháng Ba hằng năm. Tốt nhất bạn chuẩn bị giấy tờ ngay từ bây giờ.
+B: 明白 了 ， 谢谢 您 的 建议 。 | Em hiểu rồi, cảm ơn lời khuyên của anh.
+* 需要 什么 条件 ？ | Cần điều kiện gì?
+* 你 最好 现在 就 准备 …… 。 | Tốt nhất bạn chuẩn bị … ngay bây giờ.
+# 59 | 4 | 📦 | Mua hàng trên mạng gặp lỗi | 网上购物 | Nhắn hỏi cửa hàng trên mạng | Chủ cửa hàng | Khách
+B: 你好 ， 我 上 周 买 的 鞋 怎么 还 没 到 ？ | Chào shop, đôi giày tôi mua tuần trước sao chưa tới?
+A: 稍等 ， 我 帮 您 查 一下 订单|dìngdān 。 | Đợi chút, em kiểm tra đơn giúp anh.
+B: 好 的 ， 号码 我 已经 发 给 你 了 。 | Vâng, mã đơn tôi gửi cho bạn rồi.
+A: 真 抱歉 ， 因为 天气 原因 ， 快递 推迟|tuīchí 了 两 天 。 | Thật xin lỗi, vì thời tiết nên hàng bị chậm hai ngày.
+B: 那 什么 时候 能 送到 ？ 我 周末 要 穿 。 | Vậy bao giờ giao được? Cuối tuần tôi cần đi.
+A: 最 晚 星期五 ， 我 保证 。 | Muộn nhất là thứ Sáu, em đảm bảo.
+B: 如果 大小 不 合适 ， 可以 换 吗 ？ | Nếu cỡ không vừa thì đổi được không?
+A: 可以 ， 七 天 内 免费 换 。 | Được ạ, đổi miễn phí trong bảy ngày.
+* …… 怎么 还 没 到 ？ | Sao … vẫn chưa tới?
+* 如果 不 合适 ， 可以 换 吗 ？ | Nếu không hợp thì đổi được không?
+# 60 | 4 | 🚗 | Hỏi giá sửa xe | 修车 | Ở tiệm sửa xe | Thợ sửa xe | Khách
+B: 师傅 ， 我 的 车 有 奇怪 的 声音 ， 您 帮 我 看看 。 | Bác thợ ơi, xe cháu có tiếng lạ, bác xem giúp.
+A: 什么 时候 开始 有 声音 的 ？ | Bắt đầu kêu từ khi nào?
+B: 前天 下雨 以后 就 有 了 。 | Từ sau trận mưa hôm kia ạ.
+A: 我 检查 一下 …… 是 这个 零件|língjiàn 坏 了 ， 得 换 新 的 。 | Để bác kiểm tra… linh kiện này hỏng rồi, phải thay cái mới.
+B: 换 一 个 大概 要 多少 钱 ？ | Thay một cái khoảng bao nhiêu ạ?
+A: 连 零件 带 人工|réngōng ， 三百 五 。 | Cả linh kiện lẫn công là ba trăm rưỡi.
+B: 能 便宜 点儿 吗 ？ 我 经常 来 您 这儿 。 | Bớt chút được không bác? Cháu hay đến chỗ bác mà.
+A: 好 吧 ， 三百 ， 下午 四 点 来 取 。 | Thôi được, ba trăm, bốn giờ chiều đến lấy.
+* 您 帮 我 看看 。 | Bác xem giúp cháu với.
+* 能 便宜 点儿 吗 ？ | Bớt một chút được không?
+# 61 | 4 | 🩺 | Thăm bạn nằm viện | 去医院看朋友 | Trong phòng bệnh | Bạn (đang nằm viện) | Bạn (đến thăm)
+B: 听说 你 住院 了 ， 我 来 看看 你 。 | Nghe nói bạn nằm viện, mình đến thăm.
+A: 谢谢 ！ 你 那么 忙 还 来 看 我 。 | Cảm ơn! Bạn bận thế mà còn đến thăm mình.
+B: 现在 感觉 怎么样 ？ 还 疼 吗 ？ | Giờ thấy thế nào? Còn đau không?
+A: 好 多 了 ， 医生 说 下 周 就 能 出院 。 | Đỡ nhiều rồi, bác sĩ bảo tuần sau là được ra viện.
+B: 那 就 好 。 这 是 我 妈妈 做 的 汤 ， 你 趁热|chènrè 喝 。 | Thế thì tốt. Đây là canh mẹ mình nấu, bạn uống lúc còn nóng.
+A: 真 香 ， 替 我 谢谢 阿姨 ！ | Thơm quá, cảm ơn cô giúp mình nhé!
+B: 工作 的 事 你 别 担心 ， 大家 会 帮忙 的 。 | Chuyện công việc đừng lo, mọi người sẽ giúp.
+A: 有 你们 这样 的 朋友 真 幸福 。 | Có những người bạn như các bạn thật hạnh phúc.
+* 现在 感觉 怎么样 ？ | Bây giờ thấy thế nào?
+* 替 我 谢谢 …… 。 | Cảm ơn … giúp tôi.
+# 62 | 5 | 💼 | Đề nghị tăng lương | 谈加薪 | Nói chuyện riêng với giám đốc | Giám đốc | Nhân viên
+B: 总经理|zǒngjīnglǐ ， 您 现在 方便 吗 ？ 我 想 和 您 谈谈 我 的 待遇 。 | Thưa giám đốc, giờ anh có tiện không? Em muốn trao đổi về đãi ngộ của em.
+A: 请 坐 ， 你 有 什么 想法 ？ | Mời ngồi, em nghĩ thế nào?
+B: 我 来 公司 三 年 了 ， 负责 的 项目 越来越 多 。 | Em vào công ty ba năm rồi, dự án phụ trách ngày càng nhiều.
+A: 你 的 努力 大家 都 看 在 眼里 。 | Nỗ lực của em mọi người đều thấy.
+B: 去年 我 带 的 团队|tuánduì 业绩|yèjì 增长 了 两 成|chéng ， 所以 希望 工资 能 有所 调整 。 | Năm ngoái nhóm em dẫn dắt tăng trưởng hai mươi phần trăm, nên em mong lương được điều chỉnh.
+A: 你 期待 的 数字 是 多少 ？ | Con số em mong muốn là bao nhiêu?
+B: 我 希望 能 涨 百分之十五 。 | Em mong tăng mười lăm phần trăm.
+A: 这个 要求 合理 ， 我 和 人事|rénshì 部门 商量 后 ， 下 周 答复 你 。 | Yêu cầu này hợp lý, tôi bàn với phòng nhân sự rồi tuần sau trả lời em.
+* 您 现在 方便 吗 ？ | Bây giờ anh/chị có tiện không?
+* 希望 …… 能 有所 调整 。 | Mong … được điều chỉnh phần nào.
+# 63 | 5 | 🏡 | Bàn mua nhà | 买房子 | Hai vợ chồng bàn chuyện nhà cửa | Vợ | Chồng
+A: 昨天 看 的 那 套 房子 ， 你 觉得 怎么样 ？ | Căn nhà xem hôm qua, anh thấy sao?
+B: 位置 不错 ， 离 地铁站 近 ， 就是 面积 小 了 点儿 。 | Vị trí tốt, gần ga tàu điện, chỉ là hơi nhỏ.
+A: 小 是 小 ， 不过 采光|cǎiguāng 很 好 ， 装修 也 新 。 | Nhỏ thì nhỏ, nhưng nhiều ánh sáng, nội thất cũng mới.
+B: 价格 能 不能 再 谈谈 ？ 贷款 的 压力 不 小 。 | Giá có thương lượng thêm được không? Áp lực trả vay không nhỏ.
+A: 中介|zhōngjiè 说 房东|fángdōng 着急 卖 ， 也许 能 便宜 五 万 。 | Môi giới bảo chủ nhà bán gấp, có lẽ bớt được năm vạn.
+B: 那 我们 周末 再 去 看 一 次 ， 顺便 了解 一下 周围 的 学校 。 | Vậy cuối tuần mình đi xem lại, tiện tìm hiểu trường học quanh đó.
+A: 对 ， 买 房 是 大 事 ， 不能 冲动|chōngdòng 。 | Đúng, mua nhà là việc lớn, không nóng vội được.
+B: 要是 都 满意 ， 我们 就 签 合同 。 | Nếu đều ưng thì mình ký hợp đồng.
+* 小 是 小 ， 不过 …… 。 | Nhỏ thì nhỏ, nhưng ….
+* 价格 能 不能 再 谈谈 ？ | Giá có thể bàn thêm không?
+# 64 | 5 | 🚗 | Va chạm giao thông | 小事故 | Hai xe chạm nhẹ trên đường | Tài xế kia | Bạn
+A: 你 怎么 开 车 的 ？ 我 的 车门 都 撞 坏 了 ！ | Anh lái xe kiểu gì thế? Cửa xe tôi hỏng rồi!
+B: 您 先 别 激动 ， 人 没 受伤 吧 ？ | Anh bình tĩnh đã, có ai bị thương không?
+A: 人 倒 没 事 ， 可是 车 怎么 办 ？ | Người thì không sao, nhưng xe thì tính sao?
+B: 刚才 是 您 突然 变道|biàndào ， 我 没 来得及 刹车|shāchē 。 | Vừa rồi anh đột ngột chuyển làn, tôi không kịp phanh.
+A: 我 打 了 灯|dēng 的 ！ | Tôi có bật đèn xin đường mà!
+B: 这样 吧 ， 我们 先 拍照 ， 再 报警|bàojǐng 处理 。 | Thế này đi, mình chụp ảnh trước rồi báo cảnh sát xử lý.
+A: 行 ， 也 通知 一下 保险 公司 。 | Được, báo luôn cho công ty bảo hiểm.
+B: 好 ， 把 车 停 到 路边 吧 ， 别 影响 交通 。 | Vâng, dừng xe vào lề đi, đừng làm cản trở giao thông.
+* 您 先 别 激动 。 | Anh/chị bình tĩnh đã.
+* 我 没 来得及 …… 。 | Tôi không kịp ….
+# 65 | 5 | 📱 | Cho con dùng điện thoại? | 孩子和手机 | Hai phụ huynh nói chuyện | Phụ huynh kia | Bạn
+A: 我 儿子 整天 抱 着 手机 ， 说 他 也 不 听 。 | Con trai tôi suốt ngày ôm điện thoại, nói cũng không nghe.
+B: 我 女儿 以前 也 这样 ， 后来 我们 定 了 规矩|guīju 。 | Con gái tôi trước cũng thế, sau nhà tôi đặt quy định.
+A: 什么 规矩 ？ 管用|guǎnyòng 吗 ？ | Quy định gì? Có tác dụng không?
+B: 每天 只 能 玩儿 四十 分钟 ， 吃饭 时 全家 都 不 看 手机 。 | Mỗi ngày chỉ được chơi bốn mươi phút, lúc ăn cả nhà không ai xem điện thoại.
+A: 连 大人 也 不 看 ？ | Đến người lớn cũng không xem à?
+B: 对 ， 父母 自己 做不到 ， 就 没有 说服力|shuōfúlì 。 | Đúng, bố mẹ không làm được thì nói không ai nghe.
+A: 有 道理 ， 关键 还是 要 以身作则|yǐshēn-zuòzé 。 | Có lý, mấu chốt vẫn là phải làm gương.
+B: 而且 要 多 陪 孩子 参加 户外 活动 。 | Hơn nữa nên cùng con hoạt động ngoài trời nhiều hơn.
+* 说 他 也 不 听 。 | Nói nó cũng không nghe.
+* 关键 还是 要 …… 。 | Mấu chốt vẫn là phải ….
+# 66 | 5 | 🧳 | Đổi lịch vì bão | 取消行程 | Gọi cho công ty du lịch | Nhân viên du lịch | Khách
+B: 您好 ， 我 报 了 下 周 去 海南|Hǎinán 的 团 ， 听说 有 台风|táifēng ？ | Chào chị, tôi đăng ký tour Hải Nam tuần sau, nghe nói có bão?
+A: 是 的 ， 为了 安全 ， 我们 决定 推迟 出发 日期 。 | Vâng, để an toàn, chúng tôi quyết định lùi ngày khởi hành.
+B: 推迟 到 什么 时候 ？ 我 只 请 了 那 一 周 的 假 。 | Lùi đến khi nào? Tôi chỉ xin nghỉ đúng tuần đó.
+A: 您 可以 选择 改期|gǎiqī ， 也 可以 全额|quán'é 退款|tuìkuǎn 。 | Anh có thể đổi ngày, hoặc được hoàn toàn bộ tiền.
+B: 那 我 还是 退款 吧 。 钱 多久 能 到账|dàozhàng ？ | Vậy tôi lấy lại tiền. Bao lâu thì tiền về?
+A: 三 到 五 个 工作日|gōngzuòrì ， 会 退 回 您 的 银行卡 。 | Ba đến năm ngày làm việc, hoàn về thẻ ngân hàng của anh.
+B: 好 的 ， 麻烦 您 发 个 短信 确认 一下 。 | Vâng, phiền chị gửi tin nhắn xác nhận.
+A: 没 问题 ， 给 您 带来 不便|búbiàn ， 非常 抱歉 。 | Không vấn đề gì, rất xin lỗi vì sự bất tiện.
+* 钱 多久 能 到账 ？ | Bao lâu thì tiền về tài khoản?
+* 给 您 带来 不便 ， 非常 抱歉 。 | Rất xin lỗi vì đã gây bất tiện.
+# 67 | 5 | 🎨 | Trò chuyện ở triển lãm | 看展览 | Đứng trước một bức tranh | Người xem tranh | Bạn
+A: 你 觉得 这 幅|fú 画 想 表达 什么 ？ | Bạn thấy bức tranh này muốn nói gì?
+B: 我 觉得 它 表现 了 一 种 孤独|gūdú 的 感觉 。 | Tôi thấy nó thể hiện một cảm giác cô đơn.
+A: 为什么 这么 说 ？ | Vì sao bạn nghĩ vậy?
+B: 你 看 ， 整个 画面 只有 一 个 人 ， 背景 又 是 灰色|huīsè 的 。 | Bạn xem, cả bức chỉ có một người, nền lại màu xám.
+A: 可 我 看到 的 是 自由 ， 他 正在 往 远方|yuǎnfāng 走 。 | Nhưng tôi thấy là tự do, anh ấy đang đi về phía xa.
+B: 有意思 ， 同一|tóngyī 幅 画 ， 每个 人 的 理解 都 不 一样 。 | Thú vị thật, cùng một bức tranh mà mỗi người hiểu một khác.
+A: 这 正是 艺术 的 魅力 。 | Đó chính là sức hút của nghệ thuật.
+B: 说 得 对 。 前面 还 有 雕塑|diāosù ， 一起 去 看看 吧 ？ | Đúng thế. Phía trước còn có điêu khắc, cùng đi xem nhé?
+* 你 觉得 它 想 表达 什么 ？ | Bạn thấy nó muốn nói gì?
+* 每个 人 的 理解 都 不 一样 。 | Mỗi người hiểu một khác.
+# 68 | 5 | 💰 | Từ chối cho vay tiền | 借钱 | Bạn cũ hỏi vay tiền | Bạn cũ | Bạn
+A: 我 最近 手头|shǒutóu 有点儿 紧 ， 能 不能 借 我 两 万 块 ？ | Dạo này mình hơi kẹt tiền, cho mình vay hai vạn được không?
+B: 出 什么 事 了 ？ 你 先 跟 我 说说 。 | Có chuyện gì vậy? Bạn kể mình nghe đã.
+A: 朋友 介绍 了 一 个 投资 项目 ， 说 一 个 月 就 能 翻倍|fānbèi 。 | Bạn mình giới thiệu một dự án đầu tư, nói một tháng là gấp đôi.
+B: 天下 哪 有 这么 好 的 事 ？ 听 起来 像 骗局|piànjú 。 | Trên đời làm gì có chuyện tốt thế? Nghe như lừa đảo.
+A: 不会 吧 ， 他 自己 也 投 了 。 | Không đâu, chính anh ấy cũng góp vốn mà.
+B: 说实话 ， 我 不 能 借 给 你 ， 这 是 为 你 好 。 | Nói thật, mình không thể cho bạn vay, là vì muốn tốt cho bạn.
+A: 唉|ài ， 我 再 考虑考虑 吧 。 | Haiz, để mình nghĩ thêm vậy.
+B: 你 要是 生活 上 有 困难 ， 我 一定 帮 你 。 | Nếu cuộc sống có khó khăn, mình nhất định giúp bạn.
+* 手头 有点儿 紧 。 | Đang hơi kẹt tiền.
+* 说实话 ， …… 。 | Nói thật, ….
+# 69 | 5 | 🌳 | Rủ tham gia tình nguyện | 志愿活动 | Trong ký túc xá đại học | Bạn cùng phòng | Bạn (rủ)
+B: 周六 我们 社团|shètuán 去 郊区|jiāoqū 种 树 ， 你 来 吗 ？ | Thứ Bảy câu lạc bộ mình đi trồng cây ngoại thành, bạn đi không?
+A: 种 树 ？ 听 起来 挺 累 的 。 | Trồng cây à? Nghe mệt đấy.
+B: 累 是 累 ， 可 特别 有 意义 。 去年 种 的 树 都 活 了 。 | Mệt thì mệt, nhưng rất có ý nghĩa. Cây trồng năm ngoái sống hết cả.
+A: 需要 准备 什么 吗 ？ | Có phải chuẩn bị gì không?
+B: 穿 旧 衣服 就行 ， 工具 由 组织者|zǔzhīzhě 提供 。 | Mặc quần áo cũ là được, dụng cụ ban tổ chức lo.
+A: 几 点 集合 ？ 我 周末 起 不 来 。 | Mấy giờ tập trung? Cuối tuần mình không dậy nổi.
+B: 七 点 半 ， 我 负责 叫 你 起床 ！ | Bảy rưỡi, mình lo gọi bạn dậy!
+A: 哈哈 ， 那 我 没有 理由 拒绝 了 。 | Ha ha, thế thì mình hết lý do từ chối rồi.
+* 累 是 累 ， 可 …… 。 | Mệt thì mệt, nhưng ….
+* 几 点 集合 ？ | Mấy giờ tập trung?
+# 70 | 5 | 📰 | Tranh luận về làm việc ở nhà | 在家办公好不好 | Giờ nghỉ trưa ở công ty | Đồng nghiệp | Bạn
+A: 听说 公司 打算 让 大家 每 周 在家 办公 两 天 。 | Nghe nói công ty định cho mọi người làm ở nhà mỗi tuần hai ngày.
+B: 太 好 了 ， 光 上下班|shàngxiàbān 我 每天 就要 花 三 个 小时 。 | Tuyệt quá, riêng đi về mỗi ngày tôi đã mất ba tiếng.
+A: 可是 我 担心 在 家 效率 不 高 ， 孩子 会 来 打扰 。 | Nhưng tôi lo ở nhà hiệu suất không cao, con cái sẽ quấy rầy.
+B: 这 取决于|qǔjuéyú 个人 习惯 ， 我 在 家 反而 更 专心 。 | Cái này tuỳ thói quen mỗi người, tôi ở nhà lại tập trung hơn.
+A: 那 沟通 怎么 办 ？ 开会 还是 面对面|miànduìmiàn 清楚 。 | Thế trao đổi thì sao? Họp vẫn là gặp trực tiếp rõ hơn.
+B: 重要 的 会 可以 安排 在 来 公司 的 日子 。 | Cuộc họp quan trọng có thể xếp vào ngày đến công ty.
+A: 这 倒 是 个 办法 ， 两 边 的 好处 都 有 了 。 | Đó cũng là một cách, được cả hai bên.
+B: 先 试 一 个 月 ， 看看 效果 再说 。 | Thử một tháng trước, xem hiệu quả rồi tính.
+* 这 取决于 …… 。 | Cái này tuỳ thuộc vào ….
+* 先 试 一 个 月 再说 。 | Thử một tháng trước rồi tính.
+# 71 | 6 | 💼 | Từ chức | 提出辞职 | Trong phòng trưởng bộ phận | Trưởng bộ phận | Nhân viên
+B: 主管|zhǔguǎn ， 我 考虑 了 很 久 ， 决定 辞职 。 | Thưa trưởng phòng, tôi đã nghĩ rất lâu và quyết định nghỉ việc.
+A: 这么 突然 ？ 是 对 待遇 不 满意 吗 ？ | Đột ngột thế? Không hài lòng về đãi ngộ à?
+B: 不 是 ， 我 想 换 个 环境 ， 尝试 自己 创业|chuàngyè 。 | Không ạ, tôi muốn đổi môi trường, thử tự khởi nghiệp.
+A: 创业 的 风险 可 不 小 ， 你 有 把握 吗 ？ | Khởi nghiệp rủi ro không nhỏ đâu, bạn có chắc không?
+B: 不敢 说 有 十足|shízú 的 把握 ， 但 不 试 我 会 后悔 。 | Không dám nói chắc hoàn toàn, nhưng không thử tôi sẽ hối hận.
+A: 我 尊重 你 的 选择 。 手头 的 工作 怎么 交接|jiāojiē ？ | Tôi tôn trọng lựa chọn của bạn. Công việc đang làm bàn giao thế nào?
+B: 我 会 做完 这个 季度|jìdù 的 项目 ， 并 把 资料 整理 好 。 | Tôi sẽ làm xong dự án quý này và sắp xếp tài liệu đầy đủ.
+A: 谢谢 你 的 负责 ， 将来 有 机会 再 合作 。 | Cảm ơn tinh thần trách nhiệm của bạn, sau này có dịp lại hợp tác.
+* 不敢 说 有 十足 的 把握 。 | Không dám nói là chắc chắn hoàn toàn.
+* 我 尊重 你 的 选择 。 | Tôi tôn trọng lựa chọn của bạn.
+# 72 | 6 | 🎤 | Hỏi đáp sau bài thuyết trình | 答听众问 | Cuối buổi hội thảo | Người nghe | Người thuyết trình
+A: 您 的 报告 很 精彩 ， 不过 我 对 数据 的 来源 有 一点儿 疑问 。 | Bài trình bày rất hay, nhưng tôi có chút băn khoăn về nguồn số liệu.
+B: 谢谢 您 的 提问 。 这些 数据 来自|láizì 去年 的 问卷|wènjuàn 调查 。 | Cảm ơn câu hỏi của ông. Số liệu lấy từ khảo sát bằng phiếu hỏi năm ngoái.
+A: 样本|yàngběn 有 多大 ？ 是否 具有 代表性|dàibiǎoxìng ？ | Mẫu lớn chừng nào? Có tính đại diện không?
+B: 我们 调查 了 五 个 城市 的 两千 人 ， 基本 覆盖 了 各 个 年龄段|niánlíngduàn 。 | Chúng tôi khảo sát hai nghìn người ở năm thành phố, cơ bản bao phủ các độ tuổi.
+A: 那 农村 地区 的 情况 呢 ？ | Còn tình hình ở nông thôn?
+B: 您 说 到 了 关键 ， 这 正是 我们 研究 的 不足 之 处 。 | Ông nói đúng điểm then chốt, đó chính là chỗ còn thiếu của nghiên cứu.
+A: 期待 你们 后续|hòuxù 的 成果 。 | Mong chờ kết quả tiếp theo của các bạn.
+B: 我们 会 在 下 一 阶段 加以 补充 ， 再次 感谢 ！ | Chúng tôi sẽ bổ sung ở giai đoạn sau, xin cảm ơn lần nữa!
+* 我 对 …… 有 一点儿 疑问 。 | Tôi có chút băn khoăn về ….
+* 您 说 到 了 关键 。 | Ông/bà đã nói đúng điểm then chốt.
+# 73 | 6 | 🩺 | Áp lực và mất ngủ | 心理咨询 | Gặp chuyên viên tâm lý | Chuyên viên tâm lý | Bạn
+A: 最近 是 什么 让 你 感到 困扰|kùnrǎo ？ | Dạo này điều gì khiến bạn phiền muộn?
+B: 我 连续 两 个 月 失眠 ， 白天 总是 打 不 起 精神 。 | Tôi mất ngủ hai tháng liền, ban ngày lúc nào cũng uể oải.
+A: 失眠 之前 ， 生活 中 发生 过 什么 变化 吗 ？ | Trước khi mất ngủ, cuộc sống có thay đổi gì không?
+B: 我 升职|shēngzhí 了 ， 生怕 做 不 好 让 人 失望 。 | Tôi được thăng chức, cứ sợ làm không tốt khiến người khác thất vọng.
+A: 看来 你 对 自己 的 要求 过于 严格 了 。 | Xem ra bạn đòi hỏi bản thân quá khắt khe.
+B: 也许 吧 ， 我 从小 就 不 允许 自己 犯错|fàncuò 。 | Có lẽ vậy, từ nhỏ tôi đã không cho phép mình mắc lỗi.
+A: 试 着 每天 写 下 三 件 做 得 不错 的 事 ， 睡前 别 碰 手机 。 | Thử mỗi ngày viết ra ba việc mình làm tốt, trước khi ngủ đừng đụng điện thoại.
+B: 好 ， 说 出来 以后 ， 心里 轻松 多 了 。 | Vâng, nói ra được, lòng nhẹ hẳn.
+* 打 不 起 精神 。 | Không có tinh thần, uể oải.
+* 说 出来 以后 ， 心里 轻松 多 了 。 | Nói ra rồi, lòng nhẹ hẳn.
+# 74 | 6 | ⚖️ | Tranh chấp tiền đặt cọc | 押金纠纷 | Trả nhà thuê | Chủ nhà | Người thuê
+A: 墙上 有 划痕|huáhén ， 押金|yājīn 不 能 全 退 给 你 。 | Tường có vết xước, tiền cọc không thể trả hết cho bạn.
+B: 这些 划痕 我 搬 进来 时 就 有 了 ， 我 拍 过 照片 。 | Mấy vết xước này lúc tôi dọn vào đã có rồi, tôi có chụp ảnh.
+A: 照片 能 证明 什么 ？ 谁 知道 是 哪 天 拍 的 ？ | Ảnh thì chứng minh được gì? Ai biết chụp hôm nào?
+B: 照片 上 有 日期 ， 而且 当天|dàngtiān 我 就 发 给 您 了 。 | Trên ảnh có ngày, hơn nữa tôi gửi cho ông ngay hôm đó.
+A: 哦 ， 我 可能 忘 了 。 不过 清洁费|qīngjiéfèi 总 得 扣|kòu 吧 ？ | Ồ, có lẽ tôi quên. Nhưng tiền dọn dẹp thì phải trừ chứ?
+B: 合同 上 没有 这 一 条 ， 何况 我 已经 打扫 干净 了 。 | Hợp đồng không có khoản này, huống hồ tôi đã dọn sạch rồi.
+A: 好 吧 ， 看 在 你 一直 按时 交 租|zū 的 份|fèn 上 ， 全 退 给 你 。 | Thôi được, nể bạn luôn trả tiền đúng hạn, tôi trả hết.
+B: 谢谢 您 的 理解 ， 麻烦 您 写 个 收据|shōujù 。 | Cảm ơn ông đã thông cảm, phiền ông viết giấy biên nhận.
+* 合同 上 没有 这 一 条 。 | Hợp đồng không có điều khoản này.
+* 何况 …… 。 | Huống hồ ….
+# 75 | 6 | 🌳 | Họp tổ dân phố | 社区会议 | Bàn chuyện chỗ đỗ xe và sân chơi | Người chủ trì | Cư dân
+A: 今天 请 大家 来 ， 是 想 听听 对 小区|xiǎoqū 空地|kòngdì 的 意见 。 | Hôm nay mời bà con đến là muốn nghe ý kiến về khu đất trống.
+B: 我 建议 建 一 个 儿童|értóng 乐园|lèyuán ， 孩子们 现在 没 地方 玩儿 。 | Tôi đề nghị làm khu vui chơi trẻ em, bọn trẻ giờ không có chỗ chơi.
+A: 也 有 居民 主张 改成|gǎichéng 停车场 ， 您 怎么 看 ？ | Cũng có cư dân muốn làm bãi đỗ xe, bác thấy sao?
+B: 停车 固然|gùrán 重要 ， 但是 不 能 以 牺牲 绿地|lǜdì 为 代价 。 | Đỗ xe đúng là quan trọng, nhưng không thể đánh đổi bằng mảng xanh.
+A: 有 没有 两全其美|liǎngquán-qíměi 的 办法 ？ | Có cách nào vẹn cả đôi đường không?
+B: 可以 把 停车场 建 在 地下 ， 上面 留 给 老人 和 孩子 。 | Có thể làm bãi xe dưới lòng đất, phía trên dành cho người già và trẻ em.
+A: 费用 会 高 一些 ， 需要 大家 共同 承担 。 | Chi phí sẽ cao hơn, cần mọi người cùng gánh.
+B: 不妨|bùfáng 先 做 个 预算 ， 再 投票 决定 。 | Chi bằng lập dự toán trước rồi bỏ phiếu quyết định.
+* …… 固然 重要 ， 但是 …… 。 | … đúng là quan trọng, nhưng ….
+* 不妨 先 …… ， 再 …… 。 | Chi bằng … trước, rồi ….
+# 76 | 6 | 📰 | Bàn về một tin đồn | 辨别谣言 | Người thân gửi tin chưa kiểm chứng | Người thân | Bạn
+A: 群|qún 里 都 在 传 ， 说 喝 醋|cù 能 预防 感冒 ， 我 买 了 十 瓶 。 | Trong nhóm ai cũng truyền nhau uống giấm phòng được cảm, cô mua mười chai rồi.
+B: 这 种 说法 缺乏 科学 依据 ， 您 可 别 当真|dàngzhēn 。 | Cách nói này thiếu căn cứ khoa học, cô đừng tin thật nhé.
+A: 可是 文章 里 说 是 专家 讲 的 。 | Nhưng trong bài bảo là chuyên gia nói.
+B: 很 多 谣言 都 打 着 “ 专家 ” 的 旗号|qíhào ， 连 名字 都 没有 。 | Nhiều tin đồn mượn danh "chuyên gia", đến tên cũng không có.
+A: 那 我 怎么 判断 真假|zhēnjiǎ 呢 ？ | Thế làm sao phân biệt thật giả?
+B: 先 看 来源 ， 再 上 正规 网站 核实|héshí ， 别 急 着 转发|zhuǎnfā 。 | Xem nguồn trước, rồi lên trang chính thống kiểm chứng, đừng vội chuyển tiếp.
+A: 唉 ， 这 十 瓶 醋 怎么 办 ？ | Haiz, thế mười chai giấm này thì sao?
+B: 留 着 做 菜 吧 ， 糖醋鱼|tángcùyú 我 最 爱 吃 ！ | Để nấu ăn thôi ạ, cháu thích cá sốt chua ngọt nhất!
+* 缺乏 科学 依据 。 | Thiếu căn cứ khoa học.
+* 别 急 着 …… 。 | Đừng vội ….
+# 77 | 6 | 🍽 | Nâng ly ở tiệc công ty | 宴会致辞 | Tiệc cuối năm với đối tác | Đối tác | Bạn (đại diện công ty)
+B: 各位 来宾|láibīn ， 感谢 大家 在 百忙之中|bǎimáng-zhīzhōng 光临 。 | Thưa các vị khách quý, cảm ơn mọi người đã đến dù rất bận.
+A: 您 太 客气 了 ， 能 受到 邀请 是 我们 的 荣幸|róngxìng 。 | Anh khách sáo quá, được mời là vinh hạnh của chúng tôi.
+B: 过去 一 年 ， 多亏|duōkuī 你们 的 支持 ， 我们 才 渡过|dùguò 了 难关|nánguān 。 | Năm qua nhờ các anh ủng hộ, chúng tôi mới vượt qua khó khăn.
+A: 合作 是 双方 的 ， 我们 也 收获 不少 。 | Hợp tác là hai phía, chúng tôi cũng thu được nhiều.
+B: 我 提议|tíyì ， 为 我们 的 友谊 和 明年 的 合作 干杯|gānbēi ！ | Tôi xin đề nghị nâng ly vì tình bạn và sự hợp tác năm tới!
+A: 干杯 ！ 祝 贵 公司 事业 兴旺|xīngwàng 。 | Cạn ly! Chúc quý công ty làm ăn phát đạt.
+B: 我 酒量|jiǔliàng 有限 ， 以 茶 代 酒 ， 请 多 包涵|bāohan 。 | Tửu lượng tôi có hạn, xin lấy trà thay rượu, mong thông cảm.
+A: 哪里 哪里 ， 心意 到 了 就 好 。 | Đâu có, có tấm lòng là được rồi.
+* 为 …… 干杯 ！ | Nâng ly vì …!
+* 以 茶 代 酒 ， 请 多 包涵 。 | Lấy trà thay rượu, mong thông cảm.
+# 78 | 6 | 📞 | Nhận cuộc gọi lừa đảo | 识破骗局 | Kẻ lạ tự xưng nhân viên ngân hàng | Người gọi lạ | Bạn
+A: 您好 ， 我 是 银行 客服|kèfú ， 您 的 账户 存在 异常 。 | Xin chào, tôi là chăm sóc khách hàng ngân hàng, tài khoản của anh có bất thường.
+B: 是 吗 ？ 请问 是 哪 家 银行 ， 您 的 工号|gōnghào 是 多少 ？ | Thế à? Xin hỏi ngân hàng nào, mã nhân viên của chị là bao nhiêu?
+A: 情况 紧急 ， 请 您 立刻 把 钱 转 到 安全 账户 。 | Tình huống khẩn cấp, mời anh chuyển ngay tiền sang tài khoản an toàn.
+B: 正规 银行 从来 不 会 要求 客户 转账|zhuǎnzhàng 。 | Ngân hàng thật không bao giờ yêu cầu khách chuyển tiền.
+A: 如果 不 配合 ， 后果 由 您 自己 承担 ！ | Nếu không hợp tác, anh tự chịu hậu quả!
+B: 您 越 是 催|cuī ， 我 越 觉得 可疑|kěyí 。 | Chị càng giục, tôi càng thấy đáng ngờ.
+A: 您 至少 把 验证码|yànzhèngmǎ 告诉 我 。 | Ít nhất anh cho tôi mã xác nhận.
+B: 不必 了 ， 我 会 直接 拨打|bōdǎ 官方 电话 核实 ， 同时 报警 。 | Không cần, tôi sẽ gọi thẳng số chính thức để kiểm tra, đồng thời báo cảnh sát.
+* 越 是 …… ， 越 …… 。 | Càng …, càng ….
+* 我 会 直接 拨打 官方 电话 核实 。 | Tôi sẽ gọi thẳng số chính thức để kiểm tra.
+# 79 | 7 | 🎓 | Bảo vệ luận văn | 论文答辩 | Trước hội đồng chấm luận văn | Thầy phản biện | Nghiên cứu sinh
+A: 请 你 先 简要|jiǎnyào 概括 一下 论文 的 创新 之 处 。 | Mời em tóm tắt ngắn gọn điểm mới của luận văn.
+B: 以往 的 研究 侧重|cèzhòng 于 宏观|hóngguān 层面 ， 而 本文 从 个体 经验 入手 。 | Các nghiên cứu trước thiên về tầm vĩ mô, còn luận văn này đi từ trải nghiệm cá nhân.
+A: 你 的 结论 是否 有 以偏概全|yǐpiān-gàiquán 之 嫌 ？ | Kết luận của em liệu có phiến diện, lấy bộ phận nói thay toàn thể không?
+B: 您 的 质疑 十分 中肯|zhòngkěn 。 正因如此|zhèngyīn-rúcǐ ， 我 在 第四 章 界定|jièdìng 了 适用 范围 。 | Thầy chất vấn rất xác đáng. Chính vì vậy ở chương bốn em đã giới hạn phạm vi áp dụng.
+A: 那么 ， 如何 解释 与 前人|qiánrén 数据 之间 的 矛盾 ？ | Vậy giải thích thế nào về mâu thuẫn với số liệu của người đi trước?
+B: 我 认为 差异 源于|yuányú 时代 背景 的 变迁 ， 并非 方法 上 的 疏漏|shūlòu 。 | Em cho rằng khác biệt bắt nguồn từ biến đổi của thời đại, không phải sơ suất về phương pháp.
+A: 论证|lùnzhèng 尚|shàng 可 ， 但 文献 综述|zōngshù 部分 还 需 充实 。 | Lập luận tạm ổn, nhưng phần tổng quan tài liệu cần đầy đặn hơn.
+B: 感谢 指正|zhǐzhèng ， 我 会 逐一|zhúyī 修改 。 | Cảm ơn thầy chỉ giáo, em sẽ sửa từng điểm một.
+* 您 的 质疑 十分 中肯 。 | Chất vấn của thầy/cô rất xác đáng.
+* 差异 源于 …… ， 并非 …… 。 | Khác biệt bắt nguồn từ …, không phải ….
+# 80 | 7 | 📈 | Kêu gọi đầu tư | 融资路演 | Trình bày dự án với nhà đầu tư | Nhà đầu tư | Người sáng lập
+A: 市面上|shìmiànshang 同类 产品 层出不穷|céngchū-bùqióng ， 你们 的 优势 何在|hézài ？ | Sản phẩm cùng loại trên thị trường nhiều vô kể, lợi thế của các bạn ở đâu?
+B: 我们 掌握 核心 技术 ， 成本 比 同行|tóngháng 低 三 成 。 | Chúng tôi nắm công nghệ lõi, chi phí thấp hơn đồng nghiệp ba mươi phần trăm.
+A: 技术 壁垒|bìlěi 能 维持 多久 ？ | Rào cản công nghệ giữ được bao lâu?
+B: 专利 已经 获批|huòpī ， 至少 五 年 内 难以 被 复制 。 | Bằng sáng chế đã được cấp, ít nhất năm năm tới khó sao chép.
+A: 盈利|yínglì 模式 似乎 过于 依赖 单一 客户 。 | Mô hình lợi nhuận có vẻ quá phụ thuộc một khách hàng.
+B: 这 是 初期 策略 ， 明年 起 我们 将 逐步 开拓 海外 市场 。 | Đó là chiến lược ban đầu, từ năm sau chúng tôi sẽ dần mở thị trường nước ngoài.
+A: 估值|gūzhí 偏高 ， 若 能 下调|xiàtiáo ， 我们 可以 进一步 洽谈|qiàtán 。 | Định giá hơi cao, nếu hạ được thì ta có thể bàn tiếp.
+B: 只要 条款|tiáokuǎn 合理 ， 价格 并非 没有 商量 的 余地 。 | Chỉ cần điều khoản hợp lý, giá không phải là không thương lượng được.
+* …… 的 优势 何在 ？ | Lợi thế của … ở đâu?
+* 并非 没有 商量 的 余地 。 | Không phải là không còn chỗ thương lượng.
+# 81 | 7 | 🏙️ | Giữ hay phá khu phố cổ | 老街去留 | Toạ đàm trên truyền hình | Người dẫn chương trình | Kiến trúc sư
+A: 有人 认为 老街 破败|pòbài 不堪|bùkān ， 理应|lǐyīng 推倒 重建 。 您 赞同 吗 ？ | Có người cho rằng phố cũ xuống cấp quá, nên phá đi xây lại. Ông đồng ý không?
+B: 我 不敢 苟同|gǒutóng 。 建筑 一旦 拆除 ， 承载|chéngzài 的 记忆 便 荡然无存|dàngrán-wúcún 。 | Tôi không dám tán đồng. Công trình một khi bị dỡ bỏ, ký ức gắn với nó cũng mất sạch.
+A: 可是 居民 的 生活 条件 也 不容忽视|bùróng_hūshì 。 | Nhưng điều kiện sống của cư dân cũng không thể xem nhẹ.
+B: 保护 与 改善 并 不 矛盾 ， 外观 修旧如旧|xiūjiù-rújiù ， 内部 设施 则 全面 更新 。 | Bảo tồn và cải thiện không mâu thuẫn, bên ngoài tu sửa giữ nguyên nét cũ, bên trong thì đổi mới toàn bộ.
+A: 如何 避免 老街 沦为|lúnwéi 千篇一律|qiānpiān-yílǜ 的 商业街|shāngyèjiē ？ | Làm sao tránh để phố cũ thành những phố buôn bán giống hệt nhau?
+B: 关键 在于 留住 原住民|yuánzhùmín ， 有 人 居住 ， 街区|jiēqū 才 有 灵魂 。 | Mấu chốt là giữ được cư dân gốc, có người ở thì khu phố mới có hồn.
+A: 您 的 观点 发人深省|fārén-shēnxǐng 。 | Quan điểm của ông khiến người ta phải suy ngẫm.
+B: 城市 不 只是 钢筋水泥|gāngjīn-shuǐní ， 更 是 人 的 故事 。 | Thành phố không chỉ là bê tông cốt thép, mà còn là câu chuyện của con người.
+* 我 不敢 苟同 。 | Tôi không dám tán đồng.
+* 关键 在于 …… 。 | Mấu chốt nằm ở ….
+# 82 | 7 | 💬 | Hoà giải hai người bạn | 化解误会 | Quán trà, bạn đứng ra khuyên giải | Bạn (đang giận) | Bạn (người hoà giải)
+A: 他 当众|dāngzhòng 让 我 下不来台|xiàbuláitái ， 这 口 气 我 咽|yàn 不 下 。 | Anh ta làm tôi bẽ mặt trước mọi người, cục tức này tôi nuốt không trôi.
+B: 他 向来|xiànglái 心直口快|xīnzhí-kǒukuài ， 未必 是 存心|cúnxīn 针对 你 。 | Anh ấy vốn thẳng tính nhanh miệng, chưa chắc cố ý nhằm vào bạn.
+A: 说者无心|shuōzhě-wúxīn ， 听者有意|tīngzhě-yǒuyì ， 他 总 该 有 分寸|fēncun 吧 ？ | Người nói vô tình, người nghe để bụng, anh ta cũng phải biết chừng mực chứ?
+B: 这 话 不假|bùjiǎ 。 可 二十 年 的 交情|jiāoqing ， 为 一 句 话 断送|duànsòng 了 ， 值得 吗 ？ | Nói thế không sai. Nhưng tình bạn hai mươi năm, vì một câu nói mà mất, có đáng không?
+A: …… 其实 我 也 不 是 真 想 跟 他 绝交|juéjiāo 。 | … Thật ra tôi cũng không định tuyệt giao với anh ta.
+B: 他 早就 懊悔|àohuǐ 了 ， 只是 拉不下|lābuxià 脸 来 道歉 。 | Anh ấy hối hận từ lâu rồi, chỉ là ngại mất mặt nên chưa xin lỗi.
+A: 那 你 替 我 捎|shāo 句 话 ， 周末 老地方|lǎodìfang 见 。 | Vậy bạn nhắn giúp tôi, cuối tuần gặp ở chỗ cũ.
+B: 这 就 对 了 ， 有 什么 话 当面|dāngmiàn 说 开 就 好 。 | Thế mới phải, có gì gặp mặt nói rõ là ổn.
+* 未必 是 存心 …… 。 | Chưa chắc cố ý ….
+* 有 什么 话 当面 说 开 就 好 。 | Có gì gặp mặt nói rõ là ổn.
+# 83 | 1 | 🎂 | Hỏi tuổi | 你多大了 | Nói chuyện với bạn mới | Bạn mới | Bạn
+A: 你 今年 多 大 ？ | Năm nay bạn bao nhiêu tuổi?
+B: 我 二十 岁 。 你 呢 ？ | Mình hai mươi tuổi. Còn bạn?
+A: 我 十九 岁 ， 你 比 我 大 。 | Mình mười chín tuổi, bạn lớn hơn mình.
+B: 你 是 大学生 吗 ？ | Bạn là sinh viên à?
+A: 是 ， 我 是 学生 。 你 工作 了 吗 ？ | Ừ, mình là sinh viên. Bạn đi làm chưa?
+B: 没有 ， 我 也 是 学生 。 | Chưa, mình cũng là sinh viên.
+A: 太 好 了 ， 我们 是 朋友 了 ！ | Hay quá, chúng ta là bạn rồi nhé!
+* 你 今年 多 大 ？ | Năm nay bạn bao nhiêu tuổi?
+* 我 …… 岁 。 | Tôi … tuổi.
+# 84 | 1 | 🏥 | Hỏi nơi làm việc | 你在哪儿工作 | Ngồi cạnh nhau trên xe | Người bên cạnh | Bạn
+A: 你好 ， 你 去 哪儿 ？ | Chào bạn, bạn đi đâu thế?
+B: 我 去 医院 。 | Tôi đến bệnh viện.
+A: 你 生病 了 吗 ？ | Bạn bị ốm à?
+B: 没有 ， 我 在 医院 工作 。 | Không, tôi làm ở bệnh viện.
+A: 你 是 医生 吗 ？ | Bạn là bác sĩ à?
+B: 是 。 你 在 哪儿 工作 ？ | Vâng. Còn bạn làm ở đâu?
+A: 我 在 学校 工作 ， 我 是 老师 。 | Tôi làm ở trường học, tôi là giáo viên.
+* 你 在 哪儿 工作 ？ | Bạn làm việc ở đâu?
+* 我 在 …… 工作 。 | Tôi làm việc ở ….
+# 85 | 1 | 🍚 | Mời ăn cơm | 一起吃饭 | Buổi trưa ở trường | Bạn cùng lớp | Bạn
+A: 十二 点 了 ， 你 吃饭 了 吗 ？ | Mười hai giờ rồi, bạn ăn cơm chưa?
+B: 没 吃 。 你 呢 ？ | Chưa ăn. Còn bạn?
+A: 我 也 没 吃 ， 我们 一起 去 吧 ！ | Mình cũng chưa, chúng mình cùng đi nhé!
+B: 好 ！ 你 想 吃 什么 ？ | Được! Bạn muốn ăn gì?
+A: 我 想 吃 米饭 ， 你 喜欢 吃 米饭 吗 ？ | Mình muốn ăn cơm, bạn có thích ăn cơm không?
+B: 喜欢 。 学校 里 的 饭店 很 好 。 | Thích. Quán ăn trong trường ngon lắm.
+A: 好 ， 我们 走 吧 。 | Được, đi thôi.
+* 我们 一起 去 吧 ！ | Chúng mình cùng đi nhé!
+* 你 想 吃 什么 ？ | Bạn muốn ăn gì?
+# 86 | 2 | 🏊 | Học bơi | 学游泳 | Ở bể bơi | Bạn (biết bơi) | Bạn (đang học)
+A: 你 会 游泳 吗 ？ | Bạn biết bơi không?
+B: 不 会 ， 我 有点儿 怕 水 。 | Không, mình hơi sợ nước.
+A: 没 关系 ， 我 教 你 。 | Không sao, mình dạy bạn.
+B: 要 学 多 长 时间 ？ | Phải học bao lâu?
+A: 每 天 来 一 个 小时 ， 两 个 星期 就 会 了 。 | Mỗi ngày đến một tiếng, hai tuần là biết.
+B: 真 的 吗 ？ 那 我们 现在 开始 吧 ！ | Thật à? Vậy mình bắt đầu ngay nhé!
+A: 好 ， 先 跟 我 一起 做 。 | Được, làm theo mình trước nhé.
+* 我 教 你 。 | Tôi dạy bạn.
+* 要 学 多 长 时间 ？ | Phải học bao lâu?
+# 87 | 5 | 🎤 | Phỏng vấn học bổng | 奖学金面试 | Trong phòng phỏng vấn của trường | Giáo sư | Ứng viên
+A: 请 先 简单 介绍 一下 自己 。 | Mời bạn giới thiệu ngắn gọn về mình.
+B: 教授 您好 ， 我 是 经济 专业 三 年级 的 学生 ， 成绩 一直 是 班 里 前 三 名 。 | Chào giáo sư, em là sinh viên năm ba ngành kinh tế, thành tích luôn trong tốp ba của lớp.
+A: 你 为什么 申请 这 项 奖学金 ？ | Vì sao bạn xin học bổng này?
+B: 我 家 的 经济 条件 一般 ， 有 了 奖学金 ， 我 就 能 专心 做 研究 。 | Điều kiện kinh tế nhà em bình thường, có học bổng thì em có thể chuyên tâm nghiên cứu.
+A: 除了 学习 ， 你 还 参加 过 哪些 活动 ？ | Ngoài học tập, bạn còn tham gia hoạt động nào?
+B: 我 组织 过 一 个 志愿者 团队 ， 每 个 周末 去 教 农村 的 孩子 英语 。 | Em từng tổ chức một nhóm tình nguyện, cuối tuần nào cũng đi dạy tiếng Anh cho trẻ nông thôn.
+A: 从 中 你 有 什么 收获 ？ | Bạn thu được gì từ việc đó?
+B: 我 学会 了 怎样 合作 ， 也 更 清楚 自己 将来 想 做 什么 。 | Em học được cách hợp tác, cũng rõ hơn sau này mình muốn làm gì.
+A: 很 好 ， 结果 会 在 两 周 内 通知 你 。 | Rất tốt, kết quả sẽ báo cho bạn trong hai tuần.
+* 请 先 简单 介绍 一下 自己 。 | Mời giới thiệu ngắn gọn về mình.
+* 从 中 你 有 什么 收获 ？ | Bạn thu được gì từ việc đó?
+# 88 | 5 | 🍳 | Góp ý món ăn | 餐厅意见 | Ăn xong, quản lý đến hỏi thăm | Quản lý nhà hàng | Khách
+A: 您好 ， 我 是 这里 的 经理 。 今天 的 菜 您 还 满意 吗 ？ | Xin chào, tôi là quản lý ở đây. Món ăn hôm nay ngài có hài lòng không?
+B: 味道 总体 不错 ， 不过 那 条 鱼 稍微 咸 了 一点儿 。 | Nhìn chung ngon, nhưng con cá hơi mặn một chút.
+A: 非常 抱歉 ， 我 马上 跟 厨师 反映 。 | Thành thật xin lỗi, tôi sẽ nói lại ngay với đầu bếp.
+B: 另外 ， 上菜 的 速度 有点儿 慢 ， 我们 等 了 四十 分钟 。 | Ngoài ra lên món hơi chậm, chúng tôi đợi bốn mươi phút.
+A: 实在 对不起 ， 今天 客人 特别 多 。 为了 表示 歉意 ， 这 道 甜点 免费 送 给 您 。 | Thật xin lỗi, hôm nay khách rất đông. Để tạ lỗi, món tráng miệng này xin tặng ngài.
+B: 您 太 客气 了 。 服务员 的 态度 倒 是 很 热情 。 | Anh khách sáo quá. Thái độ nhân viên thì rất nhiệt tình.
+A: 谢谢 您 的 宝贵 意见 ， 欢迎 下 次 再 来 。 | Cảm ơn ý kiến quý báu của ngài, mong ngài lại đến.
+* 稍微 …… 了 一点儿 。 | Hơi … một chút.
+* 谢谢 您 的 宝贵 意见 。 | Cảm ơn ý kiến quý báu của ngài.
+# 89 | 6 | 🏡 | Bàn chuyện chăm cha mẹ già | 赡养父母 | Hai anh em nói chuyện điện thoại | Anh trai | Em
+A: 爸 最近 腿脚 越来越 不 方便 ， 我 有点儿 担心 他们 两 个 单独 住 。 | Dạo này chân bố ngày càng yếu, anh hơi lo để hai cụ ở riêng.
+B: 我 也 在 想 这 件 事 ， 要不 接 他们 来 城里 住 ？ | Em cũng đang nghĩ chuyện này, hay đón bố mẹ lên thành phố?
+A: 上 次 提 过 ， 妈 舍不得 老 邻居 ， 说什么 都 不 肯 来 。 | Lần trước nói rồi, mẹ không nỡ xa hàng xóm cũ, nói gì cũng không chịu.
+B: 那 就 请 一 位 护工 ， 白天 照顾 他们 ， 费用 我们 平摊 。 | Vậy thuê một người chăm sóc ban ngày, chi phí mình chia đều.
+A: 行 。 不过 光 靠 护工 不够 ， 我们 得 轮流 回去 看看 。 | Được. Nhưng chỉ dựa vào người chăm không đủ, mình phải thay nhau về thăm.
+B: 没 问题 ， 我 每 个 月 第 一 个 周末 回去 。 | Không vấn đề gì, em về cuối tuần đầu mỗi tháng.
+A: 好 ， 与其 整天 担心 ， 不如 把 事情 安排 妥当 。 | Được, thay vì lo cả ngày, chi bằng sắp xếp cho ổn thỏa.
+* 费用 我们 平摊 。 | Chi phí chúng ta chia đều.
+* 与其 …… ， 不如 …… 。 | Thay vì …, chi bằng ….
+# 90 | 6 | 🔬 | Xin ý kiến người hướng dẫn | 请教导师 | Trong phòng làm việc của thầy | Thầy hướng dẫn | Sinh viên
+A: 你 的 初稿 我 看 过 了 ， 选题 很 有 新意 。 | Bản thảo đầu của em thầy đọc rồi, đề tài khá mới mẻ.
+B: 谢谢 老师 。 您 觉得 哪些 地方 需要 修改 ？ | Em cảm ơn thầy. Thầy thấy chỗ nào cần sửa ạ?
+A: 第二 章 的 数据 不够 充分 ， 说服力 不 强 。 | Số liệu chương hai chưa đủ, chưa thuyết phục.
+B: 我 打算 再 发 两百 份 问卷 ， 扩大 调查 范围 。 | Em định phát thêm hai trăm phiếu, mở rộng phạm vi khảo sát.
+A: 可以 。 另外 ， 引用 别人 的 观点 必须 注明 出处 。 | Được. Ngoài ra trích quan điểm người khác phải ghi rõ nguồn.
+B: 是 我 疏忽 了 ， 回去 就 补 上 。 | Là em sơ suất, về em bổ sung ngay.
+A: 不用 急 ， 月底 之前 交 给 我 就 行 。 | Không vội, nộp thầy trước cuối tháng là được.
+* 哪些 地方 需要 修改 ？ | Chỗ nào cần sửa?
+* 是 我 疏忽 了 。 | Là tôi sơ suất.
+# 91 | 7 | 🎤 | Họp báo khủng hoảng | 危机公关 | Công ty bị tố bán hàng lỗi | Phóng viên | Người phát ngôn
+A: 有 消费者 投诉 贵 公司 的 充电器 起火 ， 请 问 您 如何 回应 ？ | Có người tiêu dùng khiếu nại sạc của quý công ty bốc cháy, xin hỏi ông phản hồi ra sao?
+B: 首先 ， 我 代表 公司 向 受 影响 的 用户 致以 诚挚 的 歉意 。 | Trước hết, tôi thay mặt công ty gửi lời xin lỗi chân thành đến khách hàng bị ảnh hưởng.
+A: 事故 的 原因 查 清 了 吗 ？ | Đã làm rõ nguyên nhân sự cố chưa?
+B: 初步 判断 是 某 一 批次 的 零件 存在 缺陷 ， 最终 结论 有待 第三方 机构 鉴定 。 | Bước đầu xác định linh kiện của một lô có lỗi, kết luận cuối cùng còn chờ bên thứ ba giám định.
+A: 有人 质疑 贵 公司 早 就 知情 ， 却 刻意 隐瞒 。 | Có người nghi ngờ quý công ty biết từ sớm mà cố tình giấu.
+B: 这 种 说法 与 事实 不符 。 接到 投诉 当天 ， 我们 便 启动 了 内部 调查 。 | Nói vậy không đúng sự thật. Ngay ngày nhận khiếu nại chúng tôi đã mở điều tra nội bộ.
+A: 已经 售出 的 产品 怎么 处理 ？ | Sản phẩm đã bán thì xử lý thế nào?
+B: 即日 起 全部 召回 ， 并 承担 由此 造成 的 一切 损失 。 | Từ hôm nay thu hồi toàn bộ và chịu mọi tổn thất phát sinh.
+* 与 事实 不符 。 | Không đúng sự thật.
+* 有待 …… 鉴定 。 | Còn chờ … giám định.
+# 92 | 7 | 🧠 | Bàn về trí tuệ nhân tạo và nghệ thuật | 人工智能与艺术 | Toạ đàm ở trường mỹ thuật | Người dẫn | Hoạ sĩ
+A: 机器 几 秒 就 能 生成 一 幅 画 ， 画家 会 不 会 被 取代 ？ | Máy vài giây là tạo được một bức tranh, họa sĩ có bị thay thế không?
+B: 我 并 不 悲观 。 照相机 问世 时 ， 也 有人 断言 绘画 将 走向 灭亡 。 | Tôi không bi quan. Khi máy ảnh ra đời cũng có người quả quyết hội họa sẽ diệt vong.
+A: 可是 这 一 次 ， 机器 连 风格 都 能 模仿 得 惟妙惟肖 。 | Nhưng lần này, máy còn bắt chước được cả phong cách y như thật.
+B: 模仿 终究 是 模仿 ， 它 没有 亲身 经历 ， 也 就 谈不上 真情实感 。 | Bắt chước rốt cuộc vẫn là bắt chước, nó không có trải nghiệm bản thân nên không thể nói đến cảm xúc thật.
+A: 那 您 会 在 创作 中 使用 它 吗 ？ | Vậy ông có dùng nó khi sáng tác không?
+B: 会 ， 我 把 它 当作 工具 ， 用来 激发 灵感 ， 但 最后 一 笔 必须 由 我 来 落 。 | Có, tôi coi nó là công cụ để khơi cảm hứng, nhưng nét cuối phải do tôi đặt.
+A: 这 句 话 耐人寻味 ， 谢谢 您 的 分享 。 | Câu này thật đáng ngẫm, cảm ơn ông đã chia sẻ.
+* 我 并 不 悲观 。 | Tôi không hề bi quan.
+* …… 终究 是 …… 。 | … rốt cuộc vẫn là ….
+# 93 | 7 | 🏫 | Đàm phán hợp tác giữa hai trường | 校际合作 | Hai trường đại học bàn chương trình trao đổi | Hiệu phó trường bạn | Bạn (trưởng phòng hợp tác)
+A: 久仰 贵 校 大名 ， 今日 得以 当面 商谈 ， 十分 荣幸 。 | Ngưỡng mộ danh tiếng quý trường đã lâu, hôm nay được trực tiếp bàn bạc, rất vinh hạnh.
+B: 您 过奖 了 。 我们 希望 借 此 机会 建立 长期 的 交流 机制 。 | Ngài quá khen. Chúng tôi mong nhân dịp này lập một cơ chế giao lưu lâu dài.
+A: 具体 名额 您 是 怎么 考虑 的 ？ | Về số suất cụ thể ngài tính thế nào?
+B: 初期 每 学年 互派 十 名 学生 ， 学费 互免 ， 待 条件 成熟 再 逐步 扩大 。 | Ban đầu mỗi năm học trao đổi mười sinh viên, miễn học phí cho nhau, khi điều kiện chín muồi sẽ mở rộng dần.
+A: 学分 互认 是 个 棘手 的 问题 ， 两 校 的 课程 设置 差异 较 大 。 | Công nhận tín chỉ lẫn nhau là vấn đề nan giải, chương trình hai trường khác nhau khá nhiều.
+B: 不妨 成立 一 个 联合 小组 ， 逐 门 课程 进行 比对 。 | Hay là lập một nhóm chung, đối chiếu từng môn.
+A: 这 个 提议 切实可行 ， 我 回去 就 着手 安排 。 | Đề nghị này khả thi, về tôi bắt tay sắp xếp ngay.
+B: 那 我们 先 签订 意向书 ， 细节 再 逐一 敲定 。 | Vậy ta ký bản ghi nhớ trước, chi tiết sẽ chốt từng việc.
+* 待 条件 成熟 再 …… 。 | Đợi điều kiện chín muồi rồi mới ….
+* 这 个 提议 切实可行 。 | Đề nghị này khả thi.
+# 94 | 7 | 👵 | Kể chuyện nghề cho cháu | 老手艺 | Bà dạy cháu nghề thêu | Bà | Cháu
+A: 这 门 手艺 传 到 我 这 一 代 ， 已经 是 第五 代 了 。 | Nghề này truyền đến đời bà đã là đời thứ năm.
+B: 奶奶 ， 一 幅 作品 要 绣 多久 ？ | Bà ơi, một bức thêu mất bao lâu?
+A: 少则 三 个 月 ， 多则 一 年 ， 急 不 得 。 | Ít thì ba tháng, nhiều thì một năm, không vội được.
+B: 如今 机器 绣 得 又 快 又 整齐 ， 谁 还 愿意 花 这么 大 的 工夫 ？ | Giờ máy thêu vừa nhanh vừa đều, ai còn chịu bỏ nhiều công thế?
+A: 机器 绣 的 千篇一律 ， 手工 的 每 一 针 都 带 着 人 的 温度 。 | Máy thêu thì cái nào cũng như cái nào, còn mỗi mũi kim tay đều có hơi ấm con người.
+B: 我 想 把 您 的 作品 拍 成 视频 ， 让 更 多 人 了解 它 。 | Cháu muốn quay tác phẩm của bà thành video để nhiều người biết hơn.
+A: 你 有 这 份 心 ， 我 就 放心 了 ， 这 门 手艺 总算 后继有人 了 。 | Cháu có lòng thế là bà yên tâm, nghề này cuối cùng cũng có người nối.
+* 少则 …… ， 多则 …… 。 | Ít thì …, nhiều thì ….
+* 急 不 得 。 | Không vội được.

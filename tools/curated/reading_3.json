@@ -3134,5 +3134,248 @@
     "a": 2
    }
   ]
+ },
+ {
+  "id": 325,
+  "after": 36,
+  "title": "Chậu hoa của ông",
+  "titleZh": "爷爷 的 花",
+  "names": [
+   "死",
+   "浇",
+   "结果",
+   "退休",
+   "阳台"
+  ],
+  "body": [
+   {
+    "zh": "爷爷 退休 以后 ， 开始 在 家里 种 花 。",
+    "vi": "Sau khi nghỉ hưu, ông bắt đầu trồng hoa ở nhà."
+   },
+   {
+    "zh": "刚 开始 他 不 懂 ， 每 天 给 花 浇 很 多 水 ， 结果 花 都 死 了 。",
+    "vi": "Lúc đầu ông không biết, ngày nào cũng tưới nhiều nước, kết quả hoa chết hết."
+   },
+   {
+    "zh": "后来 他 去 图书馆 借 了 几 本 书 ， 一边 看 一边 学 。",
+    "vi": "Sau đó ông ra thư viện mượn mấy cuốn sách, vừa đọc vừa học."
+   },
+   {
+    "zh": "现在 ， 我们 家 的 阳台 上 有 二十 多 种 花 ， 春天 的 时候 特别 漂亮 。",
+    "vi": "Bây giờ ban công nhà tôi có hơn hai mươi loại hoa, mùa xuân đặc biệt đẹp."
+   },
+   {
+    "zh": "邻居 们 经常 来 看 花 ， 爷爷 总是 送 给 他们 一些 。",
+    "vi": "Hàng xóm hay sang xem hoa, ông luôn tặng họ một ít."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao những cây hoa đầu tiên chết?",
+    "o": [
+     "Trời lạnh",
+     "Tưới quá nhiều nước",
+     "Quên tưới"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Ông học trồng hoa bằng cách nào?",
+    "o": [
+     "Xem tivi",
+     "Hỏi hàng xóm",
+     "Đọc sách mượn ở thư viện"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Ông làm gì khi hàng xóm đến?",
+    "o": [
+     "Bán hoa",
+     "Mời ăn cơm",
+     "Tặng họ hoa"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 326,
+  "after": 35,
+  "title": "Đồng nghiệp mới",
+  "titleZh": "新 同事",
+  "names": [
+   "毕业"
+  ],
+  "body": [
+   {
+    "zh": "我们 公司 上 个 星期 来 了 一 位 新 同事 ， 她 叫 小雪|Xiǎo_Xuě 。",
+    "vi": "Tuần trước công ty tôi có một đồng nghiệp mới tên Tiểu Tuyết."
+   },
+   {
+    "zh": "她 刚 大学 毕业 ， 什么 都 不 太 清楚 ， 但是 很 努力 。",
+    "vi": "Cô ấy vừa tốt nghiệp đại học, việc gì cũng chưa rõ lắm nhưng rất chăm."
+   },
+   {
+    "zh": "昨天 她 把 会议 的 时间 写 错 了 ， 着急 得 快 哭 了 。",
+    "vi": "Hôm qua cô ấy viết sai giờ họp, lo đến suýt khóc."
+   },
+   {
+    "zh": "经理 说 ： “ 没 关系 ， 我 第一 年 工作 的 时候 ， 还 把 客人 的 名字 写 错 过 。 ”",
+    "vi": "Giám đốc nói: \"Không sao, năm đầu đi làm tôi còn viết sai cả tên khách.\""
+   },
+   {
+    "zh": "大家 都 笑 了 ， 小雪|Xiǎo_Xuě 也 放心 了 。",
+    "vi": "Mọi người đều cười, Tiểu Tuyết cũng yên tâm."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tiểu Tuyết đã làm sai điều gì?",
+    "o": [
+     "Viết sai giờ họp",
+     "Viết sai tên khách",
+     "Đến muộn"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Giám đốc phản ứng thế nào?",
+    "o": [
+     "Kể lỗi của chính mình để an ủi",
+     "Không nói gì",
+     "Phê bình rất nặng"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tiểu Tuyết là người thế nào?",
+    "o": [
+     "Chăm chỉ",
+     "Lười biếng",
+     "Nóng tính"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 327,
+  "after": 31,
+  "title": "Xe đạp công cộng",
+  "titleZh": "共享 单车",
+  "names": [
+   "共享",
+   "随便"
+  ],
+  "body": [
+   {
+    "zh": "现在 ， 在 中国 的 很 多 城市 ， 路 边 都 有 共享|gòngxiǎng 单车|dānchē 。",
+    "vi": "Bây giờ ở nhiều thành phố Trung Quốc, bên đường đều có xe đạp công cộng."
+   },
+   {
+    "zh": "你 只 要 用 手机 扫|sǎo 一下 ， 就 可以 骑 走 ， 一 次 只 要 一两 块 钱 。",
+    "vi": "Bạn chỉ cần dùng điện thoại quét một cái là đi được, mỗi lần chỉ một hai tệ."
+   },
+   {
+    "zh": "从 地铁 站 到 公司 走路 要 二十 分钟 ， 骑车 只 要 五 分钟 ， 又 快 又 方便 。",
+    "vi": "Từ ga tàu đến công ty đi bộ mất hai mươi phút, đạp xe chỉ năm phút, vừa nhanh vừa tiện."
+   },
+   {
+    "zh": "但是 也 有 问题 ： 有些 人 骑 完 以后 随便 放 ， 影响 别人 走路 。",
+    "vi": "Nhưng cũng có vấn đề: vài người đi xong để bừa, ảnh hưởng người khác đi lại."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Muốn dùng xe phải làm gì?",
+    "o": [
+     "Mua vé ở ga",
+     "Gọi điện đặt trước",
+     "Dùng điện thoại quét"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Đạp xe từ ga đến công ty mất bao lâu?",
+    "o": [
+     "Hai mươi phút",
+     "Năm phút",
+     "Mười phút"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Vấn đề là gì?",
+    "o": [
+     "Có người để xe bừa bãi",
+     "Xe quá ít",
+     "Giá quá đắt"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 328,
+  "after": 31,
+  "title": "Con quạ uống nước",
+  "titleZh": "乌鸦 喝 水",
+  "names": [
+   "乌鸦",
+   "困难",
+   "石头"
+  ],
+  "body": [
+   {
+    "zh": "有 一 只 乌鸦|wūyā 非常 渴 ， 它 到处 找 水 喝 。",
+    "vi": "Có một con quạ rất khát, nó tìm nước uống khắp nơi."
+   },
+   {
+    "zh": "它 看见 地上 有 一 个 瓶子 ， 里面 有 水 ， 但是 水 不 多 ， 瓶子 口 又 小 ， 它 喝 不 到 。",
+    "vi": "Nó thấy trên đất có một cái bình, trong có nước nhưng không nhiều, miệng bình lại nhỏ, nó không uống được."
+   },
+   {
+    "zh": "乌鸦|wūyā 想 了 想 ， 看到 旁边 有 很 多 小 石头 。",
+    "vi": "Con quạ nghĩ một lúc, thấy bên cạnh có nhiều hòn đá nhỏ."
+   },
+   {
+    "zh": "它 把 石头 一 个 一 个 地 放 进 瓶子 里 ， 水 慢慢 高 了 ， 乌鸦|wūyā 就 喝 到 水 了 。",
+    "vi": "Nó thả từng hòn đá vào bình, nước dâng dần, thế là quạ uống được nước."
+   },
+   {
+    "zh": "这 个 故事 告诉 我们 ： 遇到 困难 的 时候 ， 要 多 想 办法 。",
+    "vi": "Câu chuyện cho ta biết: khi gặp khó khăn phải chịu khó nghĩ cách."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao con quạ không uống được nước ngay?",
+    "o": [
+     "Nước bẩn",
+     "Bình đóng nắp",
+     "Nước ít và miệng bình nhỏ"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Con quạ thả gì vào bình?",
+    "o": [
+     "Lá cây",
+     "Đá nhỏ",
+     "Hoa quả"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Bài học của câu chuyện?",
+    "o": [
+     "Gặp khó phải nghĩ cách",
+     "Đừng uống nước lạ",
+     "Phải nhờ bạn giúp"
+    ],
+    "a": 0
+   }
+  ]
  }
 ]

@@ -1,6 +1,6 @@
 # 学中文 · Học Tiếng Trung
 
-App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề cương HSK mới** (công bố 11/2025, thi từ 2026), cấp 1 đến 7–9. Có bản Android và bản web chạy trên iPhone, iPad, máy tính. Học được **khi không có mạng**, toàn bộ giao diện bằng tiếng Việt, không quảng cáo, không cần tài khoản.
+App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề cương HSK mới** (công bố 11/2025, thi chính thức từ 13/12/2026), cấp 1 đến 7–9. Có bản Android và bản web chạy trên iPhone, iPad, máy tính. Học được **khi không có mạng**, toàn bộ giao diện bằng tiếng Việt, không quảng cáo, không cần tài khoản.
 
 ![Trang chủ, lộ trình, thẻ học từ, mục lục từ vựng và thi thử HSK](docs/screenshots/tong-quan.webp)
 
@@ -12,34 +12,50 @@ App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề c�
 
 **Trong app có gì**
 
-- 12.169 từ vựng, 770 bài ngữ pháp, 294 bài đọc và 10 đề thi thử, xếp sẵn thành một lộ trình.
+- 12.169 từ vựng, 770 bài ngữ pháp, 341 bài đọc và 14 đề thi thử, xếp sẵn thành một lộ trình.
 - Ôn tập ngắt quãng bằng thuật toán FSRS-5: từ nào sắp quên thì hỏi đúng lúc đó.
 - Giọng người thật cho khoảng 7.300 từ, pinyin tô màu theo thanh điệu, âm Hán Việt cho từng chữ.
-- Luyện đủ nghe, nói, đọc, viết và thứ tự nét chữ.
+- Hơn 3.400 bài tập nhỏ chia theo cấp HSK, luyện đủ nghe, nói, đọc, viết và thứ tự nét chữ.
 - Tra từ theo cấp HSK, theo từ loại, theo chủ đề, kèm từ điển khoảng 122.600 mục.
 
-Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng. Ảnh trong trang này chụp từ bản web 2.4 với tiến độ học mẫu; bản Android có cùng giao diện.
+Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng. Ảnh trong trang này chụp từ bản web với tiến độ học mẫu; bản Android có cùng giao diện.
 
-**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-24) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
+**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-25) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
 
 ## Nội dung
 
 | Cấp HSK | Từ vựng | Bài từ vựng | Ngữ pháp | Bài đọc | Đề thi thử |
 |---|---:|---:|---:|---:|---:|
-| HSK 1 | 300 | 25 | 59 | 34 | 2 |
-| HSK 2 | 197 | 16 | 75 | 32 | 2 |
-| HSK 3 | 491 | 36 | 106 | 51 | 2 |
-| HSK 4 | 990 | 80 | 113 | 61 | 1 |
-| HSK 5 | 1.579 | 124 | 95 | 52 | 1 |
-| HSK 6 | 1.777 | 140 | 75 | 30 | 1 |
-| HSK 7–9 | 5.562 | 442 | 247 | 34 | 1 |
-| **Cộng** | **10.896** | **863** | **770** | **294** | **10** |
+| HSK 1 | 300 | 25 | 59 | 44 | 2 |
+| HSK 2 | 197 | 16 | 75 | 42 | 2 |
+| HSK 3 | 491 | 36 | 106 | 55 | 2 |
+| HSK 4 | 990 | 80 | 113 | 64 | 2 |
+| HSK 5 | 1.579 | 124 | 95 | 56 | 2 |
+| HSK 6 | 1.777 | 140 | 75 | 38 | 2 |
+| HSK 7–9 | 5.562 | 442 | 247 | 42 | 2 |
+| **Cộng** | **10.896** | **863** | **770** | **341** | **14** |
 
 - **Từ mở rộng**: 1.273 từ thông dụng ngoài đề cương, chia 100 bài, học sau cùng.
 - **Câu ví dụ**: khoảng 25.400 câu, từ nào cũng có ít nhất 2 câu kèm pinyin và bản dịch.
-- **Chữ Hán**: hơn 3.100 chữ có thứ tự nét viết.
+- **Chữ Hán**: hơn 3.100 chữ có thứ tự nét viết và cấu tạo; 214 bộ thủ.
+- **Luyện thêm**: 200 nhóm từ dễ nhầm, 12 đề thi nói (HSK 3–6), trắc nghiệm 214 bộ thủ, 1.200 chữ luyện viết tay.
 - **Giọng người thật**: khoảng 7.300 từ và các âm tiết pinyin.
 - **Từ điển Trung–Việt**: khoảng 122.600 mục.
+
+Bài tập của từng cấp:
+
+| Cấp HSK | Trắc nghiệm từ | Bài tập ngữ pháp | Luyện câu | Nghe đoạn văn | Tìm chỗ sai (câu) | Tình huống |
+|---|---:|---:|---:|---:|---:|---:|
+| HSK 1 | 31 | 24 | 48 | 44 | 29 | 15 |
+| HSK 2 | 18 | 31 | 39 | 42 | 56 | 15 |
+| HSK 3 | 50 | 40 | 94 | 55 | 82 | 15 |
+| HSK 4 | 101 | 42 | 183 | 64 | 57 | 14 |
+| HSK 5 | 156 | 31 | 305 | 56 | 42 | 15 |
+| HSK 6 | 177 | 24 | 352 | 38 | 27 | 12 |
+| HSK 7–9 | 558 | 70 | 761 | 42 | 21 | 8 |
+| **Cộng** | **1.091** | **262** | **1.782** | **341** | **314** | **94** |
+
+Trắc nghiệm, ngữ pháp và luyện câu có khoảng 10 câu mỗi bài. Câu của mục Luyện câu còn dùng cho Viết câu, Nghe chép và Luyện nói.
 
 Số từ thấp hơn con số tròn của đề cương một chút vì các từ viết giống nhau được gộp làm một. 770 bài ngữ pháp phủ đủ 593 điểm của đề cương.
 
@@ -48,7 +64,7 @@ Số từ thấp hơn con số tròn của đề cương một chút vì các t�
 1. Mở app, bấm **Ôn tập** để ôn những từ đến hạn hôm nay.
 2. Bấm **Học tiếp**. App đưa đến mục kế tiếp trên lộ trình: một bài từ mới, một bài ngữ pháp hoặc một bài đọc.
 3. Làm bài kiểm tra cuối bài. Từ vừa học tự vào lịch ôn.
-4. Còn thời gian thì luyện câu, luyện nói, viết chữ hoặc làm một đề kiểm tra nhanh.
+4. Còn thời gian thì mở tab **Thêm**, chọn một mục luyện tập và làm bài kế tiếp của cấp đang học.
 
 Số từ mới mỗi ngày chọn được từ 5 đến 40, mặc định là 10. Người mới nên xem **Nhập môn Pinyin** trước.
 
@@ -69,13 +85,13 @@ Số từ mới mỗi ngày chọn được từ 5 đến 40, mặc định là 
 ![Nhập môn Pinyin, bài ngữ pháp, bài sắp xếp câu và kết quả](docs/screenshots/pinyin-ngu-phap.webp)
 
 - **Nhập môn Pinyin**: 4 thanh điệu và thanh nhẹ, thanh mẫu, vận mẫu, quy tắc biến điệu, có phát âm mẫu.
-- **Ngữ pháp**: mỗi bài có công thức, giải thích ngắn, ví dụ nghe được và phần sắp xếp từ thành câu.
+- **Ngữ pháp**: có mục lục theo cấp HSK, từng chặng. Mỗi bài có công thức, giải thích ngắn, ví dụ nghe được và phần sắp xếp từ thành câu.
 
 ### Bài đọc
 
-![Danh sách bài đọc, bài đọc có pinyin, chạm từ để tra nghĩa, câu hỏi đọc hiểu](docs/screenshots/bai-doc.webp)
+![Bài đọc chia theo cấp và thể loại, bài đọc có pinyin, chạm từ để tra nghĩa, câu hỏi đọc hiểu](docs/screenshots/bai-doc.webp)
 
-- 294 bài gồm truyện nhiều kỳ, hội thoại, nghị luận và văn hoá. Mỗi bài chỉ dùng từ đã học đến vị trí đó, trừ tên riêng.
+- 341 bài chia theo cấp HSK và 10 thể loại: hội thoại, sinh hoạt hằng ngày, truyện nhiều phần, ngụ ngôn, văn hoá, nghị luận… Chọn cấp rồi mở từng nhóm, hoặc bấm nút đọc tiếp. Mỗi bài chỉ dùng từ đã học đến vị trí đó, trừ tên riêng.
 - Chạm vào từ bất kỳ để xem nghĩa. Pinyin và bản dịch bật tắt được.
 - Nghe từng câu hoặc cả bài; trong hội thoại, mỗi nhân vật một giọng nếu máy có nhiều giọng tiếng Trung.
 - Trả lời câu hỏi đọc hiểu để hoàn thành bài.
@@ -88,14 +104,42 @@ Số từ mới mỗi ngày chọn được từ 5 đến 40, mặc định là 
 - Hỏi theo chữ, theo nghĩa, theo âm hoặc trộn cả ba. Có thể bắt gõ pinyin trước khi xem đáp án.
 - Bấm nhầm thì có **Hoàn tác**. Từ quên từ 3 lần trở lên vào danh sách **Từ hay quên** để học kỹ hơn.
 - Mức ghi nhớ mong muốn chỉnh được từ 80% đến 95%.
-- **Trắc nghiệm** thêm bốn dạng: chọn nghĩa, chọn chữ, nghe chọn chữ, chọn cách đọc.
+
+### Trắc nghiệm, bài tập ngữ pháp, nghe đoạn văn
+
+![Điểm của từng bài trắc nghiệm, câu trắc nghiệm từ vựng, bài tập ngữ pháp, nghe đoạn văn](docs/screenshots/bai-tap.webp)
+
+Chọn cấp HSK rồi làm lần lượt từng bài. App nhớ điểm cao nhất, từ 70% là đạt, và chỉ ra bài nên làm tiếp.
+
+- **Trắc nghiệm từ vựng**: mọi từ của từng cấp chia thành bài khoảng 10 từ theo chủ đề, chặng hoặc từ loại. Bốn dạng: chọn nghĩa, chọn chữ, nghe chọn chữ, chọn cách đọc, hoặc trộn cả bốn.
+- **Bài tập ngữ pháp**: điền từ, sắp xếp câu, đọc hiểu, nghe hiểu. Câu lấy từ ví dụ của mọi bài ngữ pháp, xếp theo chặng.
+- **Nghe đoạn văn**: nghe cả đoạn khi chưa thấy chữ, trả lời câu hỏi, rồi nghe lại từng câu. Đến câu hỏi cuối về đoạn mới hiện chữ.
+
+### Bộ thủ, từ dễ nhầm, câu sai
+
+![Bộ thủ, cấu tạo của một chữ, từ dễ nhầm, tìm chỗ sai](docs/screenshots/chu-va-tu.webp)
+
+- **Bộ thủ**: xem theo cấp HSK, 42 bộ hay gặp hoặc đủ 214 bộ xếp theo số nét, mỗi bộ kèm các chữ dùng nó và bài trắc nghiệm.
+- **Trang của từng chữ**: chữ gồm những phần nào, phần gợi nghĩa và phần gợi âm, các chữ có chung phần gợi âm. Mở từ trang chi tiết của từ.
+- **Từ dễ nhầm**: 以为 hay 认为, 又 hay 再… Mỗi nhóm nói rõ khác nhau ở đâu, có ví dụ, câu điền từ và đường dẫn đến bài ngữ pháp liên quan. Trang của từ cũng nhắc "Dễ nhầm với…".
+- **Tìm chỗ sai**: chạm vào từ dùng sai trong câu, app hiện câu đúng và lý do. Gồm trật tự từ, 的 / 地 / 得, 了, 把, 被, so sánh, bổ ngữ…
+
+### Nghe và nói
+
+![Nghe chép, hội thoại theo tình huống, đóng vai, thi nói](docs/screenshots/nghe-noi.webp)
+
+- **Nghe chép**: chọn cấp HSK và chủ đề, nghe câu rồi ghép từ hoặc gõ cả câu, có nghe chậm. Chữ sai, chữ thiếu được tô đỏ.
+- **Tình huống giao tiếp**: 94 hội thoại từ HSK 1 đến 7–9: mua sắm, hỏi đường, khám bệnh, thuê nhà, phỏng vấn… Nghe cả bài, học mẫu câu, rồi đóng một vai: app nói phần kia, đến lượt bạn chỉ hiện nghĩa tiếng Việt.
+- **Thi nói HSK 3–6**: nhắc lại câu, tả tranh, kể lại đoạn vừa nghe, kể chuyện theo tranh, trả lời câu hỏi. Có đồng hồ chuẩn bị và đồng hồ nói. Bài nói được ghi âm để nghe lại cạnh bài mẫu; bản ghi chỉ nằm trên máy và bị xoá khi rời đề.
 
 ### Luyện câu, viết, nói
 
-![Luyện câu, viết câu, luyện nói, luyện viết chữ](docs/screenshots/luyen-tap.webp)
+![Chọn cấp và nhóm câu, điểm của từng bài, viết câu có gợi ý, luyện nói](docs/screenshots/luyen-tap.webp)
 
-- **Luyện câu**: sắp xếp câu, điền từ, nghe hiểu, đọc hiểu.
-- **Viết câu**: dịch Việt → Trung, hoặc đặt câu với từ cho trước.
+Chọn cấp HSK, rồi chọn nhóm câu theo chủ đề, chặng hoặc từ loại. Mỗi nhóm chia thành các bài khoảng 10 câu, app nhớ điểm cao nhất và chỉ ra bài nên làm tiếp.
+
+- **Luyện câu**: sắp xếp câu, điền từ, đọc hiểu, nghe hiểu, nghe từ, hoặc trộn các dạng.
+- **Viết câu**: dịch có gợi ý (chạm các từ để ghép), tự dịch Việt → Trung, hoặc đặt câu với từ cho trước.
 - **Luyện nói**: nghe câu mẫu rồi đọc to, app chấm từng chữ và cả thanh điệu.
 - **Luyện viết chữ**: xem thứ tự nét rồi tự viết. Chữ tìm được theo bài HSK, theo số nét, hoặc theo bảng 1.200 chữ đề cương yêu cầu viết tay.
 
@@ -103,7 +147,7 @@ Số từ mới mỗi ngày chọn được từ 5 đến 40, mặc định là 
 
 ![Chọn đề, câu nghe chọn hình, câu đọc chọn hình, viết truyện theo tranh](docs/screenshots/thi-thu.webp)
 
-10 đề tự soạn theo cấu trúc HSK mới. Số câu và thời gian mỗi phần:
+14 đề tự soạn theo cấu trúc HSK mới, mỗi cấp 2 đề. Số câu và thời gian mỗi phần:
 
 | Cấp | Nghe | Đọc | Viết | Dịch | Nói |
 |---|---|---|---|---|---|
@@ -163,19 +207,17 @@ Hai bản dùng chung nội dung, thuật toán ôn tập và file sao lưu.
 | Rung khi trả lời | Có | Tuỳ trình duyệt, iPhone không có |
 | Tiến độ lưu ở | Bộ nhớ của app | Bộ nhớ của trình duyệt, nên sao lưu thường xuyên |
 
-## Có gì mới ở bản 2.4.1
+## Có gì mới ở bản 2.5
 
-- Mất mạng lúc nào cũng mở được app, kể cả ngay sau khi bản web vừa cập nhật.
-- Bản web tự tải sẵn giọng người thật của cấp đang học; Cài đặt cho biết đã sẵn sàng dùng khi không có mạng chưa.
-- Luyện nói và giọng đọc báo rõ khi cần mạng, kèm cách khắc phục.
-
-Từ bản 2.4:
-
-- Tra từ có mục lục theo cấp HSK, 17 từ loại và 28 chủ đề. Từ luôn chia nhóm nhỏ, lọc được cùng lúc nhiều tiêu chí, kết quả tìm kiếm cũng lọc được.
-- Chuyển cảnh liền mạch hơn ở mọi màn: chọn → làm bài → kết quả, câu kế tiếp, mở và đóng chặng bài, bảng đáp án, hộp thoại.
-- Ôn tập: thẻ vừa chấm trượt đi, Hoàn tác thì thẻ quay lại từ đúng phía đó.
-- Trang chủ: số từ mới từ hai chữ số trở lên không còn chạm vào vòng tiến độ.
-- Không còn loé "Không tìm thấy" khi đang gõ từ cần tra; bấm đúp "Câu tiếp" không nhảy hai câu.
+- **Mọi mục luyện tập chia theo cấp HSK**: luyện câu, viết câu, nghe chép, luyện nói có bài cố định theo chủ đề, chặng, từ loại và nhớ điểm từng bài. Bài đọc xếp theo cấp và thể loại.
+- **Nhiều bài tập hơn**: trắc nghiệm phủ mọi từ của từng cấp (1.091 bài), thêm mục Bài tập ngữ pháp (262 bài) và Nghe đoạn văn (341 bài).
+- **Thêm bài đọc và đề thi**: bài đọc từ 294 lên 341, đề thi thử từ 10 lên 14, cấp nào cũng có 2 đề.
+- **Bộ thủ và cấu tạo chữ**: 214 bộ thủ có tên và nghĩa tiếng Việt; mỗi chữ cho biết phần nào gợi nghĩa, phần nào gợi âm, kèm các chữ cùng bộ.
+- **Từ dễ nhầm**: 200 nhóm từ gần nghĩa, có cách phân biệt, ví dụ và câu điền từ.
+- **Tìm chỗ sai**: 314 câu mắc lỗi thường gặp, chia 15 chủ điểm.
+- **Nghe chép**: nghe câu rồi viết lại, app chỉ ra chữ sai hoặc thiếu.
+- **Tình huống giao tiếp**: 94 hội thoại từ làm quen đến bảo vệ luận văn, đủ các cấp, có đóng vai.
+- **Thi nói**: 12 đề HSK 3–6 theo cấu trúc mới, tính giờ, ghi âm và tự chấm.
 
 Cập nhật từ bản cũ giữ nguyên thẻ ôn tập, XP và chuỗi ngày. Chi tiết từng bản ở [CHANGELOG.md](CHANGELOG.md).
 
@@ -217,7 +259,7 @@ Không. Trên Android, cài đè APK mới lên bản cũ. Trên iPhone, mở ap
 Vào **Cài đặt → Sao lưu** trên máy cũ, gửi file sang máy mới, rồi chọn **Khôi phục**. Khôi phục sẽ thay toàn bộ tiến độ đang có trên máy mới.
 
 **Không có mạng thì học được không?**
-Được. Bài học, ôn tập, tra từ, bài đọc, luyện viết và thi thử đều chạy offline. Chỉ Luyện nói có thể cần mạng, vì máy phải nhận giọng nói tiếng Trung. Với bản web, hãy mở app một lần khi có mạng và chờ Cài đặt → Dữ liệu báo "Đã sẵn sàng dùng khi không có mạng".
+Được. Bài học, ôn tập, tra từ, bài đọc, luyện viết và thi thử đều chạy offline. Chỉ Luyện nói có thể cần mạng, vì máy phải nhận giọng nói tiếng Trung. Thi nói và Tình huống giao tiếp không cần mạng. Với bản web, hãy mở app một lần khi có mạng và chờ Cài đặt → Dữ liệu báo "Đã sẵn sàng dùng khi không có mạng".
 
 **Bấm nghe mà không có tiếng?**
 Từ chưa có bản ghi, câu và bài đọc cần giọng tiếng Trung của máy. Xem mục [Giọng đọc](#giọng-đọc).
@@ -259,7 +301,7 @@ npm run build      # bản build ở web/dist
 cd web && npm test                 # web, chạy với content.db thật
 ```
 
-Hai bản dùng chung bộ số liệu `tools/testdata/vectors.json` (lịch FSRS, chấm pinyin, bỏ dấu, chuyển tiến độ, chấm đề thi, sao lưu) để bảo đảm cho kết quả giống nhau.
+Hai bản dùng chung bộ số liệu `tools/testdata/vectors.json` (lịch FSRS, chấm pinyin, bỏ dấu, chuyển tiến độ, chấm đề thi, chấm câu nghe chép, điểm thi nói, sao lưu) để bảo đảm cho kết quả giống nhau.
 
 Khi build, `web/vite.config.ts` tự nén `app/src/main/assets/content.db` vào `web/public/data/`. Mỗi lần push lên `main` có thay đổi trong `web/`, `content.db`, giọng đọc hoặc hình, workflow `.github/workflows/deploy-web.yml` sẽ build và đăng lên GitHub Pages.
 
@@ -298,6 +340,7 @@ App dùng dữ liệu mở từ các nguồn sau:
 | Giọng người thật | [audio-cmn](https://github.com/hugolpz/audio-cmn) (Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez) | CC BY-SA 4.0 |
 | Phông chữ giao diện | [Lexend](https://github.com/googlefonts/lexend) (rút gọn bằng `tools/build_font.py`) | SIL OFL 1.1 |
 | Nét viết chữ Hán | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) | Arphic Public License |
+| Cấu tạo chữ, phần gợi nghĩa và gợi âm | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi), dẫn xuất từ Unihan và CJKlib | LGPL |
 
 Nghĩa tiếng Việt, câu ví dụ và bài ngữ pháp trong `tools/curated/` được biên soạn riêng cho dự án này, có tham khảo các nguồn trên. Vì `content.db` chứa dữ liệu dẫn xuất từ CVDICT và Wiktionary, phần dữ liệu đó tuân theo giấy phép **CC BY-SA 4.0**.
 

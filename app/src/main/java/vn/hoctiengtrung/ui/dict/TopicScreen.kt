@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,7 +19,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -27,6 +30,8 @@ import vn.hoctiengtrung.data.TopicStat
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.Routes
 import vn.hoctiengtrung.ui.components.BackTopBar
+import vn.hoctiengtrung.ui.components.ALL_LEVELS
+import vn.hoctiengtrung.ui.components.LevelChips
 import vn.hoctiengtrung.ui.components.LocalContainer
 import vn.hoctiengtrung.ui.components.SectionCard
 
@@ -41,17 +46,22 @@ internal fun topicIcon(id: Int) = TOPIC_ICONS.getOrNull(id - 1) ?: "📘"
 fun TopicListScreen(nav: Nav) {
     val repo = LocalContainer.current.repository
     var topics by remember { mutableStateOf<List<TopicStat>>(emptyList()) }
-    LaunchedEffect(Unit) { topics = repo.topics() }
+    // Mở đầu bằng mọi cấp; mục này để tra từ nên không theo cấp đang luyện.
+    var level by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(level) { topics = repo.topics(level) }
     Scaffold(topBar = { BackTopBar("Từ vựng theo chủ đề", onBack = { nav.back() }) }) { padding ->
         LazyVerticalGrid(
             GridCells.Adaptive(160.dp), Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (topics.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
-                Text("Toàn bộ từ của mọi cấp HSK chia theo ${topics.size} chủ đề. Chọn một chủ đề để xem từ của từng cấp.", style = MaterialTheme.typography.bodyLarge)
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Chọn cấp HSK rồi chọn chủ đề để xem các từ của chủ đề đó.", style = MaterialTheme.typography.bodyLarge)
+                    LevelChips(level, listOf(0) + ALL_LEVELS) { level = it }
+                }
             }
             items(topics, key = { it.id }) { t ->
-                SectionCard(onClick = { nav.go(Routes.topic(t.id)) }, padding = PaddingValues(14.dp)) {
+                SectionCard(onClick = { nav.go(Routes.topic(t.id, level)) }, padding = PaddingValues(14.dp)) {
                     Pic(topicIcon(t.id), 44.dp)
                     Text(t.name, style = MaterialTheme.typography.titleSmall, minLines = 2, modifier = Modifier.padding(top = 4.dp))
                     Text("${t.learned}/${t.total} từ", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

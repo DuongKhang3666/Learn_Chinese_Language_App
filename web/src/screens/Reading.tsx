@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { CircleCheck, Volume2 } from 'lucide-preact'
+import { Check, Volume2 } from 'lucide-preact'
 import { content, type Reading as ReadingRow } from '../data/content'
+import { readingGroups } from '../data/readings'
 import * as R from '../data/repo'
 import { settings } from '../data/settings'
 import { speak, speakDialogue, stopSpeaking } from '../data/tts'
-import { userVersion } from '../data/user'
-import { Card, Chip, Hanzi, LevelBadge, Page, PinyinText, SpeakButton, TtsWarning } from '../ui/components'
+import { flags, userVersion } from '../data/user'
+import { Card, Chip, Hanzi, LevelBadge, Page, PinyinText, Progress, SpeakButton, TtsWarning } from '../ui/components'
 import { answerFeedback, Celebrate } from '../ui/feedback'
 import { Fold, useLeave } from '../ui/motion'
+import { FoldGroups } from '../ui/groups'
+import { LevelChips, useLevel } from '../ui/level'
+import { Pic } from '../ui/pic'
 import { nav } from '../ui/router'
 
 type Tok = [string, string]
@@ -178,36 +182,37 @@ function WordLookup({ tok, onClose }: { tok: Tok; onClose: () => void }) {
   )
 }
 
-/** Danh sách mọi bài đọc, chia theo cấp. */
+/** Bài đọc của một cấp, chia theo thể loại. */
 export function ReadingList() {
   userVersion.value
-  const list = useMemo<ReadingRow[]>(() => content.readingsAll(), [])
-  const isRead = (r: ReadingRow) => R.isDone({ kind: 'reading', level: r.level, id: r.id, afterLesson: r.afterLesson, title: r.title, titleZh: r.titleZh })
-  const levels = [...new Set(list.map((r) => r.level))]
+  const all = useMemo<ReadingRow[]>(() => content.readingsAll(), [])
+  const [level, setLevel] = useLevel()
+  const rows = useMemo(() => all.filter((r) => r.level === level), [level])
+  const isRead = (r: ReadingRow) => flags.has(R.readingFlag(r.id))
+  const done = rows.filter(isRead).length
+  const next = rows.find((r) => !isRead(r))
   return (
     <Page title="Bài đọc">
-      <p class="small muted">
-        Đã đọc {list.filter(isRead).length}/{list.length} bài. Mỗi bài chỉ dùng từ đã học đến vị trí đó trên lộ trình, kèm câu hỏi đọc hiểu.
-      </p>
-      {levels.map((level) => {
-        const rs = list.filter((r) => r.level === level)
-        return (
-          <Card key={level}>
-            <div class="title-m">{R.levelName(level)} · {rs.filter(isRead).length}/{rs.length}</div>
-            <div class="list">
-            {rs.map((r) => (
-              <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/reading/${r.id}`)}>
-                <div class="grow">
-                  <div class="title-m" lang="zh-CN">{r.titleZh}</div>
-                  <div class="small muted">{r.title} · sau bài {r.afterLesson}</div>
-                </div>
-                {isRead(r) && <CircleCheck class="accent" aria-label="Đã đọc" />}
-              </button>
-            ))}
-            </div>
-          </Card>
-        )
-      })}
+      <LevelChips value={level} onChange={setLevel} />
+      <Card>
+        <div class="row gap">
+          <div class="grow">
+            <div class="title-m">{R.levelName(level)}: đã đọc {done}/{rows.length} bài</div>
+            <div class="small muted">Mỗi bài chỉ dùng từ đã học đến vị trí đó trên lộ trình.</div>
+          </div>
+        </div>
+        <Progress value={done / rows.length} />
+        {next && <button type="button" class="btn filled block" onClick={() => nav.go(`/reading/${next.id}`)}>Đọc tiếp: {next.title}</button>}
+      </Card>
+      <FoldGroups store="readings" level={level} open={next?.kind} groups={readingGroups(rows).map((g) => ({
+        key: g.code, title: g.label, mark: <Pic e={g.icon} size={40} />, total: g.rows.length, done: g.rows.filter(isRead).length,
+        body: () => g.rows.map((r) => (
+          <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/reading/${r.id}`)}>
+            <span class="grow"><span class="title-m block" lang="zh-CN">{r.titleZh}</span><span class="small muted block">{r.title}, sau bài {r.afterLesson}</span></span>
+            {isRead(r) && <Check size={20} class="ok-text" aria-label="Đã đọc" />}
+          </button>
+        )),
+      }))} />
     </Page>
   )
 }

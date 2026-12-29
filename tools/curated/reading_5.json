@@ -3611,5 +3611,276 @@
     "a": 2
    }
   ]
+ },
+ {
+  "id": 332,
+  "after": 100,
+  "title": "Tủ sách không người trông",
+  "titleZh": "没有 人 管理 的 书架",
+  "names": [
+   "夹",
+   "看好",
+   "过后"
+  ],
+  "body": [
+   {
+    "zh": "在 我们 小区 门口 ， 有 一 个 没有 人 管理 的 书架 ， 上面 写 着 ： “ 拿 走 一 本 ， 留下 一 本 。 ”",
+    "vi": "Ở cổng khu nhà tôi có một giá sách không ai trông coi, trên ghi: \"Lấy đi một cuốn, để lại một cuốn.\""
+   },
+   {
+    "zh": "刚 开始 ， 很 多 人 不 看好 这 个 主意 ， 认为 书 很 快 就 会 被 拿 光 。",
+    "vi": "Lúc đầu nhiều người không tin tưởng ý tưởng này, cho rằng sách sẽ nhanh chóng bị lấy hết."
+   },
+   {
+    "zh": "果然 ， 第一 个 星期 过后 ， 书架 几乎 空 了 。 可是 管理 小区 的 张|Zhāng 阿姨 没有 放弃 ， 她 又 从 家里 搬 来 了 三十 本 。",
+    "vi": "Quả nhiên, sau tuần đầu, giá sách gần như trống trơn. Nhưng cô Trương quản lý khu nhà không bỏ cuộc, cô lại mang ba mươi cuốn từ nhà ra."
+   },
+   {
+    "zh": "慢慢 地 ， 情况 发生 了 变化 。 有 的 书 里 夹 着 小 纸条 ， 写 着 读 后 的 感受 ； 有 的 孩子 把 自己 最 喜欢 的 故事书 放 了 上去 。",
+    "vi": "Dần dần tình hình thay đổi. Có cuốn kẹp mẩu giấy nhỏ ghi cảm nhận sau khi đọc; có đứa trẻ đặt lên đó cuốn truyện mình thích nhất."
+   },
+   {
+    "zh": "一 年 过去 了 ， 书架 上 的 书 不但 没有 减少 ， 反而 增加 到 了 两百 多 本 。",
+    "vi": "Một năm trôi qua, sách trên giá không những không giảm mà còn tăng lên hơn hai trăm cuốn."
+   },
+   {
+    "zh": "张|Zhāng 阿姨 说 ： “ 信任 就 像 这 个 书架 ， 总 得 有人 先 放 上 第一 本 书 。 ”",
+    "vi": "Cô Trương nói: \"Lòng tin cũng như giá sách này, phải có người đặt lên cuốn đầu tiên.\""
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quy tắc của giá sách là gì?",
+    "o": [
+     "Lấy một cuốn, để lại một cuốn",
+     "Trả tiền trước khi lấy",
+     "Đọc tại chỗ"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Sau tuần đầu, chuyện gì xảy ra?",
+    "o": [
+     "Giá sách bị dỡ bỏ",
+     "Giá sách gần như trống",
+     "Sách tăng gấp đôi"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Sau một năm có bao nhiêu sách?",
+    "o": [
+     "Không còn cuốn nào",
+     "Ba mươi cuốn",
+     "Hơn hai trăm cuốn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Câu nói của cô Trương có ý gì?",
+    "o": [
+     "Sách rất đắt tiền",
+     "Phải có người tin tưởng trước",
+     "Nên khóa giá sách lại"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 333,
+  "after": 112,
+  "title": "Quên là chuyện tốt?",
+  "titleZh": "忘记 也 是 好事",
+  "names": [
+   "与其",
+   "成"
+  ],
+  "body": [
+   {
+    "zh": "很 多 人 抱怨 自己 记忆力 不 好 ， 其实 ， 忘记 并 不 完全 是 坏事 。",
+    "vi": "Nhiều người than trí nhớ kém, thật ra quên không hẳn là chuyện xấu."
+   },
+   {
+    "zh": "我们 的 大脑 每 天 接收 大量 信息 ， 如果 全部 记 住 ， 反而 很 难 找到 真正 有用 的 内容 。",
+    "vi": "Mỗi ngày não ta nhận vô số thông tin, nếu nhớ hết thì lại khó tìm ra điều thật sự có ích."
+   },
+   {
+    "zh": "因此 ， 大脑 会 自动 把 不 重要 的 信息 “ 删除 ” ， 就 像 整理 房间 一样 。",
+    "vi": "Vì vậy não tự động \"xoá\" thông tin không quan trọng, giống như dọn phòng."
+   },
+   {
+    "zh": "那么 ， 怎样 才 能 记 住 想 记 的 东西 呢 ？ 研究 证明 ， 最 有效 的 方法 是 在 快要 忘记 的 时候 复习 一 次 。",
+    "vi": "Vậy làm sao nhớ được điều muốn nhớ? Nghiên cứu cho thấy cách hiệu quả nhất là ôn lại một lần khi sắp quên."
+   },
+   {
+    "zh": "每 复习 一 次 ， 忘记 的 速度 就 会 变 慢 。 所以 ， 与其 一 天 看 十 遍 ， 不如 分 成 十 天 ， 每 天 看 一 遍 。",
+    "vi": "Mỗi lần ôn, tốc độ quên lại chậm đi. Vì thế thay vì đọc mười lần một ngày, chi bằng chia ra mười ngày, mỗi ngày một lần."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao não xoá bớt thông tin?",
+    "o": [
+     "Để dễ tìm điều có ích",
+     "Vì não bị mệt",
+     "Vì não quá nhỏ"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Khi nào ôn lại hiệu quả nhất?",
+    "o": [
+     "Sau một năm",
+     "Lúc sắp quên",
+     "Ngay sau khi học"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Cách học nào được khuyên?",
+    "o": [
+     "Chỉ đọc một lần duy nhất",
+     "Học dồn trong một ngày",
+     "Chia ra nhiều ngày"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 334,
+  "after": 116,
+  "title": "Đôi đũa trên bàn ăn",
+  "titleZh": "筷子 的 学问",
+  "names": [
+   "学问",
+   "晚辈",
+   "木棍",
+   "长辈"
+  ],
+  "body": [
+   {
+    "zh": "筷子 在 中国 已经 有 三千 多 年 的 历史 了 。",
+    "vi": "Đũa đã có hơn ba nghìn năm lịch sử ở Trung Quốc."
+   },
+   {
+    "zh": "别 看 它 只 是 两 根 简单 的 小 木棍|mùgùn ， 使用 时 却 有 不少 讲究 。",
+    "vi": "Đừng nghĩ nó chỉ là hai que gỗ đơn giản, khi dùng có không ít điều phải để ý."
+   },
+   {
+    "zh": "比如 ， 不 能 把 筷子 直 直 地 插 在 米饭 上 ， 因为 那 会 让 人 想到 纪念 去世 的 人 。",
+    "vi": "Ví dụ, không được cắm thẳng đũa vào bát cơm vì khiến người ta nghĩ đến việc tưởng niệm người đã khuất."
+   },
+   {
+    "zh": "也 不 能 用 筷子 指 着 别人 说话 ， 或者 在 盘子 里 不停 地 翻 菜 ， 这些 都 是 不 礼貌 的 行为 。",
+    "vi": "Cũng không được dùng đũa chỉ vào người khác khi nói, hay lật thức ăn trong đĩa liên tục, đó đều là hành vi bất lịch sự."
+   },
+   {
+    "zh": "吃饭 时 ， 长辈|zhǎngbèi 先 动 筷子 ， 晚辈|wǎnbèi 才 开始 吃 ， 这 表示 对 老人 的 尊敬 。",
+    "vi": "Khi ăn, bề trên động đũa trước, bề dưới mới bắt đầu ăn, thể hiện sự kính trọng người già."
+   },
+   {
+    "zh": "小小 的 筷子 ， 让 我们 看到 了 中国 人 对 礼貌 和 家庭 的 重视 。",
+    "vi": "Đôi đũa nhỏ cho ta thấy người Trung Quốc coi trọng lễ phép và gia đình."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao không cắm đũa vào bát cơm?",
+    "o": [
+     "Gợi nhớ việc cúng người đã khuất",
+     "Làm nguội cơm",
+     "Dễ gãy đũa"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Hành vi nào bị coi là bất lịch sự?",
+    "o": [
+     "Dùng đũa gỗ",
+     "Ăn chậm",
+     "Chỉ đũa vào người khác"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Ai động đũa trước?",
+    "o": [
+     "Trẻ em",
+     "Bề trên",
+     "Khách trẻ tuổi nhất"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 335,
+  "after": 48,
+  "title": "Có nên đi du học sớm?",
+  "titleZh": "该 不 该 早 点儿 出国 留学",
+  "names": [],
+  "body": [
+   {
+    "sp": "主持人",
+    "zh": "今天 我们 讨论 的 话题 是 ： 中学生 该 不 该 出国 留学 ？",
+    "vi": "Chủ đề hôm nay: học sinh trung học có nên đi du học không?"
+   },
+   {
+    "sp": "王先生",
+    "zh": "我 支持 。 年纪 小 ， 学 语言 快 ， 也 更 容易 适应 新 的 环境 。",
+    "vi": "Tôi ủng hộ. Tuổi nhỏ học ngôn ngữ nhanh, cũng dễ thích nghi môi trường mới."
+   },
+   {
+    "sp": "李女士",
+    "zh": "我 不 同意 。 十五六 岁 的 孩子 还 不 成熟 ， 遇到 问题 时 父母 又 不 在 身边 ， 压力 太 大 。",
+    "vi": "Tôi không đồng ý. Trẻ mười lăm, mười sáu tuổi chưa chín chắn, gặp chuyện mà bố mẹ không ở bên thì áp lực quá lớn."
+   },
+   {
+    "sp": "王先生",
+    "zh": "可是 独立 的 能力 正 是 在 这样 的 环境 中 培养 出来 的 。",
+    "vi": "Nhưng khả năng tự lập chính là được rèn trong môi trường như thế."
+   },
+   {
+    "sp": "李女士",
+    "zh": "独立 不 一定 要 离开 家 。 而且 费用 很 高 ， 不 是 每 个 家庭 都 负担 得 起 。",
+    "vi": "Tự lập không nhất thiết phải xa nhà. Hơn nữa chi phí cao, không phải nhà nào cũng lo nổi."
+   },
+   {
+    "sp": "主持人",
+    "zh": "看来 ， 最 重要 的 还是 孩子 自己 的 愿望 和 准备 。",
+    "vi": "Xem ra quan trọng nhất vẫn là nguyện vọng và sự chuẩn bị của chính đứa trẻ."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Ông Vương ủng hộ vì lý do gì?",
+    "o": [
+     "Trẻ học ngôn ngữ nhanh, dễ thích nghi",
+     "Bố mẹ đi cùng",
+     "Chi phí thấp"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Bà Lý lo điều gì?",
+    "o": [
+     "Trẻ chưa chín chắn, áp lực lớn",
+     "Trẻ không thích học",
+     "Trường không tốt"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Người dẫn kết luận thế nào?",
+    "o": [
+     "Quan trọng là nguyện vọng và sự chuẩn bị của trẻ",
+     "Ai cũng nên du học",
+     "Nên cấm du học"
+    ],
+    "a": 0
+   }
+  ]
  }
 ]

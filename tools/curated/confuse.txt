@@ -1,0 +1,1597 @@
+// Nhóm từ dễ nhầm, tự soạn. Cú pháp: xem đầu file tools/extras.py. Không đánh lại id.
+# 1 | 1 | 不 没 | 不 phủ định ý muốn, thói quen; 没 phủ định việc đã xảy ra
+= 不 | Không muốn, không có thói quen, hoặc nói về hiện tại, tương lai. Đứng trước 是, 会, 想, tính từ.
+- 我 不 喝 咖啡 。 | Tôi không uống cà phê.
+= 没 | Việc chưa hoặc không xảy ra trong quá khứ. Đứng trước 有. Không dùng cùng 了.
+- 我 昨天 没 喝 咖啡 。 | Hôm qua tôi không uống cà phê.
+? 他 昨天 ___ 来 上课 。 | 没 | Hôm qua anh ấy không đến lớp.
+? 我 ___ 是 老师 ， 我 是 学生 。 | 不 | Tôi không phải giáo viên, tôi là học sinh.
+? 我 ___ 有 时间 。 | 没 | Tôi không có thời gian.
+> 17 167
+# 2 | 1 | 二 两 | 二 để đếm và đọc số; 两 đứng trước lượng từ
+= 二 | Đọc số, số thứ tự, số điện thoại, hàng chục: 二十, 第二.
+- 今天 二月 二 号 。 | Hôm nay là ngày mồng 2 tháng 2.
+= 两 | Hai người, hai vật: 两 + lượng từ. Cũng dùng cho 两点 (hai giờ).
+- 我 有 两 个 妹妹 。 | Tôi có hai em gái.
+? 桌子 上 有 ___ 本 书 。 | 两 | Trên bàn có hai quyển sách.
+? 他 住 在 第 ___ 层 。 | 二 | Anh ấy ở tầng hai.
+? 我们 ___ 点 见面 。 | 两 | Chúng ta gặp nhau lúc hai giờ.
+> 141
+# 3 | 1 | 几 多少 | 几 hỏi số nhỏ, 多少 hỏi số bất kỳ
+= 几 | Đoán câu trả lời dưới mười. Phải có lượng từ đi sau.
+- 你 家 有 几 口 人 ？ | Nhà bạn có mấy người?
+= 多少 | Số lớn hoặc không đoán được. Lượng từ có thể bỏ. Hỏi giá tiền.
+- 你们 学校 有 多少 学生 ？ | Trường các bạn có bao nhiêu học sinh?
+? 这 件 衣服 ___ 钱 ？ | 多少 | Cái áo này bao nhiêu tiền?
+? 现在 ___ 点 ？ | 几 | Bây giờ mấy giờ?
+? 今天 星期 ___ ？ | 几 | Hôm nay thứ mấy?
+> 10
+# 4 | 1 | 吗 呢 吧 | Ba trợ từ cuối câu: hỏi có không, hỏi tiếp, đoán hoặc rủ
+= 吗 | Biến câu kể thành câu hỏi có hay không.
+- 你 是 学生 吗 ？ | Bạn là học sinh à?
+= 呢 | Hỏi ngược lại "còn … thì sao", hoặc đi với từ để hỏi cho nhẹ giọng.
+- 我 很 好 ， 你 呢 ？ | Tôi khỏe, còn bạn?
+= 吧 | Rủ rê, đề nghị, hoặc đoán mà khá chắc.
+- 我们 走 吧 。 | Chúng ta đi thôi.
+? 你 喜欢 喝 茶 ___ ？ | 吗 | Bạn có thích uống trà không?
+? 我 去 北京 ， 你 ___ ？ | 呢 | Tôi đi Bắc Kinh, còn bạn?
+? 太 晚 了 ， 我们 回家 ___ 。 | 吧 | Muộn quá rồi, chúng ta về nhà đi.
+> 14
+# 5 | 1 | 和 也 | 和 nối hai danh từ; 也 đứng trước động từ
+= 和 | "Và, với", nối người hoặc vật, không nối hai câu.
+- 我 和 他 都 是 学生 。 | Tôi và anh ấy đều là học sinh.
+= 也 | "Cũng", luôn đứng sau chủ ngữ, trước động từ hoặc tính từ.
+- 他 是 学生 ， 我 也 是 学生 。 | Anh ấy là học sinh, tôi cũng là học sinh.
+? 我 买 了 苹果 ___ 牛奶 。 | 和 | Tôi đã mua táo và sữa.
+? 你 去 ， 我 ___ 去 。 | 也 | Bạn đi, tôi cũng đi.
+# 6 | 1 | 是 在 有 | Là, ở, có
+= 是 | Nói rõ người hoặc vật là gì.
+- 这 是 我 的 老师 。 | Đây là giáo viên của tôi.
+= 在 | Người, vật (đã biết) ở đâu.
+- 我 的 手机 在 桌子 上 。 | Điện thoại của tôi ở trên bàn.
+= 有 | Ai có gì, hoặc nơi nào có cái gì.
+- 桌子 上 有 一 个 手机 。 | Trên bàn có một chiếc điện thoại.
+? 我 妈妈 ___ 医院 工作 。 | 在 | Mẹ tôi làm việc ở bệnh viện.
+? 学校 里 ___ 很 多 学生 。 | 有 | Trong trường có rất nhiều học sinh.
+? 他 ___ 我 的 朋友 。 | 是 | Anh ấy là bạn tôi.
+> 193
+# 7 | 1 | 会 能 | 会 là học được; 能 là đủ điều kiện
+= 会 | Biết làm nhờ học: ngoại ngữ, bơi, lái xe. Cũng nghĩa "sẽ".
+- 我 会 说 汉语 。 | Tôi biết nói tiếng Trung.
+= 能 | Đủ sức, đủ điều kiện, hoặc làm được đến mức nào.
+- 我 今天 有 事 ， 不 能 去 。 | Hôm nay tôi có việc, không đi được.
+? 他 没 学 过 ， 不 ___ 开车 。 | 会 | Anh ấy chưa học, không biết lái xe.
+? 我 病 了 ， 不 ___ 去 上课 。 | 能 | Tôi ốm rồi, không thể đi học.
+? 明天 ___ 下雨 吗 ？ | 会 | Ngày mai có mưa không?
+> 13 531
+# 8 | 1 | 想 要 | 想 là muốn, mong; 要 là quyết định, cần
+= 想 | Mong muốn trong lòng, chưa chắc làm. Phủ định 不想.
+- 我 想 去 中国 看看 。 | Tôi muốn sang Trung Quốc xem thử.
+= 要 | Ý định chắc chắn, hoặc gọi món, lấy đồ. "Không muốn" thường nói 不想; 不要 là "đừng".
+- 我 要 一 杯 水 。 | Cho tôi một cốc nước.
+? 你好 ， 我 ___ 两 个 包子 。 | 要 | Chào anh, cho tôi hai cái bánh bao.
+? 我 很 ___ 妈妈 。 | 想 | Tôi rất nhớ mẹ.
+> 13 536
+# 9 | 1 | 这 那 哪 | Này, kia, nào
+= 这 | Vật ở gần người nói.
+- 这 是 我 的 书 。 | Đây là sách của tôi.
+= 那 | Vật ở xa.
+- 那 是 谁 的 书 ？ | Kia là sách của ai?
+= 哪 | Để hỏi: nào, cái nào. Đọc thanh 3.
+- 你 是 哪 国 人 ？ | Bạn là người nước nào?
+? 你 喜欢 ___ 本 书 ？ | 哪 | Bạn thích quyển sách nào?
+? 你 看 ， ___ 儿 有 很 多 人 ， 我们 过去 看看 吧 。 | 那 | Nhìn kìa, đằng kia đông người quá, mình qua xem đi.
+> 137
+# 10 | 3 | 又 再 还 | Lặp lại: đã xảy ra, sẽ xảy ra, vẫn tiếp tục
+= 又 | Việc lặp lại đã xảy ra rồi, thường có 了.
+- 他 昨天 来 了 ， 今天 又 来 了 。 | Hôm qua anh ấy đến, hôm nay lại đến.
+= 再 | Việc lặp lại chưa xảy ra, sẽ làm.
+- 请 你 再 说 一 遍 。 | Xin bạn nói lại một lần nữa.
+= 还 | Vẫn đang tiếp tục, hoặc "còn, thêm nữa".
+- 已经 十 点 了 ， 他 还 在 睡觉 。 | Đã mười giờ rồi mà anh ấy vẫn đang ngủ.
+? 你 明天 ___ 来 吧 。 | 再 | Mai bạn lại đến nhé.
+? 他 今天 ___ 迟到 了 。 | 又 | Hôm nay anh ấy lại đến muộn.
+? 都 十二 点 了 ， 你 怎么 ___ 没 睡 ？ | 还 | Mười hai giờ rồi, sao bạn vẫn chưa ngủ?
+> 150
+# 11 | 2 | 有点儿 一点儿 | 有点儿 đứng trước tính từ, 一点儿 đứng sau
+= 有点儿 | Trước tính từ, thường tỏ ý không hài lòng.
+- 这 件 衣服 有点儿 贵 。 | Cái áo này hơi đắt.
+= 一点儿 | Sau tính từ khi so sánh, hoặc trước danh từ: "một ít".
+- 有 没有 便宜 一点儿 的 ？ | Có cái nào rẻ hơn một chút không?
+? 今天 ___ 冷 。 | 有点儿 | Hôm nay hơi lạnh.
+? 请 说 慢 ___ 。 | 一点儿 | Xin nói chậm một chút.
+? 我 想 喝 ___ 水 。 | 一点儿 | Tôi muốn uống một ít nước.
+> 197
+# 12 | 3 | 才 就 | 才 là muộn, chậm, ít; 就 là sớm, nhanh, dễ
+= 才 | Việc xảy ra muộn hơn mong đợi. Cuối câu thường không có 了.
+- 他 十 点 才 起床 。 | Mười giờ anh ấy mới dậy.
+= 就 | Việc xảy ra sớm hơn mong đợi. Cuối câu thường có 了.
+- 他 五 点 就 起床 了 。 | Năm giờ anh ấy đã dậy rồi.
+? 八 点 上课 ， 他 七 点 ___ 来 了 。 | 就 | Tám giờ vào học, bảy giờ anh ấy đã đến.
+? 八 点 上课 ， 他 八 点 半 ___ 来 。 | 才 | Tám giờ vào học, tám rưỡi anh ấy mới đến.
+? 我 等 了 一 个 小时 ， 车 ___ 来 。 | 才 | Tôi đợi một tiếng xe mới đến.
+> 34 49
+# 13 | 2 | 的 地 得 | Ba chữ cùng đọc de
+= 的 | Trước danh từ: 我的书, 漂亮的衣服.
+- 这 是 我 的 书包 。 | Đây là cặp sách của tôi.
+= 地 | Trước động từ, nói cách làm.
+- 他 高兴 地 笑 了 。 | Anh ấy cười vui vẻ.
+= 得 | Sau động từ hoặc tính từ, nói mức độ, kết quả.
+- 他 跑 得 很 快 。 | Anh ấy chạy rất nhanh.
+? 她 唱歌 唱 ___ 很 好 。 | 得 | Cô ấy hát rất hay.
+? 孩子 们 安静 ___ 坐 着 。 | 地 | Bọn trẻ ngồi yên lặng.
+? 我 喜欢 红色 ___ 衣服 。 | 的 | Tôi thích quần áo màu đỏ.
+# 14 | 2 | 了 过 着 | Đã xong, đã từng, đang giữ trạng thái
+= 了 | Việc đã xảy ra, đã xong.
+- 我 吃 了 两 碗 饭 。 | Tôi đã ăn hai bát cơm.
+= 过 | Đã từng trải qua, nhấn vào kinh nghiệm.
+- 我 吃 过 北京 烤鸭 。 | Tôi đã từng ăn vịt quay Bắc Kinh.
+= 着 | Trạng thái đang được giữ.
+- 门 开 着 呢 。 | Cửa đang mở.
+? 你 去 ___ 上海 吗 ？ | 过 | Bạn đã từng đến Thượng Hải chưa?
+? 他 站 ___ 等 车 。 | 着 | Anh ấy đứng đợi xe.
+? 我 昨天 买 ___ 一 双 鞋 。 | 了 | Hôm qua tôi mua một đôi giày.
+# 15 | 2 | 怎么 怎么样 什么样 | Làm thế nào, thấy thế nào, trông thế nào
+= 怎么 | Hỏi cách làm (trước động từ) hoặc hỏi lý do.
+- 这 个 字 怎么 读 ？ | Chữ này đọc thế nào?
+= 怎么样 | Hỏi tình hình, ý kiến. Thường đứng cuối câu.
+- 这 个 饭馆 怎么样 ？ | Quán này thế nào?
+= 什么样 | Hỏi đặc điểm, đứng trước 的 + danh từ.
+- 你 喜欢 什么样 的 衣服 ？ | Bạn thích quần áo kiểu gì?
+? 去 火车站 ___ 走 ？ | 怎么 | Đi ga tàu đường nào?
+? 你 的 汉语 学 得 ___ ？ | 怎么样 | Tiếng Trung của bạn học thế nào rồi?
+? 他 是 一 个 ___ 的 人 ？ | 什么样 | Anh ấy là người như thế nào?
+> 131
+# 16 | 2 | 怎么 为什么 | Đều hỏi lý do, sắc thái khác nhau
+= 怎么 | Hỏi lý do kèm ý ngạc nhiên. Còn dùng để hỏi cách làm.
+- 你 怎么 还 没 走 ？ | Sao bạn vẫn chưa đi?
+= 为什么 | Hỏi thẳng nguyên nhân, cần câu trả lời 因为.
+- 你 为什么 学 汉语 ？ | Vì sao bạn học tiếng Trung?
+? 这 个 菜 ___ 做 ？ 请 教 我 吧 。 | 怎么 | Món này nấu thế nào? Dạy tôi với.
+? 他 不 高兴 ， 你 知道 是 ___ 吗 ？ | 为什么 | Anh ấy không vui, bạn có biết vì sao không?
+> 131 158
+# 17 | 2 | 从 离 到 | Từ, cách, đến
+= 从 | Điểm bắt đầu của thời gian hoặc đường đi.
+- 我 从 学校 来 。 | Tôi từ trường đến.
+= 离 | Khoảng cách giữa hai nơi, hai thời điểm.
+- 我 家 离 学校 很 近 。 | Nhà tôi cách trường rất gần.
+= 到 | Điểm kết thúc.
+- 我们 从 八 点 到 十 点 上课 。 | Chúng tôi học từ tám giờ đến mười giờ.
+? 你 家 ___ 公司 远 吗 ？ | 离 | Nhà bạn cách công ty có xa không?
+? 他 ___ 越南 来 。 | 从 | Anh ấy đến từ Việt Nam.
+? 从 这儿 ___ 机场 要 一 个 小时 。 | 到 | Từ đây đến sân bay mất một tiếng.
+> 40
+# 18 | 2 | 时候 时间 小时 | Lúc, thời gian, tiếng đồng hồ
+= 时候 | Thời điểm: lúc nào, khi nào.
+- 你 什么 时候 回家 ？ | Khi nào bạn về nhà?
+= 时间 | Thời gian nói chung, có thể có hoặc hết.
+- 我 今天 没有 时间 。 | Hôm nay tôi không có thời gian.
+= 小时 | Đơn vị đo: tiếng đồng hồ.
+- 我 睡 了 八 个 小时 。 | Tôi ngủ tám tiếng.
+? 吃饭 的 ___ 不要 看 手机 。 | 时候 | Lúc ăn cơm đừng xem điện thoại.
+? 对不起 ， 我 没有 ___ 了 。 | 时间 | Xin lỗi, tôi hết thời gian rồi.
+? 坐 飞机 要 三 个 ___ 。 | 小时 | Đi máy bay mất ba tiếng.
+# 19 | 2 | 对 给 | 对 là hướng tới; 给 là đưa cho, làm cho
+= 对 | Thái độ, lời nói hướng tới ai: 对他说, 对我很好.
+- 老师 对 我们 很 好 。 | Thầy cô rất tốt với chúng tôi.
+= 给 | Đưa cho, hoặc làm việc gì cho ai: 给他打电话.
+- 我 给 妈妈 打 电话 。 | Tôi gọi điện cho mẹ.
+? 他 ___ 我 买 了 一 本 书 。 | 给 | Anh ấy mua cho tôi một quyển sách.
+? 运动 ___ 身体 很 好 。 | 对 | Vận động rất tốt cho cơ thể.
+> 127
+# 20 | 2 | 真 很 太 | Ba cách nói "rất"
+= 真 | Lời khen, cảm thán của người nói. Không đứng trước danh từ.
+- 今天 天气 真 好 ！ | Hôm nay thời tiết đẹp thật!
+= 很 | Kể bình thường, nhiều khi chỉ để nối chủ ngữ với tính từ.
+- 她 是 一 个 很 漂亮 的 女孩 。 | Cô ấy là một cô gái rất xinh.
+= 太 | Quá mức, thường đi với 了.
+- 太 贵 了 ， 便宜 一点儿 吧 。 | Đắt quá, rẻ hơn một chút đi.
+? 这 件 衣服 ___ 小 了 ， 我 不 能 穿 。 | 太 | Cái áo này chật quá, tôi không mặc được.
+? 他 是 一 个 ___ 好 的 老师 。 | 很 | Anh ấy là một thầy giáo rất tốt.
+# 21 | 4 | 每 各 | 每 nhìn từng cái giống nhau; 各 nhìn mỗi cái một khác
+= 每 | Tất cả đều như nhau, thường đi với 都. Cần lượng từ: 每个人.
+- 我 每 天 都 跑步 。 | Ngày nào tôi cũng chạy bộ.
+= 各 | Mỗi cái riêng của nó: 各国, 各种.
+- 各 国 的 文化 不 一样 。 | Văn hóa mỗi nước một khác.
+? 他 ___ 个 星期 都 给 妈妈 打 电话 。 | 每 | Tuần nào anh ấy cũng gọi điện cho mẹ.
+? 超市 里 有 ___ 种 水果 。 | 各 | Trong siêu thị có các loại hoa quả.
+# 22 | 3 | 先 以前 | 先 là làm trước; 以前 là trước đây, trước khi
+= 先 | Thứ tự làm việc: trước … rồi ….
+- 先 洗 手 ， 再 吃饭 。 | Rửa tay trước rồi ăn cơm.
+= 以前 | Trước đây, hoặc "trước khi" đặt sau mốc thời gian.
+- 睡觉 以前 不要 喝 咖啡 。 | Trước khi ngủ đừng uống cà phê.
+? 我 ___ 在 上海 住 过 三 年 。 | 以前 | Trước đây tôi từng sống ở Thượng Hải ba năm.
+? 你 ___ 走 吧 ， 我 等 他 。 | 先 | Bạn đi trước đi, tôi đợi anh ấy.
+# 23 | 2 | 让 给 | 让 là bảo, để cho làm; 给 là cho vật gì
+= 让 | Bảo, yêu cầu hoặc cho phép ai làm gì: 让 + người + động từ.
+- 妈妈 让 我 去 买 菜 。 | Mẹ bảo tôi đi mua rau.
+= 给 | Cho, đưa đồ vật: 给 + người + vật.
+- 他 给 我 一 杯 茶 。 | Anh ấy đưa tôi một cốc trà.
+? 医生 ___ 我 多 喝 水 。 | 让 | Bác sĩ bảo tôi uống nhiều nước.
+? 请 ___ 我 一 张 纸 。 | 给 | Xin cho tôi một tờ giấy.
+# 24 | 2 | 看 看见 | 看 là hành động nhìn; 看见 là đã thấy
+= 看 | Đưa mắt nhìn, xem, đọc.
+- 我 喜欢 看 电影 。 | Tôi thích xem phim.
+= 看见 | Kết quả: mắt đã thấy.
+- 我 看见 他 了 。 | Tôi thấy anh ấy rồi.
+? 我 找 了 半天 ， 没 ___ 你 的 手机 。 | 看见 | Tôi tìm mãi không thấy điện thoại của bạn.
+? 他 在 房间 里 ___ 书 。 | 看 | Anh ấy đang đọc sách trong phòng.
+# 25 | 3 | 听 听见 听说 | Nghe, nghe thấy, nghe nói
+= 听 | Hành động lắng nghe.
+- 我 每 天 听 音乐 。 | Ngày nào tôi cũng nghe nhạc.
+= 听见 | Tai đã nghe được tiếng.
+- 你 听见 了 吗 ？ 有人 在 叫 你 。 | Bạn nghe thấy chưa? Có người đang gọi bạn.
+= 听说 | Biết tin qua người khác.
+- 听说 他 去 中国 了 。 | Nghe nói anh ấy sang Trung Quốc rồi.
+? ___ 你 要 结婚 了 ， 是 真 的 吗 ？ | 听说 | Nghe nói bạn sắp cưới, thật không?
+? 外面 太 吵 ， 我 没 ___ 你 说 什么 。 | 听见 | Ngoài kia ồn quá, tôi không nghe thấy bạn nói gì.
+? 上课 要 认真 ___ 老师 说话 。 | 听 | Trên lớp phải chăm chú nghe thầy cô nói.
+# 26 | 3 | 坐 骑 开 | Đi bằng xe gì dùng động từ nào
+= 坐 | Ngồi làm khách: xe buýt, tàu, máy bay, taxi.
+- 我 坐 公共 汽车 上班 。 | Tôi đi làm bằng xe buýt.
+= 骑 | Ngồi hai chân hai bên: xe đạp, xe máy, ngựa.
+- 他 骑 自行车 去 学校 。 | Anh ấy đạp xe đến trường.
+= 开 | Tự lái ô tô.
+- 我 爸爸 开 车 上班 。 | Bố tôi lái xe đi làm.
+? 我们 ___ 飞机 去 北京 吧 。 | 坐 | Chúng ta đi Bắc Kinh bằng máy bay nhé.
+? 你 会 ___ 自行车 吗 ？ | 骑 | Bạn biết đi xe đạp không?
+? 喝 了 酒 不 能 ___ 车 。 | 开 | Uống rượu rồi không được lái xe.
+# 27 | 3 | 还是 或者 | Đều là "hoặc": 还是 trong câu hỏi, 或者 trong câu kể
+= 还是 | Hỏi chọn A hay B.
+- 你 喝 茶 还是 喝 咖啡 ？ | Bạn uống trà hay cà phê?
+= 或者 | Câu kể: A hoặc B đều được.
+- 周末 我 看 书 或者 看 电影 。 | Cuối tuần tôi đọc sách hoặc xem phim.
+? 你 是 老师 ___ 学生 ？ | 还是 | Bạn là giáo viên hay học sinh?
+? 今天 ___ 明天 去 都 可以 。 | 或者 | Hôm nay hoặc ngày mai đi đều được.
+? 我 不 知道 他 喜欢 红色 ___ 白色 。 | 还是 | Tôi không biết anh ấy thích màu đỏ hay màu trắng.
+> 132 159 203
+# 28 | 3 | 以为 认为 | 以为 nghĩ nhầm; 认为 ý kiến
+= 以为 | Tưởng là, thực tế không phải vậy.
+- 我 以为 你 是 中国 人 呢 。 | Tôi cứ tưởng bạn là người Trung Quốc.
+= 认为 | Cho rằng, nêu ý kiến nghiêm túc.
+- 我 认为 这 个 办法 很 好 。 | Tôi cho rằng cách này rất tốt.
+? 我 ___ 今天 是 星期天 ， 原来 是 星期六 。 | 以为 | Tôi tưởng hôm nay là chủ nhật, hóa ra là thứ bảy.
+? 大家 都 ___ 应该 早点儿 出发 。 | 认为 | Mọi người đều cho rằng nên xuất phát sớm.
+> 234
+# 29 | 3 | 觉得 认为 | Cảm thấy, cho rằng
+= 觉得 | Cảm giác hoặc ý kiến nhẹ nhàng, hay dùng khi nói.
+- 我 觉得 有点儿 冷 。 | Tôi thấy hơi lạnh.
+= 认为 | Ý kiến có suy xét, trang trọng hơn. Không dùng cho cảm giác cơ thể.
+- 专家 认为 每 天 应该 睡 八 个 小时 。 | Chuyên gia cho rằng mỗi ngày nên ngủ tám tiếng.
+? 吃 完 饭 ， 我 ___ 肚子 不 舒服 。 | 觉得 | Ăn xong tôi thấy đau bụng.
+? 科学家 ___ ， 这 种 变化 和 天气 有关 。 | 认为 | Các nhà khoa học cho rằng thay đổi này liên quan đến thời tiết.
+# 30 | 3 | 刚才 刚 | 刚才 là danh từ chỉ thời gian; 刚 là phó từ
+= 刚才 | "Lúc nãy", đứng trước hoặc sau chủ ngữ. Có thể đi với 没.
+- 刚才 你 去 哪儿 了 ？ | Lúc nãy bạn đi đâu đấy?
+= 刚 | "Vừa mới", chỉ đứng trước động từ, có thể kèm khoảng thời gian.
+- 他 刚 走 五 分钟 。 | Anh ấy vừa đi được năm phút.
+? ___ 谁 给 你 打 电话 ？ | 刚才 | Lúc nãy ai gọi cho bạn thế?
+? 我 ___ 来 中国 一 个 月 。 | 刚 | Tôi mới sang Trung Quốc một tháng.
+> 175
+# 31 | 3 | 后来 以后 | 后来 chỉ quá khứ; 以后 cả quá khứ lẫn tương lai
+= 后来 | "Về sau" trong chuyện đã qua, đứng một mình đầu câu.
+- 开始 他 不 喜欢 我 ， 后来 我们 成 了 朋友 。 | Lúc đầu anh ấy không thích tôi, sau này chúng tôi thành bạn.
+= 以后 | "Sau khi, sau này", có thể đặt sau mốc thời gian, dùng cho tương lai.
+- 下课 以后 我们 去 打 球 吧 。 | Sau giờ học chúng ta đi chơi bóng nhé.
+? 吃饭 ___ 我 想 休息 一会儿 。 | 以后 | Ăn cơm xong tôi muốn nghỉ một lát.
+? 他 等 了 很 久 ， ___ 就 走 了 。 | 后来 | Anh ấy đợi rất lâu, về sau thì đi mất.
+? ___ 我 要 每 天 学习 汉语 。 | 以后 | Từ nay tôi sẽ học tiếng Trung mỗi ngày.
+> 250
+# 32 | 3 | 然后 后来 | 然后 nối các bước; 后来 kể diễn biến về sau
+= 然后 | "Rồi thì", các việc làm nối tiếp nhau. Dùng cho cả tương lai.
+- 先 坐 地铁 ， 然后 换 公共 汽车 。 | Đi tàu điện ngầm trước rồi đổi sang xe buýt.
+= 后来 | "Về sau", khoảng cách thời gian dài hơn, chỉ quá khứ.
+- 他 以前 是 老师 ， 后来 开 了 公司 。 | Trước đây anh ấy là giáo viên, về sau mở công ty.
+? 我们 先 去 吃饭 ， ___ 去 看 电影 吧 。 | 然后 | Mình đi ăn trước rồi đi xem phim nhé.
+? 小 时候 我 怕 狗 ， ___ 就 不 怕 了 。 | 后来 | Hồi nhỏ tôi sợ chó, về sau hết sợ.
+> 165
+# 33 | 5 | 马上 立刻 | Đều là "ngay"
+= 马上 | Sắp, ngay; thời gian có thể co giãn: 马上就要….
+- 电影 马上 就要 开始 了 。 | Phim sắp bắt đầu rồi.
+= 立刻 | Tức thì, không chậm một giây; hay dùng khi viết.
+- 听 到 消息 ， 他 立刻 跑 了 出去 。 | Nghe tin, anh ấy lập tức chạy ra ngoài.
+? 春天 ___ 就要 来 了 。 | 马上 | Mùa xuân sắp đến rồi.
+? 听 到 妈妈 的 声音 ， 孩子 ___ 不 哭 了 。 | 立刻 | Nghe tiếng mẹ, đứa bé nín khóc ngay. | 立刻 后来
+! Với việc của tương lai xa như mùa xuân, kỳ thi, chỉ dùng 马上.
+> 272
+# 34 | 3 | 一定 必须 | 一定 chắc chắn, quyết tâm; 必须 bắt buộc
+= 一定 | Đoán chắc hoặc hứa chắc. Phủ định 不一定: chưa chắc.
+- 他 今天 没 来 ， 一定 是 病 了 。 | Hôm nay anh ấy không đến, chắc chắn là ốm rồi.
+= 必须 | Phải làm, không có lựa chọn khác. Phủ định là 不必 hoặc 不用.
+- 坐 飞机 必须 带 护照 。 | Đi máy bay phải mang hộ chiếu.
+? 他 的 灯 亮 着 ， 他 ___ 在 家 。 | 一定 | Đèn nhà anh ấy sáng, chắc chắn anh ấy ở nhà.
+? 开车 的 人 ___ 有 驾照 ， 这 是 规定 。 | 必须 | Người lái xe phải có bằng lái, đây là quy định.
+# 35 | 4 | 其他 另外 | Những cái khác; một cái khác, ngoài ra
+= 其他 | Phần còn lại, không nói rõ là cái nào.
+- 除了 小王|Xiǎo_Wáng ， 其他 人 都 来 了 。 | Trừ Tiểu Vương, những người khác đều đến.
+= 另外 | Một cái khác cụ thể (另外一个), hoặc "ngoài ra" nối ý.
+- 我 有 两 个 哥哥 ， 一 个 是 医生 ， 另外 一 个 是 老师 。 | Tôi có hai anh trai, một người là bác sĩ, người kia là giáo viên.
+? 你 先 回去 ， ___ 事情 明天 再 说 。 | 其他 | Bạn về trước đi, việc khác mai hẵng nói.
+? 桌子 上 有 两 本 书 ， 一 本 是 我 的 ， ___ 一 本 是 他 的 。 | 另外 | Trên bàn có hai quyển sách, một của tôi, quyển kia của anh ấy.
+> 223
+# 36 | 3 | 别的 其他 | Cái khác, những cái khác
+= 别的 | Hay dùng khi nói, có thể đứng một mình.
+- 还 要 别的 吗 ？ | Còn cần gì khác không?
+= 其他 | Trang trọng hơn, có thể đi với số lượng: 其他三个人.
+- 其他 三 个 问题 都 很 简单 。 | Ba câu hỏi còn lại đều rất đơn giản.
+? 我 不 喜欢 这 个 ， 有 ___ 吗 ？ | 别的 | Tôi không thích cái này, có cái khác không?
+? 只有 我 会 ， ___ 五 个 同学 都 不 会 。 | 其他 | Chỉ mình tôi biết, năm bạn còn lại đều không biết.
+> 249
+# 37 | 4 | 突然 忽然 | Bỗng nhiên
+= 突然 | Vừa là phó từ vừa là tính từ: 很突然, 突然的事.
+- 他 的 决定 很 突然 。 | Quyết định của anh ấy rất đột ngột.
+= 忽然 | Chỉ là phó từ, đứng trước động từ.
+- 天 忽然 黑 了 。 | Trời bỗng tối sầm.
+? 这 件 事 太 ___ 了 ， 我们 都 没 想 到 。 | 突然 | Chuyện này đột ngột quá, chúng tôi không ai ngờ tới.
+! Chọn 忽然 khi chỉ cần "bỗng" trước động từ; ở chỗ đó dùng 突然 cũng đúng.
+? 发生 了 一 件 ___ 的 事 。 | 突然 | Đã xảy ra một việc đột ngột.
+> 208
+# 38 | 3 | 关心 关于 | 关心 là quan tâm; 关于 là về việc gì
+= 关心 | Động từ: để ý, chăm lo cho ai.
+- 老师 很 关心 学生 。 | Thầy cô rất quan tâm học sinh.
+= 关于 | Giới từ: nói về chủ đề gì.
+- 我 看 了 一 本 关于 中国 历史 的 书 。 | Tôi đã đọc một quyển sách về lịch sử Trung Quốc.
+? 谢谢 你 的 ___ ， 我 已经 好 了 。 | 关心 | Cảm ơn bạn đã quan tâm, tôi khỏi rồi.
+? ___ 这 个 问题 ， 我们 明天 再 说 。 | 关于 | Về vấn đề này, ngày mai chúng ta nói tiếp.
+> 205
+# 39 | 4 | 对 对于 | Với, đối với
+= 对 | Dùng được mọi chỗ: hướng tới người, sau 会, 都.
+- 他 对 我 笑 了 笑 。 | Anh ấy cười với tôi.
+= 对于 | Trang trọng, nêu đối tượng của ý kiến; không dùng cho hành động hướng tới người.
+- 对于 这 个 问题 ， 大家 有 不同 的 看法 。 | Về vấn đề này, mọi người có cách nhìn khác nhau.
+? 他 ___ 我 说 ： “ 别 着急 。 ” | 对 | Anh ấy nói với tôi: "Đừng sốt ruột."
+? ___ 学习 语言 的 人 来说 ， 多 听 很 重要 。 | 对于 | Đối với người học ngôn ngữ, nghe nhiều rất quan trọng. | 对于 关于
+# 40 | 4 | 对于 关于 | Đối với; về
+= 对于 | Nêu người hoặc vật chịu thái độ, ý kiến.
+- 对于 新 同学 ， 我们 要 多 帮助 。 | Với bạn mới, chúng ta phải giúp đỡ nhiều.
+= 关于 | Nêu phạm vi, chủ đề. Có thể đặt trước 的: 关于…的书.
+- 关于 考试 的 时间 ， 老师 还 没 说 。 | Về thời gian thi, thầy cô vẫn chưa nói.
+? 我 想 买 一 本 ___ 茶 的 书 。 | 关于 | Tôi muốn mua một quyển sách về trà.
+? 早睡早起 ___ 身体 有 好处 。 | 对于 | Ngủ sớm dậy sớm có lợi đối với sức khỏe.
+> 205 264
+# 41 | 3 | 为 为了 | Cho ai; để đạt mục đích
+= 为 | Đọc wèi: làm vì ai, cho ai.
+- 我 为|wèi 你 高兴 。 | Tôi mừng cho bạn.
+= 为了 | Mục đích, thường đứng đầu câu.
+- 为了 学 好 汉语 ， 他 每 天 听 录音 。 | Để học tốt tiếng Trung, ngày nào anh ấy cũng nghe băng.
+? ___ 身体 健康 ， 他 不 抽烟 了 。 | 为了 | Để khỏe mạnh, anh ấy bỏ thuốc lá.
+? 妈妈 ___ 我们 做 了 很 多 菜 。 | 为|wèi | Mẹ nấu rất nhiều món cho chúng tôi.
+> 52
+# 42 | 3 | 因为 为了 | Nguyên nhân; mục đích
+= 因为 | Lý do đã có: vì … nên ….
+- 因为 下雨 ， 我们 没 出去 。 | Vì trời mưa nên chúng tôi không ra ngoài.
+= 为了 | Điều muốn đạt được: để ….
+- 为了 买 房子 ， 他 努力 工作 。 | Để mua nhà, anh ấy làm việc chăm chỉ.
+? ___ 生病 ， 他 没 去 上班 。 | 因为 | Vì ốm nên anh ấy không đi làm.
+? ___ 准备 考试 ， 他 每 天 学习 到 很 晚 。 | 为了 | Để chuẩn bị thi, ngày nào anh ấy cũng học đến khuya.
+> 52
+# 43 | 4 | 根据 按照 | Căn cứ vào; làm theo
+= 根据 | Dựa vào thông tin để suy ra, kết luận.
+- 根据 天气 预报 ， 明天 会 下雪 。 | Theo dự báo thời tiết, mai sẽ có tuyết.
+= 按照 | Làm đúng theo yêu cầu, quy định, kế hoạch.
+- 请 按照 老师 的 要求 做 。 | Hãy làm theo yêu cầu của giáo viên.
+? ___ 调查 ， 百分之八十 的 人 喜欢 喝 茶 。 | 根据 | Theo khảo sát, tám mươi phần trăm số người thích uống trà.
+? 我们 必须 ___ 计划 完成 工作 。 | 按照 | Chúng ta phải hoàn thành công việc theo kế hoạch.
+> 237
+# 44 | 4 | 有名 著名 | Nổi tiếng
+= 有名 | Hay dùng khi nói, làm vị ngữ: 很有名.
+- 这 家 饭馆 很 有名 。 | Quán ăn này rất nổi tiếng.
+= 著名 | Trang trọng, thường đứng trước danh từ.
+- 他 是 一 位 著名 的 作家 。 | Ông ấy là một nhà văn nổi tiếng.
+? 这里 的 面条 特别 ___ ， 我们 去 尝尝 吧 。 | 有名 | Mì ở đây nổi tiếng lắm, mình đi ăn thử đi.
+? 李白 是 中国 古代 ___ 诗人 。 | 著名 | Lý Bạch là nhà thơ nổi tiếng thời cổ của Trung Quốc.
+# 45 | 4 | 参加 参观 | Tham gia; tham quan
+= 参加 | Vào một nhóm, dự một hoạt động.
+- 我 要 参加 汉语 考试 。 | Tôi sắp dự thi tiếng Trung.
+= 参观 | Đến nơi nào để xem.
+- 我们 参观 了 博物馆 。 | Chúng tôi đã tham quan bảo tàng.
+? 周末 你 来 ___ 我 的 生日 晚会 吧 。 | 参加 | Cuối tuần bạn đến dự tiệc sinh nhật tôi nhé.
+? 欢迎 你们 来 ___ 我们 学校 。 | 参观 | Chào mừng các bạn đến tham quan trường chúng tôi.
+# 46 | 3 | 发现 发生 | Phát hiện; xảy ra
+= 发现 | Người nhận ra điều trước đó chưa biết.
+- 我 发现 手机 不 见 了 。 | Tôi phát hiện mất điện thoại.
+= 发生 | Sự việc xảy ra.
+- 前面 发生 了 什么 事 ？ | Phía trước xảy ra chuyện gì thế?
+? 昨天 这里 ___ 了 一 件 大事 。 | 发生 | Hôm qua ở đây xảy ra một việc lớn.
+? 他 ___ 自己 走 错 了 路 。 | 发现 | Anh ấy phát hiện mình đi nhầm đường.
+# 47 | 3 | 知道 认识 了解 | Biết, quen, hiểu rõ
+= 知道 | Biết một thông tin.
+- 我 知道 他 的 名字 。 | Tôi biết tên anh ấy.
+= 认识 | Quen một người, nhận ra chữ, đường.
+- 我 不 认识 这 个 字 。 | Tôi không biết chữ này.
+= 了解 | Hiểu rõ, biết kỹ. Có thể nói 很了解.
+- 我 很 了解 他 的 性格 。 | Tôi rất hiểu tính anh ấy.
+? 很 高兴 ___ 你 。 | 认识 | Rất vui được quen bạn.
+? 你 ___ 火车 几 点 开 吗 ？ | 知道 | Bạn có biết mấy giờ tàu chạy không?
+? 我们 是 老 朋友 ， 我 非常 ___ 他 。 | 了解 | Chúng tôi là bạn lâu năm, tôi rất hiểu anh ấy.
+# 48 | 4 | 了解 理解 | Biết rõ; thông cảm, hiểu nghĩa
+= 了解 | Biết nhiều về người, tình hình; cũng là "tìm hiểu".
+- 我 想 了解 一下 中国 的 文化 。 | Tôi muốn tìm hiểu văn hóa Trung Quốc.
+= 理解 | Hiểu ý nghĩa, lý do bên trong; thông cảm.
+- 我 能 理解 你 的 心情 。 | Tôi có thể hiểu tâm trạng của bạn.
+? 先 去 ___ 一下 情况 ， 再 做 决定 。 | 了解 | Đi tìm hiểu tình hình trước rồi hẵng quyết định.
+? 这 句 话 的 意思 我 不 太 ___ 。 | 理解 | Tôi không hiểu lắm ý câu này.
+# 49 | 3 | 变 变化 变成 | Thay đổi thế nào, sự thay đổi, trở thành gì
+= 变 | Động từ, thường kèm tính từ: 变冷了.
+- 天气 变 冷 了 。 | Thời tiết trở lạnh rồi.
+= 变化 | Thường là danh từ: có thay đổi.
+- 这 几 年 城市 变化 很 大 。 | Mấy năm nay thành phố thay đổi nhiều.
+= 变成 | Trở thành, sau nó là danh từ.
+- 冰 变成 了 水 。 | Đá tan thành nước.
+? 他 的 脸 ___ 红 了 。 | 变 | Mặt anh ấy đỏ lên.
+? 家乡 有 了 很 大 的 ___ 。 | 变化 | Quê hương có thay đổi rất lớn.
+? 丑小鸭 ___ 了 天鹅 。 | 变成 | Vịt con xấu xí biến thành thiên nga.
+# 50 | 3 | 遍 次 | Lượt từ đầu đến cuối; lần
+= 遍 | Làm trọn từ đầu đến cuối: đọc, nghe, xem, nói.
+- 这 本 书 我 看 了 两 遍 。 | Quyển sách này tôi đọc hai lượt.
+= 次 | Đếm số lần, không cần trọn vẹn.
+- 我 去 过 三 次 北京 。 | Tôi đã đến Bắc Kinh ba lần.
+? 我 没 听 懂 ， 请 从头 再 说 一 ___ 。 | 遍 | Tôi chưa hiểu, xin nói lại từ đầu.
+? 这 是 我 第一 ___ 坐 飞机 。 | 次 | Đây là lần đầu tôi đi máy bay.
+> 36
+# 51 | 3 | 一直 总是 | Liên tục; lần nào cũng
+= 一直 | Không ngừng trong một khoảng thời gian; đi thẳng.
+- 雨 一直 下 到 晚上 。 | Mưa liên tục đến tối.
+= 总是 | Lần nào cũng thế, thành thói quen.
+- 他 总是 迟到 。 | Anh ấy lúc nào cũng đến muộn.
+? ___ 往 前 走 ， 就 到 了 。 | 一直 | Đi thẳng về phía trước là đến.
+? 她 每 次 见 到 我 ___ 笑 着 说 “ 你好 ” 。 | 总是 | Lần nào gặp tôi cô ấy cũng cười nói "xin chào".
+> 161
+# 52 | 3 | 几乎 差不多 | Gần như; xấp xỉ, gần giống
+= 几乎 | Phó từ: gần như hoàn toàn, suýt nữa.
+- 他 几乎 每 天 都 加班 。 | Gần như ngày nào anh ấy cũng tăng ca.
+= 差不多 | Có thể làm vị ngữ: gần giống nhau; hoặc khoảng chừng số lượng.
+- 他们 俩 的 个子 差不多 。 | Hai người họ cao gần bằng nhau.
+? 这 两 件 衣服 的 价格 ___ 。 | 差不多 | Giá hai cái áo này xấp xỉ nhau.
+? 这里 ___ 没有 人 认识 他 。 | 几乎 | Ở đây gần như không ai quen anh ấy.
+> 184
+# 53 | 3 | 能 可以 | Đều là "có thể"
+= 能 | Có khả năng làm: sức, thời gian, điều kiện.
+- 他 一 分钟 能 打 一百 个 字 。 | Một phút anh ấy gõ được một trăm chữ.
+= 可以 | Được phép, hoặc gợi ý. Có thể đứng một mình trả lời "được".
+- 我 可以 坐 这儿 吗 ？ | Tôi ngồi đây được không?
+? 你 可真 ___ 吃 ， 一下子 吃 了 五 碗 ！ | 能 | Bạn ăn khỏe thật, một lèo năm bát!
+? 这 本 书 很 有意思 ， 你 ___ 看看 。 | 可以 | Quyển này rất hay, bạn có thể đọc thử.
+! Xin phép thì 能 và 可以 đều được; khen làm giỏi, ăn khỏe thì chỉ dùng 能.
+> 531
+# 54 | 3 | 应该 需要 | Nên; cần
+= 应该 | Nên làm vì hợp lẽ; hoặc đoán: chắc là.
+- 你 应该 早点儿 睡觉 。 | Bạn nên ngủ sớm hơn.
+= 需要 | Cần có vật gì hoặc làm gì; đứng trước được danh từ.
+- 我 需要 你 的 帮助 。 | Tôi cần bạn giúp.
+? 做 蛋糕 ___ 鸡蛋 和 牛奶 。 | 需要 | Làm bánh ngọt cần trứng và sữa.
+? 他 是 你 的 朋友 ， 你 不 ___ 骗 他 。 | 应该 | Anh ấy là bạn của bạn, bạn không nên lừa anh ấy.
+# 55 | 5 | 往 向 朝 | Hướng về đâu
+= 往 | Hướng di chuyển: 往前走, 往东.
+- 往 右 拐 就 是 银行 。 | Rẽ phải là ngân hàng.
+= 向 | Hướng tới người hoặc nơi; đi với việc trừu tượng: 向他学习.
+- 我们 要 向 他 学习 。 | Chúng ta phải học tập anh ấy.
+= 朝 | Mặt quay về phía nào, hoặc cử chỉ về phía ai.
+- 这 个 房间 的 窗户 朝 南 。 | Cửa sổ phòng này quay về hướng nam.
+? 请 ___ 你 爸爸 问好 。 | 向 | Cho tôi gửi lời hỏi thăm bố bạn.
+? 大门 ___ 东 开 着 。 | 朝 | Cổng chính mở về hướng đông.
+? 别 ___ 地上 扔 垃圾 。 | 往 | Đừng vứt rác xuống đất.
+> 171 321
+# 56 | 3 | 会 可能 | Sẽ; có thể xảy ra
+= 会 | Người nói khá tin việc sẽ xảy ra, cuối câu hay có 的.
+- 放心 吧 ， 他 会 来 的 。 | Yên tâm đi, anh ấy sẽ đến.
+= 可能 | Đoán, chưa chắc. Có thể làm tính từ, danh từ: 不可能.
+- 他 可能 忘 了 。 | Có lẽ anh ấy quên rồi.
+? 这 是 不 ___ 的 事 ！ | 可能 | Đây là việc không thể nào!
+? 努力 学习 ， 你 一定 ___ 成功 的 。 | 会 | Chăm chỉ học, bạn nhất định sẽ thành công.
+# 57 | 3 | 又 也 | Lại; cũng
+= 又 | Cùng một việc lặp lại, hoặc thêm một tính chất: 又…又….
+- 他 又 高 又 瘦 。 | Anh ấy vừa cao vừa gầy.
+= 也 | Người khác, vật khác cũng giống như vậy.
+- 妹妹 也 很 高 。 | Em gái cũng rất cao.
+? 我 是 学生 ， 我 弟弟 ___ 是 学生 。 | 也 | Tôi là học sinh, em trai tôi cũng là học sinh.
+? 你 怎么 ___ 忘 带 钥匙 了 ？ | 又 | Sao bạn lại quên mang chìa khóa nữa rồi?
+# 58 | 3 | 更 再 | Hơn nữa; thêm nữa
+= 更 | So sánh hai mức: cái này hơn cái kia.
+- 今天 比 昨天 更 冷 。 | Hôm nay lạnh hơn hôm qua.
+= 再 | Tăng thêm so với hiện tại, thường đi với 一点儿.
+- 请 再 大 声 一点儿 。 | Xin nói to thêm một chút.
+? 你 能 ___ 便宜 一点儿 吗 ？ | 再 | Bạn bớt thêm chút nữa được không?
+? 哥哥 很 高 ， 弟弟 比 他 ___ 高 。 | 更 | Anh trai cao, em trai còn cao hơn.
+# 59 | 3 | 只 就 | Chỉ
+= 只 | Chỉ, đứng trước động từ, không đứng đầu câu trước danh từ.
+- 我 只 喝 水 。 | Tôi chỉ uống nước.
+= 就 | Khi nghĩa là "chỉ", có thể đứng trước người, vật: 就他一个人.
+- 就 他 一 个 人 没 来 。 | Chỉ mình anh ấy không đến.
+? 今天 ___ 我 一 个 人 在 家 。 | 就 | Hôm nay chỉ có mình tôi ở nhà.
+? 不 ___ 我 一 个 人 这么 想 。 | 只 | Không chỉ mình tôi nghĩ thế.
+# 60 | 3 | 最后 终于 | Cuối cùng
+= 最后 | Vị trí hoặc bước cuối, vui buồn đều dùng được.
+- 最后 一 个 人 请 关 灯 。 | Người cuối cùng xin tắt đèn.
+= 终于 | Sau thời gian dài, điều mong đợi đã đến.
+- 我 终于 找 到 工作 了 。 | Cuối cùng tôi cũng tìm được việc.
+? 等 了 三 年 ， 他 ___ 回来 了 。 | 终于 | Đợi ba năm, cuối cùng anh ấy cũng về.
+? 先 洗 菜 ， 再 切 ， ___ 放 盐 。 | 最后 | Rửa rau trước, rồi thái, cuối cùng cho muối.
+> 207
+# 61 | 4 | 经过 通过 | Đi qua; nhờ vào
+= 经过 | Đi ngang một nơi, hoặc trải qua một quá trình.
+- 我 每 天 上班 都 经过 那 家 书店 。 | Ngày nào đi làm tôi cũng đi qua hiệu sách đó.
+= 通过 | Nhờ một cách thức, một người; hoặc thi đỗ.
+- 他 通过 了 汉语 考试 。 | Anh ấy đã đỗ kỳ thi tiếng Trung.
+? 我 是 ___ 朋友 认识 他 的 。 | 通过 | Tôi quen anh ấy qua bạn bè.
+? 这 路 车 ___ 火车站 吗 ？ | 经过 | Tuyến xe này có đi qua ga tàu không?
+> 194
+# 62 | 3 | 变得 觉得 | Trở nên; cảm thấy
+= 变得 | Sự thay đổi về tính chất: 变得 + tính từ.
+- 他 变得 更 自信 了 。 | Anh ấy trở nên tự tin hơn.
+= 觉得 | Cảm nhận của người nói.
+- 我 觉得 他 很 自信 。 | Tôi thấy anh ấy rất tự tin.
+? 有 了 地铁 ， 上班 ___ 很 方便 。 | 变得 | Có tàu điện ngầm, đi làm trở nên thuận tiện.
+? 你 ___ 这 部 电影 怎么样 ？ | 觉得 | Bạn thấy bộ phim này thế nào?
+# 63 | 3 | 离开 出发 | Rời khỏi; lên đường
+= 离开 | Rời một nơi, một người. Có tân ngữ: 离开北京.
+- 他 离开 家乡 十 年 了 。 | Anh ấy xa quê mười năm rồi.
+= 出发 | Bắt đầu chuyến đi. Không có tân ngữ, muốn nói nơi thì dùng 从…出发.
+- 我们 明天 早上 六 点 出发 。 | Sáu giờ sáng mai chúng ta xuất phát.
+? 我们 从 学校 ___ ， 走路 去 公园 。 | 出发 | Chúng ta xuất phát từ trường, đi bộ đến công viên.
+? 大学 毕业 以后 ， 她 就 ___ 了 北京 。 | 离开 | Tốt nghiệp đại học xong, cô ấy rời Bắc Kinh.
+# 64 | 3 | 照顾 关心 | Chăm sóc; quan tâm
+= 照顾 | Làm việc cụ thể để lo cho ai.
+- 护士 照顾 病人 。 | Y tá chăm sóc bệnh nhân.
+= 关心 | Để tâm, lo nghĩ đến ai hoặc việc gì.
+- 大家 都 很 关心 这 件 事 。 | Mọi người đều rất quan tâm việc này.
+? 妈妈 住院 了 ， 我 要 去 医院 ___ 她 。 | 照顾 | Mẹ nằm viện, tôi phải vào viện chăm mẹ.
+? 他 只 ___ 比赛 的 结果 。 | 关心 | Anh ấy chỉ quan tâm kết quả trận đấu.
+# 65 | 3 | 习惯 爱好 | Thói quen; sở thích
+= 习惯 | Việc làm nhiều thành quen, hoặc "quen với".
+- 我 已经 习惯 这里 的 天气 了 。 | Tôi đã quen thời tiết ở đây.
+= 爱好 | Việc mình thích làm lúc rảnh.
+- 我 的 爱好 是 画画儿 。 | Sở thích của tôi là vẽ.
+? 他 有 早睡早起 的 ___ 。 | 习惯 | Anh ấy có thói quen ngủ sớm dậy sớm.
+? 你 有 什么 ___ ？ — 我 喜欢 音乐 。 | 爱好 | Bạn có sở thích gì? – Tôi thích âm nhạc.
+# 66 | 4 | 相同 一样 | Giống nhau
+= 相同 | Trang trọng, đứng được trước danh từ: 相同的看法.
+- 我们 有 相同 的 爱好 。 | Chúng tôi có cùng sở thích.
+= 一样 | Dùng để so sánh: A 跟 B 一样 (+ tính từ).
+- 我 跟 哥哥 一样 高 。 | Tôi cao bằng anh trai.
+? 今天 跟 昨天 ___ 热 。 | 一样 | Hôm nay nóng như hôm qua.
+? 姐姐 和 我 都 爱 唱歌 ， 我们 有 ___ 的 爱好 。 | 相同 | Chị và tôi đều thích hát, chúng tôi có cùng sở thích. | 相同 相信 相反
+! Trước tính từ (高, 热, 贵) chỉ dùng 一样; trước 的 + danh từ thì cả hai đều được.
+# 67 | 4 | 不得不 必须 | Đành phải; phải
+= 不得不 | Không muốn nhưng hết cách.
+- 车 坏 了 ， 我 不得不 走路 回家 。 | Xe hỏng, tôi đành phải đi bộ về nhà.
+= 必须 | Bắt buộc theo quy định, theo lẽ phải.
+- 考试 的 时候 必须 关 手机 。 | Lúc thi phải tắt điện thoại.
+? 没有 公共 汽车 了 ， 他 ___ 打车 回家 。 | 不得不 | Hết xe buýt, anh ấy đành phải gọi taxi về.
+? 进 这里 ___ 出示 证件 ， 这 是 规定 。 | 必须 | Vào đây phải xuất trình giấy tờ, đây là quy định.
+> 301
+# 68 | 4 | 从来 一直 | Từ trước đến nay; liên tục
+= 从来 | Từ trước đến giờ, thường đi với 不, 没.
+- 我 从来 没 见 过 雪 。 | Tôi chưa bao giờ thấy tuyết.
+= 一直 | Liên tục từ mốc nào đó đến mốc nào đó.
+- 我 一直 在 等 你 的 消息 。 | Tôi vẫn luôn đợi tin bạn.
+? 这样 的 事 ， 我 ___ 没 听说 过 。 | 从来 | Chuyện như thế tôi chưa từng nghe bao giờ.
+? 从 早上 到 现在 ， 他 ___ 在 开会 。 | 一直 | Từ sáng đến giờ anh ấy họp suốt.
+> 161
+# 69 | 4 | 本来 原来 | Vốn dĩ; hóa ra
+= 本来 | Lúc đầu định thế, nay khác rồi; hoặc lẽ ra phải thế.
+- 我 本来 想 去 ， 可是 生病 了 。 | Tôi vốn định đi, nhưng lại bị ốm.
+= 原来 | Bây giờ mới biết: hóa ra. Cũng là "cũ, trước kia": 原来的地方.
+- 原来 你 就 是 王|Wáng 老师 ！ | Hóa ra thầy chính là thầy Vương!
+? 我 说 房间 怎么 这么 冷 ， ___ 窗户 没 关 。 | 原来 | Bảo sao phòng lạnh thế, hóa ra cửa sổ chưa đóng.
+? 这 件 事 ___ 就 应该 告诉 他 。 | 本来 | Việc này lẽ ra phải nói cho anh ấy.
+> 211
+# 70 | 4 | 却 但是 | Đều là "nhưng", đứng khác chỗ
+= 却 | Phó từ, đứng sau chủ ngữ của vế hai.
+- 大家 都 走 了 ， 他 却 没 走 。 | Mọi người đi hết, anh ấy lại không đi.
+= 但是 | Liên từ, đứng đầu vế hai, trước chủ ngữ.
+- 虽然 下雨 ， 但是 我 还 要 去 。 | Tuy trời mưa nhưng tôi vẫn phải đi.
+? 我 很 想 去 ， ___ 没有 时间 。 | 但是 | Tôi rất muốn đi nhưng không có thời gian.
+? 外面 很 冷 ， 他 ___ 只 穿 一 件 衬衫 。 | 却 | Ngoài trời rất lạnh, anh ấy lại chỉ mặc một chiếc sơ mi.
+# 71 | 4 | 不但 不管 | Không những; bất kể
+= 不但 | Đi với 而且: không những … mà còn ….
+- 他 不但 会 唱歌 ， 而且 会 跳舞 。 | Anh ấy không những biết hát mà còn biết múa.
+= 不管 | Đi với 都, 也; sau nó phải có từ để hỏi hoặc hai khả năng.
+- 不管 天气 怎么样 ， 他 都 去 跑步 。 | Bất kể thời tiết thế nào, anh ấy đều chạy bộ.
+? ___ 多 忙 ， 他 都 给 家里 打 电话 。 | 不管 | Dù bận đến đâu, anh ấy cũng gọi điện về nhà.
+? 这 家 店 ___ 便宜 ， 而且 质量 很 好 。 | 不但 | Cửa hàng này không những rẻ mà chất lượng còn tốt.
+# 72 | 4 | 不管 尽管 | Bất kể; mặc dù
+= 不管 | Điều kiện nào cũng vậy, đi với 都. Sau nó là câu có tính chất hỏi.
+- 不管 谁 来 ， 我们 都 欢迎 。 | Bất kể ai đến, chúng tôi đều hoan nghênh.
+= 尽管 | Mặc dù, nêu một sự thật, đi với 但是, 还是.
+- 尽管 很 累 ， 他 还是 坚持 工作 。 | Mặc dù rất mệt, anh ấy vẫn tiếp tục làm việc.
+? ___ 他 没 说 ， 但是 我 知道 他 很 难过 。 | 尽管 | Dù anh ấy không nói, tôi biết anh ấy rất buồn.
+? ___ 你 去 不 去 ， 我 都 要 去 。 | 不管 | Dù bạn đi hay không, tôi vẫn đi.
+# 73 | 4 | 即使 既然 | Dù cho; đã … thì
+= 即使 | Giả thiết, đi với 也: dù … cũng ….
+- 即使 下 大雨 ， 我 也 要 去 。 | Dù mưa to tôi cũng phải đi.
+= 既然 | Sự việc đã thế, đi với 就: đã … thì ….
+- 既然 你 累 了 ， 就 休息 吧 。 | Đã mệt rồi thì bạn nghỉ đi.
+? ___ 大家 都 同意 ， 就 这样 决定 吧 。 | 既然 | Mọi người đã đồng ý thì quyết định thế nhé.
+? ___ 失败 了 ， 也 没 关系 。 | 即使 | Dù có thất bại cũng không sao.
+# 74 | 4 | 只要 只有 | Chỉ cần; chỉ có
+= 只要 | Điều kiện đủ, đi với 就.
+- 只要 努力 ， 就 会 有 进步 。 | Chỉ cần cố gắng là sẽ tiến bộ.
+= 只有 | Điều kiện duy nhất, đi với 才.
+- 只有 努力 ， 才 会 成功 。 | Chỉ có cố gắng mới thành công.
+? ___ 你 喜欢 ， 我 就 买 给 你 。 | 只要 | Chỉ cần bạn thích, tôi sẽ mua cho bạn.
+? ___ 他 才 能 解决 这 个 问题 。 | 只有 | Chỉ có anh ấy mới giải quyết được vấn đề này.
+> 49
+# 75 | 4 | 由 被 | Do ai làm; bị
+= 由 | Nêu người chịu trách nhiệm làm. Không có ý bị động xấu.
+- 这 次 会议 由 王|Wáng 经理 负责 。 | Cuộc họp lần này do giám đốc Vương phụ trách.
+= 被 | Câu bị động: chủ ngữ chịu tác động, sau động từ cần kết quả.
+- 我 的 自行车 被 弟弟 弄 坏 了 。 | Xe đạp của tôi bị em trai làm hỏng.
+? 我 的 钱包 ___ 小偷 偷 走 了 。 | 被 | Ví của tôi bị kẻ trộm lấy mất.
+? 晚会 ___ 她 来 主持 。 | 由 | Buổi tiệc do cô ấy dẫn chương trình.
+# 76 | 5 | 从 自从 | Từ
+= 从 | Từ thời gian hoặc nơi nào, dùng cho mọi lúc.
+- 从 明天 开始 ， 我 要 早起 。 | Từ mai tôi sẽ dậy sớm.
+= 自从 | Từ một mốc trong quá khứ đến nay, thường có 以后.
+- 自从 搬家 以后 ， 我们 很 少 见面 。 | Từ khi chuyển nhà, chúng tôi ít gặp nhau.
+? ___ 下 个 月 起 ， 票价 会 上涨 。 | 从 | Từ tháng sau giá vé sẽ tăng.
+? ___ 有 了 孩子 ， 她 就 没 出去 旅游 过 。 | 自从 | Từ khi có con, cô ấy chưa đi du lịch lần nào.
+# 77 | 6 | 关于 至于 | Về; còn về
+= 关于 | Mở ra chủ đề chính.
+- 关于 这 次 旅行 ， 我 有 一 个 建议 。 | Về chuyến đi này, tôi có một đề nghị.
+= 至于 | Chuyển sang chủ đề khác liên quan: còn về ….
+- 我 只 知道 他 走 了 ， 至于 去 哪儿 ， 我 不 清楚 。 | Tôi chỉ biết anh ấy đi rồi, còn đi đâu thì tôi không rõ.
+? 我们 先 定 时间 ， ___ 地点 ， 以后 再 说 。 | 至于 | Chúng ta định thời gian trước, còn địa điểm để sau nói.
+? 这 是 一 部 ___ 友谊 的 电影 。 | 关于 | Đây là bộ phim về tình bạn.
+> 205 322
+# 78 | 4 | 比较 稍微 | Khá là; hơi
+= 比较 | Mức tương đối, đứng thẳng trước tính từ.
+- 这 个 问题 比较 复杂 。 | Vấn đề này khá phức tạp.
+= 稍微 | Hơi, câu phải có 一点儿, 一下, 有点儿.
+- 汤 稍微 有点儿 咸 。 | Canh hơi mặn một chút.
+? 请 ___ 等 一下 。 | 稍微 | Xin đợi một chút.
+? 住 在 这里 ___ 方便 。 | 比较 | Sống ở đây khá thuận tiện.
+> 206 667
+# 79 | 4 | 受到 收到 | Chịu, được; nhận được
+= 受到 | Nhận điều trừu tượng: ảnh hưởng, khen, phê bình.
+- 他 受到 了 老师 的 表扬 。 | Anh ấy được thầy cô khen.
+= 收到 | Nhận đồ vật, tin nhắn, thư.
+- 我 收到 了 你 的 礼物 。 | Tôi đã nhận được quà của bạn.
+? 你 ___ 我 发 的 邮件 了 吗 ？ | 收到 | Bạn nhận được email tôi gửi chưa?
+? 航班 ___ 天气 的 影响 ， 晚点 了 。 | 受到 | Chuyến bay bị ảnh hưởng của thời tiết nên trễ giờ.
+# 80 | 4 | 产生 发生 | Nảy sinh; xảy ra
+= 产生 | Từ cái có sẵn sinh ra điều trừu tượng: hứng thú, ảnh hưởng.
+- 他 对 历史 产生 了 兴趣 。 | Anh ấy nảy sinh hứng thú với lịch sử.
+= 发生 | Sự kiện, tai nạn, thay đổi xảy ra.
+- 路上 发生 了 交通 事故 。 | Trên đường xảy ra tai nạn giao thông.
+? 地震 ___ 在 晚上 。 | 发生 | Động đất xảy ra vào ban đêm.
+? 学 了 一 年 ， 他 对 汉字 ___ 了 感情 。 | 产生 | Học một năm, anh ấy nảy sinh tình cảm với chữ Hán.
+# 81 | 4 | 保护 保证 | Bảo vệ; bảo đảm
+= 保护 | Giữ cho khỏi bị hại.
+- 我们 要 保护 环境 。 | Chúng ta phải bảo vệ môi trường.
+= 保证 | Hứa chắc, bảo đảm sẽ làm được.
+- 我 保证 不 再 迟到 。 | Tôi hứa không đi muộn nữa.
+? 我 ___ 按时 完成 任务 。 | 保证 | Tôi bảo đảm hoàn thành nhiệm vụ đúng hạn.
+? 戴 帽子 可以 ___ 皮肤 。 | 保护 | Đội mũ có thể bảo vệ da.
+# 82 | 5 | 情况 情景 | Tình hình; cảnh tượng
+= 情况 | Tình hình của người, việc.
+- 请 介绍 一下 公司 的 情况 。 | Xin giới thiệu tình hình công ty.
+= 情景 | Cảnh cụ thể nhớ lại hoặc nhìn thấy.
+- 我 还 记得 我们 第一 次 见面 的 情景 。 | Tôi vẫn nhớ cảnh chúng tôi gặp nhau lần đầu.
+? 病人 的 ___ 怎么样 了 ？ | 情况 | Tình hình bệnh nhân thế nào rồi?
+? 看 到 这 感人 的 ___ ， 大家 都 哭 了 。 | 情景 | Thấy cảnh cảm động này, mọi người đều khóc.
+# 83 | 4 | 经验 经历 | Kinh nghiệm; trải nghiệm
+= 经验 | Kiến thức, kỹ năng rút ra từ việc đã làm.
+- 王|Wáng 老师 有 二十 年 的 教学 经验 。 | Thầy Vương có hai mươi năm kinh nghiệm dạy học.
+= 经历 | Việc đã trải qua; cũng là động từ "trải qua".
+- 那 次 旅行 是 一 次 难忘 的 经历 。 | Chuyến đi đó là một trải nghiệm khó quên.
+? 他 ___ 过 很 多 困难 。 | 经历 | Anh ấy đã trải qua nhiều khó khăn.
+? 我 刚 毕业 ， 没有 工作 ___ 。 | 经验 | Tôi mới tốt nghiệp, chưa có kinh nghiệm làm việc.
+# 84 | 4 | 严重 严格 | Nghiêm trọng; nghiêm khắc
+= 严重 | Mức độ nặng của bệnh, vấn đề, hậu quả.
+- 他 的 病 很 严重 。 | Bệnh của anh ấy rất nặng.
+= 严格 | Yêu cầu chặt chẽ, không dễ dãi.
+- 老师 对 我们 很 严格 。 | Thầy cô rất nghiêm với chúng tôi.
+? 这里 的 空气 污染 很 ___ 。 | 严重 | Ô nhiễm không khí ở đây rất nặng.
+? 公司 有 ___ 的 规定 。 | 严格 | Công ty có quy định chặt chẽ.
+# 85 | 4 | 适合 合适 | Hợp với; vừa, phù hợp
+= 适合 | Động từ, có tân ngữ: 适合你.
+- 这 个 颜色 很 适合 你 。 | Màu này rất hợp với bạn.
+= 合适 | Tính từ, không có tân ngữ.
+- 这 双 鞋 大小 正 合适 。 | Đôi giày này cỡ vừa đúng.
+? 这 种 工作 不 ___ 我 。 | 适合 | Công việc này không hợp với tôi.
+? 现在 说 这 件 事 不 太 ___ 。 | 合适 | Bây giờ nói chuyện này không thích hợp lắm.
+# 86 | 4 | 熟悉 认识 | Quen thuộc, nắm rõ; quen biết
+= 熟悉 | Biết rất kỹ vì gặp nhiều.
+- 我 对 这 个 城市 很 熟悉 。 | Tôi rất quen thuộc thành phố này.
+= 认识 | Biết là ai, đã từng gặp, chưa chắc thân.
+- 我们 是 去年 认识 的 。 | Chúng tôi quen nhau năm ngoái.
+? 他 刚 来 ， 还 不 ___ 这里 的 环境 。 | 熟悉 | Anh ấy mới đến, chưa quen môi trường ở đây.
+? 你们 两 个 是 怎么 ___ 的 ？ | 认识 | Hai bạn quen nhau thế nào?
+# 87 | 4 | 复杂 困难 | Phức tạp; khó khăn
+= 复杂 | Nhiều phần rối vào nhau, khó hiểu.
+- 这 个 句子 太 复杂 了 。 | Câu này phức tạp quá.
+= 困难 | Điều cản trở, hoàn cảnh khó. Là danh từ hoặc tính từ.
+- 遇到 困难 不要 怕 。 | Gặp khó khăn đừng sợ.
+? 他 家 生活 很 ___ ， 我们 应该 帮助 他 。 | 困难 | Nhà anh ấy sống rất khó khăn, chúng ta nên giúp.
+? 这 件 事情 的 关系 很 ___ ， 一下子 说 不 清楚 。 | 复杂 | Quan hệ trong việc này rất phức tạp, không nói rõ ngay được.
+# 88 | 4 | 提高 增加 | Nâng cao; tăng thêm
+= 提高 | Mức độ, trình độ cao lên: 水平, 能力, 质量.
+- 他 的 汉语 水平 提高 了 很 多 。 | Trình độ tiếng Trung của anh ấy nâng lên nhiều.
+= 增加 | Số lượng nhiều lên: 人数, 收入.
+- 学生 人数 增加 了 一 倍 。 | Số học sinh tăng gấp đôi.
+? 多 读 书 能 ___ 阅读 能力 。 | 提高 | Đọc nhiều sách nâng cao năng lực đọc.
+? 今年 公司 ___ 了 二十 个 新 职员 。 | 增加 | Năm nay công ty tăng thêm hai mươi nhân viên mới.
+# 89 | 4 | 降低 减少 | Hạ thấp; giảm bớt
+= 降低 | Mức độ thấp xuống: 价格, 温度, 标准.
+- 商店 降低 了 价格 。 | Cửa hàng đã hạ giá.
+= 减少 | Số lượng ít đi.
+- 我们 要 减少 垃圾 。 | Chúng ta phải giảm rác thải.
+? 晚上 气温 会 ___ 五 度 。 | 降低 | Ban đêm nhiệt độ sẽ giảm năm độ.
+? 上 个 月 游客 ___ 了 一半 。 | 减少 | Tháng trước khách du lịch giảm một nửa.
+# 90 | 4 | 完成 结束 | Hoàn thành; kết thúc
+= 完成 | Làm xong việc được giao, có tân ngữ.
+- 我 完成 了 今天 的 作业 。 | Tôi đã làm xong bài tập hôm nay.
+= 结束 | Hết, không còn tiếp tục.
+- 会议 下午 四 点 结束 。 | Cuộc họp kết thúc lúc bốn giờ chiều.
+? 比赛 ___ 以后 ， 我们 去 吃饭 吧 。 | 结束 | Trận đấu kết thúc rồi mình đi ăn nhé.
+? 他 用 两 天 ___ 了 这 篇 文章 。 | 完成 | Anh ấy hoàn thành bài viết này trong hai ngày.
+# 91 | 4 | 按时 及时 | Đúng giờ; kịp thời
+= 按时 | Theo thời gian đã định.
+- 请 按时 吃 药 。 | Hãy uống thuốc đúng giờ.
+= 及时 | Đúng lúc cần, không chậm trễ.
+- 医生 来 得 很 及时 。 | Bác sĩ đến rất kịp thời.
+? 发现 问题 要 ___ 解决 。 | 及时 | Phát hiện vấn đề phải giải quyết kịp thời.
+? 图书馆 的 书 要 ___ 还 。 | 按时 | Sách thư viện phải trả đúng hạn.
+# 92 | 4 | 准时 按时 | Đúng giờ
+= 准时 | Tính từ: đúng giờ, không sai phút. Nói được 很准时.
+- 火车 准时 到 了 。 | Tàu đến đúng giờ.
+= 按时 | Phó từ, chỉ đứng trước động từ, trong thời hạn quy định.
+- 他 每 个 月 按时 交 房租 。 | Tháng nào anh ấy cũng nộp tiền nhà đúng hạn.
+? 他 上班 一直 很 ___ 。 | 准时 | Anh ấy đi làm luôn rất đúng giờ.
+? 作业 要 ___ 交 给 老师 ， 不 能 晚 一 天 。 | 按时 | Bài tập phải nộp cho thầy cô đúng hạn, không được muộn một ngày. | 按时 平时
+# 93 | 4 | 偶尔 有时候 | Họa hoằn; có lúc
+= 偶尔 | Rất ít khi.
+- 我 不 爱 喝 酒 ， 只 是 偶尔 喝 一点儿 。 | Tôi không thích uống rượu, họa hoằn mới uống một ít.
+= 有时候 | Có lúc thế này, có lúc thế khác.
+- 他 有时候 坐 地铁 ， 有时候 骑车 。 | Anh ấy có lúc đi tàu điện ngầm, có lúc đạp xe.
+? 周末 我 ___ 看 书 ， ___ 运动 。 | 有时候 | Cuối tuần tôi lúc thì đọc sách, lúc thì tập thể thao.
+? 他 几乎 不 上网 ， 只 ___ 看看 新闻 。 | 偶尔 | Anh ấy gần như không lên mạng, họa hoằn mới xem tin tức.
+# 94 | 4 | 到底 终于 | Rốt cuộc; cuối cùng cũng
+= 到底 | Hỏi dồn cho ra câu trả lời, dùng trong câu hỏi.
+- 你 到底 去 不 去 ？ | Rốt cuộc bạn có đi không?
+= 终于 | Kết quả mong đợi đã có, dùng trong câu kể.
+- 考试 终于 结束 了 。 | Cuối cùng cũng thi xong.
+? 这 ___ 是 怎么 回事 ？ | 到底 | Rốt cuộc chuyện này là thế nào?
+? 雨 ___ 停 了 ， 我们 走 吧 。 | 终于 | Cuối cùng cũng tạnh mưa, mình đi thôi.
+> 207 220
+# 95 | 6 | 故意 特意 | Cố tình; dành riêng
+= 故意 | Biết là không nên mà vẫn làm.
+- 对不起 ， 我 不 是 故意 的 。 | Xin lỗi, tôi không cố ý.
+= 特意 | Làm riêng cho ai, có ý tốt.
+- 这 是 妈妈 特意 为 你 做 的 。 | Món này mẹ làm riêng cho bạn.
+? 他 ___ 把 水 倒 在 我 的 书 上 。 | 故意 | Nó cố tình đổ nước lên sách của tôi.
+? 听说 你 病 了 ， 我 ___ 来 看看 你 。 | 特意 | Nghe nói bạn ốm, tôi đến riêng để thăm bạn.
+> 670
+# 96 | 4 | 恐怕 可能 | E rằng; có thể
+= 恐怕 | Đoán điều không hay, có ý lo.
+- 恐怕 要 下雨 了 。 | E là sắp mưa rồi.
+= 可能 | Đoán trung tính, tốt xấu đều được.
+- 他 可能 在 图书馆 。 | Có thể anh ấy ở thư viện.
+? 路上 堵车 ， 我 ___ 会 迟到 。 | 恐怕 | Đường tắc, e là tôi sẽ đến muộn. | 恐怕 果然
+? 这 是 完全 ___ 的 。 | 可能 | Điều này hoàn toàn có thể.
+> 217
+# 97 | 5 | 竟然 果然 | Không ngờ; quả nhiên
+= 竟然 | Trái với dự đoán.
+- 这么 简单 的 题 ， 他 竟然 做 错 了 。 | Câu dễ thế mà anh ấy lại làm sai.
+= 果然 | Đúng như dự đoán.
+- 天气 预报 说 会 下雪 ， 今天 果然 下 了 。 | Dự báo nói có tuyết, hôm nay quả nhiên có thật.
+? 大家 都 说 这 部 电影 好看 ， 我 看 了 ， ___ 不错 。 | 果然 | Ai cũng bảo phim này hay, tôi xem rồi, đúng là hay.
+? 他 学 了 三 年 汉语 ， ___ 不 会 写 自己 的 名字 ！ | 竟然 | Học tiếng Trung ba năm mà anh ấy lại không biết viết tên mình!
+> 281
+# 98 | 4 | 重视 尊重 | Coi trọng; tôn trọng
+= 重视 | Cho là quan trọng, bỏ công sức vào.
+- 父母 很 重视 孩子 的 教育 。 | Cha mẹ rất coi trọng việc học của con.
+= 尊重 | Kính trọng người, ý kiến, lựa chọn.
+- 我们 应该 尊重 老人 。 | Chúng ta nên tôn trọng người già.
+? 请 ___ 别人 的 意见 。 | 尊重 | Hãy tôn trọng ý kiến người khác.
+? 公司 非常 ___ 产品 的 质量 。 | 重视 | Công ty rất coi trọng chất lượng sản phẩm.
+# 99 | 5 | 表示 表达 | Tỏ ý; diễn đạt
+= 表示 | Lời, cử chỉ cho thấy ý gì.
+- 点头 表示 同意 。 | Gật đầu tỏ ý đồng ý.
+= 表达 | Nói, viết ra ý nghĩ, tình cảm.
+- 他 不 太 会 表达 自己 的 感情 。 | Anh ấy không giỏi diễn đạt tình cảm của mình.
+? 红灯 ___ 停止 。 | 表示 | Đèn đỏ nghĩa là dừng lại.
+? 我 想 用 汉语 ___ 我 的 想法 。 | 表达 | Tôi muốn diễn đạt suy nghĩ của mình bằng tiếng Trung.
+# 100 | 4 | 陪 跟 | Đi cùng cho có bạn; cùng với
+= 陪 | Ở bên hoặc đi cùng vì người kia cần.
+- 我 陪 奶奶 去 医院 。 | Tôi đưa bà đi bệnh viện.
+= 跟 | Cùng với, thường có 一起; cũng dùng để so sánh.
+- 我 跟 朋友 一起 吃 午饭 。 | Tôi ăn trưa cùng bạn.
+? 她 一 个 人 害怕 ， 你 ___ 她 一会儿 吧 。 | 陪 | Cô ấy ở một mình sợ, bạn ở bên cô ấy một lúc nhé.
+? 我 的 想法 ___ 你 不 一样 。 | 跟 | Suy nghĩ của tôi khác bạn.
+# 101 | 4 | 份 篇 | Lượng từ: phần, bản; bài
+= 份 | Phần ăn, tài liệu, báo, công việc.
+- 我 要 一 份 炒饭 。 | Cho tôi một suất cơm rang.
+= 篇 | Bài viết hoàn chỉnh.
+- 他 写 了 一 篇 文章 。 | Anh ấy viết một bài văn.
+? 这 是 一 ___ 不错 的 工作 。 | 份 | Đây là một công việc tốt.
+? 我 每 天 写 一 ___ 日记 。 | 篇 | Mỗi ngày tôi viết một trang nhật ký.
+# 102 | 5 | 从而 然而 | Từ đó; tuy nhiên
+= 从而 | Nêu kết quả của việc phía trước, cùng chủ ngữ.
+- 他们 改进 了 技术 ， 从而 提高 了 质量 。 | Họ cải tiến kỹ thuật, từ đó nâng cao chất lượng.
+= 然而 | "Tuy nhiên", trang trọng hơn 但是.
+- 他 失败 了 很 多 次 ， 然而 没有 放弃 。 | Anh ấy thất bại nhiều lần, tuy nhiên không bỏ cuộc.
+? 大家 都 以为 他 会 赢 ， ___ 他 输 了 。 | 然而 | Ai cũng tưởng anh ấy thắng, tuy nhiên anh ấy thua.
+? 城市 增加 了 公共 汽车 ， ___ 减少 了 堵车 。 | 从而 | Thành phố tăng xe buýt, nhờ đó giảm tắc đường.
+> 293
+# 103 | 4 | 因此 于是 | Vì vậy; thế là
+= 因此 | Nêu kết quả có lý do rõ.
+- 他 经常 锻炼 ， 因此 身体 很 好 。 | Anh ấy thường tập luyện, vì vậy khỏe mạnh.
+= 于是 | Việc sau nối tiếp việc trước, dùng khi kể chuyện.
+- 没有 车 了 ， 于是 我们 走路 回家 。 | Hết xe, thế là chúng tôi đi bộ về nhà.
+? 等 了 半 天 没 人 来 ， ___ 他 就 走 了 。 | 于是 | Đợi mãi không ai đến, thế là anh ấy đi.
+? 这里 气候 潮湿 ， ___ 东西 容易 坏 。 | 因此 | Khí hậu ở đây ẩm, vì vậy đồ dễ hỏng.
+> 67
+# 104 | 4 | 和 而 | Và nối danh từ; và, mà nối tính từ, vế câu
+= 和 | Nối danh từ, đại từ.
+- 春天 和 秋天 都 很 舒服 。 | Mùa xuân và mùa thu đều dễ chịu.
+= 而 | Nối hai tính từ hoặc hai vế, có thể trái ngược.
+- 这里 的 冬天 冷 而 干燥 。 | Mùa đông ở đây lạnh và khô.
+? 哥哥 喜欢 运动 ， ___ 弟弟 喜欢 看 书 。 | 而 | Anh thích thể thao, còn em thích đọc sách.
+? 桌子 ___ 椅子 都 是 新 的 。 | 和 | Bàn và ghế đều mới.
+# 105 | 4 | 并 又 | Nhấn phủ định; lại
+= 并 | Đứng trước 不, 没 để nói thực tế không như người ta nghĩ.
+- 事情 并 不 像 你 想 的 那么 简单 。 | Việc không hề đơn giản như bạn nghĩ.
+= 又 | Trước phủ định để nêu lý do phản bác: 我又不是….
+- 我 又 不 是 医生 ， 怎么 知道 ？ | Tôi có phải bác sĩ đâu mà biết?
+? 大家 都 说 他 懒 ， 其实 他 ___ 不 懒 。 | 并 | Ai cũng nói anh ấy lười, thật ra anh ấy không hề lười.
+? 你 ___ 不 是 小孩子 ， 怎么 还 哭 ？ | 又 | Bạn có phải trẻ con đâu, sao còn khóc?
+# 106 | 4 | 联系 关系 | Liên lạc; quan hệ
+= 联系 | Động từ: liên lạc; danh từ: mối liên hệ.
+- 有 问题 就 联系 我 。 | Có vấn đề gì cứ liên lạc với tôi.
+= 关系 | Danh từ: quan hệ giữa người, việc.
+- 他们 俩 的 关系 很 好 。 | Quan hệ của hai người họ rất tốt.
+? 毕业 后 我们 一直 保持 ___ 。 | 联系 | Sau khi tốt nghiệp chúng tôi vẫn giữ liên lạc.
+? 这 件 事 跟 你 没 ___ 。 | 关系 | Việc này không liên quan đến bạn.
+# 107 | 4 | 感动 激动 | Cảm động; xúc động mạnh
+= 感动 | Lòng rung động vì việc tốt đẹp.
+- 这 个 故事 让 我 很 感动 。 | Câu chuyện này khiến tôi rất cảm động.
+= 激动 | Cảm xúc dâng cao, vui hoặc giận, khó bình tĩnh.
+- 拿 到 冠军 ， 他 激动 得 跳 了 起来 。 | Giành chức vô địch, anh ấy xúc động nhảy cẫng lên.
+? 别 ___ ， 有 话 慢慢 说 。 | 激动 | Đừng kích động, có gì từ từ nói.
+? 陌生人 的 帮助 让 她 ___ 得 流泪 。 | 感动 | Sự giúp đỡ của người lạ khiến cô ấy cảm động rơi nước mắt.
+# 108 | 4 | 轻松 放松 | Nhẹ nhõm; thả lỏng
+= 轻松 | Tính từ: thoải mái, không áp lực.
+- 这 份 工作 很 轻松 。 | Công việc này rất nhàn.
+= 放松 | Động từ: thả lỏng, thư giãn.
+- 周末 应该 放松 一下 。 | Cuối tuần nên thư giãn một chút.
+? 听 音乐 可以 让 人 ___ 心情 。 | 放松 | Nghe nhạc giúp người ta thư giãn.
+? 考 完 试 ， 我 感到 很 ___ 。 | 轻松 | Thi xong, tôi thấy rất nhẹ nhõm.
+# 109 | 4 | 害怕 担心 | Sợ; lo
+= 害怕 | Sợ hãi trước mối nguy.
+- 她 害怕 一 个 人 走 夜路 。 | Cô ấy sợ đi đêm một mình.
+= 担心 | Không yên tâm về người, việc.
+- 妈妈 担心 我 的 身体 。 | Mẹ lo cho sức khỏe của tôi.
+? 我 到 家 了 ， 你 别 ___ 。 | 担心 | Tôi về đến nhà rồi, bạn đừng lo.
+? 孩子 看 到 蛇 很 ___ 。 | 害怕 | Đứa trẻ thấy rắn rất sợ.
+# 110 | 4 | 缺少 缺点 | Thiếu; khuyết điểm
+= 缺少 | Động từ: thiếu, không đủ.
+- 这 个 菜 缺少 一点儿 盐 。 | Món này thiếu một chút muối.
+= 缺点 | Danh từ: điểm chưa tốt.
+- 每 个 人 都 有 缺点 。 | Ai cũng có khuyết điểm.
+? 他 最 大 的 ___ 是 没有 耐心 。 | 缺点 | Khuyết điểm lớn nhất của anh ấy là thiếu kiên nhẫn.
+? 山区 ___ 老师 。 | 缺少 | Vùng núi thiếu giáo viên.
+# 111 | 5 | 居然 反而 | Không ngờ; trái lại
+= 居然 | Ngạc nhiên vì điều ít khả năng lại xảy ra.
+- 他 居然 忘 了 自己 的 生日 。 | Anh ấy lại quên cả sinh nhật mình.
+= 反而 | Kết quả ngược hẳn với lẽ thường.
+- 吃 了 药 ， 病 没 好 ， 反而 更 严重 了 。 | Uống thuốc bệnh không khỏi mà trái lại còn nặng thêm.
+? 雨 没 停 ， ___ 越 下 越 大 了 。 | 反而 | Mưa không tạnh mà trái lại càng lúc càng to.
+? 这么 贵 的 东西 ， 他 ___ 随便 送人 ！ | 居然 | Đồ đắt thế mà anh ấy lại đem cho bừa!
+> 64
+# 112 | 5 | 相反 反而 | Ngược lại; trái lại
+= 相反 | Tính từ, làm vị ngữ hoặc đứng riêng giữa hai câu.
+- 我们 的 看法 正好 相反 。 | Ý kiến của chúng tôi trái ngược nhau.
+= 反而 | Phó từ, đứng trước động từ, sau chủ ngữ.
+- 批评 他 ， 他 反而 笑 了 。 | Phê bình anh ấy, anh ấy lại cười.
+? 他 朝 ___ 的 方向 走 了 。 | 相反 | Anh ấy đi về hướng ngược lại.
+? 休息 了 两 天 ， 我 ___ 觉得 更 累 。 | 反而 | Nghỉ hai ngày, tôi lại thấy mệt hơn.
+> 64
+# 113 | 6 | 幸亏 多亏 | May mà; nhờ có
+= 幸亏 | May mắn tránh được điều xấu.
+- 幸亏 带 了 伞 ， 不然 就 淋湿 了 。 | May mà mang ô, không thì ướt hết.
+= 多亏 | Nhờ người nào giúp, có ý cảm ơn. Có thể đi với 了.
+- 多亏 了 你 的 帮助 ， 我 才 成功 。 | Nhờ có bạn giúp tôi mới thành công.
+? 这 次 ___ 了 大家 ， 谢谢 你们 ！ | 多亏 | Lần này nhờ cả vào mọi người, cảm ơn các bạn!
+? ___ 我 没 上 那 辆 车 ， 它 出 事故 了 。 | 幸亏 | May mà tôi không lên chiếc xe đó, nó gặp tai nạn.
+> 304
+# 114 | 5 | 根本 始终 | Hoàn toàn (không); từ đầu đến cuối
+= 根本 | Đứng trước 不, 没: hoàn toàn không.
+- 我 根本 不 认识 他 。 | Tôi hoàn toàn không quen anh ta.
+= 始终 | Từ đầu đến cuối không đổi.
+- 他 始终 没有 放弃 。 | Anh ấy từ đầu đến cuối không bỏ cuộc.
+? 你 说 的 事 ___ 不 存在 。 | 根本 | Việc bạn nói hoàn toàn không có.
+? 会议 上 ， 他 ___ 保持 沉默 。 | 始终 | Trong cuộc họp, anh ấy im lặng từ đầu đến cuối.
+> 695
+# 115 | 5 | 始终 一直 | Từ đầu đến cuối; suốt
+= 始终 | Trọn một quá trình, không đi với khoảng thời gian cụ thể.
+- 他 始终 相信 自己 。 | Anh ấy luôn tin vào bản thân.
+= 一直 | Có thể kèm thời gian, dùng được cho tương lai.
+- 我 一直 等 到 十二 点 。 | Tôi đợi mãi đến mười hai giờ.
+? 昨天 我 ___ 工作 到 半夜 。 | 一直 | Hôm qua tôi làm việc suốt đến nửa đêm.
+? 不论 成功 还是 失败 ， 家人 ___ 支持 他 。 | 始终 | Dù thành công hay thất bại, gia đình luôn ủng hộ anh ấy. | 始终 偶尔
+! 始终 không dùng được khi câu có mốc 到十二点, 三天…; còn câu dùng 始终 thường đổi được sang 一直.
+> 161 695
+# 116 | 5 | 连忙 赶紧 | Vội vàng
+= 连忙 | Chỉ kể việc đã làm, không ra lệnh.
+- 看见 老人 上车 ， 他 连忙 站 起来 。 | Thấy cụ già lên xe, anh ấy vội đứng dậy.
+= 赶紧 | Kể việc hoặc giục người khác: mau lên.
+- 要 迟到 了 ， 赶紧 走 吧 ！ | Sắp muộn rồi, mau đi thôi!
+? 你 ___ 去 医院 看看 吧 。 | 赶紧 | Bạn mau đi bệnh viện khám đi.
+? 听见 有人 敲门 ， 她 ___ 去 开 。 | 连忙 | Nghe có người gõ cửa, cô ấy vội ra mở. | 连忙 慢慢
+! 赶紧 dùng được trong cả hai câu; 连忙 chỉ dùng được khi kể lại.
+# 117 | 5 | 一旦 万一 | Một khi; lỡ như
+= 一旦 | Hễ điều đó xảy ra thì có kết quả, đi với 就.
+- 一旦 决定 了 ， 就 不要 后悔 。 | Một khi đã quyết định thì đừng hối hận.
+= 万一 | Khả năng rất nhỏ, thường là điều xấu.
+- 多 带 点儿 钱 ， 万一 不 够 呢 ？ | Mang thêm tiền đi, lỡ không đủ thì sao?
+? 带 上 伞 吧 ， ___ 下雨 呢 ？ | 万一 | Mang ô đi, lỡ mưa thì sao?
+? 习惯 ___ 养成 ， 就 很 难 改变 。 | 一旦 | Thói quen một khi hình thành thì rất khó thay đổi.
+> 228 340
+# 118 | 6 | 固然 虽然 | Cố nhiên; tuy
+= 固然 | Công nhận điều này đúng, rồi nhấn mạnh điều kia. Đứng sau chủ ngữ.
+- 钱 固然 重要 ， 但 健康 更 重要 。 | Tiền cố nhiên quan trọng, nhưng sức khỏe quan trọng hơn.
+= 虽然 | Tuy, đứng trước hoặc sau chủ ngữ, dùng rộng hơn.
+- 虽然 他 年轻 ， 但是 很 有 经验 。 | Tuy còn trẻ nhưng anh ấy rất có kinh nghiệm.
+? 成绩 ___ 重要 ， 但 不 是 唯一 的 标准 。 | 固然 | Thành tích cố nhiên quan trọng nhưng không phải tiêu chuẩn duy nhất. | 固然 既然
+? ___ 已经 是 春天 ， 天气 还 很 冷 。 | 虽然 | Tuy đã sang xuân, trời vẫn rất lạnh.
+# 119 | 6 | 以便 以免 | Để tiện; để khỏi
+= 以便 | Để dễ đạt mục đích, đứng đầu vế sau.
+- 请 留 下 电话 ， 以便 我们 联系 您 。 | Xin để lại số điện thoại để chúng tôi tiện liên lạc.
+= 以免 | Để tránh điều không muốn.
+- 请 小 声 点儿 ， 以免 影响 别人 。 | Xin nói nhỏ một chút để khỏi ảnh hưởng người khác.
+? 开车 要 慢 ， ___ 发生 事故 。 | 以免 | Lái xe chậm để khỏi xảy ra tai nạn.
+? 他 做 了 笔记 ， ___ 以后 复习 。 | 以便 | Anh ấy ghi chép để tiện ôn tập về sau.
+> 82
+# 120 | 5 | 及 以及 | Và, cùng với
+= 及 | Nối danh từ, cái quan trọng đặt trước. Dùng trong văn viết.
+- 欢迎 各位 老师 及 同学 。 | Chào mừng các thầy cô và các bạn học sinh.
+= 以及 | Nối danh từ hoặc cụm dài, trước nó có thể ngắt câu.
+- 他 介绍 了 学校 的 历史 ， 以及 今后 的 计划 。 | Ông ấy giới thiệu lịch sử trường, cùng kế hoạch sau này.
+? 我们 讨论 了 怎么 去 ， ___ 住 在 哪里 。 | 以及 | Chúng tôi bàn đi thế nào, cũng như ở đâu.
+? 图书 ___ 报纸 都 可以 借 。 | 及 | Sách và báo đều có thể mượn. | 及 而
+> 291
+# 121 | 5 | 对待 对于 | Đối xử; đối với
+= 对待 | Động từ: cư xử, xử lý theo thái độ nào.
+- 他 认真 对待 每 一 件 事 。 | Anh ấy nghiêm túc với mọi việc.
+= 对于 | Giới từ, không làm động từ chính.
+- 对于 他 的 决定 ， 我 表示 理解 。 | Đối với quyết định của anh ấy, tôi thông cảm.
+? 我们 应该 公平 地 ___ 每 个 人 。 | 对待 | Chúng ta nên đối xử công bằng với mọi người.
+? ___ 这 种 现象 ， 专家 有 不同 的 解释 。 | 对于 | Đối với hiện tượng này, chuyên gia có cách giải thích khác nhau.
+# 122 | 5 | 建立 成立 | Xây dựng nên; thành lập
+= 建立 | Lập nên cả tổ chức lẫn điều trừu tượng: quan hệ, lòng tin.
+- 两 国 建立 了 友好 关系 。 | Hai nước đã thiết lập quan hệ hữu nghị.
+= 成立 | Tổ chức ra đời.
+- 公司 成立 于 2010 年 。 | Công ty thành lập năm 2010.
+? 我们 之间 已经 ___ 了 信任 。 | 建立 | Giữa chúng ta đã có lòng tin.
+? 今天 是 学校 ___ 五十 周年 。 | 成立 | Hôm nay là kỷ niệm năm mươi năm thành lập trường.
+# 123 | 6 | 发挥 发扬 | Phát huy năng lực; phát huy truyền thống
+= 发挥 | Đem khả năng, tác dụng ra dùng hết.
+- 他 在 比赛 中 发挥 得 很 好 。 | Anh ấy thể hiện rất tốt trong trận đấu.
+= 发扬 | Làm cho tinh thần, truyền thống tốt lan rộng.
+- 我们 要 发扬 优良 传统 。 | Chúng ta phải phát huy truyền thống tốt đẹp.
+? 请 充分 ___ 你 的 想象力 。 | 发挥 | Hãy phát huy hết trí tưởng tượng của bạn.
+? 这 种 互相 帮助 的 精神 值得 ___ 。 | 发扬 | Tinh thần giúp đỡ lẫn nhau này đáng được phát huy.
+# 124 | 5 | 改正 改进 | Sửa lỗi; cải tiến
+= 改正 | Sửa cái sai thành đúng.
+- 请 改正 作业 里 的 错误 。 | Hãy sửa lỗi trong bài tập.
+= 改进 | Làm cho phương pháp, kỹ thuật tốt hơn.
+- 工厂 改进 了 生产 方法 。 | Nhà máy đã cải tiến phương pháp sản xuất.
+? 我们 需要 ___ 工作 方法 。 | 改进 | Chúng ta cần cải tiến cách làm việc.
+? 知道 错 了 就 要 ___ 。 | 改正 | Biết sai rồi thì phải sửa.
+# 125 | 5 | 改善 改变 | Cải thiện; thay đổi
+= 改善 | Làm cho điều kiện, quan hệ tốt lên.
+- 政府 努力 改善 人民 的 生活 。 | Chính phủ nỗ lực cải thiện đời sống người dân.
+= 改变 | Khác đi, tốt xấu đều được.
+- 手机 改变 了 我们 的 生活 。 | Điện thoại đã thay đổi cuộc sống của chúng ta.
+? 他 突然 ___ 了 主意 。 | 改变 | Anh ấy đột nhiên đổi ý.
+? 经过 治理 ， 空气 质量 明显 ___ 了 。 | 改善 | Sau khi xử lý, chất lượng không khí cải thiện rõ rệt.
+# 126 | 5 | 激烈 强烈 | Quyết liệt; mạnh mẽ
+= 激烈 | Cạnh tranh, tranh luận, vận động gay gắt.
+- 比赛 非常 激烈 。 | Trận đấu rất quyết liệt.
+= 强烈 | Cảm giác, ánh sáng, ý muốn mạnh.
+- 夏天 的 阳光 很 强烈 。 | Ánh nắng mùa hè rất gắt.
+? 他 有 ___ 的 学习 愿望 。 | 强烈 | Anh ấy có mong muốn học tập mãnh liệt.
+? 市场 竞争 越来越 ___ 。 | 激烈 | Cạnh tranh thị trường ngày càng gay gắt.
+# 127 | 5 | 充分 充足 | Đầy đủ (trừu tượng); đủ dùng
+= 充分 | Lý do, chuẩn bị, tận dụng hết mức. Đứng trước động từ được.
+- 我们 做 了 充分 的 准备 。 | Chúng tôi đã chuẩn bị đầy đủ.
+= 充足 | Vật cụ thể có đủ: ánh sáng, thời gian, thức ăn.
+- 这 个 房间 阳光 充足 。 | Phòng này đủ ánh nắng.
+? 我们 要 ___ 利用 时间 。 | 充分 | Chúng ta phải tận dụng hết thời gian.
+? 今年 雨水 ___ ， 花草 长 得 很 好 。 | 充足 | Năm nay đủ mưa, hoa cỏ mọc rất tốt.
+# 128 | 6 | 巨大 庞大 | To lớn; đồ sộ
+= 巨大 | Rất lớn, cả cụ thể lẫn trừu tượng: thay đổi, sức mạnh.
+- 他 取得 了 巨大 的 成功 。 | Anh ấy đạt thành công to lớn.
+= 庞大 | Quy mô, thân hình, tổ chức quá lớn.
+- 这 是 一 个 庞大 的 工程 。 | Đây là một công trình đồ sộ.
+? 恐龙 的 身体 十分 ___ 。 | 庞大 | Thân hình khủng long hết sức đồ sộ.
+? 互联网 给 生活 带来 了 ___ 的 变化 。 | 巨大 | Internet mang đến thay đổi to lớn cho cuộc sống.
+# 129 | 5 | 抱歉 道歉 | Thấy có lỗi; xin lỗi
+= 抱歉 | Tính từ: cảm thấy áy náy, nói được 很抱歉.
+- 很 抱歉 ， 我 来 晚 了 。 | Rất xin lỗi, tôi đến muộn.
+= 道歉 | Động từ: nói lời xin lỗi, 向…道歉. Không có tân ngữ trực tiếp.
+- 他 向 我 道歉 了 。 | Anh ấy đã xin lỗi tôi.
+? 你 应该 向 她 ___ 。 | 道歉 | Bạn nên xin lỗi cô ấy.
+? 让 您 久 等 了 ， 真 ___ 。 | 抱歉 | Để anh chờ lâu, thật xin lỗi.
+# 130 | 5 | 满足 满意 | Thỏa mãn; hài lòng
+= 满足 | Đáp ứng nhu cầu, có tân ngữ; hoặc thấy đủ rồi.
+- 商店 尽量 满足 顾客 的 要求 。 | Cửa hàng cố gắng đáp ứng yêu cầu của khách.
+= 满意 | Vừa lòng, thường nói 对…很满意.
+- 老板 对 他 的 工作 很 满意 。 | Sếp rất hài lòng với công việc của anh ấy.
+? 顾客 对 我们 的 服务 非常 ___ 。 | 满意 | Khách rất hài lòng với dịch vụ của chúng tôi.
+? 这 点儿 工资 不 能 ___ 他 的 需要 。 | 满足 | Chút lương này không đáp ứng được nhu cầu của anh ấy.
+# 131 | 6 | 珍惜 爱惜 | Trân trọng; giữ gìn
+= 珍惜 | Quý điều dễ mất: thời gian, tình bạn, cơ hội.
+- 我们 要 珍惜 时间 。 | Chúng ta phải quý trọng thời gian.
+= 爱惜 | Giữ gìn, không lãng phí, không làm hỏng: đồ vật, sức khỏe.
+- 他 很 爱惜 自己 的 书 。 | Anh ấy rất giữ gìn sách của mình.
+? 她 很 ___ 衣服 ， 每 件 都 洗 得 干干净净 。 | 爱惜 | Cô ấy rất giữ quần áo, cái nào cũng giặt sạch sẽ.
+? 这 样 的 机会 不 多 ， 你 要 ___ 。 | 珍惜 | Cơ hội như thế không nhiều, bạn phải trân trọng.
+# 132 | 5 | 承受 接受 | Chịu đựng; chấp nhận
+= 承受 | Gánh lấy áp lực, đau khổ, sức nặng.
+- 他 承受 着 很 大 的 压力 。 | Anh ấy đang chịu áp lực rất lớn.
+= 接受 | Nhận lời mời, ý kiến, quà; đồng ý.
+- 我 接受 了 他 的 邀请 。 | Tôi đã nhận lời mời của anh ấy.
+? 这 座 桥 不 能 ___ 太 大 的 重量 。 | 承受 | Cây cầu này không chịu được sức nặng quá lớn.
+? 他 虚心 ___ 了 大家 的 批评 。 | 接受 | Anh ấy khiêm tốn tiếp thu lời phê bình của mọi người.
+# 133 | 6 | 争取 夺取 | Cố giành; đoạt lấy
+= 争取 | Cố gắng để đạt được cơ hội, thời gian, ủng hộ.
+- 我 争取 明年 通过 考试 。 | Tôi cố gắng thi đỗ vào năm sau.
+= 夺取 | Dùng sức mạnh để lấy: thắng lợi, đất đai.
+- 他们 夺取 了 最后 的 胜利 。 | Họ đã giành thắng lợi cuối cùng.
+? 我们 ___ 早点儿 把 工作 做 完 。 | 争取 | Chúng ta cố gắng làm xong việc sớm.
+? 军队 ___ 了 这 座 城市 。 | 夺取 | Quân đội đã đánh chiếm thành phố này.
+# 134 | 6 | 忽视 轻视 | Bỏ qua, lơ là; coi thường
+= 忽视 | Không để ý tới, có thể vô tình.
+- 不要 忽视 身体 发出 的 信号 。 | Đừng bỏ qua tín hiệu của cơ thể.
+= 轻视 | Coi nhẹ, xem thường.
+- 不要 轻视 你 的 对手 。 | Đừng coi thường đối thủ của bạn.
+? 忙 工作 的 时候 ， 他 ___ 了 家人 的 感受 。 | 忽视 | Lúc bận việc, anh ấy bỏ qua cảm nhận của người nhà.
+? 他 看不起 体力 劳动 ， ___ 工人 。 | 轻视 | Anh ta khinh lao động chân tay, coi thường công nhân.
+# 135 | 5 | 体验 体会 | Trải nghiệm; thấm thía
+= 体验 | Tự mình làm thử để biết.
+- 我 想 体验 一下 农村 生活 。 | Tôi muốn trải nghiệm cuộc sống nông thôn.
+= 体会 | Hiểu ra điều sâu xa từ việc đã qua.
+- 当 了 父母 ， 才 能 体会 父母 的 辛苦 。 | Làm cha mẹ rồi mới thấm thía nỗi vất vả của cha mẹ.
+? 游客 可以 亲自 ___ 做 茶 的 过程 。 | 体验 | Du khách có thể tự mình trải nghiệm quá trình làm trà.
+? 我 深深 ___ 到 了 学习 的 重要性 。 | 体会 | Tôi thấm thía sâu sắc tầm quan trọng của việc học.
+# 136 | 5 | 平常 平静 | Bình thường; yên ả
+= 平常 | Ngày thường; không có gì đặc biệt.
+- 我 平常 七 点 起床 。 | Ngày thường tôi dậy lúc bảy giờ.
+= 平静 | Yên lặng, không xáo động: mặt nước, tâm trạng.
+- 湖面 很 平静 。 | Mặt hồ rất phẳng lặng.
+? 听 到 这 个 消息 ， 他 的 心情 很 久 不 能 ___ 。 | 平静 | Nghe tin này, lòng anh ấy mãi không yên.
+? 这 只 是 一 个 ___ 的 日子 。 | 平常 | Đây chỉ là một ngày bình thường.
+# 137 | 5 | 显得 显示 | Trông có vẻ; thể hiện ra
+= 显得 | Có vẻ, sau là tính từ.
+- 穿 上 这 件 衣服 ， 她 显得 很 年轻 。 | Mặc chiếc áo này, cô ấy trông rất trẻ.
+= 显示 | Cho thấy rõ; màn hình hiển thị.
+- 调查 结果 显示 ， 大多数 人 支持 这 个 计划 。 | Kết quả khảo sát cho thấy đa số ủng hộ kế hoạch này.
+? 屏幕 上 ___ 着 时间 。 | 显示 | Trên màn hình hiện giờ.
+? 房间 里 东西 太 多 ， ___ 很 乱 。 | 显得 | Trong phòng nhiều đồ quá, trông rất bừa.
+# 138 | 5 | 逐渐 逐步 | Dần dần; từng bước
+= 逐渐 | Tự biến đổi từ từ.
+- 天气 逐渐 变 暖 了 。 | Thời tiết ấm dần lên.
+= 逐步 | Có kế hoạch, làm từng bước.
+- 我们 要 逐步 解决 这些 问题 。 | Chúng ta phải từng bước giải quyết các vấn đề này.
+? 天 ___ 黑 了 。 | 逐渐 | Trời tối dần.
+? 学校 将 按 计划 ___ 扩大 规模 。 | 逐步 | Trường sẽ từng bước mở rộng quy mô theo kế hoạch.
+> 314
+# 139 | 5 | 不过 只是 | Nhưng; chỉ là
+= 不过 | "Nhưng" nhẹ nhàng, hay dùng khi nói; cũng là "chẳng qua chỉ".
+- 房子 很 小 ， 不过 很 干净 。 | Nhà nhỏ nhưng rất sạch.
+= 只是 | "Chỉ là", nêu một điểm nhỏ chưa vừa ý, nhẹ hơn 不过.
+- 我 不 是 生气 ， 只是 有点儿 累 。 | Tôi không giận, chỉ là hơi mệt.
+? 别 担心 ， 我 ___ 开 个 玩笑 。 | 只是 | Đừng lo, tôi chỉ đùa thôi. | 只是 只有
+? 他 才 学 了 半 年 ， ___ 已经 说 得 很 流利 了 。 | 不过 | Anh ấy mới học nửa năm nhưng đã nói rất lưu loát.
+# 140 | 6 | 从而 进而 | Từ đó; rồi tiến thêm
+= 从而 | Vế sau là kết quả của vế trước.
+- 大家 交换 了 意见 ， 从而 消除 了 误会 。 | Mọi người trao đổi ý kiến, từ đó xóa bỏ hiểu lầm.
+= 进而 | Làm xong bước trước rồi tiến thêm bước nữa.
+- 先 学 好 基础 ， 进而 学习 专业 知识 。 | Học tốt nền tảng trước rồi tiến lên học kiến thức chuyên ngành.
+? 他 先 当 了 组长 ， ___ 成为 部门 经理 。 | 进而 | Anh ấy làm tổ trưởng trước, rồi tiến lên thành trưởng phòng.
+? 新 机器 节省 了 时间 ， ___ 降低 了 成本 。 | 从而 | Máy mới tiết kiệm thời gian, nhờ đó giảm chi phí.
+> 88
+# 141 | 6 | 权利 权力 | Quyền lợi; quyền lực
+= 权利 | Quyền được hưởng của mỗi người.
+- 每 个 孩子 都 有 上学 的 权利 。 | Mọi trẻ em đều có quyền đi học.
+= 权力 | Sức mạnh cai quản, ra lệnh.
+- 总统 的 权力 受到 法律 限制 。 | Quyền lực của tổng thống bị pháp luật giới hạn.
+? 消费者 有 退货 的 ___ 。 | 权利 | Người tiêu dùng có quyền trả hàng.
+? 他 利用 手中 的 ___ 为 自己 赚钱 。 | 权力 | Ông ta lợi dụng quyền lực trong tay để kiếm tiền cho mình.
+# 142 | 6 | 不料 不免 | Không ngờ; khó tránh khỏi
+= 不料 | Nối hai vế: đang thế này thì điều bất ngờ xảy ra.
+- 我们 正 要 出门 ， 不料 下 起 了 大雨 。 | Chúng tôi đang định ra ngoài, không ngờ trời đổ mưa to.
+= 不免 | Phó từ: tự nhiên thế thôi, không tránh được.
+- 第一 次 上台 ， 不免 有些 紧张 。 | Lần đầu lên sân khấu, khó tránh khỏi hồi hộp.
+? 刚 到 国外 ， ___ 会 想 家 。 | 不免 | Mới ra nước ngoài, khó tránh khỏi nhớ nhà.
+? 他 以为 能 赢 ， ___ 最后 输 了 。 | 不料 | Anh ấy tưởng thắng, không ngờ cuối cùng lại thua.
+> 345
+# 143 | 6 | 未免 难免 | Có phần quá; khó tránh
+= 未免 | Chê nhẹ: hơi quá rồi, đi với 太.
+- 这样 做 未免 太 过分 了 。 | Làm thế có phần quá đáng.
+= 难免 | Điều không hay khó tránh được, là chuyện thường.
+- 年轻人 难免 会 犯 错误 。 | Người trẻ khó tránh khỏi mắc lỗi.
+? 为 这点儿 小事 生气 ， ___ 太 不 值得 了 。 | 未免 | Giận vì chuyện cỏn con này thì hơi không đáng.
+? 刚 开始 学 开车 ， 出 点儿 错 是 ___ 的 。 | 难免 | Mới học lái xe, sai một chút là khó tránh.
+> 99
+# 144 | 6 | 特意 专门 | Dành riêng; chuyên
+= 特意 | Có lòng làm riêng một lần cho ai.
+- 他 特意 从 上海 赶 来 参加 婚礼 。 | Anh ấy cất công từ Thượng Hải đến dự đám cưới.
+= 专门 | Chỉ làm một việc, chuyên về một mảng.
+- 他 专门 研究 古代 历史 。 | Ông ấy chuyên nghiên cứu lịch sử cổ đại.
+? 这 是 一 家 ___ 卖 茶叶 的 商店 。 | 专门 | Đây là cửa hàng chuyên bán trà.
+? 知道 你 爱 吃 辣 ， 我 ___ 多 放 了 辣椒 。 | 特意 | Biết bạn thích ăn cay, tôi cố ý cho thêm ớt. | 特意 随便
+# 145 | 6 | 宁可 与其 | Thà; thay vì
+= 宁可 | Chọn điều kém dễ chịu để tránh điều kia: 宁可…也不….
+- 他 宁可 饿 着 ， 也 不 吃 快餐 。 | Anh ấy thà nhịn đói chứ không ăn đồ ăn nhanh.
+= 与其 | Bỏ điều này, chọn điều sau: 与其…不如….
+- 与其 在 家 等 ， 不如 出去 找 。 | Thay vì ở nhà đợi, chi bằng ra ngoài tìm.
+? ___ 抱怨 ， 不如 想 办法 解决 。 | 与其 | Thay vì phàn nàn, chi bằng nghĩ cách giải quyết.
+? 她 ___ 自己 辛苦 ， 也 不 让 孩子 受苦 。 | 宁可 | Cô ấy thà mình vất vả chứ không để con chịu khổ.
+# 146 | 6 | 反映 反应 | Phản ánh; phản ứng
+= 反映 | Cho thấy tình hình; báo ý kiến lên trên.
+- 这 部 小说 反映 了 当时 的 社会 。 | Tiểu thuyết này phản ánh xã hội lúc bấy giờ.
+= 反应 | Đáp lại một tác động.
+- 他 的 反应 很 快 。 | Anh ấy phản ứng rất nhanh.
+? 听 到 这 个 消息 ， 他 没有 任何 ___ 。 | 反应 | Nghe tin này, anh ấy không phản ứng gì.
+? 数字 真实 地 ___ 了 市场 情况 。 | 反映 | Con số phản ánh trung thực tình hình thị trường.
+# 147 | 6 | 特别 尤其 | Đặc biệt; nhất là
+= 特别 | Rất, khác thường; làm được tính từ.
+- 这 里 的 风景 特别 美 。 | Phong cảnh ở đây đặc biệt đẹp.
+= 尤其 | Chọn một cái nổi nhất trong những cái đã nói.
+- 我 喜欢 运动 ， 尤其 是 游泳 。 | Tôi thích thể thao, nhất là bơi.
+? 他 今天 的 打扮 很 ___ 。 | 特别 | Hôm nay anh ấy ăn mặc rất khác lạ.
+? 全家 都 高 ， ___ 是 哥哥 。 | 尤其 | Cả nhà đều cao, nhất là anh trai.
+# 148 | 6 | 立即 随即 | Ngay lập tức; ngay sau đó
+= 立即 | Không chần chừ, dùng được để ra lệnh.
+- 请 立即 停止 使用 。 | Xin ngừng sử dụng ngay.
+= 随即 | Việc này xong thì đến việc kia ngay, chỉ để kể.
+- 他 看 了 一眼 表 ， 随即 离开 了 。 | Anh ấy nhìn đồng hồ rồi đi ngay sau đó.
+? 发现 火灾 ， 请 ___ 报警 。 | 立即 | Phát hiện cháy, xin báo ngay.
+? 灯 闪 了 一下 ， ___ 灭 了 。 | 随即 | Đèn lóe lên rồi tắt ngay sau đó. | 随即 随时
+> 498
+# 149 | 6 | 精密 精确 | Tinh vi; chính xác
+= 精密 | Máy móc, cấu tạo tinh vi.
+- 手表 是 精密 的 仪器 。 | Đồng hồ là dụng cụ tinh vi.
+= 精确 | Con số, phép tính rất đúng.
+- 这个 数字 非常 精确 。 | Con số này rất chính xác.
+? 请 给 我 一 个 ___ 的 时间 。 | 精确 | Xin cho tôi một thời gian chính xác.
+? 工厂 生产 ___ 的 机器 零件 。 | 精密 | Nhà máy sản xuất linh kiện máy móc tinh vi.
+# 150 | 6 | 场合 场面 | Hoàn cảnh, dịp; cảnh tượng
+= 场合 | Lúc, nơi, tình huống nhất định.
+- 在 正式 场合 要 穿 西装 。 | Ở dịp trang trọng phải mặc vest.
+= 场面 | Cảnh diễn ra trước mắt.
+- 婚礼 的 场面 很 热闹 。 | Cảnh đám cưới rất náo nhiệt.
+? 说话 要 注意 ___ 。 | 场合 | Nói năng phải để ý hoàn cảnh.
+? 电影 里 战争 的 ___ 很 真实 。 | 场面 | Cảnh chiến tranh trong phim rất thật.
+# 151 | 1 | 说 叫 | Nói; gọi là, tên là
+= 说 | Nói ra lời, nói một thứ tiếng.
+- 他 会 说 汉语 。 | Anh ấy biết nói tiếng Trung.
+= 叫 | Tên là, gọi ai.
+- 我 叫 小明 。 | Tôi tên là Tiểu Minh.
+? 你 ___ 什么 名字 ？ | 叫 | Bạn tên là gì?
+? 妈妈 ___ 她 很 忙 。 | 说 | Mẹ nói mẹ rất bận.
+? 老师 ___ 你 去 一下 。 | 叫 | Thầy gọi bạn đến một chút.
+# 152 | 1 | 小 少 | Nhỏ; ít
+= 小 | Kích thước, tuổi nhỏ. Ngược với 大.
+- 这 个 苹果 很 小 。 | Quả táo này rất nhỏ.
+= 少 | Số lượng ít. Ngược với 多.
+- 今天 人 很 少 。 | Hôm nay ít người.
+? 我 家 的 狗 很 ___ 。 | 小 | Con chó nhà tôi rất nhỏ.
+? 他 的 书 很 ___ ， 我 的 书 很 多 。 | 少 | Sách của anh ấy ít, sách của tôi nhiều.
+? 这 个 杯子 太 ___ 了 。 | 小 | Cái cốc này nhỏ quá.
+# 153 | 1 | 买 卖 | Mua; bán
+= 买 | Mua, thanh 3.
+- 我 去 商店 买 水果 。 | Tôi đi cửa hàng mua hoa quả.
+= 卖 | Bán, thanh 4, có thêm phần trên đầu chữ.
+- 那 家 商店 卖 水果 。 | Cửa hàng kia bán hoa quả.
+! Hai chữ chỉ khác phần 十 ở trên: có 十 là bán.
+? 我 想 ___ 三 个 苹果 。 | 买 | Tôi muốn mua ba quả táo.
+? 这里 ___ 茶 吗 ？ | 卖 | Ở đây có bán trà không?
+? 妈妈 给 我 ___ 了 一 件 衣服 。 | 买 | Mẹ mua cho tôi một chiếc áo.
+# 154 | 1 | 看 见 | Nhìn, xem; gặp, thấy
+= 看 | Hành động nhìn, xem, đọc.
+- 我 在 家 看 书 。 | Tôi đọc sách ở nhà.
+= 见 | Gặp ai, hoặc kết quả đã thấy.
+- 明天 见 ！ | Mai gặp nhé!
+? 他 很 喜欢 ___ 电影 。 | 看 | Anh ấy rất thích xem phim.
+? 我 想 ___ 你 的 老师 。 | 见 | Tôi muốn gặp thầy giáo của bạn.
+? 你 在 ___ 什么 书 ？ | 看 | Bạn đang đọc sách gì?
+# 155 | 2 | 帮 帮助 帮忙 | Đều là "giúp", khác cách dùng
+= 帮 | Theo sau là người và việc: 帮我拿.
+- 请 帮 我 拿 一下 。 | Xin cầm giúp tôi một chút.
+= 帮助 | Động từ có tân ngữ, cũng là danh từ "sự giúp đỡ".
+- 谢谢 你 的 帮助 。 | Cảm ơn sự giúp đỡ của bạn.
+= 帮忙 | Từ ly hợp, không có tân ngữ phía sau.
+- 有 事 就 找 我 帮忙 。 | Có việc cứ tìm tôi nhờ giúp.
+! Không nói 帮忙我. Nói 帮我的忙 hoặc 帮我.
+? 你 能 ___ 我 买 票 吗 ？ | 帮 | Bạn mua vé giúp tôi được không?
+? 他 给 了 我 很 大 的 ___ 。 | 帮助 | Anh ấy đã giúp tôi rất nhiều.
+? 今天 搬家 ， 朋友 们 都 来 ___ 了 。 | 帮忙 | Hôm nay chuyển nhà, bạn bè đều đến giúp.
+# 156 | 2 | 说 告诉 | Nói; nói cho ai biết
+= 说 | Nói điều gì; người nghe đi với 对, 跟.
+- 他 对 我 说 他 很 累 。 | Anh ấy nói với tôi là rất mệt.
+= 告诉 | Theo ngay sau là người: 告诉我.
+- 请 告诉 我 你 的 名字 。 | Xin cho tôi biết tên bạn.
+? 谁 ___ 你 的 ？ | 告诉 | Ai nói cho bạn biết?
+? 她 对 我 ___ 她 不 来 了 。 | 说 | Cô ấy nói với tôi là không đến nữa.
+? 别 ___ 他 这 件 事 。 | 告诉 | Đừng nói cho anh ấy biết việc này.
+# 157 | 2 | 高兴 快乐 | Vui lúc này; vui vẻ, hạnh phúc
+= 高兴 | Tâm trạng vui vì một việc cụ thể.
+- 认识 你 很 高兴 。 | Rất vui được quen bạn.
+= 快乐 | Vui vẻ lâu dài, dùng trong lời chúc.
+- 祝 你 生日 快乐 ！ | Chúc bạn sinh nhật vui vẻ!
+? 新年 ___ ！ | 快乐 | Chúc mừng năm mới!
+? 听 到 这 个 消息 ， 他 ___ 地 笑 了 。 | 高兴 | Nghe tin này, anh ấy vui vẻ cười.
+? 见 到 你 我 真 ___ 。 | 高兴 | Gặp bạn tôi vui thật.
+# 158 | 2 | 送 带 拿 | Tặng, đưa; mang theo; cầm
+= 送 | Tặng, đưa tiễn, giao đến.
+- 我 送 你 一 本 书 。 | Tôi tặng bạn một quyển sách.
+= 带 | Mang theo bên mình, dẫn ai đi.
+- 别 忘 了 带 手机 。 | Đừng quên mang điện thoại.
+= 拿 | Cầm bằng tay.
+- 他 手 里 拿 着 一 杯 茶 。 | Tay anh ấy cầm một cốc trà.
+? 今天 会 下 雨 ， 出门 要 ___ 伞 。 | 带 | Hôm nay sẽ mưa, ra ngoài nhớ mang ô.
+? 生日 那 天 ， 朋友 ___ 了 我 一 个 蛋糕 。 | 送 | Hôm sinh nhật, bạn tặng tôi một chiếc bánh.
+? 请 把 桌子 上 的 书 ___ 给 我 。 | 拿 | Đưa giúp tôi quyển sách trên bàn.
+? 我 ___ 你 去 机场 吧 。 | 送 | Để tôi đưa bạn ra sân bay.
+# 159 | 2 | 次 回 | Lần; trở về
+= 次 | Lượng từ "lần": 一次, 两次.
+- 我 去 过 三 次 北京 。 | Tôi đã đến Bắc Kinh ba lần.
+= 回 | Động từ "trở về".
+- 我 五 点 回 家 。 | Năm giờ tôi về nhà.
+! Trong khẩu ngữ 回 cũng làm lượng từ: 一回 = 一次.
+? 你 什么 时候 ___ 国 ？ | 回 | Khi nào bạn về nước?
+? 这 部 电影 我 看 了 两 ___ 。 | 次 | Phim này tôi xem hai lần rồi.
+? 他 已经 ___ 学校 了 。 | 回 | Anh ấy đã về trường rồi.
+# 160 | 3 | 旧 老 | Cũ (đồ vật); già, lâu năm
+= 旧 | Đồ dùng đã cũ. Ngược với 新.
+- 这 辆 自行车 很 旧 了 。 | Chiếc xe đạp này cũ lắm rồi.
+= 老 | Người già, hoặc quen biết lâu năm.
+- 他 是 我 的 老 朋友 。 | Anh ấy là bạn lâu năm của tôi.
+? 这些 ___ 衣服 我 不 穿 了 。 | 旧 | Mấy bộ quần áo cũ này tôi không mặc nữa.
+? 爷爷 ___ 了 ， 走路 很 慢 。 | 老 | Ông già rồi, đi lại chậm.
+? 昨天 我 见 到 了 一 位 ___ 同学 。 | 老 | Hôm qua tôi gặp một bạn học cũ.
+# 161 | 3 | 经常 往往 | Thường làm; thường là như vậy
+= 经常 | Nói tần suất, dùng cho cả tương lai.
+- 你 要 经常 来 看 我 。 | Bạn phải thường xuyên đến thăm tôi nhé.
+= 往往 | Quy luật rút ra từ việc đã xảy ra, cần có điều kiện đi kèm.
+- 下雨 天 这里 往往 会 堵车 。 | Trời mưa ở đây thường hay tắc đường.
+! 往往 không dùng cho ý muốn, lời dặn.
+? 希望 你 以后 ___ 给 我 打 电话 。 | 经常 | Mong sau này bạn thường gọi cho tôi.
+? 人 在 紧张 的 时候 ， ___ 会 说 错 话 。 | 往往 | Khi căng thẳng người ta thường nói sai.
+? 他 ___ 去 图书馆 吗 ？ | 经常 | Anh ấy có hay đến thư viện không?
+# 162 | 3 | 讲 说 | Giảng, kể; nói
+= 讲 | Kể chuyện, giảng bài, nói có nội dung dài.
+- 老师 在 讲 历史 故事 。 | Thầy đang kể chuyện lịch sử.
+= 说 | Nói nói chung.
+- 他 说 得 很 对 。 | Anh ấy nói rất đúng.
+? 妈妈 每 天 晚上 给 孩子 ___ 故事 。 | 讲 | Tối nào mẹ cũng kể chuyện cho con.
+? 听 ___ 他 要 结婚 了 。 | 说 | Nghe nói anh ấy sắp cưới.
+? 这 道 题 请 老师 再 ___ 一 遍 。 | 讲 | Bài này xin thầy giảng lại một lần.
+# 163 | 3 | 见面 看见 | Gặp nhau; nhìn thấy
+= 见面 | Hai bên gặp nhau, không có tân ngữ.
+- 我们 六 点 见面 。 | Sáu giờ chúng ta gặp nhau.
+= 看见 | Mắt thấy, có tân ngữ.
+- 我 看见 他 进 了 商店 。 | Tôi thấy anh ấy vào cửa hàng.
+? 你 ___ 我 的 眼镜 了 吗 ？ | 看见 | Bạn có thấy kính của tôi không?
+? 我 跟 他 约 好 明天 ___ 。 | 见面 | Tôi hẹn anh ấy mai gặp.
+? 路 上 我 ___ 了 一 只 小猫 。 | 看见 | Trên đường tôi thấy một con mèo con.
+# 164 | 4 | 祝 希望 | Chúc; mong
+= 祝 | Lời chúc nói thẳng với người nghe.
+- 祝 你 一切 顺利 ！ | Chúc bạn mọi việc thuận lợi!
+= 希望 | Mong điều gì xảy ra, cũng là danh từ.
+- 我 希望 明天 是 晴天 。 | Tôi mong mai trời nắng.
+? ___ 您 身体 健康 ！ | 祝 | Chúc ông mạnh khỏe!
+? 他 ___ 能 考 上 好 大学 。 | 希望 | Anh ấy mong thi đỗ đại học tốt.
+? 只要 努力 ， 就 有 ___ 。 | 希望 | Chỉ cần cố gắng là có hy vọng.
+# 165 | 4 | 可惜 后悔 | Đáng tiếc; hối hận
+= 可惜 | Tiếc cho một việc, một người.
+- 真 可惜 ， 你 没 看 到 那 场 比赛 。 | Tiếc quá, bạn không được xem trận đó.
+= 后悔 | Tự trách mình đã làm hoặc không làm.
+- 我 很 后悔 没 听 他 的 话 。 | Tôi rất hối hận vì không nghe lời anh ấy.
+? 这么 好 的 机会 放弃 了 ， 太 ___ 了 。 | 可惜 | Bỏ cơ hội tốt thế này thì tiếc quá.
+? 买 了 这 件 衣服 ， 她 又 ___ 了 。 | 后悔 | Mua chiếc áo này xong cô ấy lại hối hận.
+? 现在 不 努力 ， 以后 你 会 ___ 的 。 | 后悔 | Giờ không cố gắng, sau này bạn sẽ hối hận.
+# 166 | 4 | 效果 结果 | Hiệu quả; kết quả
+= 效果 | Tác dụng mà một cách làm mang lại, thường là tốt.
+- 这 种 药 效果 很 好 。 | Thuốc này công hiệu tốt.
+= 结果 | Điều xảy ra cuối cùng, tốt hoặc xấu.
+- 考试 结果 明天 出来 。 | Mai có kết quả thi.
+? 他 换 了 一 种 学习 方法 ， ___ 不错 。 | 效果 | Anh ấy đổi cách học, hiệu quả khá tốt.
+? 比赛 的 ___ 是 三 比 二 。 | 结果 | Kết quả trận đấu là ba hai.
+? 我 等 了 他 一 个 小时 ， ___ 他 没 来 。 | 结果 | Tôi đợi một tiếng, kết quả là anh ấy không đến.
+# 167 | 4 | 作用 影响 | Tác dụng; ảnh hưởng
+= 作用 | Vai trò, tác dụng: 起作用.
+- 运动 对 减肥 有 很 大 的 作用 。 | Vận động có tác dụng lớn với việc giảm cân.
+= 影响 | Danh từ và động từ, tốt hoặc xấu.
+- 别 影响 别人 休息 。 | Đừng làm ảnh hưởng người khác nghỉ ngơi.
+? 声音 太 大 ， 会 ___ 孩子 睡觉 。 | 影响 | Tiếng to quá sẽ ảnh hưởng đến giấc ngủ của trẻ.
+? 他 的 话 起 了 很 大 的 ___ 。 | 作用 | Lời anh ấy có tác dụng lớn.
+? 父母 对 孩子 的 ___ 非常 大 。 | 影响 | Cha mẹ ảnh hưởng rất lớn đến con cái.
+# 168 | 4 | 参加 加入 | Tham gia; gia nhập
+= 参加 | Dự một hoạt động, cuộc thi, buổi họp.
+- 他 参加 了 这 次 比赛 。 | Anh ấy tham gia cuộc thi lần này.
+= 加入 | Trở thành thành viên của tổ chức, nhóm; cho thêm vào.
+- 欢迎 你 加入 我们 公司 ！ | Chào mừng bạn gia nhập công ty chúng tôi!
+? 周末 你 ___ 他 的 婚礼 吗 ？ | 参加 | Cuối tuần bạn có dự đám cưới anh ấy không?
+? 他 去年 ___ 了 学校 足球 队 。 | 加入 | Năm ngoái anh ấy vào đội bóng của trường.
+? 明天 我 要 ___ 一 个 考试 。 | 参加 | Mai tôi dự một kỳ thi.
+# 169 | 5 | 舒服 舒适 | Dễ chịu; tiện nghi, êm ái
+= 舒服 | Khẩu ngữ, nói cảm giác cơ thể, tâm trạng.
+- 我 今天 不 太 舒服 。 | Hôm nay tôi không khỏe lắm.
+= 舒适 | Văn viết, nói môi trường, đồ dùng.
+- 这里 的 环境 十分 舒适 。 | Môi trường ở đây rất dễ chịu.
+? 你 哪儿 不 ___ ？ | 舒服 | Bạn khó chịu ở đâu?
+? 酒店 为 客人 提供 ___ 的 房间 。 | 舒适 | Khách sạn cung cấp phòng tiện nghi cho khách.
+? 洗 完 澡 真 ___ 啊 ！ | 舒服 | Tắm xong thật dễ chịu!
+# 170 | 5 | 坚持 保持 | Kiên trì làm; giữ nguyên trạng thái
+= 坚持 | Cố làm tiếp dù khó.
+- 他 坚持 每 天 跑步 。 | Anh ấy kiên trì chạy bộ mỗi ngày.
+= 保持 | Giữ một trạng thái không đổi.
+- 请 保持 安静 。 | Xin giữ yên lặng.
+? 他们 毕业 后 一直 ___ 联系 。 | 保持 | Sau khi tốt nghiệp họ vẫn giữ liên lạc.
+? 再 累 也 要 ___ 下去 。 | 坚持 | Mệt đến mấy cũng phải kiên trì tiếp.
+? 房间 要 ___ 干净 。 | 保持 | Phòng phải giữ sạch.
+? 他 ___ 自己 的 看法 ， 不 肯 改变 。 | 坚持 | Anh ấy giữ vững ý kiến, không chịu đổi.
+# 171 | 5 | 持续 继续 | Kéo dài không ngắt; làm tiếp
+= 持续 | Trạng thái kéo dài liên tục, thường có thời gian.
+- 高温 天气 持续 了 一 个 月 。 | Nắng nóng kéo dài một tháng.
+= 继续 | Làm tiếp việc đang dở, có thể đã nghỉ giữa chừng.
+- 休息 十 分钟 再 继续 。 | Nghỉ mười phút rồi làm tiếp.
+? 大雨 ___ 了 三 天 三 夜 。 | 持续 | Mưa lớn kéo dài ba ngày ba đêm.
+? 吃 完 饭 ， 我们 ___ 开会 。 | 继续 | Ăn xong chúng ta họp tiếp.
+? 请 ___ 说 ， 我 在 听 。 | 继续 | Bạn nói tiếp đi, tôi đang nghe.
+# 172 | 5 | 掌握 把握 | Nắm vững; nắm lấy, sự chắc chắn
+= 掌握 | Nắm vững kiến thức, kỹ năng.
+- 他 掌握 了 三 门 外语 。 | Anh ấy thông thạo ba ngoại ngữ.
+= 把握 | Nắm lấy cơ hội; danh từ: phần chắc chắn.
+- 我们 要 把握 好 机会 。 | Chúng ta phải nắm lấy cơ hội.
+? 这 次 考试 你 有 ___ 吗 ？ | 把握 | Kỳ thi này bạn có chắc không?
+? 学生 已经 ___ 了 基本 知识 。 | 掌握 | Học sinh đã nắm vững kiến thức cơ bản.
+? 时间 不 多 ， 要 好好 ___ 。 | 把握 | Thời gian không nhiều, phải biết nắm lấy.
+# 173 | 5 | 引起 导致 造成 | Gây ra: trung tính; dẫn đến; tạo thành hậu quả
+= 引起 | Làm nảy sinh, tốt hoặc xấu: 引起注意, 引起兴趣.
+- 他 的 话 引起 了 大家 的 兴趣 。 | Lời anh ấy khơi gợi sự hứng thú của mọi người.
+= 导致 | Dẫn đến kết quả xấu, theo sau có thể là cả câu.
+- 长期 熬夜 会 导致 身体 变 差 。 | Thức khuya lâu ngày khiến sức khỏe kém đi.
+= 造成 | Tạo thành hậu quả: 造成损失, 造成影响.
+- 大雨 造成 了 很 大 的 损失 。 | Mưa lớn gây thiệt hại nặng.
+? 这 部 电影 ___ 了 观众 的 注意 。 | 引起 | Bộ phim này thu hút sự chú ý của khán giả.
+? 粗心 ___ 他 考试 不 及格 。 | 导致 | Cẩu thả khiến anh ấy thi trượt.
+? 这 场 事故 给 他 ___ 了 巨大 的 痛苦 。 | 造成 | Vụ tai nạn gây cho anh ấy nỗi đau lớn.
+# 174 | 5 | 时期 时代 年代 | Thời kỳ; thời đại; thập niên, niên đại
+= 时期 | Một giai đoạn có đặc điểm riêng.
+- 这 是 公司 最 困难 的 时期 。 | Đây là thời kỳ khó khăn nhất của công ty.
+= 时代 | Thời đại lớn của xã hội hoặc quãng đời.
+- 我们 生活 在 信息 时代 。 | Chúng ta sống ở thời đại thông tin.
+= 年代 | Thập niên, niên đại: 八十年代.
+- 他 出生 在 九十 年代 。 | Anh ấy sinh vào những năm chín mươi.
+? 这 首 歌 在 八十 ___ 很 流行 。 | 年代 | Bài hát này rất thịnh hành những năm tám mươi.
+? 人工 智能 ___ 已经 来 了 。 | 时代 | Thời đại trí tuệ nhân tạo đã đến.
+? 孩子 的 成长 有 几 个 关键 ___ 。 | 时期 | Trẻ lớn lên có vài thời kỳ then chốt.
+# 175 | 5 | 沟通 交流 | Trao đổi để hiểu nhau; giao lưu, trao đổi
+= 沟通 | Nói chuyện để hai bên thông hiểu.
+- 父母 要 多 跟 孩子 沟通 。 | Cha mẹ nên trò chuyện nhiều với con để hiểu nhau.
+= 交流 | Trao đổi kinh nghiệm, văn hóa, ý kiến qua lại.
+- 两 国 的 文化 交流 越来越 多 。 | Giao lưu văn hóa hai nước ngày càng nhiều.
+? 你们 之间 有 误会 ， 应该 好好 ___ 一下 。 | 沟通 | Giữa hai bạn có hiểu lầm, nên nói chuyện rõ với nhau.
+? 会 上 大家 ___ 了 学习 经验 。 | 交流 | Trong buổi họp mọi người trao đổi kinh nghiệm học.
+? 学校 每 年 举办 国际 文化 ___ 活动 。 | 交流 | Mỗi năm trường tổ chức hoạt động giao lưu văn hóa quốc tế.
+# 176 | 5 | 需求 要求 | Nhu cầu; yêu cầu
+= 需求 | Điều cần có, thường nói về thị trường, xã hội. Chỉ là danh từ.
+- 市场 需求 正在 增加 。 | Nhu cầu thị trường đang tăng.
+= 要求 | Điều đòi hỏi người khác làm; danh từ và động từ.
+- 老师 要求 我们 每 天 写 日记 。 | Thầy yêu cầu chúng tôi ngày nào cũng viết nhật ký.
+? 公司 根据 客户 ___ 设计 产品 。 | 需求 | Công ty thiết kế sản phẩm theo nhu cầu khách hàng.
+? 他 对 自己 ___ 很 严格 。 | 要求 | Anh ấy đòi hỏi bản thân rất cao.
+? 经理 ___ 大家 准时 到 。 | 要求 | Quản lý yêu cầu mọi người đến đúng giờ.
+# 177 | 5 | 单独 独自 | Riêng ra; một mình
+= 单独 | Tách riêng, không chung với cái khác.
+- 我 想 跟 你 单独 谈谈 。 | Tôi muốn nói chuyện riêng với bạn.
+= 独自 | Chỉ có một mình người đó làm.
+- 她 独自 一 人 去 旅行 。 | Cô ấy đi du lịch một mình.
+? 这 笔 费用 要 ___ 计算 。 | 单独 | Khoản phí này phải tính riêng.
+? 奶奶 ___ 住 在 乡下 。 | 独自 | Bà sống một mình ở quê.
+? 老板 ___ 见 了 他 。 | 单独 | Ông chủ gặp riêng anh ấy.
+# 178 | 5 | 擅长 善于 | Giỏi về; khéo trong việc
+= 擅长 | Giỏi một môn, một kỹ năng; theo sau là danh từ hoặc động từ.
+- 他 擅长 画 画 。 | Anh ấy giỏi vẽ.
+= 善于 | Khéo, biết cách làm; theo sau phải là động từ.
+- 她 善于 发现 别人 的 优点 。 | Cô ấy giỏi nhận ra ưu điểm của người khác.
+! Sau 善于 không đặt danh từ một mình: 擅长数学, không nói 善于数学.
+? 我 最 ___ 的 运动 是 游泳 。 | 擅长 | Môn thể thao tôi giỏi nhất là bơi.
+? 好 的 领导 ___ 听取 不同 意见 。 | 善于 | Lãnh đạo giỏi biết lắng nghe ý kiến khác nhau.
+? 他 从小 就 ___ 数学 。 | 擅长 | Anh ấy giỏi toán từ nhỏ.
+# 179 | 6 | 干脆 果断 | Dứt khoát, thẳng thừng; quyết đoán
+= 干脆 | Nói năng, làm việc không dài dòng; "thôi thì … luôn".
+- 太 晚 了 ， 干脆 别 回去 了 。 | Muộn quá rồi, thôi đừng về nữa.
+= 果断 | Ra quyết định nhanh và chắc.
+- 关键 时刻 他 果断 做出 了 决定 。 | Lúc then chốt anh ấy đã quyết định dứt khoát.
+? 既然 修 不 好 ， ___ 买 一 台 新 的 吧 。 | 干脆 | Đã không sửa được thì mua luôn cái mới đi.
+? 船长 ___ 下令 返回 港口 。 | 果断 | Thuyền trưởng quyết đoán ra lệnh quay về cảng.
+? 他 办事 冷静 ___ ， 大家 都 信任 他 。 | 果断 | Anh ấy làm việc bình tĩnh, quyết đoán, ai cũng tin.
+# 180 | 6 | 履行 执行 | Thực hiện lời hứa, nghĩa vụ; thi hành lệnh, kế hoạch
+= 履行 | Đi với 合同, 义务, 诺言, 责任.
+- 双方 都 应该 履行 合同 。 | Hai bên đều phải thực hiện hợp đồng.
+= 执行 | Đi với 命令, 任务, 计划, 政策.
+- 士兵 必须 执行 命令 。 | Người lính phải thi hành mệnh lệnh.
+? 他 终于 ___ 了 自己 的 诺言 。 | 履行 | Cuối cùng anh ấy đã giữ lời hứa.
+? 警察 正在 ___ 任务 。 | 执行 | Cảnh sát đang làm nhiệm vụ.
+? 每 个 公民 都 要 ___ 自己 的 义务 。 | 履行 | Mỗi công dân đều phải thực hiện nghĩa vụ của mình.
+# 181 | 6 | 遭受 遭遇 | Chịu (tổn thất); gặp phải
+= 遭受 | Theo sau là thiệt hại, tổn thương: 遭受损失.
+- 工厂 遭受 了 严重 损失 。 | Nhà máy chịu thiệt hại nặng.
+= 遭遇 | Gặp phải việc không may; cũng là danh từ "cảnh ngộ".
+- 他们 在 山 里 遭遇 了 暴风雨 。 | Họ gặp bão trong núi.
+? 听 了 她 的 不幸 ___ ， 大家 都 哭 了 。 | 遭遇 | Nghe cảnh ngộ không may của cô ấy, mọi người đều khóc.
+? 这 座 城市 曾 ___ 战争 的 破坏 。 | 遭受 | Thành phố này từng bị chiến tranh tàn phá.
+? 登山队 ___ 了 大雪 ， 只好 返回 。 | 遭遇 | Đội leo núi gặp tuyết lớn, đành quay về.
+# 182 | 6 | 坚决 坚定 坚强 | Kiên quyết; vững vàng; mạnh mẽ
+= 坚决 | Thái độ, hành động dứt khoát: 坚决反对.
+- 父亲 坚决 反对 他 辞职 。 | Bố kiên quyết phản đối anh ấy nghỉ việc.
+= 坚定 | Lập trường, niềm tin không lay chuyển.
+- 他 有 坚定 的 信心 。 | Anh ấy có niềm tin vững chắc.
+= 坚强 | Tính cách mạnh mẽ, chịu được khó khăn.
+- 她 是 一 个 坚强 的 女人 。 | Cô ấy là một người phụ nữ mạnh mẽ.
+? 面对 疾病 ， 她 表现 得 非常 ___ 。 | 坚强 | Đối mặt với bệnh tật, cô ấy rất mạnh mẽ.
+? 我们 ___ 不 同意 这 个 方案 。 | 坚决 | Chúng tôi kiên quyết không đồng ý phương án này.
+? 他 的 目光 ___ 而 有力 。 | 坚定 | Ánh mắt anh ấy vững vàng và mạnh mẽ.
+# 183 | 6 | 启发 启示 | Gợi mở; bài học rút ra
+= 启发 | Gợi cho người ta nghĩ ra; động từ và danh từ.
+- 老师 启发 学生 自己 思考 。 | Thầy gợi mở cho học sinh tự suy nghĩ.
+= 启示 | Đạo lý rút ra từ sự việc; chủ yếu là danh từ.
+- 这 个 故事 给 了 我 深刻 的 启示 。 | Câu chuyện cho tôi bài học sâu sắc.
+? 他 善于 ___ 孩子 的 想象力 。 | 启发 | Anh ấy giỏi khơi gợi trí tưởng tượng của trẻ.
+? 历史 给 我们 的 ___ 是 ： 和平 最 可贵 。 | 启示 | Bài học lịch sử cho ta là: hòa bình đáng quý nhất.
+? 在 他 的 ___ 下 ， 我 终于 想 出 了 办法 。 | 启发 | Nhờ anh ấy gợi ý, cuối cùng tôi đã nghĩ ra cách.
+# 184 | 6 | 妨碍 阻碍 阻止 | Gây vướng; cản trở; ngăn lại
+= 妨碍 | Làm phiền, làm vướng, mức nhẹ: 妨碍交通.
+- 车 停 在 这里 会 妨碍 交通 。 | Đỗ xe ở đây sẽ cản trở giao thông.
+= 阻碍 | Cản sự phát triển, tiến bộ, mức nặng.
+- 落后 的 观念 阻碍 了 社会 发展 。 | Quan niệm lạc hậu cản trở xã hội phát triển.
+= 阻止 | Chủ động ngăn một hành động.
+- 没有 人 能 阻止 他 。 | Không ai ngăn được anh ấy.
+? 别 在 这里 聊天 ， ___ 别人 学习 。 | 妨碍 | Đừng nói chuyện ở đây, làm phiền người khác học.
+? 警察 及时 ___ 了 这 场 打架 。 | 阻止 | Cảnh sát kịp thời ngăn vụ ẩu đả.
+? 资金 不足 严重 ___ 了 企业 的 发展 。 | 阻碍 | Thiếu vốn cản trở nghiêm trọng sự phát triển của doanh nghiệp.
+# 185 | 6 | 消灭 消除 取消 | Tiêu diệt; loại bỏ; hủy bỏ
+= 消灭 | Diệt hết sinh vật, kẻ địch.
+- 这 种 药 能 消灭 害虫 。 | Thuốc này diệt được sâu hại.
+= 消除 | Làm mất thứ trừu tượng, không tốt: 消除误会.
+- 运动 可以 消除 疲劳 。 | Vận động có thể xua tan mệt mỏi.
+= 取消 | Bỏ kế hoạch, chuyến đi, quy định.
+- 会议 临时 取消 了 。 | Cuộc họp bị hủy đột xuất.
+? 因为 台风 ， 航班 被 ___ 了 。 | 取消 | Vì bão, chuyến bay bị hủy.
+? 他 的 解释 ___ 了 我们 之间 的 误会 。 | 消除 | Lời giải thích của anh ấy xóa bỏ hiểu lầm giữa chúng tôi.
+? 医生 说 这 种 细菌 很 难 ___ 。 | 消灭 | Bác sĩ nói loại vi khuẩn này rất khó diệt.
+# 186 | 6 | 盼望 期待 渴望 | Trông mong; chờ đợi với hy vọng; khao khát
+= 盼望 | Mong ngóng tha thiết một việc sẽ đến.
+- 孩子 们 盼望 着 过年 。 | Bọn trẻ mong ngóng đến Tết.
+= 期待 | Chờ đợi, trông chờ kết quả tốt.
+- 我 期待 着 你 的 回信 。 | Tôi chờ thư trả lời của bạn.
+= 渴望 | Khao khát mạnh mẽ như khát nước.
+- 他 渴望 自由 。 | Anh ấy khao khát tự do.
+? 战争 中 的 人们 ___ 和平 。 | 渴望 | Người dân trong chiến tranh khao khát hòa bình.
+? 奶奶 天天 ___ 孙子 回家 。 | 盼望 | Bà ngày ngày mong cháu về nhà.
+? 感谢 您 的 支持 ， ___ 下 次 合作 。 | 期待 | Cảm ơn sự ủng hộ của ngài, mong được hợp tác lần sau.
+# 187 | 6 | 呈现 体现 | Hiện ra; thể hiện (tinh thần)
+= 呈现 | Cảnh, trạng thái hiện ra trước mắt.
+- 山区 呈现 出 新 的 面貌 。 | Vùng núi hiện ra diện mạo mới.
+= 体现 | Tính chất, tinh thần bộc lộ qua sự việc cụ thể.
+- 这 件 小事 体现 了 他 的 善良 。 | Việc nhỏ này thể hiện lòng tốt của anh ấy.
+? 秋天 的 树林 ___ 出 一 片 金黄色 。 | 呈现 | Rừng cây mùa thu hiện ra một màu vàng óng.
+? 这 项 政策 ___ 了 政府 对 老人 的 关心 。 | 体现 | Chính sách này thể hiện sự quan tâm của chính phủ với người già.
+? 比赛 充分 ___ 了 团队 精神 。 | 体现 | Trận đấu thể hiện trọn vẹn tinh thần đồng đội.
+# 188 | 7 | 辩解 辩护 | Thanh minh cho mình; biện hộ
+= 辩解 | Giải thích vì bị chê trách, thường là cho bản thân.
+- 错 了 就 是 错 了 ， 不必 辩解 。 | Sai là sai, không cần thanh minh.
+= 辩护 | Bênh vực bằng lý lẽ, nhất là ở tòa.
+- 律师 为 被告 辩护 。 | Luật sư bào chữa cho bị cáo.
+? 他 不停 地 为 自己 的 迟到 ___ 。 | 辩解 | Anh ta không ngừng thanh minh cho việc đến muộn.
+? 她 请 了 一 位 有名 的 律师 出庭 ___ 。 | 辩护 | Cô ấy mời một luật sư nổi tiếng ra tòa bào chữa.
+? 事实 摆 在 眼前 ， 他 再 ___ 也 没有 用 。 | 辩解 | Sự thật bày ra trước mắt, anh ta thanh minh thêm cũng vô ích.
+# 189 | 7 | 掩盖 掩饰 隐瞒 | Che đậy; che giấu cảm xúc, lỗi; giấu không nói
+= 掩盖 | Che phủ, che đậy sự thật, cũng dùng cho vật.
+- 谎言 掩盖 不 了 事实 。 | Lời nói dối không che được sự thật.
+= 掩饰 | Dùng cách nào đó để giấu cảm xúc, khuyết điểm.
+- 她 用 微笑 掩饰 内心 的 紧张 。 | Cô ấy cười để giấu nỗi căng thẳng.
+= 隐瞒 | Biết mà không nói cho người khác.
+- 他 向 家人 隐瞒 了 病情 。 | Anh ấy giấu gia đình bệnh tình.
+? 大雪 ___ 了 地 上 的 脚印 。 | 掩盖 | Tuyết lớn phủ lấp dấu chân trên đất.
+? 你 有 什么 事 不要 ___ 我 。 | 隐瞒 | Có chuyện gì đừng giấu tôi.
+? 他 无法 ___ 自己 的 喜悦 ， 笑 了 起来 。 | 掩饰 | Anh ấy không giấu nổi niềm vui, bật cười.
+# 190 | 7 | 审查 审核 | Thẩm tra nội dung; xét duyệt giấy tờ, số liệu
+= 审查 | Kiểm tra kỹ xem có vấn đề không: tác phẩm, kế hoạch, người.
+- 这 部 电影 已经 通过 审查 。 | Bộ phim này đã qua kiểm duyệt.
+= 审核 | Đối chiếu để duyệt: hồ sơ, chi phí, tư cách.
+- 财务 部门 正在 审核 预算 。 | Bộ phận tài chính đang duyệt ngân sách.
+? 您 的 申请 材料 正在 ___ ， 请 耐心 等待 。 | 审核 | Hồ sơ của ngài đang được xét duyệt, xin kiên nhẫn chờ.
+? 有关 部门 对 这 本 书 的 内容 进行 了 严格 ___ 。 | 审查 | Cơ quan liên quan đã thẩm tra nghiêm ngặt nội dung cuốn sách.
+? 会计 每 个 月 都 要 ___ 一 遍 账单 。 | 审核 | Tháng nào kế toán cũng phải rà duyệt hóa đơn một lượt.
+# 191 | 7 | 擅自 私自 | Tự ý vượt quyền; lén làm
+= 擅自 | Tự quyết khi không có quyền: 擅自离开.
+- 未经 批准 ， 不得 擅自 离开 岗位 。 | Chưa được phép, không được tự ý rời vị trí.
+= 私自 | Làm lén, giấu người có trách nhiệm.
+- 他 私自 拿走 了 公司 的 文件 。 | Anh ta lén lấy tài liệu của công ty.
+? 施工 方 ___ 改变 了 设计 方案 。 | 擅自 | Bên thi công tự ý thay đổi phương án thiết kế.
+? 两 人 瞒 着 父母 ___ 结 了 婚 。 | 私自 | Hai người giấu cha mẹ lén kết hôn.
+? 任何 人 不得 ___ 更改 比赛 规则 。 | 擅自 | Không ai được tự ý sửa luật thi đấu.
+# 192 | 7 | 鉴于 基于 出于 | Xét thấy; dựa trên; xuất phát từ
+= 鉴于 | Nêu tình hình làm căn cứ cho quyết định.
+- 鉴于 目前 的 情况 ， 活动 推迟 举行 。 | Xét tình hình hiện nay, hoạt động được hoãn lại.
+= 基于 | Lấy sự thật, dữ liệu, nguyên tắc làm nền.
+- 这 个 结论 基于 大量 数据 。 | Kết luận này dựa trên nhiều số liệu.
+= 出于 | Động cơ, tình cảm bên trong: 出于好意.
+- 我 这样 说 完全 出于 好意 。 | Tôi nói vậy hoàn toàn vì ý tốt.
+? ___ 礼貌 ， 他 没有 当面 拒绝 。 | 出于 | Vì lịch sự, anh ấy không từ chối thẳng.
+? ___ 天气 恶劣 ， 学校 决定 停课 一 天 。 | 鉴于 | Xét thấy thời tiết xấu, trường quyết định cho nghỉ một ngày.
+? 双方 的 合作 是 ___ 相互 信任 的 。 | 基于 | Sự hợp tác giữa hai bên dựa trên lòng tin lẫn nhau.
+# 193 | 7 | 敷衍 应付 | Làm qua loa; đối phó, xoay xở
+= 敷衍 | Thái độ không thật lòng, làm cho có. Nghĩa xấu.
+- 你 别 敷衍 我 ， 说 真话 。 | Đừng nói qua loa với tôi, nói thật đi.
+= 应付 | Tìm cách xử lý người, việc; cũng có nghĩa làm cho xong.
+- 他 一 个 人 能 应付 这 种 局面 。 | Một mình anh ấy xoay xở được tình thế này.
+? 客人 太 多 ， 服务员 ___ 不 过来 。 | 应付 | Khách đông quá, nhân viên xoay không kịp.
+? 他 说 了 几 句 ___ 的 话 就 走 了 。 | 敷衍 | Anh ta nói vài câu cho có rồi đi.
+? 她 经验 丰富 ， 能 ___ 各种 突发 情况 。 | 应付 | Cô ấy giàu kinh nghiệm, ứng phó được mọi tình huống bất ngờ.
+# 194 | 7 | 蔓延 扩散 | Lan rộng ra; khuếch tán, phát tán
+= 蔓延 | Lan dần ra như cỏ dại: lửa, dịch, tâm lý.
+- 大火 迅速 蔓延 到 了 山顶 。 | Đám cháy nhanh chóng lan lên đỉnh núi.
+= 扩散 | Tản ra từ một điểm: khí, tin tức, tế bào ung thư.
+- 有毒 气体 正在 扩散 。 | Khí độc đang phát tán.
+? 医生 说 癌细胞 还 没有 ___ 。 | 扩散 | Bác sĩ nói tế bào ung thư chưa di căn.
+? 消防员 及时 赶到 ， 火势 没有 继续 ___ 。 | 蔓延 | Lính cứu hỏa đến kịp, lửa không lan thêm.
+? 这 个 消息 要 保密 ， 不 能 ___ 出去 。 | 扩散 | Tin này phải giữ kín, không được để lan ra ngoài.
+# 195 | 7 | 推翻 颠覆 | Lật đổ, bác bỏ; lật nhào, đảo lộn hoàn toàn
+= 推翻 | Lật đổ chính quyền; bác bỏ kết luận, kế hoạch.
+- 新 的 证据 推翻 了 原来 的 结论 。 | Bằng chứng mới bác bỏ kết luận ban đầu.
+= 颠覆 | Phá đổ từ bên trong; làm đảo lộn nhận thức.
+- 这 项 发明 颠覆 了 人们 的 想象 。 | Phát minh này đảo lộn mọi hình dung của con người.
+? 起义 军 ___ 了 旧 政权 。 | 推翻 | Quân khởi nghĩa lật đổ chính quyền cũ.
+? 他 的 演出 ___ 了 传统 京剧 的 形象 。 | 颠覆 | Màn diễn của anh ấy đảo lộn hình ảnh kinh kịch truyền thống.
+? 实验 结果 ___ 了 他 的 假设 。 | 推翻 | Kết quả thí nghiệm bác bỏ giả thuyết của anh ấy.
+# 196 | 7 | 效率 效益 | Hiệu suất; lợi ích thu được
+= 效率 | Làm được bao nhiêu việc trong một thời gian.
+- 早上 学习 效率 最 高 。 | Buổi sáng học hiệu suất cao nhất.
+= 效益 | Lợi ích, lãi thu về: 经济效益, 社会效益.
+- 今年 公司 的 效益 不错 。 | Năm nay công ty làm ăn khá.
+? 他 做事 又 快 又 好 ， ___ 很 高 。 | 效率 | Anh ấy làm vừa nhanh vừa tốt, hiệu suất cao.
+? 这 个 项目 带来 了 可观 的 经济 ___ 。 | 效益 | Dự án này mang lại lợi ích kinh tế đáng kể.
+? 使用 新 机器 以后 ， 生产 ___ 提高 了 一 倍 。 | 效率 | Dùng máy mới, năng suất tăng gấp đôi.
+# 197 | 7 | 注重 侧重 着重 | Coi trọng; nghiêng về; nhấn mạnh
+= 注重 | Coi là quan trọng: 注重质量.
+- 这 家 公司 非常 注重 产品 质量 。 | Công ty này rất coi trọng chất lượng sản phẩm.
+= 侧重 | Trong nhiều mặt, nghiêng về một mặt.
+- 这 门 课 侧重 口语 训练 。 | Môn này nghiêng về luyện nói.
+= 着重 | Phó từ, đứng trước động từ: nhấn mạnh làm gì.
+- 会议 着重 讨论 了 环保 问题 。 | Cuộc họp tập trung bàn vấn đề môi trường.
+? 老师 ___ 讲解 了 第三 章 。 | 着重 | Thầy tập trung giảng chương ba.
+? 他 很 ___ 自己 的 仪表 。 | 注重 | Anh ấy rất coi trọng vẻ ngoài của mình.
+? 两 本 教材 各 有 ___ 。 | 侧重 | Hai cuốn giáo trình mỗi cuốn thiên về một mặt.
+# 198 | 7 | 惭愧 羞愧 | Hổ thẹn, áy náy; xấu hổ vì lỗi
+= 惭愧 | Thấy mình chưa đủ tốt; cũng dùng khi khiêm tốn.
+- 我 做 得 还 不够 ， 真 惭愧 。 | Tôi làm chưa đủ, thật hổ thẹn.
+= 羞愧 | Nặng hơn, xấu hổ vì việc sai của mình.
+- 他 羞愧 得 低 下 了 头 。 | Anh ấy xấu hổ cúi đầu.
+? 您 过奖 了 ， 我 ___ 得 很 。 | 惭愧 | Ngài quá khen, tôi thấy hổ thẹn lắm.
+? 谎话 被 拆穿 后 ， 他 ___ 得 满 脸 通红 。 | 羞愧 | Bị vạch trần lời nói dối, anh ta xấu hổ đỏ bừng mặt.
+# 199 | 7 | 解除 废除 | Gỡ bỏ, chấm dứt; bãi bỏ
+= 解除 | Gỡ sự ràng buộc: 解除合同, 解除警报.
+- 双方 同意 解除 合同 。 | Hai bên đồng ý chấm dứt hợp đồng.
+= 废除 | Bãi bỏ luật, chế độ, không còn dùng.
+- 这 项 不 合理 的 制度 早 该 废除 了 。 | Chế độ vô lý này đáng ra phải bãi bỏ từ lâu.
+? 台风 过去 了 ， 警报 已经 ___ 。 | 解除 | Bão đã qua, báo động đã gỡ bỏ.
+? 许多 国家 已经 ___ 了 死刑 。 | 废除 | Nhiều nước đã bãi bỏ án tử hình.
+? 公司 跟 他 ___ 了 劳动 关系 。 | 解除 | Công ty đã chấm dứt quan hệ lao động với anh ấy.
+# 200 | 7 | 忍受 忍耐 | Chịu đựng (cái gì); nhẫn nại
+= 忍受 | Có tân ngữ: 忍受痛苦.
+- 她 忍受 着 巨大 的 痛苦 。 | Cô ấy chịu đựng nỗi đau lớn.
+= 忍耐 | Kìm lại, chờ đợi; thường không có tân ngữ.
+- 再 忍耐 一下 ， 医生 马上 就 来 。 | Cố nhịn thêm chút, bác sĩ đến ngay.
+? 我 无法 ___ 他 的 坏 脾气 。 | 忍受 | Tôi không chịu nổi tính xấu của anh ta.
+? 人 的 ___ 是 有 限度 的 。 | 忍耐 | Sự nhẫn nại của con người có giới hạn.
+? 这里 的 噪音 实在 让 人 难以 ___ 。 | 忍受 | Tiếng ồn ở đây thật khó chịu nổi.

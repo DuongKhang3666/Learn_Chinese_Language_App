@@ -313,7 +313,7 @@ fun ExamScreen(nav: Nav) {
 private fun Setup(vm: ExamVM, nav: Nav) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            "Đề soạn theo cấu trúc bài thi HSK mới (thi từ tháng 7/2026): đủ số câu, đúng dạng câu và thời gian từng phần. Đạt từ $EXAM_PASS điểm trở lên là đậu.",
+            "Đề soạn theo cấu trúc bài thi HSK mới (thi chính thức từ 13/12/2026): đủ số câu, đúng dạng câu và thời gian từng phần. Đạt từ $EXAM_PASS điểm trở lên là đậu.",
             style = MaterialTheme.typography.bodyLarge,
         )
         TtsWarning()

@@ -11,6 +11,7 @@ for u in \
   https://raw.githubusercontent.com/ph0ngp/CVDICT/master/CVDICT.u8 \
   https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip \
   https://raw.githubusercontent.com/skishore/makemeahanzi/master/graphics.txt \
+  https://raw.githubusercontent.com/skishore/makemeahanzi/master/dictionary.txt \
   https://downloads.tatoeba.org/exports/per_language/cmn/cmn_sentences.tsv.bz2 \
   https://downloads.tatoeba.org/exports/per_language/vie/vie_sentences.tsv.bz2 \
   https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2 \

@@ -11,3 +11,6 @@
 .kotlin/
 /dist/
 __pycache__/
+
+# Sách tham khảo có bản quyền, chỉ để trên máy
+/tai-lieu/

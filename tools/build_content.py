@@ -32,6 +32,8 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audio_pack import pack_audio  # noqa: E402
+from char_parts import char_columns, load_radicals  # noqa: E402
+from extras import load_extras  # noqa: E402
 from exams import count_items, exam_files, parse_exam  # noqa: E402
 import polyphones  # noqa: E402
 from topic_lessons import load_topics, topic_lessons  # noqa: E402
@@ -116,6 +118,7 @@ def load_cvdict(path):
 REF_RE = re.compile(r"([㐀-鿿|]+)\[([^\]]+)\]")
 
 
+SKIP_PART = re.compile(r"biến thể|variant|^họ\b|^surname|xem |dùng trong|[A-Za-z㐀-鿿]*\[|[㐀-鿿]")
 VARIANT_PREFIX = ("biến thể của", "biến thể cũ của", "variant of", "dạng cổ của", "old variant", "dạng khác của")
 PINYIN_REF_RE = re.compile(r"\s*\[[A-Za-z0-9:,ü ]+\]")
 
@@ -802,7 +805,8 @@ def main(raw):
         if pending:
             out.append(pending)
         text = " ".join(out)
-        return text[:1].upper() + text[1:]
+        # Viết hoa đầu câu, kể cả câu thứ hai trở đi.
+        return re.sub(r'(^|[.!?]["”)]? )(["“(]?)(\w)', lambda m: m[1] + m[2] + m[3].upper(), text)
 
     def sentence_pinyin(s):
         return join_pinyin(seg_pinyin(s))
@@ -979,6 +983,18 @@ def main(raw):
             if g["character"] in want:
                 strokes[g["character"]] = json.dumps({"s": g["strokes"], "m": g["medians"]},
                                                      separators=(",", ":"))
+    single = {w["simplified"]: w["meaningVi"] for w in words if len(w["simplified"]) == 1 and w["meaningVi"]}
+
+    def describe(c):
+        """(pinyin, Hán Việt, nghĩa ngắn) của một phần chữ: nghĩa trong giáo trình trước, rồi tới từ điển (bỏ mục họ tên, biến thể)."""
+        m = single.get(c, "")
+        if not m:
+            defs = [d for e in by_simp.get(c, []) for d in e[2]]
+            m = next((d for d in (clean_defs([d], 1) for d in defs) if d and not SKIP_PART.search(d)), "")
+        m = re.sub(r"\s*\([^)]*\)", "", m).split(";")[0].strip()
+        return mandarin.get(c, "").split(",")[0].split(" ")[0], han_viet_char(c) or "", m if len(m) <= 40 else ""
+
+    structure = char_columns(raw, all_chars, describe)
     chars = []
     for c in all_chars:
         cands = by_simp.get(c, [])
@@ -987,7 +1003,7 @@ def main(raw):
         ordered = ([best] if best else []) + [r for r in rs if r != best]
         chars.append(dict(ch=c, hanViet=", ".join(ordered[:4]),
             pinyin=mandarin.get(c, ""), meaningVi=clean_defs([d for e in cands[:2] for d in e[2]], 3),
-            strokes=strokes.get(c, ""), level=char_syllabus.get(c, 0), writeLevel=char_writing.get(c, 0)))
+            strokes=strokes.get(c, ""), level=char_syllabus.get(c, 0), writeLevel=char_writing.get(c, 0), **structure[c]))
     print(f"  {len(chars)} chữ, {len(strokes)} có dữ liệu nét viết")
 
     # ---- Từ điển
@@ -1036,6 +1052,8 @@ def main(raw):
     print(f"  {len(grammar)} bài ngữ pháp")
 
     # ---- Bài đọc (tools/curated/reading_*.json)
+    with open(os.path.join(CURATED_DIR, "reading_kinds.tsv"), encoding="utf-8") as f:
+        reading_kind = {int(l.split("\t")[0]): l.split("\t")[1] for l in f if l[0] != "#"}
     readings = []
     for level, i, it, g in load_items("reading"):
         body = []
@@ -1052,7 +1070,7 @@ def main(raw):
         readings.append(dict(id=it["id"], level=level, afterLesson=position(level, i, it, g), orderNo=i,
                              title=it["title"], titleZh="".join(it["titleZh"].split()),
                              body=json.dumps(body, ensure_ascii=False),
-                             questions=json.dumps(qs, ensure_ascii=False)))
+                             questions=json.dumps(qs, ensure_ascii=False), kind=reading_kind[it["id"]]))
     print(f"  {len(readings)} bài đọc")
 
     topics = [dict(id=topic_id[k], name=n) for k, n in topic_names]
@@ -1071,7 +1089,8 @@ def main(raw):
             readings_of[simp].add(pin.lower())
     audio = pack_audio(words, readings_of, os.path.join(raw, "audio-cmn-src"))
     write_db(words=words, lessons=lessons, examples=examples, chars=chars, dict=dict_rows, grammar=grammar,
-             readings=readings, topics=topics, exams=exams, audio=audio)
+             readings=readings, topics=topics, exams=exams, audio=audio,
+             radicals=load_radicals(), extras=load_extras(curated_sentence))
 
 
 def write_db(**tables):

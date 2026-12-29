@@ -178,3 +178,13 @@ export function speakDialogue(lines: [string, string][]) {
     synth.speak(u)
   })
 }
+
+/** Đợi đọc xong (tối đa capMs) rồi gọi done; trả về hàm huỷ. Dùng cho phần nghe của thi nói. */
+export function afterSpeech(capMs: number, done: () => void): () => void {
+  const start = Date.now()
+  const id = setInterval(() => {
+    const t = Date.now() - start
+    if (t >= capMs || (t > 1200 && !(synth && (synth.speaking || synth.pending)))) { clearInterval(id); done() }
+  }, 200)
+  return () => clearInterval(id)
+}

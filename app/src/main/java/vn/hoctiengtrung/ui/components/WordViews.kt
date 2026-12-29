@@ -133,18 +133,22 @@ fun CharBreakdown(chars: List<CharEntity>, word: String = "", wordHanViet: Strin
 }
 
 @Composable
-fun ExampleView(ex: ExampleEntity) {
+fun ExampleView(ex: ExampleEntity) = ExampleLine(ex.zh, ex.pinyin, ex.translation, italic = ex.lang == "en")
+
+/** Một câu mẫu: chữ Hán, pinyin, nghĩa và nút nghe. */
+@Composable
+fun ExampleLine(zh: String, pinyin: String, vi: String, italic: Boolean = false) {
     Row(verticalAlignment = Alignment.Top) {
         Column(Modifier.weight(1f)) {
-            Text(ex.zh, style = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp))
-            PinyinText(ex.pinyin, style = MaterialTheme.typography.bodyMedium)
+            Text(zh, style = MaterialTheme.typography.titleMedium.copy(fontSize = 20.sp))
+            PinyinText(pinyin, style = MaterialTheme.typography.bodyMedium)
             Text(
-                ex.translation,
+                vi,
                 style = MaterialTheme.typography.bodyMedium,
-                fontStyle = if (ex.lang == "en") FontStyle.Italic else FontStyle.Normal,
+                fontStyle = if (italic) FontStyle.Italic else FontStyle.Normal,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        SpeakButton(ex.zh, size = 40.dp)
+        SpeakButton(zh, size = 40.dp)
     }
 }

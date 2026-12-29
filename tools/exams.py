@@ -1,6 +1,6 @@
 """Đọc đề thi thử (tools/curated/exam_<cấp>_<số>.txt) thành JSON cho bảng exams.
 
-Cấu trúc đề theo tài liệu chính thức của 汉考国际 (đề HSK 1–6 bản mới, thi từ 7/2026; HSK 7–9). Câu hỏi tự soạn.
+Cấu trúc đề theo tài liệu chính thức của 汉考国际 (đề HSK 1–6 bản mới, thi chính thức từ 13/12/2026; HSK 7–9). Câu hỏi tự soạn.
 
     ---                  mở nhóm mới (ngân hàng đáp án riêng)
     # Nghe | 12            phần thi | số phút

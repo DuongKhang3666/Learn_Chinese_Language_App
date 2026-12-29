@@ -1,85 +1,47 @@
 import { useEffect, useState } from 'preact/hooks'
-import { content } from '../data/content'
+import { content, type SentenceRow } from '../data/content'
 import * as R from '../data/repo'
-import { Card, Chip, Dialog, Page, Progress } from '../ui/components'
-import { AnswerSheet, Celebrate, CountUp } from '../ui/feedback'
+import { Card, Dialog, Page, Progress } from '../ui/components'
+import { Celebrate } from '../ui/feedback'
 import { nav, useKept } from '../ui/router'
-import { buildSentenceQuestions, passageQuestions, loadSentenceQuestions, SentenceQuestionView, SKINDS, WrongList, type SKind, type SQuestion } from './sentences'
+import { Drill } from './Drill'
+import { nearWords, type GrammarSentence } from '../data/sets'
+import type { SetRun } from './SentenceSets'
+import { buildSentenceQuestions, passageQuestions, loadSentenceQuestions, SentenceQuestionView, SKINDS, WrongItem, WrongList, type SKind, type SQuestion } from './sentences'
 
 // Port 1:1 từ Android: ui/practice/PracticeScreens.kt
 
 // ====================================================================== Luyện câu
 
-interface PState { started: boolean; questions: SQuestion[]; index: number; answered: boolean; chosen: number; correct: number; wrong: SQuestion[]; level: number; count: number; kinds: SKind[] }
-
-export function SentencePractice() {
-  const [st, set] = useKept<PState>('sentences', () => ({
-    started: false, questions: [], index: 0, answered: false, chosen: -1, correct: 0, wrong: [], level: 0, count: 10,
-    kinds: ['ORDER', 'FILL', 'LISTEN', 'MEANING'],
-  }))
-  const start = () => {
-    const n = st.count + 10
-    const rows = st.level === 0 ? R.learnedSentences(n) : R.sentences(st.level, n)
-    const questions = loadSentenceQuestions(rows, st.kinds.length ? st.kinds : SKINDS.map((k) => k.id)).slice(0, st.count)
-    set({ questions, index: 0, answered: false, chosen: -1, correct: 0, wrong: [], started: true })
-  }
-  const leave = () => { set({ started: false }); nav.back() }
-  const toggle = (k: SKind) => {
-    if (st.kinds.includes(k)) { if (st.kinds.length > 1) set({ kinds: st.kinds.filter((x) => x !== k) }) }
-    else set({ kinds: [...st.kinds, k] })
-  }
-
-  if (!st.started) {
-    return (
-      <Page phase="setup" title="Luyện câu" onBack={leave} footer={<button type="button" class="btn filled block lg" onClick={start}>Bắt đầu</button>}>
-        <p class="body-l">Luyện dùng từ trong câu: sắp xếp câu, điền từ, nghe hiểu và đọc hiểu — câu lấy từ hàng chục nghìn câu ví dụ biên soạn.</p>
-        <Card>
-          <div class="title-s">Nguồn câu</div>
-          <div class="chips">
-            <Chip selected={st.level === 0} onClick={() => set({ level: 0 })}>Từ đã học</Chip>
-            {[1, 2, 3, 4, 5, 6, 7].map((l) => <Chip key={l} selected={st.level === l} onClick={() => set({ level: l })}>{R.levelName(l)}</Chip>)}
-          </div>
-        </Card>
-        <Card>
-          <div class="title-s">Dạng bài</div>
-          <div class="chips">{SKINDS.map((k) => <Chip key={k.id} selected={st.kinds.includes(k.id)} onClick={() => toggle(k.id)}>{k.short}</Chip>)}</div>
-        </Card>
-        <Card>
-          <div class="title-s">Số câu</div>
-          <div class="chips">{[10, 20, 30].map((n) => <Chip key={n} selected={st.count === n} onClick={() => set({ count: n })}>{n} câu</Chip>)}</div>
-        </Card>
-      </Page>
-    )
-  }
-
-  if (st.index >= st.questions.length) {
-    const total = st.questions.length
-    return (
-      <Page phase="result" title="Luyện câu" onBack={leave}>
-        <div class="result">
-          {total > 0 && <Celebrate seal={st.correct === total ? '满分' : '真棒'} party={st.correct * 10 >= total * 7} />}
-          <div class="display"><CountUp value={st.correct} />/{total}</div>
-          <div class="title-m center">
-            {total === 0 ? 'Chưa có câu phù hợp — hãy chọn cấp khác.' : st.correct === total ? 'Tuyệt vời! Không sai câu nào.' : st.correct * 10 >= total * 7 ? 'Tốt lắm! Tiếp tục phát huy.' : 'Cần luyện thêm một chút nhé.'}
-          </div>
-          <WrongList items={st.wrong} />
-          <button type="button" class="btn filled block" onClick={start}>Làm lượt mới</button>
-          <button type="button" class="btn outlined block" onClick={leave}>Xong</button>
-        </div>
-      </Page>
-    )
-  }
-
-  const q = st.questions[st.index]
+/** Một bài luyện câu; run.mode = 'mix' hoặc một dạng trong SKINDS. */
+export function SentenceRun({ run, make }: { run: SetRun; make?: (kinds: SKind[]) => SQuestion[] }) {
+  const kinds: SKind[] = run.mode === 'mix' ? SKINDS.map((k) => k.id) : [run.mode as SKind]
   return (
-    <Page phase="run" title="Luyện câu" onBack={leave} step={[st.index + 1, st.questions.length]} footer={st.answered && (
-      <AnswerSheet ok={!st.wrong.includes(q)} next={st.index + 1 < st.questions.length ? 'Câu tiếp' : 'Xem kết quả'} onNext={() => set({ index: st.index + 1, answered: false, chosen: -1 })} />
-    )}>
-      <SentenceQuestionView key={st.index} q={q} answered={st.answered} chosen={st.chosen} reveal onAnswer={(c, ok) => set({
-        answered: true, chosen: c, correct: st.correct + (ok ? 1 : 0), wrong: ok ? st.wrong : [...st.wrong, q],
-      })} />
-    </Page>
+    <Drill<SQuestion>
+      store={run.store} title={run.title} next={run.next} make={() => (make ? make(kinds) : loadSentenceQuestions(run.rows(), kinds))}
+      onDone={(correct, total) => run.finish(Math.round((correct * 100) / total))}
+      view={(q, chosen, answer) => <SentenceQuestionView q={q} answered={chosen >= 0} chosen={chosen} reveal onAnswer={answer} />}
+      explain={() => null}
+      review={(q) => <WrongItem q={q} />}
+    />
   )
+}
+
+/** Bài tập ngữ pháp: từ bị khoét là từ khoá của mẫu câu, đáp án nhiễu là từ khoá của bài khác cùng cấp. */
+export function GrammarRun({ run, items }: { run: SetRun; items: () => GrammarSentence[] }) {
+  const make = (kinds: SKind[]) => {
+    const list = items()
+    const levels = new Set(list.map((x) => x.row.level))
+    const pool = [...new Set(R.grammarSentences().filter((x) => levels.has(x.row.level)).map((x) => x.row.word).filter(Boolean))]
+    const keys = new Map(list.map((x) => [x.row.id, x.keys]))
+    const avoid = (r: SentenceRow) => [...(keys.get(r.id) ?? []), ...nearWords(r.word)]
+    const rows = list.map((x) => x.row)
+    const qs = buildSentenceQuestions(rows, kinds.filter((k) => k !== 'LISTEN_FILL'), pool, avoid)
+    // Mẫu câu không có từ khoá cố định (vd "Số + Lượng từ") thì không điền từ được, chuyển sang sắp xếp.
+    const rest = rows.filter((r) => !qs.some((q) => q.row.id === r.id))
+    return [...qs, ...buildSentenceQuestions(rest, ['ORDER'], [])]
+  }
+  return <SentenceRun run={run} make={make} />
 }
 
 // ====================================================================== Kiểm tra nhanh (đề ngẫu nhiên)
@@ -106,7 +68,7 @@ const totalScore = (st: EState) => { const s = sectionScores(st); return s.lengt
 
 export function QuickTest() {
   const [st, set] = useKept<EState>('quickTest', () => ({
-    phase: 'setup', level: 1, sections: [], flat: [], index: 0, answered: false, chosen: -1, results: [], endsAt: 0,
+    phase: 'setup', level: R.currentLevel(), sections: [], flat: [], index: 0, answered: false, chosen: -1, results: [], endsAt: 0,
   }))
   const [now, setNow] = useState(Date.now())
   const [confirm, setConfirm] = useState(false)

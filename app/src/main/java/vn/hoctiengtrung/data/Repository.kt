@@ -1,5 +1,7 @@
 package vn.hoctiengtrung.data
 
+import vn.hoctiengtrung.data.content.RadicalEntity
+import vn.hoctiengtrung.data.content.ExtraEntity
 import vn.hoctiengtrung.data.content.WordBrief
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -68,6 +70,9 @@ fun readingFlag(id: Int) = "r:$id"
 
 /** Cờ đánh dấu đã tự viết xong một chữ (lưu thời điểm, đi kèm file sao lưu). */
 fun writingFlag(ch: String) = "wr:$ch"
+
+/** Cờ đánh dấu đã trả lời đúng một bộ thủ. */
+fun radicalFlag(no: Int) = "bt:$no"
 
 /** Một chữ trong mục lục luyện viết, xếp theo lần đầu xuất hiện trong lộ trình HSK. */
 data class WritingChar(
@@ -152,6 +157,9 @@ class Repository(
     }
 
     /** Mục học tiếp theo, xem [nextAfterFrontier]. */
+    /** Cấp HSK của mục học tiếp theo; dùng làm lựa chọn mặc định ở các màn luyện tập. */
+    suspend fun currentLevel(): Int = nextItem()?.level ?: 1
+
     suspend fun nextItem(): PathItem? {
         val path = path()
         val lessons = u.allLessonProgress().associate { (it.level to it.lesson) to it.completedAt }
@@ -203,14 +211,14 @@ class Repository(
 
     // ---------------------------------------------------------------- Chủ đề và đề thi thử
 
-    /** Chủ đề kèm số từ và số từ đã học. */
-    suspend fun topics(): List<TopicStat> {
+    /** Chủ đề kèm số từ và số từ đã học; [level] = 0 là mọi cấp. Chủ đề không có từ ở cấp đó thì bỏ. */
+    suspend fun topics(level: Int = 0): List<TopicStat> {
         val learned = learnedWordKeys()
-        val words = c.wordTopics().groupBy { it.topic }
+        val words = c.wordTopics().filter { level == 0 || it.level == level }.groupBy { it.topic }
         return c.topics().map { t ->
             val ws = words[t.id].orEmpty()
             TopicStat(t.id, t.name, ws.size, ws.count { wordKey(it.simplified) in learned })
-        }
+        }.filter { it.total > 0 }
     }
 
 
@@ -219,10 +227,23 @@ class Repository(
     /** Mọi từ vựng, theo cấp rồi theo thứ tự lộ trình. Nội dung không đổi nên giữ lại dùng chung. */
     suspend fun wordBriefs(): List<WordBrief> = briefCache ?: c.wordBriefs().also { briefCache = it }
     suspend fun learnedWordKeys(): Set<String> = u.allCards().filter { it.state != Fsrs.STATE_NEW }.map { it.key }.toSet()
+    private var radicalCache: List<RadicalEntity>? = null
+    /** 214 bộ thủ; nội dung không đổi nên chỉ đọc một lần. */
+    suspend fun radicals(): List<RadicalEntity> = radicalCache ?: c.radicals().also { radicalCache = it }
+    /** Bộ thủ có trong chữ của một cấp → số chữ. */
+    suspend fun radicalsAt(level: Int): Map<Int, Int> = c.radicalLevels().filter { it.level == level }.associate { it.radical to it.n }
+    suspend fun radicalCounts(): Map<Int, Int> = c.radicalCounts().associate { it.radical to it.n }
+    suspend fun charsOfRadical(no: Int) = c.charsOfRadical(no)
+    suspend fun charsOfSound(part: String) = c.charsOfSound(part)
+    suspend fun wordsWith(ch: String, n: Int) = c.wordsWith(ch, n)
+    suspend fun extras(kind: String): List<ExtraEntity> = c.extras(kind)
+    suspend fun extra(kind: String, id: Int): ExtraEntity? = c.extra(kind, id)
+    suspend fun confusing(word: String): List<ExtraEntity> = c.confusing(word)
     suspend fun exams() = c.exams()
     suspend fun exam(id: Int) = c.exam(id)
 
     suspend fun grammar(id: Int) = c.grammar(id)
+    suspend fun grammarAll() = c.grammarAll()
 
     suspend fun completeGrammar(id: Int) = setFlag(grammarFlag(id))
 
@@ -357,6 +378,36 @@ class Repository(
     /** Câu biên soạn (đã tách từ) của một cấp, độ dài vừa với cấp đó. */
     suspend fun sentences(level: Int, n: Int): List<vn.hoctiengtrung.data.content.SentenceRow> =
         c.randomSentences(level, level, maxSentenceLen(level), n)
+
+    private val refCache = java.util.concurrent.ConcurrentHashMap<Int, List<vn.hoctiengtrung.data.content.SentenceRef>>()
+
+    /** Câu của một cấp, xếp sẵn để chia bài. */
+    suspend fun sentenceRefs(level: Int): List<vn.hoctiengtrung.data.content.SentenceRef> =
+        refCache[level] ?: orderRefs(c.sentenceRefs(level, maxSentenceLen(level))).also { refCache[level] = it }
+
+    private val wordRefCache = java.util.concurrent.ConcurrentHashMap<Int, List<vn.hoctiengtrung.data.content.SentenceRef>>()
+
+    /** Mọi từ của một cấp, để chia bài trắc nghiệm. */
+    suspend fun wordRefs(level: Int) = wordRefCache[level] ?: c.wordRefs(level).also { wordRefCache[level] = it }
+    suspend fun wordsById(ids: List<Int>): List<StudyItem> = c.words(ids).map { it.toItem() }
+
+    @Volatile private var grammarCache: List<GrammarSentence>? = null
+    /** Câu ví dụ của mọi bài ngữ pháp, kèm từ khoá của mẫu câu. */
+    suspend fun grammarSentences(): List<GrammarSentence> = grammarCache ?: grammarSentences(c.grammarAll(), c.lessons()).also { grammarCache = it }
+    suspend fun grammarRefs(level: Int) = orderRefs(grammarSentences().filter { it.row.level == level }.map { it.ref })
+    /** Câu của những bài ngữ pháp đã học. */
+    suspend fun learnedGrammar(n: Int): List<GrammarSentence> {
+        val flags = u.allFlags().mapTo(HashSet()) { it.key }
+        return grammarSentences().filter { grammarFlag(it.ref.wordId) in flags }.shuffled().take(n)
+    }
+
+    suspend fun sentencesById(ids: List<Int>) = if (ids.isEmpty()) emptyList() else c.sentencesById(ids)
+
+    /** Lưu điểm cao nhất của một bài luyện câu (khoá: [setFlagKey]). */
+    suspend fun saveSetScore(key: String, percent: Int) {
+        val best = u.allFlags().firstOrNull { it.key == key }?.value ?: -1
+        if (percent > best) u.setFlag(FlagEntity(key, percent.toLong()))
+    }
 
     /** Câu của những từ đã có trong ôn tập; thiếu thì bù bằng câu HSK 1. */
     suspend fun learnedSentences(n: Int): List<vn.hoctiengtrung.data.content.SentenceRow> {

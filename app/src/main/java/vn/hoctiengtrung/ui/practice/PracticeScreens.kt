@@ -1,22 +1,16 @@
 package vn.hoctiengtrung.ui.practice
 
 import vn.hoctiengtrung.ui.components.held
-import vn.hoctiengtrung.ui.components.SheetSlot
 import vn.hoctiengtrung.ui.components.PhaseContent
 import vn.hoctiengtrung.ui.components.countUp
 import vn.hoctiengtrung.ui.components.StepContent
-import vn.hoctiengtrung.ui.components.StudyBar
-import vn.hoctiengtrung.ui.components.AnswerSheet
 import vn.hoctiengtrung.ui.theme.extraColors
 import vn.hoctiengtrung.ui.components.Celebrate
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,7 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import vn.hoctiengtrung.ui.components.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import vn.hoctiengtrung.ui.components.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import vn.hoctiengtrung.ui.components.OutlinedButton
@@ -52,7 +45,9 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import vn.hoctiengtrung.data.GrammarSentence
 import vn.hoctiengtrung.data.Repository
+import vn.hoctiengtrung.data.nearWords
 import vn.hoctiengtrung.reminder.levelName
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.components.BackTopBar
@@ -62,129 +57,36 @@ import vn.hoctiengtrung.ui.components.SectionCard
 
 // ====================================================================== Luyện câu
 
-class SentencePracticeVM(private val repo: Repository) : ViewModel() {
-    var started by mutableStateOf(false); private set
-    var loading by mutableStateOf(false); private set
-    var questions by mutableStateOf<List<SQuestion>>(emptyList()); private set
-    var index by mutableIntStateOf(0); private set
-    var answered by mutableStateOf(false); private set
-    var chosen by mutableIntStateOf(-1); private set
-    var correct by mutableIntStateOf(0); private set
-    val wrong = mutableStateListOf<SQuestion>()
-    /** 0 = các từ đã học, 1..7 = cấp HSK. */
-    var level by mutableIntStateOf(0)
-    var count by mutableIntStateOf(10)
-    val kinds = mutableStateListOf(SKind.ORDER, SKind.FILL, SKind.LISTEN, SKind.MEANING)
-
-    fun start() {
-        viewModelScope.launch {
-            loading = true
-            val n = count + 10
-            val rows = if (level == 0) repo.learnedSentences(n) else repo.sentences(level, n)
-            questions = loadSentenceQuestions(repo, rows, kinds.toList().ifEmpty { SKind.entries }).take(count)
-            index = 0; answered = false; chosen = -1; correct = 0; wrong.clear()
-            started = true
-            loading = false
-        }
-    }
-
-    fun answer(choice: Int, ok: Boolean) {
-        answered = true; chosen = choice
-        if (ok) correct++ else wrong += questions[index]
-    }
-
-    fun next() { index++; answered = false; chosen = -1 }
+/** Một bài luyện câu; mode = "mix" hoặc tên một dạng trong [SKind]. Bản web: SentenceRun trong screens/Practice.tsx. */
+@Composable
+fun SentenceRunScreen(nav: Nav, run: SetRun, make: (suspend (List<SKind>) -> List<SQuestion>)? = null) {
+    val repo = LocalContainer.current.repository
+    val kinds = if (run.mode == "mix") SKind.entries.filter { it != SKind.PASSAGE_LISTEN && it != SKind.PASSAGE_READ } else listOf(SKind.valueOf(run.mode))
+    DrillScreen<SQuestion>(
+        nav, run.store, run.title,
+        make = { make?.invoke(kinds) ?: loadSentenceQuestions(repo, run.rows(), kinds) },
+        view = { q, chosen, answer -> SentenceQuestionView(q, chosen >= 0, chosen, reveal = true, onAnswer = answer) },
+        explain = { _, _ -> },
+        review = { WrongItem(it) },
+        onDone = { correct, total -> run.finish(Math.round(correct * 100f / total)) },
+        next = run.next,
+    )
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+/** Bài tập ngữ pháp: từ bị khoét là từ khoá của mẫu câu, đáp án nhiễu là từ khoá của bài khác cùng cấp. */
 @Composable
-fun SentencePracticeScreen(nav: Nav) {
-    val container = LocalContainer.current
-    val vm: SentencePracticeVM = viewModel { SentencePracticeVM(container.repository) }
-    val active = vm.started && !vm.loading && vm.index < vm.questions.size
-    Scaffold(
-        topBar = {
-            if (active) StudyBar("Luyện câu", vm.index + 1, vm.questions.size, onBack = { nav.back() })
-            else BackTopBar("Luyện câu", onBack = { nav.back() })
-        },
-        bottomBar = {
-            SheetSlot(if (active && vm.answered) {
-                val ok = vm.questions[vm.index] !in vm.wrong
-                val next = if (vm.index + 1 < vm.questions.size) "Câu tiếp" else "Xem kết quả"
-                ({ AnswerSheet(ok, next, { vm.next() }) })
-            } else null)
-        },
-    ) { padding ->
-        val stage = when {
-            vm.loading -> "loading"
-            !vm.started -> "setup"
-            vm.index >= vm.questions.size -> "result"
-            else -> "run"
-        }
-        PhaseContent(stage, Modifier.padding(padding).fillMaxSize()) {
-            when (it) {
-                "loading" -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-                "setup" -> Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(
-                        "Luyện dùng từ trong câu: sắp xếp câu, điền từ, nghe hiểu và đọc hiểu — câu lấy từ hàng chục nghìn câu ví dụ biên soạn.",
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    SectionCard {
-                        Text("Nguồn câu", style = MaterialTheme.typography.titleSmall)
-                        Spacer(Modifier.height(8.dp))
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            FilterChip(selected = vm.level == 0, onClick = { vm.level = 0 }, label = { Text("Từ đã học") })
-                            (1..7).forEach { l ->
-                                FilterChip(selected = vm.level == l, onClick = { vm.level = l }, label = { Text(levelName(l)) })
-                            }
-                        }
-                    }
-                    SectionCard {
-                        Text("Dạng bài", style = MaterialTheme.typography.titleSmall)
-                        Spacer(Modifier.height(8.dp))
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            SKind.entries.forEach { k ->
-                                FilterChip(
-                                    selected = k in vm.kinds,
-                                    onClick = { if (k in vm.kinds) { if (vm.kinds.size > 1) vm.kinds.remove(k) } else vm.kinds.add(k) },
-                                    label = { Text(k.short) },
-                                )
-                            }
-                        }
-                    }
-                    SectionCard {
-                        Text("Số câu", style = MaterialTheme.typography.titleSmall)
-                        Spacer(Modifier.height(8.dp))
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(10, 20, 30).forEach { n ->
-                                FilterChip(selected = vm.count == n, onClick = { vm.count = n }, label = { Text("$n câu") })
-                            }
-                        }
-                    }
-                    Button(onClick = { vm.start() }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Bắt đầu") }
-                }
-                "result" -> ResultView(
-                    title = "${countUp(vm.correct)}/${vm.questions.size}", seal = if (vm.correct == vm.questions.size) "满分" else "真棒",
-                    passed = vm.questions.isNotEmpty() && vm.correct * 10 >= vm.questions.size * 7,
-                    subtitle = when {
-                        vm.questions.isEmpty() -> "Chưa có câu phù hợp — hãy chọn cấp khác."
-                        vm.correct == vm.questions.size -> "Tuyệt vời! Không sai câu nào."
-                        vm.correct * 10 >= vm.questions.size * 7 -> "Tốt lắm! Tiếp tục phát huy."
-                        else -> "Cần luyện thêm một chút nhé."
-                    },
-                    wrong = vm.wrong,
-                    onAgain = { vm.start() },
-                    onDone = { nav.back() },
-                )
-                else -> StepContent(vm.index.coerceAtMost(vm.questions.lastIndex)) { i ->
-                    val now = i == vm.index
-                    SentenceQuestionView(vm.questions.getOrNull(i) ?: return@StepContent, held(now, vm.answered), held(now, vm.chosen), reveal = true, onAnswer = vm::answer)
-                }
-            }
-        }
+fun GrammarRunScreen(nav: Nav, run: SetRun, items: suspend () -> List<GrammarSentence>) {
+    val repo = LocalContainer.current.repository
+    SentenceRunScreen(nav, run) { kinds ->
+        val list = items()
+        val levels = list.map { it.row.level }.toSet()
+        val pool = repo.grammarSentences().filter { it.row.level in levels }.map { it.row.word }.filter { it.isNotEmpty() }.distinct()
+        val keys = list.associate { it.row.id to it.keys }
+        val rows = list.map { it.row }
+        val qs = buildSentenceQuestions(rows, kinds.filter { it != SKind.LISTEN_FILL }, pool, avoid = { keys[it.id].orEmpty() + nearWords(it.word) })
+        // Mẫu câu không có từ khoá cố định (vd "Số + Lượng từ") thì không điền từ được, chuyển sang sắp xếp.
+        val rest = rows.filter { r -> qs.none { it.row.id == r.id } }
+        qs + buildSentenceQuestions(rest, listOf(SKind.ORDER), emptyList())
     }
 }
 
@@ -218,13 +120,14 @@ private fun ResultView(
 }
 
 @Composable
-private fun WrongItem(q: SQuestion) {
+internal fun WrongItem(q: SQuestion) {
     val speaker = LocalContainer.current.speaker
     Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Text(q.kind.short, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
         if (q.prompt.isNotEmpty()) {
             Text("${q.prompt} → ${q.options.getOrNull(q.answer) ?: ""}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
         }
+        if (q.hidden) return@Column // cả đoạn chỉ ghi lại một lần, ở câu cuối của đoạn
         TextButton(onClick = { speaker.speak(q.row.zh) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
             Text(q.row.zh, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
         }
@@ -256,7 +159,8 @@ private fun examCount(p: IntArray) = p.take(5).sum() + (p[5] + p[6]) * 3
 fun examMinutes(level: Int) = when (level) { 1 -> 15; 2 -> 18; 3 -> 30; 4 -> 35; 5 -> 50; 6 -> 55; else -> 60 }
 
 class QuickTestVM(private val repo: Repository, private val prefs: android.content.SharedPreferences) : ViewModel() {
-    var level by mutableIntStateOf(1)
+    /** 0 = chưa chọn, lấy cấp đang học. */
+    var level by mutableIntStateOf(0)
     var phase by mutableStateOf("setup"); private set // setup | loading | run | result
     var sections by mutableStateOf<List<QuickSection>>(emptyList()); private set
     var flat by mutableStateOf<List<Pair<Int, SQuestion>>>(emptyList()); private set
@@ -265,6 +169,8 @@ class QuickTestVM(private val repo: Repository, private val prefs: android.conte
     var chosen by mutableIntStateOf(-1); private set
     var secondsLeft by mutableIntStateOf(0); private set
     val results = mutableStateListOf<Boolean>()
+
+    init { viewModelScope.launch { val l = repo.currentLevel(); if (level == 0) level = l } }
 
     fun best(l: Int) = prefs.getInt("quick_$l", -1)
 
@@ -344,7 +250,6 @@ class QuickTestVM(private val repo: Repository, private val prefs: android.conte
     fun reset() { phase = "setup" }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun QuickTestScreen(nav: Nav) {
     val container = LocalContainer.current
@@ -398,7 +303,7 @@ fun QuickTestScreen(nav: Nav) {
                             }
                         }
                     }
-                    Button(onClick = { vm.start() }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Bắt đầu kiểm tra ${levelName(vm.level)}") }
+                    Button(onClick = { vm.start() }, enabled = vm.level > 0, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Bắt đầu kiểm tra ${if (vm.level == 0) "" else levelName(vm.level)}") }
                 }
                 "run" -> {
                     LaunchedEffect(Unit) { while (true) { delay(1000); vm.tick() } }

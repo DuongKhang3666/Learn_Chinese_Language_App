@@ -111,7 +111,33 @@ data class CharEntity(
     @ColumnInfo(defaultValue = "0") val level: Int,
     /** Cấp phải viết tay được theo đề cương (0 = không yêu cầu). */
     @ColumnInfo(defaultValue = "0") val writeLevel: Int,
+    /** Số bộ thủ (1–214, xem [RadicalEntity]). */
+    @ColumnInfo(defaultValue = "0") val radical: Int,
+    /** Cách tạo chữ: "p" = hình thanh, "i" = hội ý, "x" = tượng hình, "" = không rõ. */
+    @ColumnInfo(defaultValue = "") val kind: String,
+    /** Các phần của chữ: JSON [{"c":"讠","r":"s","py":"yán","hv":"ngôn","m":"lời nói"}], r: "s" = gợi nghĩa, "p" = gợi âm, "" = phần khác. */
+    @ColumnInfo(defaultValue = "") val parts: String,
+    /** Mẹo nhớ mặt chữ (tự soạn), có thể rỗng. */
+    @ColumnInfo(defaultValue = "") val tip: String,
 )
+
+/** 214 bộ thủ. [variants] = dạng biến thể cách nhau dấu cách (亻), [tip] = chữ có bộ này thường nói về gì. */
+@Entity(tableName = "radicals")
+data class RadicalEntity(
+    @PrimaryKey val no: Int, val ch: String, val variants: String, val strokes: Int,
+    val pinyin: String, val hanViet: String, val meaningVi: String, val tip: String,
+) {
+    /** Dạng hay gặp nhất trong chữ giản thể, để hiện cạnh dạng gốc. */
+    val forms: List<String> get() = variants.split(' ').filter { it.isNotEmpty() }
+}
+
+/**
+ * Nội dung luyện thêm, mỗi loại một cấu trúc JSON trong [data] (xem tools/extras.py):
+ * "cf" = nhóm từ dễ nhầm, "er" = câu sai, "st" = hội thoại tình huống, "sp" = đề thi nói.
+ * [id] cố định trong từng loại vì là khoá tiến độ (cờ "<loại>:<id>").
+ */
+@Entity(tableName = "extras", primaryKeys = ["kind", "id"])
+data class ExtraEntity(val kind: String, val id: Int, val level: Int, val title: String, val sub: String, val data: String)
 
 /** Từ điển Trung–Việt CVDICT (toàn bộ, dùng cho tra từ / thêm từ tự do). */
 @Entity(
@@ -162,12 +188,24 @@ data class ReadingEntity(
     val titleZh: String,
     val body: String,
     val questions: String,
+    /** Thể loại, xem [vn.hoctiengtrung.data.READING_KINDS]. */
+    val kind: String,
 )
+
+/** Câu biên soạn của một cấp, chỉ các cột cần để chia bài ([vn.hoctiengtrung.data.orderRefs]). */
+data class SentenceRef(val id: Int, val wordId: Int, val topic: Int, val pos: String, val unitNo: Int, val zh: String)
+
+data class RadicalLevel(val radical: Int, val level: Int, val n: Int)
 
 data class LevelCount(val level: Int, val total: Int)
 
 /** Chữ có dữ liệu nét (số nét = số đường "M " trong JSON của Make Me a Hanzi). */
 data class WritingCharRow(val ch: String, val pinyin: String, val hanViet: String, val meaningVi: String, val strokeCount: Int, val writeLevel: Int)
+
+/** Một chữ trong danh sách theo bộ thủ. */
+data class CharBrief(val ch: String, val pinyin: String, val hanViet: String, val meaningVi: String, val level: Int, val strokeCount: Int)
+
+data class RadicalCount(val radical: Int, val n: Int)
 
 data class WordPosRow(val simplified: String, val level: Int, val lesson: Int)
 
@@ -248,6 +286,62 @@ interface ContentDao {
     )
     suspend fun sentencesFor(list: List<String>, maxLen: Int, n: Int): List<SentenceRow>
 
+    /** Mọi câu biên soạn của một cấp, theo thứ tự từ trên lộ trình. */
+    @Query(
+        """SELECT e.id, e.wordId, w.topic, w.pos, l.unitNo, e.zh FROM examples e JOIN words w ON w.id = e.wordId
+           JOIN lessons l ON l.level = w.level AND l.lesson = w.lesson
+           WHERE e.seg != '' AND w.level = :level AND length(e.zh) <= :maxLen ORDER BY w.lesson, w.orderInLevel, e.id"""
+    )
+    suspend fun sentenceRefs(level: Int, maxLen: Int): List<SentenceRef>
+
+    @Query(
+        """SELECT w.id, w.id AS wordId, w.topic, w.pos, l.unitNo, w.simplified AS zh FROM words w
+           JOIN lessons l ON l.level = w.level AND l.lesson = w.lesson WHERE w.level = :level ORDER BY w.lesson, w.orderInLevel"""
+    )
+    suspend fun wordRefs(level: Int): List<SentenceRef>
+
+    @Query(
+        """SELECT e.id, e.zh, e.pinyin, e.translation, e.seg, w.simplified AS word, w.pinyin AS wordPinyin,
+           w.meaningVi AS wordMeaning, w.level FROM examples e JOIN words w ON w.id = e.wordId WHERE e.id IN (:ids)"""
+    )
+    suspend fun sentencesById(ids: List<Int>): List<SentenceRow>
+
+    /** Số chữ của từng bộ thủ trong từng cấp. */
+    @Query("SELECT radical, level, COUNT(*) AS n FROM chars WHERE radical > 0 AND level > 0 GROUP BY radical, level")
+    suspend fun radicalLevels(): List<RadicalLevel>
+
+    @Query("SELECT * FROM radicals ORDER BY no")
+    suspend fun radicals(): List<RadicalEntity>
+
+    @Query("SELECT radical, COUNT(*) AS n FROM chars WHERE radical > 0 GROUP BY radical")
+    suspend fun radicalCounts(): List<RadicalCount>
+
+    @Query(
+        "SELECT ch, pinyin, hanViet, meaningVi, level, (length(strokes) - length(replace(strokes, '\"M ', ''))) / 3 AS strokeCount " +
+            "FROM chars WHERE radical = :radical ORDER BY level = 0, level, strokeCount, ch"
+    )
+    suspend fun charsOfRadical(radical: Int): List<CharBrief>
+
+    /** Các chữ cùng phần gợi âm [part], ví dụ 青 → 请 情 清. */
+    @Query(
+        "SELECT ch, pinyin, hanViet, meaningVi, level, (length(strokes) - length(replace(strokes, '\"M ', ''))) / 3 AS strokeCount " +
+            "FROM chars WHERE parts LIKE '%{\"c\":\"' || :part || '\",\"r\":\"p\"%' ORDER BY level = 0, level, strokeCount, ch"
+    )
+    suspend fun charsOfSound(part: String): List<CharBrief>
+
+    @Query("SELECT id, simplified, pinyin, pinyinPlain, meaningVi, level, topic, pos FROM words WHERE simplified LIKE '%' || :ch || '%' ORDER BY level, id LIMIT :n")
+    suspend fun wordsWith(ch: String, n: Int): List<WordBrief>
+
+    @Query("SELECT * FROM extras WHERE kind = :kind ORDER BY level, id")
+    suspend fun extras(kind: String): List<ExtraEntity>
+
+    @Query("SELECT * FROM extras WHERE kind = :kind AND id = :id")
+    suspend fun extra(kind: String, id: Int): ExtraEntity?
+
+    /** Nhóm từ dễ nhầm có chứa [word]; cột sub là các từ của nhóm cách nhau dấu cách. */
+    @Query("SELECT * FROM extras WHERE kind = 'cf' AND ' ' || sub || ' ' LIKE '% ' || :word || ' %' ORDER BY level, id")
+    suspend fun confusing(word: String): List<ExtraEntity>
+
     @Query("SELECT * FROM chars WHERE ch = :ch")
     suspend fun charInfo(ch: String): CharEntity?
 
@@ -315,7 +409,7 @@ interface ContentDao {
 
 @Database(
     entities = [WordEntity::class, LessonInfo::class, ExampleEntity::class, CharEntity::class, DictEntity::class, GrammarEntity::class,
-        ReadingEntity::class, TopicEntity::class, ExamEntity::class, AudioEntity::class],
+        ReadingEntity::class, TopicEntity::class, ExamEntity::class, AudioEntity::class, RadicalEntity::class, ExtraEntity::class],
     version = ContentDatabase.VERSION,
     exportSchema = true,
 )
@@ -324,7 +418,7 @@ abstract class ContentDatabase : RoomDatabase() {
 
     companion object {
         /** Tăng số này mỗi khi tạo lại assets/content.db để app chép bản mới. */
-        const val VERSION = 15
+        const val VERSION = 18
 
         fun create(context: Context): ContentDatabase =
             Room.databaseBuilder(context, ContentDatabase::class.java, "content.db")

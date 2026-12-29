@@ -1,5 +1,6 @@
-import { content, type CharInfo, type DictEntry, type Word } from './content'
+import { content, type CharInfo, type DictEntry, type Radical, type Word } from './content'
 import { DAY_MS, Fsrs, MIN_MS, newCard, STATE_LEARNING, STATE_NEW, STATE_RELEARNING, STATE_REVIEW, type Card } from './fsrs'
+import * as S from './sets'
 import { LAYOUT_FLAG, LESSON_BONUS_FLAG, nextAfterFrontier, remapLessons, toSearchText } from './layout'
 import { settings } from './settings'
 import * as U from './user'
@@ -126,6 +127,9 @@ const doneAt = (p: PathItem): number | null =>
 /** Mục học tiếp theo, xem nextAfterFrontier. */
 export const nextItem = (): PathItem | null =>
   nextAfterFrontier(path(), U.flags.get(LAYOUT_FLAG) ?? 0, (p) => p.kind === 'vocab', doneAt)
+
+/** Cấp HSK của mục học tiếp theo; dùng làm lựa chọn mặc định ở các màn luyện tập. */
+export const currentLevel = () => nextItem()?.level ?? 1
 
 /**
  * Tiến độ lưu theo cách xếp bài cũ (bản trước 2.0, hoặc file sao lưu cũ) thì chuyển sang bài mới, một lần duy nhất.
@@ -302,6 +306,36 @@ export function learnedSentences(n: number) {
   return shuffle(rows).filter((r) => !seen.has(r.zh) && !!seen.add(r.zh)).slice(0, n)
 }
 
+/** Bộ thủ có trong chữ của một cấp → số chữ. */
+export const radicalsAt = (level: number) => new Map(content.radicalLevels().filter((r) => r.level === level).map((r) => [r.radical, r.n]))
+
+const refCache = new Map<number, S.SentenceRef[]>()
+/** Câu của một cấp, xếp sẵn để chia bài. */
+export function sentenceRefs(level: number) {
+  let r = refCache.get(level)
+  if (!r) refCache.set(level, r = S.orderRefs(content.sentenceRefs(level, maxSentenceLen(level))))
+  return r
+}
+const wordRefCache = new Map<number, S.SentenceRef[]>()
+export function wordRefs(level: number) {
+  let r = wordRefCache.get(level)
+  if (!r) wordRefCache.set(level, r = content.wordRefs(level))
+  return r
+}
+export const wordsById = (ids: number[]) => content.wordsById(ids).map(wordToItem)
+
+let grammarCache: S.GrammarSentence[] | null = null
+/** Câu ví dụ của mọi bài ngữ pháp, kèm từ khoá của mẫu câu. */
+export const grammarSentences = () => (grammarCache ??= S.grammarSentences(content.grammarAll(), content.lessons()))
+export const grammarRefs = (level: number) => S.orderRefs(grammarSentences().filter((x) => x.row.level === level).map((x) => x.ref))
+/** Câu của những bài ngữ pháp đã học. */
+export const learnedGrammar = (n: number) => shuffle(grammarSentences().filter((x) => U.flags.has(grammarFlag(x.ref.wordId)))).slice(0, n)
+
+/** Lưu điểm cao nhất của một bài luyện câu. */
+export function saveSetScore(key: string, percent: number) {
+  if (percent > (U.flags.get(key) ?? -1)) U.setFlag(key, percent)
+}
+
 export const levelWords = (level: number, n: number) => content.randomWordsAt(level, n).map(wordToItem)
 
 export const distractors = (level: number, n: number) => content.randomWords(Math.max(level, 1), n).map(wordToItem)
@@ -338,6 +372,10 @@ export function suggest(hanzi: string): SearchHit | null {
   const d = content.dictExact(s)[0]
   return d ? { hanzi: d.simplified, pinyin: d.pinyin, meaning: d.meaningVi, level: null, dictId: d.id, pos: '' } : null
 }
+
+let radicalCache: Radical[] | null = null
+/** 214 bộ thủ; nội dung không đổi nên chỉ đọc một lần. */
+export const radicals = () => (radicalCache ??= content.radicals())
 
 export function chars(text: string): CharInfo[] {
   const list = hanChars(text)

@@ -8,7 +8,24 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import vn.hoctiengtrung.data.MAX_WORD_SETS
+import vn.hoctiengtrung.data.SetBy
+import vn.hoctiengtrung.data.content.GrammarEntity
+import vn.hoctiengtrung.data.content.LessonInfo
+import vn.hoctiengtrung.data.grammarSentences
+import vn.hoctiengtrung.data.nearWords
+import vn.hoctiengtrung.data.content.SentenceRef
+import vn.hoctiengtrung.data.groupRefs
+import vn.hoctiengtrung.data.orderRefs
+import vn.hoctiengtrung.data.setByOptions
+import vn.hoctiengtrung.data.setFlagKey
+import vn.hoctiengtrung.data.splitSets
 import vn.hoctiengtrung.data.Backup
+import vn.hoctiengtrung.data.isPunct
+import vn.hoctiengtrung.data.sameSound
+import vn.hoctiengtrung.data.speakScore
+import vn.hoctiengtrung.data.speakTimes
+import vn.hoctiengtrung.ui.practice.matchScore
 import vn.hoctiengtrung.data.GroupBy
 import vn.hoctiengtrung.data.LessonWords
 import vn.hoctiengtrung.data.WordFilter
@@ -77,8 +94,9 @@ class LogicTest {
             assertEquals("${it.getString(0)} / ${it.getString(1)}", it.getString(2), checkPinyin(it.getString(0), it.getString(1)).name)
         }
         val v = toneVariants("nǐ hǎo")
-        assertEquals(6, v.toSet().size)
-        assertFalse("nǐ hǎo" in v)
+        assertEquals(5, v.toSet().size)
+        assertFalse("nǐ hǎo" in v || "ní hǎo" in v)
+        assertTrue(toneVariants("yī bàn", "一半").none { 'í' in it || 'ì' in it })
     }
 
     @Test fun `Bo dau tieng Viet de tra tu`() {
@@ -136,6 +154,21 @@ class LogicTest {
         vectors.getJSONArray("syllables").arrays().forEach { assertEquals(it.getString(1), syllableKey(it.getString(0))) }
     }
 
+    @Test fun `Cham cau nghe chep va thi noi`() {
+        val x = vectors.getJSONObject("speak")
+        val py = x.getJSONObject("py").let { o -> o.keys().asSequence().associate { it[0] to o.getString(it) } }
+        x.getJSONArray("match").objects().forEach { c ->
+            val got = matchScore(sameSound(c.getString("zh")), sameSound(c.getString("got")), py, c.getBoolean("byPinyin"))
+            assertEquals(c.getString("got"), c.getJSONArray("flags").let { a -> (0 until a.length()).map { a.getInt(it) } } to c.getInt("score"), got)
+        }
+        x.getJSONArray("punct").arrays().forEach { assertEquals(it.getString(0), it.getBoolean(1), isPunct(it.getString(0))) }
+        x.getJSONArray("times").arrays().forEach { assertEquals(it.getInt(2) to it.getInt(3), speakTimes(it.getInt(0), it.getString(1))) }
+        x.getJSONArray("scores").objects().forEach { c ->
+            val grades = c.getJSONArray("grades").let { a -> (0 until a.length()).map { a.getInt(it) } }
+            assertEquals(c.getInt("score"), speakScore(c.getInt("level"), c.getJSONArray("kinds").strings(), grades))
+        }
+    }
+
     /** UserDao giả: replaceAll ghi vào bộ nhớ, các hàm all… đọc lại. */
     private fun fakeDao(): UserDao {
         val store = arrayOfNulls<Any>(5)
@@ -164,5 +197,31 @@ class LogicTest {
         assertThrows(Exception::class.java) { runBlocking { Backup(dao).import("""{"app":"khac"}""") } }
         assertThrows(Exception::class.java) { runBlocking { Backup(dao).import("""{"app":"hoctiengtrung"}""") } }
         assertTrue(runBlocking { dao.allCards() }.isEmpty())
+    }
+
+    @Test fun `chia cau thanh bai theo cap giong ban web`() {
+        val v = vectors.getJSONObject("sets")
+        val refs = v.getJSONArray("refs").arrays().mapIndexed { i, r -> SentenceRef(i + 1, r.getInt(0), r.getInt(1), r.getString(2), r.getInt(3), r.getString(4)) }
+        fun JSONArray.ints() = (0 until length()).map { getInt(it) }
+        val ordered = orderRefs(refs)
+        assertEquals(v.getJSONArray("ordered").ints(), ordered.map { it.id })
+        assertEquals(
+            v.getJSONArray("groups").objects().map { Triple(it.getString("by"), it.getString("key"), it.getJSONArray("ids").ints()) },
+            listOf(SetBy.T, SetBy.C, SetBy.U).flatMap { groupRefs(ordered, it) }.map { Triple(it.by.name, it.key, it.ids) },
+        )
+        assertEquals(v.getJSONArray("few").strings(), groupRefs(ordered.take(14), SetBy.T).map { it.key })
+        assertEquals(v.getJSONArray("options").strings(), setByOptions(refs).map { it.name })
+        assertEquals(v.getJSONArray("many").strings(), setByOptions(refs.mapIndexed { i, r -> r.copy(unitNo = i) }).map { it.name })
+        v.getJSONArray("sizes").arrays().forEach { s -> assertEquals(s.getJSONArray(1).ints(), splitSets((0 until s.getInt(0)).toList()).map { it.size }) }
+        assertEquals(v.getString("key"), setFlagKey("lc", 3, SetBy.T, "12", 4))
+        v.getJSONArray("words").arrays().forEach { s -> assertEquals(s.getJSONArray(1).ints(), splitSets((0 until s.getInt(0)).toList(), MAX_WORD_SETS).map { it.size }) }
+        v.getJSONArray("near").arrays().forEach { n -> assertEquals(n.getJSONArray(1).strings(), nearWords(n.getString(0))) }
+        val g = v.getJSONObject("grammar")
+        val grammar = g.getJSONArray("in").arrays().map { GrammarEntity(it.getInt(0), it.getInt(1), it.getInt(2), 1, "", it.getString(3), "", it.getString(4)) }
+        val lessons = g.getJSONArray("lessons").arrays().map { LessonInfo(it.getInt(0), it.getInt(1), it.getInt(2), "", "", 0) }
+        assertEquals(
+            g.getJSONArray("out").arrays().map { a -> (0 until a.length()).map { a.get(it).toString() } },
+            grammarSentences(grammar, lessons).map { listOf("${it.ref.id}", "${it.ref.wordId}", "${it.ref.unitNo}", it.ref.zh, it.row.seg, it.row.word, it.row.translation, it.keys.joinToString(",")) },
+        )
     }
 }

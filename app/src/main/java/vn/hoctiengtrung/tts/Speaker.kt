@@ -207,6 +207,9 @@ class Speaker(private val context: Context, loadAudio: suspend () -> List<AudioE
         return true
     }
 
+    /** Còn đang đọc (giọng máy hoặc bản ghi âm). */
+    val busy: Boolean get() = player != null || runCatching { tts?.isSpeaking == true }.getOrDefault(false)
+
     fun stop() {
         handler.removeCallbacksAndMessages(null)
         stopRecording(player)

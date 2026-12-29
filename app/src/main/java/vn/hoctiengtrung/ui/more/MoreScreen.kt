@@ -20,11 +20,19 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.Label
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.Bookmarks
+import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.automirrored.filled.CallSplit
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.filled.Draw
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Reorder
+import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.automirrored.filled.Rule
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Hearing
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.EmojiEvents
@@ -63,20 +71,32 @@ fun MoreScreen(nav: Nav) {
         Group(
             nav, "Từ và chữ", cs.primary, cs.primaryContainer,
             Item(Icons.AutoMirrored.Filled.Label, "Từ vựng theo chủ đề", "Ăn uống, công việc, cảm xúc… của mọi cấp", Routes.TOPICS),
-            Item(Icons.Filled.Quiz, "Trắc nghiệm", "Ôn nhanh bằng câu hỏi nhiều lựa chọn", Routes.QUIZ),
+            Item(Icons.Filled.Quiz, "Trắc nghiệm", "Mọi từ của từng cấp chia thành bài 10 từ, nhớ điểm", Routes.QUIZ),
+            Item(Icons.Filled.Category, "Bộ thủ", "214 bộ, chữ cùng bộ và bài luyện", Routes.RADICALS),
+            Item(Icons.AutoMirrored.Filled.CallSplit, "Từ dễ nhầm", "以为 hay 认为? 200 nhóm từ gần nghĩa", Routes.CONFUSE_LIST),
+            Item(Icons.AutoMirrored.Filled.MenuBook, "Ngữ pháp", "Mục lục theo cấp HSK, từng chặng một", Routes.GRAMMARS),
             Item(Icons.Filled.Draw, "Luyện viết chữ", "Xem thứ tự nét và viết theo", Routes.writing("")),
             Item(Icons.Filled.RecordVoiceOver, "Nhập môn Pinyin", "Thanh điệu, thanh mẫu, vận mẫu, luyện nghe", Routes.PINYIN),
         )
         Group(
-            nav, "Câu và bài", x.ok, x.okContainer,
-            Item(Icons.AutoMirrored.Filled.Article, "Bài đọc", "Đoạn văn, hội thoại theo cấp, có câu hỏi", Routes.READINGS),
-            Item(Icons.Filled.Reorder, "Luyện câu", "Sắp xếp câu, điền từ, nghe hiểu, đọc hiểu", Routes.SENTENCES),
-            Item(Icons.Filled.EditNote, "Viết câu", "Dịch Việt → Trung và đặt câu, có chấm điểm", Routes.SENTENCE_WRITING),
-            Item(Icons.Filled.Mic, "Luyện nói", "Đọc to câu mẫu, máy chấm từng chữ", Routes.SPEAKING),
+            nav, "Đọc và viết câu", x.ok, x.okContainer,
+            Item(Icons.AutoMirrored.Filled.Article, "Bài đọc", "341 bài theo cấp HSK và thể loại, có câu hỏi", Routes.READINGS),
+            Item(Icons.Filled.Reorder, "Luyện câu", "Theo cấp HSK, chủ đề: sắp xếp, điền từ, nghe, đọc", Routes.SENTENCES),
+            Item(Icons.AutoMirrored.Filled.Rule, "Bài tập ngữ pháp", "Điền từ, sắp xếp, đọc, nghe theo từng chặng", Routes.GRAMMAR_PRACTICE),
+            Item(Icons.Filled.SearchOff, "Tìm chỗ sai", "314 câu mắc lỗi thường gặp, kèm lý do", Routes.MISTAKE_TOPICS),
+            Item(Icons.Filled.EditNote, "Viết câu", "Theo cấp HSK, chủ đề: ghép gợi ý, dịch, đặt câu", Routes.SENTENCE_WRITING),
+        )
+        Group(
+            nav, "Nghe và nói", x.ok, x.okContainer,
+            Item(Icons.Filled.Headphones, "Nghe đoạn văn", "341 bài nghe theo cấp HSK và thể loại, có câu hỏi", Routes.LISTENS),
+            Item(Icons.Filled.Hearing, "Nghe chép", "Theo cấp HSK, chủ đề: nghe rồi viết lại câu", Routes.DICTATION),
+            Item(Icons.Filled.Forum, "Tình huống giao tiếp", "94 hội thoại từ HSK 1 đến 7–9, có đóng vai", Routes.SITUATIONS),
+            Item(Icons.Filled.RecordVoiceOver, "Luyện nói", "Theo cấp HSK, chủ đề: đọc to, máy chấm từng chữ", Routes.SPEAKING),
         )
         Group(
             nav, "Thi và cài đặt", x.plum, x.plumContainer,
             Item(Icons.Filled.EmojiEvents, "Thi thử HSK", "Đề theo cấu trúc HSK mới, tính giờ, chấm điểm", Routes.EXAM),
+            Item(Icons.Filled.Mic, "Thi nói", "12 đề HSK 3–6: tính giờ, ghi âm, tự chấm", Routes.SPEAK_EXAMS),
             Item(Icons.Filled.Settings, "Cài đặt", "Giọng đọc, nhắc học, sao lưu, giao diện", Routes.SETTINGS),
         )
     }

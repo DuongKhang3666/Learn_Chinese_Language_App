@@ -1,9 +1,13 @@
 import { useMemo, useState } from 'preact/hooks'
+import { Check } from 'lucide-preact'
 import { content } from '../data/content'
 import * as R from '../data/repo'
 import { speak } from '../data/tts'
-import { Card, ExampleRow, Page, TtsWarning } from '../ui/components'
+import { flags, userVersion } from '../data/user'
+import { Card, ExampleRow, Page, Progress, TtsWarning } from '../ui/components'
 import { AnswerSheet, answerFeedback, Celebrate } from '../ui/feedback'
+import { FoldGroups } from '../ui/groups'
+import { LevelChips, useLevel } from '../ui/level'
 import { Step } from '../ui/motion'
 import { nav } from '../ui/router'
 
@@ -132,6 +136,46 @@ function OrderingPractice({ title, onBack, examples, onDone }: { title: string; 
         ))}
       </div>
       </Step>
+    </Page>
+  )
+}
+
+/** Mục lục ngữ pháp của một cấp, chia theo chặng trên lộ trình. */
+export function GrammarList() {
+  userVersion.value
+  const all = useMemo(() => content.grammarAll(), [])
+  const [level, setLevel] = useLevel()
+  const rows = useMemo(() => all.filter((g) => g.level === level), [level])
+  const groups = useMemo(() => {
+    const units = new Map(content.lessons().filter((l) => l.level === level).map((l) => [l.lesson, l] as const))
+    const m = new Map<number, { title: string; rows: typeof rows }>()
+    rows.forEach((g) => {
+      const u = units.get(g.afterLesson) ?? units.get(1)!
+      const e = m.get(u.unitNo)
+      if (e) e.rows.push(g); else m.set(u.unitNo, { title: u.unit, rows: [g] })
+    })
+    return [...m]
+  }, [rows])
+  const isDone = (g: { id: number }) => flags.has(R.grammarFlag(g.id))
+  const done = rows.filter(isDone).length
+  const next = rows.find((g) => !isDone(g))
+  return (
+    <Page title="Ngữ pháp">
+      <LevelChips value={level} onChange={setLevel} />
+      <Card>
+        <div class="title-m">{R.levelName(level)}: đã học {done}/{rows.length} bài</div>
+        <Progress value={done / rows.length} />
+        {next && <button type="button" class="btn filled block" onClick={() => nav.go(`/grammar/${next.id}`)}>Học tiếp: {next.title}</button>}
+      </Card>
+      <FoldGroups store="grammar" level={level} open={groups.find(([, g]) => next && g.rows.includes(next))?.[0].toString()} groups={groups.map(([no, g]) => ({
+        key: String(no), title: g.title, mark: <span class="icon-circle">{no}</span>, total: g.rows.length, done: g.rows.filter(isDone).length,
+        body: () => g.rows.map((r) => (
+          <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/grammar/${r.id}`)}>
+            <span class="grow"><span class="title-m block">{r.title}</span><span class="small muted block">{r.pattern}</span></span>
+            {isDone(r) && <Check size={20} class="ok-text" aria-label="Đã học" />}
+          </button>
+        )),
+      }))} />
     </Page>
   )
 }

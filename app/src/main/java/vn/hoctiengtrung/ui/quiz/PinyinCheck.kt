@@ -50,17 +50,25 @@ fun checkPinyin(input: String, target: String): PinyinVerdict {
     return PinyinVerdict.TONE
 }
 
-/** Các cách đọc cùng âm khác thanh (đổi thanh của một âm tiết), dùng làm đáp án nhiễu. */
-fun toneVariants(pinyin: String): List<String> {
+private fun sandhi(p: String) =
+    Normalizer.normalize(p, Normalizer.Form.NFC).replace(Regex("y[íì]"), "yī").replace("bú", "bù")
+
+/**
+ * Các cách đọc cùng âm khác thanh (đổi thanh của một âm tiết), dùng làm đáp án nhiễu.
+ * Bỏ những cách trùng với biến điệu khi nói (nǐ hǎo → ní hǎo, 一半 → yíbàn) vì nghe cũng đúng.
+ */
+fun toneVariants(pinyin: String, hanzi: String = ""): List<String> {
     val d = Normalizer.normalize(pinyin, Normalizer.Form.NFD)
     val out = LinkedHashSet<String>()
     d.forEachIndexed { i, c ->
         val m = MARKS.indexOf(c)
         if (m < 0) return@forEachIndexed
+        val next = d.drop(i + 1).firstOrNull { it in MARKS }
         MARKS.forEachIndexed { j, other ->
-            if (j != m) out += Normalizer.normalize(d.substring(0, i) + other + d.substring(i + 1), Normalizer.Form.NFC)
+            if (j != m && !(m == 2 && j == 1 && next == c)) out += Normalizer.normalize(d.substring(0, i) + other + d.substring(i + 1), Normalizer.Form.NFC)
         }
     }
     out -= Normalizer.normalize(pinyin, Normalizer.Form.NFC)
-    return out.toList()
+    if (hanzi.length < 2 || hanzi.none { it in "一不" }) return out.toList()
+    return out.filter { sandhi(it) != sandhi(pinyin) }
 }

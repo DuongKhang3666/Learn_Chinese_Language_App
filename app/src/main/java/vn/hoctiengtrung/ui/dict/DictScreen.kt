@@ -3,6 +3,8 @@ package vn.hoctiengtrung.ui.dict
 import androidx.compose.ui.text.style.TextOverflow
 import kotlinx.coroutines.coroutineScope
 import vn.hoctiengtrung.reminder.levelName
+import vn.hoctiengtrung.data.confuse
+import vn.hoctiengtrung.data.content.ExtraEntity
 import vn.hoctiengtrung.data.content.WordBrief
 import vn.hoctiengtrung.data.classLabel
 import vn.hoctiengtrung.data.WORD_CLASSES
@@ -35,6 +37,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
@@ -219,8 +222,10 @@ fun WordScreen(nav: Nav, hanzi: String) {
     var chars by remember { mutableStateOf<List<CharEntity>>(emptyList()) }
     var inReview by remember { mutableStateOf(false) }
     var loaded by remember { mutableStateOf(false) }
+    var confusing by remember { mutableStateOf<List<ExtraEntity>>(emptyList()) }
 
     LaunchedEffect(hanzi) {
+        confusing = repo.confusing(hanzi)
         val w = repo.wordBySimplified(hanzi)
         pos = w?.pos.orEmpty()
         dictEntries = repo.dictExact(hanzi)
@@ -244,6 +249,17 @@ fun WordScreen(nav: Nav, hanzi: String) {
                         LevelBadge(it.level)
                     }
                     WordDetails(it, Modifier.fillMaxWidth(), onWrite = { t -> nav.go(Routes.writing(t)) })
+                }
+                confusing.forEach { e ->
+                    SectionCard(onClick = { nav.go(Routes.confuse(e.id)) }, container = MaterialTheme.colorScheme.tertiaryContainer) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Dễ nhầm với ${e.sub.split(' ').filter { it != hanzi }.joinToString("、")}", style = MaterialTheme.typography.titleMedium)
+                                Text(remember(e) { e.confuse().tip }, style = MaterialTheme.typography.bodySmall)
+                            }
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                        }
+                    }
                 }
                 PhaseContent(inReview) { added -> if (added) {
                     OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
@@ -283,7 +299,7 @@ fun WordScreen(nav: Nav, hanzi: String) {
             }
             if (chars.isNotEmpty()) {
                 chars.forEach { ch ->
-                    SectionCard(onClick = { nav.go(Routes.writing(ch.ch)) }) {
+                    SectionCard(onClick = { nav.go(Routes.char(ch.ch)) }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(ch.ch, style = MaterialTheme.typography.displaySmall, modifier = Modifier.width(72.dp))
                             Column(Modifier.weight(1f)) {
@@ -291,7 +307,7 @@ fun WordScreen(nav: Nav, hanzi: String) {
                                 if (ch.hanViet.isNotBlank()) Text("Hán Việt: ${ch.hanViet.uppercase()}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
                                 Text(ch.meaningVi, style = MaterialTheme.typography.bodySmall, maxLines = 2)
                             }
-                            Text("Viết ›", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }

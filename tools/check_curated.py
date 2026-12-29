@@ -2,7 +2,7 @@
 Kiểm tra nội dung biên soạn tay trong tools/curated/ trước khi tạo content.db.
 
 Cách dùng:
-    python -I tools/check_curated.py [reading|grammar|examples|pics] [cấp…]
+    python -I tools/check_curated.py [reading|grammar|examples|extras|pics] [cấp…]
 
 - reading_*.json : mọi từ (token cách nhau bởi dấu cách) phải là từ HSK đã học tới vị trí bài đọc
                    (cấp thấp hơn, hoặc cùng cấp và bài <= "after"), hoặc nằm trong "names" của bài.
@@ -91,6 +91,10 @@ def check_reading(levels):
             if bad:
                 total_bad += sum(bad.values())
                 print(f"  [{lv}] #{it['id']} {it['titleZh']} (sau bài {after}, {n} từ): " + " ".join(sorted(bad)))
+    with open(os.path.join(CUR, "reading_kinds.tsv"), encoding="utf-8") as f:
+        kinds = {int(l.split("\t")[0]) for l in f if l[0] != "#"}
+    if set(ids) - kinds:
+        print("  chưa có thể loại (reading_kinds.tsv):", sorted(set(ids) - kinds))
     dup = [k for k, v in ids.items() if v > 1]
     if dup:
         print("  id trùng:", dup)
@@ -187,6 +191,59 @@ def check_pics():
     print(f"hình: {len(want)} cần, thiếu {missing}, ảnh chưa ghi nguồn {sorted(used - names)}, ảnh không dùng {sorted(names - used)}")
 
 
+def check_extras():
+    """confuse / mistakes / situations / speak: từ phải có trong từ điển, không vượt quá xa cấp của bài."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import extras
+
+    seen, bad, hard = [], 0, Counter()
+
+    def sent(raw):
+        seen.append(raw)
+        return " ".join(clean(t) for t in raw.split()), ""
+
+    grammar = {g for (g,) in db.execute("SELECT id FROM grammar")}
+    for load in (extras.load_confuse, extras.load_mistakes, extras.load_situations, extras.load_speak):
+        items = load(sent)
+        for x in items:
+            name, d = f"{x['kind']}:{x['id']}", x["data"]
+            if x["kind"] == "cf":
+                ws = [w["w"] for w in d["w"]]
+                if ws != x["sub"].split():
+                    print(f"LỖI {name}: phần giải thích {ws} không khớp {x['sub']}"); bad += 1
+                for w in d["w"]:
+                    if w["w"] not in WORDS:
+                        print(f"  {name}: {w['w']} không có trong bảng từ")
+                    if not w["ex"] or not any(w["w"] in e[0].split() or w["w"] in e[0].replace(" ", "") for e in w["ex"]):
+                        print(f"LỖI {name}: thiếu ví dụ cho {w['w']}"); bad += 1
+                if len(d["q"]) < 2:
+                    print(f"LỖI {name}: cần ít nhất 2 câu điền"); bad += 1
+                if set(d["g"]) - grammar:
+                    print(f"LỖI {name}: không có bài ngữ pháp {set(d['g']) - grammar}"); bad += 1
+                texts = [e[0] for w in d["w"] for e in w["ex"]] + [q["zh"] for q in d["q"]]
+            elif x["kind"] == "er":
+                if "".join(d["w"]) == d["zh"].replace(" ", ""):
+                    print(f"LỖI {name}: câu sai giống câu đúng"); bad += 1
+                texts = [d["zh"]]
+            elif x["kind"] == "st":
+                texts = [l[1] for l in d["l"]] + [k[0] for k in d["k"]]
+            else:
+                texts = [i["zh"] for i in d] + [i["q"] for i in d if "q" in i]
+            for t in " ".join(texts).split():
+                if not is_word(t):
+                    continue
+                if t not in DICT and not all(c in CHARS for c in t if HAN.match(c)):
+                    print(f"LỖI {name}: “{t}” không có trong từ điển"); bad += 1
+                elif t not in DICT and len(t) > 3:
+                    print(f"  {name}: “{t}” dài, nên tách nhỏ")
+                elif (pos(t) or (9, 0))[0] > x["level"] + 1:
+                    hard[(name, x["level"], t)] += 1
+        print(f"{load.__name__}: {len(items)} mục")
+    print("Từ khó hơn cấp của bài từ 2 cấp trở lên:", len(hard))
+    print("  " + ", ".join(f"{n}(HSK{lv}) {t}" for n, lv, t in list(hard)[:80]))
+    return bad
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
@@ -197,5 +254,7 @@ if __name__ == "__main__":
         check_grammar(lv)
     if what in ("examples", "all"):
         check_examples(lv)
+    if what in ("extras", "all"):
+        check_extras()
     if what in ("pics", "all"):
         check_pics()

@@ -18,7 +18,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +31,7 @@ import vn.hoctiengtrung.data.Repository
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.Routes
 import vn.hoctiengtrung.ui.components.BackTopBar
+import vn.hoctiengtrung.ui.components.LevelChips
 import vn.hoctiengtrung.ui.components.LocalContainer
 import vn.hoctiengtrung.ui.components.PinyinText
 import vn.hoctiengtrung.ui.components.SectionCard
@@ -38,6 +42,10 @@ fun LeechScreen(nav: Nav) {
     val repo = LocalContainer.current.repository
     val list by remember { repo.leeches() }.collectAsState(initial = null)
     val scope = rememberCoroutineScope()
+    val levels = list.orEmpty().map { it.second.level }.distinct().sorted()
+    var pick by rememberSaveable { mutableIntStateOf(0) }
+    // Chỉ lọc theo cấp khi có từ của nhiều cấp.
+    val level = if (pick in levels) pick else 0
 
     Scaffold(topBar = { BackTopBar("Từ hay quên", onBack = { nav.back() }) }) { padding ->
         LazyColumn(
@@ -56,7 +64,8 @@ fun LeechScreen(nav: Nav) {
             if (l != null && l.isEmpty()) item {
                 Text("Chưa có từ nào hay quên.", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 24.dp))
             }
-            items(l.orEmpty(), key = { it.first.key }) { (card, item) ->
+            if (levels.size > 1) item { LevelChips(level, listOf(0) + levels) { pick = it } }
+            items(l.orEmpty().filter { level == 0 || it.second.level == level }, key = { it.first.key }) { (card, item) ->
                 SectionCard(rowMotion(), onClick = { nav.go(Routes.word(item.hanzi)) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(item.hanzi, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.width(96.dp))

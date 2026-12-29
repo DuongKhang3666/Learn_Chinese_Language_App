@@ -41,17 +41,23 @@ export function checkPinyin(input: string, target: string): PinyinVerdict {
   return 'TONE'
 }
 
-/** Các cách đọc cùng âm khác thanh (đổi thanh của một âm tiết), dùng làm đáp án nhiễu. */
-export function toneVariants(pinyin: string): string[] {
+const sandhi = (p: string) => p.normalize('NFC').replace(/y[íì]/g, 'yī').replace(/bú/g, 'bù')
+
+/**
+ * Các cách đọc cùng âm khác thanh (đổi thanh của một âm tiết), dùng làm đáp án nhiễu.
+ * Bỏ những cách trùng với biến điệu khi nói (nǐ hǎo → ní hǎo, 一半 → yíbàn) vì nghe cũng đúng.
+ */
+export function toneVariants(pinyin: string, hanzi = ''): string[] {
   const d = pinyin.normalize('NFD')
   const out = new Set<string>()
   ;[...d].forEach((c, i, arr) => {
     const m = MARKS.indexOf(c)
     if (m < 0) return
+    const next = arr.slice(i + 1).find((x) => MARKS.includes(x))
     MARKS.forEach((other, j) => {
-      if (j !== m) out.add([...arr.slice(0, i), other, ...arr.slice(i + 1)].join('').normalize('NFC'))
+      if (j !== m && !(m === 2 && j === 1 && next === c)) out.add([...arr.slice(0, i), other, ...arr.slice(i + 1)].join('').normalize('NFC'))
     })
   })
   out.delete(pinyin.normalize('NFC'))
-  return [...out]
+  return /[一不]/.test(hanzi) && hanzi.length > 1 ? [...out].filter((v) => sandhi(v) !== sandhi(pinyin)) : [...out]
 }

@@ -42,7 +42,8 @@ test('Chấm pinyin gõ tay', () => {
 
 test('Đáp án nhiễu đổi thanh: khác bản gốc, không trùng', () => {
   const v = pinyin.toneVariants('nǐ hǎo')
-  assert.equal(v.length, 6); assert.equal(new Set(v).size, 6); assert.ok(!v.includes('nǐ hǎo'))
+  assert.equal(v.length, 5); assert.equal(new Set(v).size, 5); assert.ok(!v.includes('nǐ hǎo') && !v.includes('ní hǎo'))
+  assert.deepEqual(pinyin.toneVariants('yī bàn', '一半').filter((x) => /y[íì]/.test(x)), [])
   assert.deepEqual(pinyin.toneVariants('ma'), [])
 })
 
@@ -56,6 +57,28 @@ test('Chuyển tiến độ sang cách xếp bài mới', () => {
     assert.deepEqual(r.lessons, c.lessons, c.name)
     assert.deepEqual(r.flags, c.flags, c.name)
   }
+})
+
+test('chia câu thành bài theo cấp: thứ tự, nhóm, cỡ bài', async () => {
+  const S = await app.load('sets')
+  const v = vectors.sets
+  const refs = v.refs.map(([wordId, topic, pos, unitNo, zh], i) => ({ id: i + 1, wordId, topic, pos, unitNo, zh }))
+  const ordered = S.orderRefs(refs)
+  assert.deepEqual(ordered.map((r) => r.id), v.ordered)
+  assert.deepEqual(['T', 'C', 'U'].flatMap((by) => S.groupRefs(ordered, by)), v.groups)
+  assert.deepEqual(S.groupRefs(ordered.slice(0, 14), 'T').map((g) => g.key), v.few)
+  assert.deepEqual([S.setByOptions(refs), S.setByOptions(refs.map((r, i) => ({ ...r, unitNo: i })))], [v.options, v.many])
+  for (const [n, sizes] of v.sizes) {
+    const parts = S.splitSets(Array.from({ length: n }, (_, i) => i))
+    assert.deepEqual(parts.map((x) => x.length), sizes)
+    assert.deepEqual(parts.flat(), Array.from({ length: Math.min(n, S.MAX_SETS * S.SET_SIZE) }, (_, i) => i))
+  }
+  assert.equal(S.setFlagKey('lc', 3, 'T', '12', 4), v.key)
+  for (const [n, sizes] of v.words) assert.deepEqual(S.splitSets(Array.from({ length: n }, (_, i) => i), S.MAX_WORD_SETS).map((x) => x.length), sizes)
+  for (const [w, want] of v.near) assert.deepEqual(S.nearWords(w), want, w)
+  const items = v.grammar.in.map(([id, level, afterLesson, pattern, examples]) => ({ id, level, afterLesson, orderNo: 1, title: '', pattern, body: '', examples }))
+  const lessons = v.grammar.lessons.map(([level, lesson, unitNo]) => ({ level, lesson, unitNo }))
+  assert.deepEqual(S.grammarSentences(items, lessons).map((x) => [x.ref.id, x.ref.wordId, x.ref.unitNo, x.ref.zh, x.row.seg, x.row.word, x.row.translation, x.keys.join(',')]), v.grammar.out)
 })
 
 test('Kho từ vựng: lọc và chia nhóm', async () => {

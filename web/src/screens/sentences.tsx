@@ -3,7 +3,6 @@ import type { Reading, SentenceRow } from '../data/content'
 import * as R from '../data/repo'
 import { speak, speakDialogue } from '../data/tts'
 import { PinyinText, PlayIcon } from '../ui/components'
-import { answerFeedback } from '../ui/feedback'
 import { useStep } from '../ui/motion'
 
 // Port 1:1 từ Android: ui/practice/SentenceQuestions.kt
@@ -34,6 +33,10 @@ export interface SQuestion {
   passage?: [string, string][]
   prompt?: string
   passageId?: number
+  /** Pinyin của từng câu trong đoạn. */
+  lines?: string[]
+  /** Chưa hiện chữ của đoạn sau khi trả lời, vì còn câu hỏi khác về đoạn này. */
+  hidden?: boolean
 }
 
 type Tok = [string, string]
@@ -47,8 +50,9 @@ export function passageQuestions(r: Reading, kind: SKind): SQuestion[] {
     id: -r.id, zh: lines.map(([s, t]) => (s ? `${s}：` : '') + t).join('\n'), pinyin: '', translation: paras.map((p) => p.vi).join('\n'),
     seg: '', word: r.titleZh.replace(/ /g, ''), wordPinyin: '', wordMeaning: r.title, level: r.level,
   }
+  const py = paras.map((p) => p.t.map((x) => x[1]).filter(Boolean).join(' '))
   return parseJson<{ q: string; o: string[]; a: number }>(r.questions).map((q) => ({
-    kind, row, tokens: [], tail: '', options: q.o, answer: q.a, blanked: '', passage: lines, prompt: q.q, passageId: r.id,
+    kind, row, tokens: [], tail: '', options: q.o, answer: q.a, blanked: '', passage: lines, prompt: q.q, passageId: r.id, lines: py,
   }))
 }
 
@@ -69,35 +73,45 @@ function mergePieces(tokens: string[], max: number): string[] {
   return out
 }
 
-export function buildSentenceQuestions(rows: SentenceRow[], kinds: SKind[], wordPool: string[]): SQuestion[] {
+/** avoid: từ không được dùng làm đáp án nhiễu của câu, vì cũng có thể đúng. */
+export function buildSentenceQuestions(rows: SentenceRow[], kinds: SKind[], wordPool: string[], avoid: (r: SentenceRow) => string[] = () => []): SQuestion[] {
   const allTr = [...new Set(rows.map((r) => r.translation))]
   const out: SQuestion[] = []
   rows.forEach((r, i) => {
     const toks = tokensOf(r)
-    const kind = kinds[(i + Math.floor(Math.random() * kinds.length)) % kinds.length]
+    const first = i + Math.floor(Math.random() * kinds.length)
+    // Câu không hợp với dạng vừa chọn (quá ngắn để sắp xếp…) thì thử dạng kế tiếp.
+    for (let t = 0; t < kinds.length; t++) {
+      const q = make(r, toks, kinds[(first + t) % kinds.length])
+      if (q) { out.push(q); return }
+    }
+  })
+  return out
+
+  function make(r: SentenceRow, toks: string[], kind: SKind): SQuestion | null {
     const base = { kind, row: r, tokens: [] as string[], tail: '', options: [] as string[], answer: -1, blanked: '' }
     if (kind === 'ORDER') {
       let k = toks.length
       while (k > 0 && isPunct(toks[k - 1])) k--
       const pieces = mergePieces(toks.slice(0, k), 8)
-      if (pieces.length < 3 || new Set(pieces).size < 2) return
-      out.push({ ...base, tokens: pieces, tail: toks.slice(k).join('') })
+      if (pieces.length < 3 || new Set(pieces).size < 2) return null
+      return { ...base, tokens: pieces, tail: toks.slice(k).join('') }
     } else if (kind === 'FILL' || kind === 'LISTEN_FILL') {
       const idx = toks.indexOf(r.word)
-      if (idx < 0) return
-      let others = R.shuffle([...new Set(wordPool.filter((w) => w !== r.word && !toks.includes(w) && w.length === r.word.length))]).slice(0, 3)
-      if (others.length < 3) others = [...others, ...R.shuffle(wordPool.filter((w) => w !== r.word && !toks.includes(w) && !others.includes(w)))].slice(0, 3)
-      if (others.length < 3) return
+      if (idx < 0) return null
+      const no = [...toks, ...avoid(r)]
+      let others = R.shuffle([...new Set(wordPool.filter((w) => w !== r.word && !no.includes(w) && w.length === r.word.length))]).slice(0, 3)
+      if (others.length < 3) others = [...others, ...R.shuffle([...new Set(wordPool.filter((w) => w !== r.word && !no.includes(w) && !others.includes(w)))])].slice(0, 3)
+      if (others.length < 3) return null
       const options = R.shuffle([...others, r.word])
-      out.push({ ...base, options, answer: options.indexOf(r.word), blanked: toks.map((t, j) => (j === idx ? '＿＿' : t)).join('') })
+      return { ...base, options, answer: options.indexOf(r.word), blanked: toks.map((t, j) => (j === idx ? '＿＿' : t)).join('') }
     } else {
       const others = R.shuffle(allTr.filter((t) => t !== r.translation)).slice(0, 3)
-      if (others.length < 3) return
+      if (others.length < 3) return null
       const options = R.shuffle([...others, r.translation])
-      out.push({ ...base, options, answer: options.indexOf(r.translation) })
+      return { ...base, options, answer: options.indexOf(r.translation) }
     }
-  })
-  return out
+  }
 }
 
 export function loadSentenceQuestions(rows: SentenceRow[], kinds: SKind[]): SQuestion[] {
@@ -117,10 +131,10 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
   const listen = q.kind === 'LISTEN' || q.kind === 'LISTEN_FILL'
   useEffect(() => { if (listen) speak(q.row.zh) }, [q])
   useEffect(() => { if (q.kind === 'PASSAGE_LISTEN' && q.passage) speakDialogue(q.passage) }, [q.passageId, q.kind])
-  const show = answered && reveal
+  const show = answered && reveal && !q.hidden
   const chinese = q.kind === 'FILL' || q.kind === 'LISTEN_FILL'
   return (
-    <div class={`question ${step}`}>
+    <div class={`question ${reveal ? '' : step}`}>
       <h2 class="title-m">{kindInfo(q.kind).title}</h2>
       {q.kind === 'ORDER' ? <OrderView q={q} answered={answered} reveal={reveal} onAnswer={onAnswer} /> : (
         <>
@@ -165,7 +179,7 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
             {q.options.map((opt, i) => {
               const state = !answered ? '' : !reveal ? (i === chosen ? 'picked' : '') : i === q.answer ? 'correct' : i === chosen ? 'wrong' : ''
               return (
-                <button type="button" key={i} class={`option ${state}`} disabled={answered && !state} onClick={() => { if (!answered) { if (reveal) answerFeedback(i === q.answer); onAnswer(i, i === q.answer) } }}>
+                <button type="button" key={i} class={`option ${state}`} disabled={answered && !state} onClick={() => { if (!answered) onAnswer(i, i === q.answer) }}>
                   {chinese ? <span class="title-l" lang="zh-CN">{opt}</span> : <span>{opt}</span>}
                 </button>
               )
@@ -207,7 +221,7 @@ function OrderView({ q, answered, reveal, onAnswer }: { q: SQuestion; answered: 
       {!answered ? (
         <div class="row-c">
           <button type="button" class="btn outlined" disabled={!picked.length} onClick={() => setPicked([])}>Xếp lại</button>
-          <button type="button" class="btn filled" disabled={picked.length !== q.tokens.length} onClick={() => { if (reveal) answerFeedback(ok); onAnswer(0, ok) }}>Kiểm tra</button>
+          <button type="button" class="btn filled" disabled={picked.length !== q.tokens.length} onClick={() => onAnswer(0, ok)}>Kiểm tra</button>
         </div>
       ) : reveal && (
         <div class="center">
@@ -226,16 +240,23 @@ export function WrongList({ items }: { items: SQuestion[] }) {
   return (
     <div class="card left">
       <div class="title-s">Câu làm sai</div>
-      {items.map((q, i) => (
-        <div class="mt8" key={i}>
-          <div class="label accent-primary">{kindInfo(q.kind).short}</div>
-          {q.prompt && <div class="small"><span lang="zh-CN">{q.prompt}</span> — <b>Đáp án: {q.options[q.answer]}</b></div>}
-          <button type="button" class="link title-m" lang="zh-CN" onClick={() => speak(q.row.zh)}>{q.row.zh}</button>
-          <PinyinText pinyin={q.row.pinyin} class="small" />
-          <div class="small">{q.row.translation}</div>
-          {(q.kind === 'FILL' || q.kind === 'LISTEN_FILL') && <div class="small"><b>Đáp án: {q.row.word}</b> — {q.row.wordMeaning.split(';')[0]}</div>}
-        </div>
-      ))}
+      {items.map((q, i) => <div class="mt8" key={i}><WrongItem q={q} /></div>)}
     </div>
+  )
+}
+
+export function WrongItem({ q }: { q: SQuestion }) {
+  return (
+    <>
+      <div class="label accent-primary">{kindInfo(q.kind).short}</div>
+      {q.prompt && <div class="small"><span lang="zh-CN">{q.prompt}</span> — <b>Đáp án: {q.options[q.answer]}</b></div>}
+      {/* Cả đoạn chỉ ghi lại một lần, ở câu cuối của đoạn */}
+      {!q.hidden && <>
+        <button type="button" class="link title-m" lang="zh-CN" onClick={() => speak(q.row.zh)}>{q.row.zh}</button>
+        <PinyinText pinyin={q.row.pinyin} class="small" />
+        <div class="small">{q.row.translation}</div>
+      </>}
+      {(q.kind === 'FILL' || q.kind === 'LISTEN_FILL') && <div class="small"><b>Đáp án: {q.row.word}</b> — {q.row.wordMeaning.split(';')[0]}</div>}
+    </>
   )
 }

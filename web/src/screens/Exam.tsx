@@ -237,7 +237,7 @@ export function Exam() {
     const levels = [...new Set(papers.map((p) => p.level))]
     return (
       <Page phase="setup" title="Thi thử HSK" onBack={() => nav.back()}>
-        <p class="body-l">Đề soạn theo cấu trúc bài thi HSK mới (thi từ tháng 7/2026): đủ số câu, đúng dạng câu và thời gian từng phần. Đạt từ {X.PASS} điểm trở lên là đậu.</p>
+        <p class="body-l">Đề soạn theo cấu trúc bài thi HSK mới (thi chính thức từ 13/12/2026): đủ số câu, đúng dạng câu và thời gian từng phần. Đạt từ {X.PASS} điểm trở lên là đậu.</p>
         <TtsWarning />
         <div class="chips">
           <Chip selected={st.mode === 'exam'} onClick={() => set({ mode: 'exam' })}>Thi như thật</Chip>

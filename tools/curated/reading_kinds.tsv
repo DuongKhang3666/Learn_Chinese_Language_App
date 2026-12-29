@@ -1,0 +1,343 @@
+# id bài đọc<TAB>thể loại<TAB>tên bài (chỉ để dễ đọc). Thể loại: talk hội thoại, home gia đình, bạn bè, daily sinh hoạt hằng ngày, study học hành, công việc, series truyện nhiều phần, fable ngụ ngôn,
+# culture văn hoá Trung Quốc, life đời sống và suy ngẫm, world khoa học, kinh tế, xã hội, debate tranh luận, phỏng vấn. Tên hiện trong app: data/Readings.kt = web/src/data/readings.ts
+1	home	Người bạn tốt của tôi
+2	daily	Tối hôm qua
+3	talk	Đi khám bệnh
+4	home	Sinh nhật chị gái
+5	talk	Thứ Bảy đi đâu?
+6	talk	Hỏi đường đến thư viện
+7	study	Tôi học tiếng Trung
+8	home	Gia đình tôi
+9	talk	Mua hoa quả
+10	daily	Thời tiết hôm nay
+11	talk	Bạn mới cùng phòng
+12	daily	Một ngày của tôi
+13	talk	Ở nhà ga
+14	home	Món quà sinh nhật
+15	talk	Đi du lịch
+16	daily	Chuyển nhà
+17	talk	Gọi món ở nhà hàng
+18	daily	Chiếc điện thoại bị mất
+19	talk	Học lái xe
+20	home	Bà tôi
+21	daily	Kế hoạch nghỉ hè
+22	talk	Đi khám mắt
+23	home	Thư gửi bố mẹ
+24	talk	Phỏng vấn xin việc
+25	world	Mua sắm trên mạng
+26	talk	Thói quen ngủ muộn
+27	life	Học ngoại ngữ thế nào
+28	daily	Một lần lạc đường
+29	world	Bảo vệ môi trường
+30	talk	Đi xem mắt
+31	debate	Tiết kiệm hay tiêu xài?
+32	life	Làm việc tại nhà
+33	fable	Câu chuyện người thợ gốm
+34	debate	Bàn về điện thoại thông minh
+35	culture	Trà và người Trung Quốc
+36	fable	Thất bại là mẹ thành công
+37	talk	Gọi điện khiếu nại
+38	life	Sức mạnh của đọc sách
+39	debate	Thành phố và nông thôn
+40	world	Trí tuệ nhân tạo và việc làm
+41	fable	Ngụ ngôn: Khắc thuyền tìm kiếm
+42	debate	Tranh luận: có nên học thêm?
+43	culture	Tết Trung thu
+44	home	Người hàng xóm lạ lùng
+45	life	Văn hóa xếp hàng
+46	life	Nghịch lý của sự lựa chọn
+47	culture	Con đường tơ lụa
+48	debate	Phỏng vấn nhà văn
+49	world	Hiệu ứng cửa sổ vỡ
+50	world	Thành phố bọt biển
+51	life	Bàn về chữ "lười"
+52	home	Con mèo nhà tôi
+53	talk	Mua quần áo
+54	talk	Gọi điện thoại
+55	daily	Bữa sáng
+56	daily	Ngày mưa
+57	talk	Ở bệnh viện
+58	study	Thư viện trường tôi
+59	study	Một lần đến muộn
+60	home	Ông tôi thích câu cá
+61	talk	Đặt phòng khách sạn
+62	culture	Làm bánh sủi cảo
+63	daily	Đi siêu thị
+64	study	Lần đầu đi làm thêm
+65	world	Ô nhiễm không khí
+66	debate	Phỏng vấn một vận động viên
+67	world	Nhà ở thành phố
+68	daily	Chiếc ví bị mất
+69	life	Học qua mạng
+70	fable	Ngụ ngôn: Đẽo cày chờ thỏ
+71	life	Thói quen dùng điện thoại
+72	home	Thư xin lỗi
+73	culture	Văn hóa trà Trung Quốc
+74	debate	Có nên cho trẻ học thêm?
+75	daily	Một chuyến đi Vân Nam
+76	world	Kinh tế chia sẻ
+77	fable	Ngụ ngôn: Vẽ rắn thêm chân
+78	world	Người già và mạng internet
+79	fable	Câu chuyện về sự kiên trì
+80	debate	Tranh luận: Làm việc ở thành phố lớn hay quê nhà?
+81	culture	Lễ Thanh minh
+82	life	Bàn về sự cô đơn
+83	culture	Trí tuệ của Trang Tử
+84	world	Sự trỗi dậy của thương mại điện tử nông thôn
+85	debate	Phỏng vấn một nhà khảo cổ
+86	world	Hiệu ứng cánh bướm
+87	life	Văn hóa "nằm thẳng" và "cuộn"
+89	daily	Một chuyến du lịch không như ý
+90	life	Bảo vệ môi trường từ việc nhỏ
+91	debate	Bàn về làm việc từ xa
+92	home	Câu chuyện về chiếc đồng hồ
+96	life	Học cách nói "không"
+98	debate	Hội thảo: bảo tồn phố cổ
+99	life	Sức mạnh của thói quen
+100	talk	Gọi điện hỏi thuê nhà
+101	study	Ngày đầu đi làm
+102	talk	Khám bệnh
+103	world	Mua sắm qua livestream
+104	debate	Phỏng vấn nhà văn trẻ
+105	life	Giấc ngủ và sức khỏe
+106	debate	Tranh luận: du lịch và bảo vệ di sản
+107	life	Tiêu dùng tối giản
+108	talk	Ở ngân hàng
+109	home	Thư gửi bạn cũ
+110	life	Xếp hàng
+111	study	Câu lạc bộ sách
+112	talk	Đàm phán giá
+113	world	Đi tàu cao tốc
+114	world	Nghề nghiệp mới
+115	debate	Phỏng vấn tình nguyện viên
+118	life	Mạng xã hội và áp lực so sánh
+119	culture	Ẩm thực tám vùng
+121	debate	Hội thảo: già hóa dân số
+123	culture	Thư pháp trong thời đại số
+124	talk	Đặt món qua điện thoại
+125	home	Chiếc xe đạp cũ
+126	talk	Đi khám răng
+127	culture	Lễ hội mùa xuân ở quê
+128	talk	Chọn quà sinh nhật
+129	daily	Học bơi
+130	home	Hàng xóm mới
+131	study	Kỳ thi quan trọng
+132	talk	Thuê xe đi chơi
+133	world	Điện thoại và trẻ em
+134	talk	Gọi điện báo sửa chữa
+135	culture	Văn hóa tặng quà
+136	world	Cuộc gọi lừa đảo
+137	fable	Ngụ ngôn: Ếch ngồi đáy giếng
+138	talk	Cuộc họp nhóm
+139	world	Người giao hàng
+140	life	Ăn uống lành mạnh
+141	daily	Bảo tàng về đêm
+142	daily	Trồng rau trên sân thượng
+143	study	Lần đầu phát biểu
+144	debate	Phỏng vấn đầu bếp
+145	culture	Lễ Đoan Ngọ
+146	debate	Tranh luận: Có nên nuôi thú cưng?
+147	world	Kinh tế đêm
+148	study	Người thầy đáng nhớ
+149	world	Rác thải nhựa
+150	fable	Ngụ ngôn: Mua hộp trả ngọc
+151	life	Du học: được và mất
+152	study	Đổi nghề tuổi 35
+153	culture	Vạn Lý Trường Thành
+154	world	Hiệu ứng Matthew
+155	life	Bàn về sự chờ đợi
+156	debate	Đối thoại: Làm việc từ xa
+157	culture	Trà và văn hóa Trung Hoa
+158	life	Ảo tưởng kiến thức
+159	culture	Nhân vật: Viên Long Bình
+160	life	Văn hóa tiêu dùng của người trẻ
+161	fable	Ngụ ngôn: Ếch ngồi đáy giếng
+163	life	Bàn về sự thất bại
+164	culture	Thăm họ hàng dịp Tết
+165	world	Lừa đảo qua điện thoại
+166	world	Tin đồn trên mạng
+167	debate	Đọc sách giấy hay sách điện tử
+168	home	Bà ngoại và chiếc máy may
+169	debate	Tranh luận: Có nên cho học sinh dùng điện thoại ở trường
+170	talk	Xin chào
+171	study	Đây là thầy giáo tôi
+172	home	Nhà tôi có mấy người
+173	talk	Bạn bao nhiêu tuổi?
+174	talk	Đây là cái gì?
+175	talk	Em ở đâu?
+176	daily	Hôm nay thứ mấy?
+177	daily	Buổi sáng của tôi
+178	home	Bố nấu cơm
+179	talk	Uống trà hay uống nước?
+180	daily	Mua quần áo
+181	daily	Phòng của tôi
+182	study	Lớp tiếng Trung
+183	home	Chị tôi là bác sĩ
+184	daily	Đi xe đến trường
+185	talk	Đi xem phim
+186	daily	Trời lạnh rồi
+187	daily	Tôi bị ốm
+188	home	Bạn trai của chị
+189	series	Con chó nhỏ (1): Nó là chó của ai?
+190	series	Con chó nhỏ (2): Ở nhà Tiểu Nguyệt
+191	series	Con chó nhỏ (3): Một cuộc điện thoại
+192	series	Con chó nhỏ (4): Bạn mới
+193	talk	Cuốn sách ở đâu?
+194	home	Mẹ học dùng điện thoại
+195	home	Hai người bạn cùng tên
+196	talk	Ở hiệu sách
+197	home	Ngày nghỉ của bố
+198	daily	Hai mươi tệ
+199	daily	Cảm ơn bác sĩ
+200	home	Giới thiệu gia đình
+201	talk	Cô ấy trông thế nào?
+202	home	Đôi mắt của tôi
+203	talk	Chọn màu nào?
+204	study	Quên mang vở
+205	study	Trước ngày thi
+206	talk	Từ này nghĩa là gì?
+207	home	Giúp bà qua đường
+208	series	Linh ở Bắc Kinh (1): Đến nơi
+209	series	Linh ở Bắc Kinh (2): Tìm phòng học
+210	series	Linh ở Bắc Kinh (3): Món cay
+211	series	Linh ở Bắc Kinh (4): Nhớ nhà
+212	series	Linh ở Bắc Kinh (5): Sinh nhật
+213	talk	Đi tàu điện ngầm
+214	daily	Lần đầu đi máy bay
+215	daily	Thang máy hỏng
+216	home	Ai đang gõ cửa?
+217	talk	Gọi món
+218	daily	Cốc cà phê đầu tiên
+219	daily	Học bơi
+220	daily	Xem đá bóng
+221	daily	Chụp ảnh bằng điện thoại
+222	culture	Đón năm mới
+223	talk	Đau răng
+224	daily	Mua thuốc
+225	home	Người bạn trên mạng
+226	daily	Chiếc ô màu xanh
+227	talk	Anh ấy là ai?
+228	talk	Phòng số mấy?
+229	home	Em bé mới sinh
+230	talk	Bữa trưa ở trường
+231	home	Hai chị em
+232	study	Học tiếng Trung qua bài hát
+233	daily	Chuyến tàu buổi sáng
+234	daily	Phòng mới của tôi
+235	home	Người hàng xóm tầng trên
+236	home	Anh trai giống ai?
+237	home	Đến nhà bạn chơi
+238	daily	Thử nấu ăn
+239	daily	Đặt đồ ăn
+240	talk	Đi giày mới
+241	home	Chiếc máy ảnh cũ
+242	daily	Bốn mùa ở quê tôi
+243	daily	Đến muộn
+244	study	Cô giáo dạy toán
+245	study	Cách nhớ từ mới
+246	study	Đi du học
+247	study	Email xin nghỉ
+248	study	Muốn làm nghề gì?
+249	talk	Hỏi đường
+250	series	Chiếc va li nhầm (1): Trên tàu
+251	series	Chiếc va li nhầm (2): Một tấm ảnh
+252	series	Chiếc va li nhầm (3): Quán mì phố Đông
+253	series	Chiếc va li nhầm (4): Đôi giày đỏ
+254	daily	Leo núi
+255	world	Gấu trúc
+256	talk	Bị cảm
+257	daily	Chạy bộ mỗi ngày
+258	talk	Phim hay hay sách hay?
+259	series	Quán cà phê phố cũ (1): Khách lạ
+260	series	Quán cà phê phố cũ (2): Chỗ ngồi của ai?
+261	series	Quán cà phê phố cũ (3): Người không đến
+262	series	Quán cà phê phố cũ (4): Hai cốc cà phê
+263	daily	Trò chơi điện tử
+264	culture	Tết Trung thu
+265	debate	Có nên mua điện thoại cho con?
+266	home	Học cách nói "không"
+267	series	Bức thư 20 năm (1): Chiếc hộp trong nhà cũ
+268	series	Bức thư 20 năm (2): Manh mối
+269	series	Bức thư 20 năm (3): Người nhận thư
+270	series	Bức thư 20 năm (4): Lời cảm ơn muộn
+271	study	Phỏng vấn thất bại
+272	debate	Có nên góp ý với bạn?
+273	home	Trồng cây
+274	life	Sống chậm lại
+275	daily	Tiền thừa
+276	talk	Hành lý thất lạc
+277	life	Nói dối thiện ý
+278	life	Thói quen đọc tin
+279	study	Cuộc thi nấu ăn
+280	talk	Đi nhờ xe
+281	daily	Con đường ngắn nhất
+282	daily	Thành phố không ngủ
+283	series	Người giữ hải đăng (1): Hòn đảo nhỏ
+284	series	Người giữ hải đăng (2): Đêm bão
+285	series	Người giữ hải đăng (3): Người nối nghiệp
+286	world	Quảng cáo và bạn
+287	debate	Học một mình hay có thầy?
+288	life	Bảo tàng của những thứ thất bại
+289	daily	Giao thừa ở nhà ga
+290	life	Trí nhớ của thành phố
+291	life	Vì sao ta trì hoãn?
+292	series	Người sửa đồng hồ (1): Tiệm nhỏ
+293	series	Người sửa đồng hồ (2): Chiếc đồng hồ dừng lúc 3 giờ
+294	series	Người sửa đồng hồ (3): Tiếng tích tắc
+295	debate	Có nên cho con thắng?
+296	daily	Nhật ký ở Nam Cực
+297	world	Giấc ngủ của cá heo
+298	debate	Phỏng vấn nữ cứu hỏa
+299	home	Chiếc ghế trống
+300	world	Từ chối ống hút nhựa có ích không?
+301	life	Người dịch vô hình
+302	daily	Đơn khiếu nại
+303	life	Làng không có đồng hồ
+304	life	Kỹ năng lắng nghe
+305	home	Em gái tôi
+306	talk	Tối nay ăn gì?
+307	daily	Một ngày Chủ nhật
+308	talk	Con mèo ở đâu?
+309	study	Thầy Lý
+310	daily	Mua điện thoại mới
+311	talk	Trời lạnh quá
+312	home	Bố tôi là bác sĩ
+313	study	Học viết chữ Hán
+314	daily	Đi máy bay về nhà
+315	home	Bà nội tập thể dục
+316	talk	Mượn vở
+317	daily	Tìm điện thoại
+318	daily	Đi nhầm phòng
+319	study	Vì sao học tiếng Trung?
+320	life	Con chim trước cửa sổ
+321	talk	Đi sân bay thế nào?
+322	home	Món ăn của bố
+323	daily	Chiếc quần quá dài
+324	study	Kỳ thi ngày mai
+325	home	Chậu hoa của ông
+326	daily	Đồng nghiệp mới
+327	world	Xe đạp công cộng
+328	fable	Con quạ uống nước
+329	life	Tờ giấy trên cửa thang máy
+330	study	Ghi chép bằng tay
+331	daily	Lần đầu nuôi chó
+332	life	Tủ sách không người trông
+333	study	Quên là chuyện tốt?
+334	culture	Đôi đũa trên bàn ăn
+335	debate	Có nên đi du học sớm?
+336	home	Cuốn sổ công thức của mẹ
+337	life	Hiệu ứng khán giả
+338	culture	Giấy — một phát minh thay đổi thế giới
+339	study	Tập trung là một cơ bắp
+340	fable	Ông lão mất ngựa
+341	daily	Bức thư gửi ban quản lý
+342	debate	Một thành phố không ô tô
+343	world	Kho hạt giống dưới băng
+344	home	Tiếng quê
+345	life	Định luật Goodhart
+346	culture	Nghệ thuật khoảng trắng
+347	world	Phỏng vấn nhà nghiên cứu biển sâu
+348	debate	Có nên xoá ký ức đau buồn?
+349	study	Đọc chậm trong thời đại nhanh
+350	life	Người lạ trên chuyến tàu đêm
+351	culture	Vì sao người xưa trồng trúc?

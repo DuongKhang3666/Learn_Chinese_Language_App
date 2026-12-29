@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
-import { Check, Plus, Search, X } from 'lucide-preact'
+import { Check, ChevronRight, Plus, Search, X } from 'lucide-preact'
 import { classesOf, classLabel, WORD_CLASSES } from '../data/browse'
 import { content } from '../data/content'
+import { confuseData } from '../data/extras'
 import * as R from '../data/repo'
 import { userVersion } from '../data/user'
 import { Card, Chip, EmptyState, Hanzi, LevelBadge, Page, PinyinText, SpeakButton, WordDetails } from '../ui/components'
@@ -97,6 +98,7 @@ export function WordPage({ hanzi }: { hanzi: string }) {
     const w = content.wordBySimplified(hanzi)
     return { item: w ? R.wordToItem(w) : null, pos: w?.pos ?? '', dict: content.dictExact(hanzi), chars: R.chars(hanzi) }
   }, [hanzi])
+  const confusing = useMemo(() => content.confusing(hanzi), [hanzi])
   const inReview = R.isInReview(R.wordKey(hanzi))
   const it = data.item
 
@@ -108,6 +110,14 @@ export function WordPage({ hanzi }: { hanzi: string }) {
             <div class="row gap"><span class="grow label muted">{classLabel(data.pos)}</span><LevelBadge level={it.level} /></div>
             <WordDetails item={it} />
           </Card>
+          {confusing.map((e) => (
+            <Card key={e.id} tone="tertiary" onClick={() => nav.go(`/confuse/${e.id}`)}>
+              <div class="row gap">
+                <div class="grow">Dễ nhầm với <span class="title-m" lang="zh-CN">{e.sub.split(' ').filter((w) => w !== hanzi).join('、')}</span><div class="small muted">{confuseData(e).tip}</div></div>
+                <ChevronRight size={20} class="muted" />
+              </div>
+            </Card>
+          ))}
           {inReview ? (
             <button type="button" key="in" class="btn outlined block fade-in" disabled><Check size={18} /> Đã có trong lịch ôn tập</button>
           ) : (
@@ -137,7 +147,7 @@ export function WordPage({ hanzi }: { hanzi: string }) {
       )}
       {(data.chars.length > 1 || (data.chars.length === 1 && !it)) && <h2 class="section-title">Từng chữ</h2>}
       {data.chars.map((ch) => (
-        <Card key={ch.ch} onClick={() => nav.go(`/writing/${ch.ch}`)}>
+        <Card key={ch.ch} onClick={() => nav.go(`/char/${ch.ch}`)}>
           <div class="row gap">
             <span class="display-s char-col" lang="zh-CN">{ch.ch}</span>
             <div class="grow">
@@ -145,7 +155,7 @@ export function WordPage({ hanzi }: { hanzi: string }) {
               {ch.hanViet && <div class="hanviet left">Hán Việt: {ch.hanViet.toUpperCase()}</div>}
               <div class="small clamp2">{ch.meaningVi}</div>
             </div>
-            <span class="label accent-primary">Viết ›</span>
+            <ChevronRight size={20} class="muted" />
           </div>
         </Card>
       ))}

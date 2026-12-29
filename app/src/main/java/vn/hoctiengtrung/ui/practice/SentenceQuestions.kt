@@ -6,7 +6,6 @@ import vn.hoctiengtrung.ui.components.TokenTray
 import vn.hoctiengtrung.ui.components.PlayIconButton
 import vn.hoctiengtrung.ui.components.AnswerOption
 import vn.hoctiengtrung.ui.theme.extraColors
-import vn.hoctiengtrung.ui.components.rememberAnswerHaptic
 import vn.hoctiengtrung.ui.components.answerMotion
 import vn.hoctiengtrung.ui.components.AnswerMark
 import androidx.compose.animation.animateColorAsState
@@ -98,50 +97,58 @@ data class SQuestion(
     val passage: List<Pair<String, String>> = emptyList(),
     val prompt: String = "",
     val passageId: Int = 0,
+    /** Chưa hiện chữ của đoạn sau khi trả lời, vì còn câu hỏi khác về đoạn này. */
+    val hidden: Boolean = false,
 )
 
 private fun tokensOf(r: SentenceRow) = r.seg.split(' ').filter { it.isNotBlank() }
 
-/** Tạo câu hỏi từ các câu ví dụ; [wordPool] dùng làm phương án nhiễu cho dạng điền từ. */
+/** Tạo câu hỏi từ các câu ví dụ; [wordPool] dùng làm phương án nhiễu cho dạng điền từ, trừ các từ trong [avoid] vì cũng có thể đúng. */
 fun buildSentenceQuestions(
     rows: List<SentenceRow>,
     kinds: List<SKind>,
     wordPool: List<String>,
     seed: Long = System.nanoTime(),
+    avoid: (SentenceRow) -> List<String> = { emptyList() },
 ): List<SQuestion> {
     val rnd = kotlin.random.Random(seed)
     val allTr = rows.map { it.translation }.distinct()
-    return rows.mapIndexedNotNull { i, r ->
-        val toks = tokensOf(r)
-        val kind = kinds[(i + rnd.nextInt(kinds.size)) % kinds.size]
-        when (kind) {
-            SKind.ORDER -> {
-                val tail = toks.takeLastWhile { isPunct(it) }
-                val body = toks.dropLast(tail.size)
-                // Gộp các từ quá vụn để bài không quá dài: tối đa 8 mảnh.
-                val pieces = mergePieces(body, 8)
-                if (pieces.size < 3 || pieces.distinct().size < 2) null
-                else SQuestion(kind, r, tokens = pieces, tail = tail.joinToString(""))
-            }
-            SKind.FILL, SKind.LISTEN_FILL -> {
-                val idx = toks.indexOf(r.word)
-                if (idx < 0) return@mapIndexedNotNull null
-                val others = wordPool.filter { it != r.word && it !in toks && it.length == r.word.length }
-                    .distinct().shuffled(rnd).take(3)
-                    .let { if (it.size < 3) (it + wordPool.filter { w -> w != r.word && w !in toks && w !in it }.shuffled(rnd)).take(3) else it }
-                if (others.size < 3) return@mapIndexedNotNull null
+    fun make(r: SentenceRow, toks: List<String>, kind: SKind): SQuestion? = when (kind) {
+        SKind.ORDER -> {
+            val tail = toks.takeLastWhile { isPunct(it) }
+            // Gộp các từ quá vụn để bài không quá dài: tối đa 8 mảnh.
+            val pieces = mergePieces(toks.dropLast(tail.size), 8)
+            if (pieces.size < 3 || pieces.distinct().size < 2) null
+            else SQuestion(kind, r, tokens = pieces, tail = tail.joinToString(""))
+        }
+        SKind.FILL, SKind.LISTEN_FILL -> {
+            val idx = toks.indexOf(r.word)
+            val no = toks + avoid(r)
+            val others = wordPool.filter { it != r.word && it !in no && it.length == r.word.length }
+                .distinct().shuffled(rnd).take(3)
+                .let { if (it.size < 3) (it + wordPool.filter { w -> w != r.word && w !in no && w !in it }.distinct().shuffled(rnd)).take(3) else it }
+            if (idx < 0 || others.size < 3) null
+            else {
                 val opts = (others + r.word).shuffled(rnd)
                 val blank = toks.mapIndexed { j, t -> if (j == idx) "＿＿" else t }.joinToString("")
                 SQuestion(kind, r, options = opts, answer = opts.indexOf(r.word), blanked = blank)
             }
-            SKind.PASSAGE_LISTEN, SKind.PASSAGE_READ -> null
-            SKind.LISTEN, SKind.MEANING -> {
-                val others = allTr.filter { it != r.translation }.shuffled(rnd).take(3)
-                if (others.size < 3) return@mapIndexedNotNull null
+        }
+        SKind.PASSAGE_LISTEN, SKind.PASSAGE_READ -> null
+        SKind.LISTEN, SKind.MEANING -> {
+            val others = allTr.filter { it != r.translation }.shuffled(rnd).take(3)
+            if (others.size < 3) null
+            else {
                 val opts = (others + r.translation).shuffled(rnd)
                 SQuestion(kind, r, options = opts, answer = opts.indexOf(r.translation))
             }
         }
+    }
+    // Câu không hợp với dạng vừa chọn (quá ngắn để sắp xếp…) thì thử dạng kế tiếp.
+    return rows.mapIndexedNotNull { i, r ->
+        val toks = tokensOf(r)
+        val first = i + rnd.nextInt(kinds.size)
+        kinds.indices.firstNotNullOfOrNull { t -> make(r, toks, kinds[(first + t) % kinds.size]) }
     }
 }
 
@@ -186,7 +193,6 @@ fun SentenceQuestionView(
     onAnswer: (choice: Int, correct: Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val haptic = rememberAnswerHaptic()
     val speaker = LocalContainer.current.speaker
     val cs = MaterialTheme.colorScheme
     LaunchedEffect(q) {
@@ -198,7 +204,7 @@ fun SentenceQuestionView(
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(q.kind.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(16.dp))
-        val showAnswer = answered && reveal
+        val showAnswer = answered && reveal && !q.hidden
         when (q.kind) {
             SKind.LISTEN, SKind.LISTEN_FILL -> {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -262,7 +268,7 @@ fun SentenceQuestionView(
                         else -> AnswerMark.NONE
                     },
                     dim = graded && i != q.answer && i != chosen, picked = answered && i == chosen, enabled = !answered,
-                    onClick = { if (reveal) haptic(i == q.answer); onAnswer(i, i == q.answer) },
+                    onClick = { onAnswer(i, i == q.answer) },
                 ) {
                     val chinese = q.kind == SKind.FILL || q.kind == SKind.LISTEN_FILL
                     Text(
@@ -279,7 +285,6 @@ fun SentenceQuestionView(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun OrderView(q: SQuestion, answered: Boolean, reveal: Boolean, onAnswer: (Int, Boolean) -> Unit) {
-    val haptic = rememberAnswerHaptic()
     val cs = MaterialTheme.colorScheme
     // Trộn các mảnh một lần cho mỗi câu; picked = chỉ số mảnh đã chọn theo thứ tự.
     val shuffled = remember(q) {
@@ -304,11 +309,7 @@ private fun OrderView(q: SQuestion, answered: Boolean, reveal: Boolean, onAnswer
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = { picked.clear() }, enabled = picked.isNotEmpty()) { Text("Xếp lại") }
             Button(
-                onClick = {
-                    val ok = orderCorrect(q, picked.map { q.tokens[it] })
-                    if (reveal) haptic(ok)
-                    onAnswer(0, ok)
-                },
+                onClick = { onAnswer(0, orderCorrect(q, picked.map { q.tokens[it] })) },
                 enabled = picked.size == q.tokens.size,
             ) { Text("Kiểm tra") }
         }

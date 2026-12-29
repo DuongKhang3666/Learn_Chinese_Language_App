@@ -1,3 +1,4 @@
+import type { SentenceRef } from './sets'
 import initSqlJs, { type Database, type SqlValue } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm-browser.wasm?url'
 
@@ -16,14 +17,31 @@ export interface Word {
 export interface Example { id: number; wordId: number; zh: string; pinyin: string; translation: string; lang: string; seg: string }
 /** Câu ví dụ kèm từ đích (bài tập mức câu, đề thi thử). */
 export interface SentenceRow { id: number; zh: string; pinyin: string; translation: string; seg: string; word: string; wordPinyin: string; wordMeaning: string; level: number }
-export interface CharInfo { ch: string; hanViet: string; pinyin: string; meaningVi: string; strokes: string; level: number; writeLevel: number }
+export interface CharInfo { ch: string; hanViet: string; pinyin: string; meaningVi: string; strokes: string; level: number; writeLevel: number
+  /** Số bộ thủ 1–214. */
+  radical: number
+  /** Cách tạo chữ: p = hình thanh, i = hội ý, x = tượng hình, rỗng = không rõ. */
+  kind: string
+  /** JSON CharPart[]. */
+  parts: string
+  /** Mẹo nhớ mặt chữ, có thể rỗng. */
+  tip: string }
+/** Một phần của chữ; r: s = gợi nghĩa, p = gợi âm, rỗng = phần khác. */
+export interface CharPart { c: string; r: '' | 's' | 'p'; py: string; hv: string; m: string }
+export interface Radical { no: number; ch: string; variants: string; strokes: number; pinyin: string; hanViet: string; meaningVi: string; tip: string }
+export interface CharBrief { ch: string; pinyin: string; hanViet: string; meaningVi: string; level: number; strokeCount: number }
+/**
+ * Nội dung luyện thêm, mỗi loại một cấu trúc JSON trong data (xem tools/extras.py):
+ * cf = nhóm từ dễ nhầm, er = câu sai, st = hội thoại tình huống, sp = đề thi nói.
+ */
+export interface Extra { kind: string; id: number; level: number; title: string; sub: string; data: string }
 export interface DictEntry { id: number; simplified: string; traditional: string; pinyin: string; pinyinPlain: string; meaningVi: string; searchText: string }
 export interface Grammar { id: number; level: number; afterLesson: number; orderNo: number; title: string; pattern: string; body: string; examples: string }
 /**
  * Bài đọc: body = JSON [{t: [[từ, pinyin], …], vi, sp?}] (mỗi phần tử là một đoạn / một lượt thoại),
  * questions = JSON [{q, o: [...], a}].
  */
-export interface Reading { id: number; level: number; afterLesson: number; orderNo: number; title: string; titleZh: string; body: string; questions: string }
+export interface Reading { id: number; level: number; afterLesson: number; orderNo: number; title: string; titleZh: string; body: string; questions: string; kind: string }
 /** Một bài từ vựng: thuộc chặng unitNo (tên unit), tên bài title. */
 export interface LessonInfo { level: number; lesson: number; unitNo: number; unit: string; title: string; wordCount: number }
 /** Chủ đề từ vựng, dùng chung cho mọi cấp. */
@@ -135,6 +153,8 @@ function inChunks<T>(list: string[], f: (marks: string, chunk: string[]) => T[])
   return out
 }
 
+const CHAR_BRIEF = `SELECT ch, pinyin, hanViet, meaningVi, level, (length(strokes) - length(replace(strokes, '"M ', ''))) / 3 AS strokeCount FROM chars`
+
 export const content = {
   exams: () => all<ExamRow>('SELECT * FROM exams ORDER BY level, no'),
   topics: () => all<Topic>('SELECT * FROM topics ORDER BY id'),
@@ -159,7 +179,33 @@ export const content = {
   sentencesFor: (list: string[], maxLen: number, n: number) =>
     inChunks(list, (m, c) => all<SentenceRow>(`SELECT e.id, e.zh, e.pinyin, e.translation, e.seg, w.simplified AS word, w.pinyin AS wordPinyin,
      w.meaningVi AS wordMeaning, w.level FROM examples e JOIN words w ON w.id = e.wordId WHERE e.seg != '' AND w.simplified IN (${m}) AND length(e.zh) <= ? ORDER BY RANDOM() LIMIT ?`, [...c, maxLen, n])),
+  /** Mọi câu biên soạn của một cấp, theo thứ tự từ trên lộ trình (data/sets.ts). */
+  sentenceRefs: (level: number, maxLen: number) =>
+    all<SentenceRef>(`SELECT e.id, e.wordId, w.topic, w.pos, l.unitNo, e.zh FROM examples e JOIN words w ON w.id = e.wordId
+     JOIN lessons l ON l.level = w.level AND l.lesson = w.lesson WHERE e.seg != '' AND w.level = ? AND length(e.zh) <= ? ORDER BY w.lesson, w.orderInLevel, e.id`, [level, maxLen]),
+  /** Mọi từ của một cấp, để chia bài trắc nghiệm. */
+  wordRefs: (level: number) =>
+    all<SentenceRef>(`SELECT w.id, w.id AS wordId, w.topic, w.pos, l.unitNo, w.simplified AS zh FROM words w
+     JOIN lessons l ON l.level = w.level AND l.lesson = w.lesson WHERE w.level = ? ORDER BY w.lesson, w.orderInLevel`, [level]),
+  wordsById: (ids: number[]) => inChunks(ids.map(String), (m, c) => all<Word>(`SELECT * FROM words WHERE id IN (${m})`, c)),
+  sentencesById: (ids: number[]) =>
+    inChunks(ids.map(String), (m, c) => all<SentenceRow>(`SELECT e.id, e.zh, e.pinyin, e.translation, e.seg, w.simplified AS word, w.pinyin AS wordPinyin,
+     w.meaningVi AS wordMeaning, w.level FROM examples e JOIN words w ON w.id = e.wordId WHERE e.id IN (${m})`, c)),
+  /** Số chữ của từng bộ thủ trong từng cấp. */
+  radicalLevels: () => all<{ radical: number; level: number; n: number }>('SELECT radical, level, COUNT(*) AS n FROM chars WHERE radical > 0 AND level > 0 GROUP BY radical, level'),
   examples: (wordId: number) => all<Example>('SELECT * FROM examples WHERE wordId = ? ORDER BY id', [wordId]),
+  radicals: () => all<Radical>('SELECT * FROM radicals ORDER BY no'),
+  radicalCounts: () => all<{ radical: number; n: number }>('SELECT radical, COUNT(*) AS n FROM chars WHERE radical > 0 GROUP BY radical'),
+  charsOfRadical: (radical: number) => all<CharBrief>(`${CHAR_BRIEF} WHERE radical = ? ORDER BY level = 0, level, strokeCount, ch`, [radical]),
+  /** Các chữ cùng phần gợi âm, ví dụ 青 → 请 情 清. */
+  charsOfSound: (part: string) =>
+    all<CharBrief>(`${CHAR_BRIEF} WHERE parts LIKE '%{"c":"' || ? || '","r":"p"%' ORDER BY level = 0, level, strokeCount, ch`, [part]),
+  wordsWith: (ch: string, n: number) =>
+    all<WordBrief>(`SELECT id, simplified, pinyin, pinyinPlain, meaningVi, level, topic, pos FROM words WHERE simplified LIKE '%' || ? || '%' ORDER BY level, id LIMIT ?`, [ch, n]),
+  extras: (kind: string) => all<Extra>('SELECT * FROM extras WHERE kind = ? ORDER BY level, id', [kind]),
+  extra: (kind: string, id: number) => one<Extra>('SELECT * FROM extras WHERE kind = ? AND id = ?', [kind, id]),
+  /** Nhóm từ dễ nhầm có chứa từ này; cột sub là các từ của nhóm cách nhau dấu cách. */
+  confusing: (word: string) => all<Extra>(`SELECT * FROM extras WHERE kind = 'cf' AND ' ' || sub || ' ' LIKE '% ' || ? || ' %' ORDER BY level, id`, [word]),
   charInfo: (ch: string) => one<CharInfo>('SELECT * FROM chars WHERE ch = ?', [ch]),
   chars: (list: string[]) => inChunks(list, (m, c) => all<CharInfo>(`SELECT * FROM chars WHERE ch IN (${m})`, c)),
   searchWordsPrefix: (q: string, plain: string) =>

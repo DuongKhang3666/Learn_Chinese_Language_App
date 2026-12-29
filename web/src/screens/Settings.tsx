@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { ChartLine, CircleCheck, ChevronRight, Bookmark, TriangleAlert, FileText, Tags, ListChecks, Shuffle, Trophy, PenLine, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
+import { BookOpenText, ChartLine, CircleCheck, ChevronRight, Bookmark, TriangleAlert, FileText, Tags, ListChecks, ListTree, Headphones, Shuffle, Trophy, PenLine, Shapes, Split, SearchX, Ear, MessagesSquare, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
 import { audioPacks, refreshSavedPacks, savedPacks, savePack } from '../data/audio'
 import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
@@ -110,7 +110,7 @@ export function Settings() {
       <h2 class="section-title">Nguồn dữ liệu</h2>
       <p class="small muted">
         Đề cương HSK 2025: ofou/hsk (MIT), theo chinesetest.cn · Dữ liệu từ: complete-hsk-vocabulary (MIT) · Từ điển Trung–Việt: CVDICT (CC BY-SA 4.0) · Âm Hán Việt: Wiktionary (CC BY-SA), Unicode Unihan ·
-        Hình minh hoạ: Fluent Emoji của Microsoft (MIT), ảnh chụp từ Wikimedia Commons (CC0, phạm vi công cộng) · Câu ví dụ: Tatoeba (CC BY 2.0 FR) · Nét viết: Make Me a Hanzi (Arphic Public License) · Giọng người thật: audio-cmn của Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez (CC BY-SA 4.0) · Cấu trúc đề thi: 汉考国际 (chinesetest.cn), câu hỏi do app tự soạn · Ôn tập: thuật toán FSRS-5.
+        Hình minh hoạ: Fluent Emoji của Microsoft (MIT), ảnh chụp từ Wikimedia Commons (CC0, phạm vi công cộng) · Câu ví dụ: Tatoeba (CC BY 2.0 FR) · Nét viết: Make Me a Hanzi (Arphic Public License) · Cấu tạo chữ: Make Me a Hanzi, từ Unihan và CJKlib (LGPL) · Giọng người thật: audio-cmn của Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez (CC BY-SA 4.0) · Cấu trúc đề thi: 汉考国际 (chinesetest.cn), câu hỏi do app tự soạn · Ôn tập: thuật toán FSRS-5.
       </p>
       <p class="small muted center">Phiên bản {__APP_VERSION__}</p>
 
@@ -160,18 +160,29 @@ const GROUPS: { title: string; tone: string; items: [ComponentChildren, string, 
   ] },
   { title: 'Từ và chữ', tone: '', items: [
     [<Tags />, 'Từ vựng theo chủ đề', 'Ăn uống, công việc, cảm xúc… của mọi cấp', '/topics'],
-    [<ListChecks />, 'Trắc nghiệm', 'Ôn nhanh bằng câu hỏi nhiều lựa chọn', '/quiz'],
+    [<ListChecks />, 'Trắc nghiệm', 'Mọi từ của từng cấp chia thành bài 10 từ, nhớ điểm', '/quiz'],
+    [<Shapes />, 'Bộ thủ', '214 bộ, chữ cùng bộ và bài luyện', '/radicals'],
+    [<Split />, 'Từ dễ nhầm', '以为 hay 认为? 200 nhóm từ gần nghĩa', '/confuse'],
     [<PenLine />, 'Luyện viết chữ', 'Xem thứ tự nét và viết theo', '/writing/'],
+    [<BookOpenText />, 'Ngữ pháp', 'Mục lục theo cấp HSK, từng chặng một', '/grammar'],
     [<Mic />, 'Nhập môn Pinyin', 'Thanh điệu, thanh mẫu, vận mẫu, luyện nghe', '/pinyin'],
   ] },
-  { title: 'Câu và bài', tone: 'secondary', items: [
-    [<FileText />, 'Bài đọc', 'Đoạn văn, hội thoại theo cấp, có câu hỏi', '/readings'],
-    [<Shuffle />, 'Luyện câu', 'Sắp xếp câu, điền từ, nghe hiểu, đọc hiểu', '/sentences'],
-    [<NotebookPen />, 'Viết câu', 'Dịch Việt → Trung và đặt câu, có chấm điểm', '/sentencewriting'],
-    [<Speech />, 'Luyện nói', 'Đọc to câu mẫu, máy chấm từng chữ', '/speaking'],
+  { title: 'Đọc và viết câu', tone: 'secondary', items: [
+    [<FileText />, 'Bài đọc', '341 bài theo cấp HSK và thể loại, có câu hỏi', '/readings'],
+    [<Shuffle />, 'Luyện câu', 'Theo cấp HSK, chủ đề: sắp xếp, điền từ, nghe, đọc', '/sentences'],
+    [<ListTree />, 'Bài tập ngữ pháp', 'Điền từ, sắp xếp, đọc, nghe theo từng chặng', '/grammar-practice'],
+    [<SearchX />, 'Tìm chỗ sai', '314 câu mắc lỗi thường gặp, kèm lý do', '/mistakes'],
+    [<NotebookPen />, 'Viết câu', 'Theo cấp HSK, chủ đề: ghép gợi ý, dịch, đặt câu', '/sentencewriting'],
+  ] },
+  { title: 'Nghe và nói', tone: 'secondary', items: [
+    [<Headphones />, 'Nghe đoạn văn', '341 bài nghe theo cấp HSK và thể loại, có câu hỏi', '/listen'],
+    [<Ear />, 'Nghe chép', 'Theo cấp HSK, chủ đề: nghe rồi viết lại câu', '/dictation'],
+    [<MessagesSquare />, 'Tình huống giao tiếp', '94 hội thoại từ HSK 1 đến 7–9, có đóng vai', '/situations'],
+    [<Speech />, 'Luyện nói', 'Theo cấp HSK, chủ đề: đọc to, máy chấm từng chữ', '/speaking'],
   ] },
   { title: 'Thi và cài đặt', tone: 'plum', items: [
     [<Trophy />, 'Thi thử HSK', 'Đề theo cấu trúc HSK mới, tính giờ, chấm điểm', '/exam'],
+    [<Mic />, 'Thi nói', '12 đề HSK 3–6: tính giờ, ghi âm, tự chấm', '/speak-exam'],
     [<SettingsIcon />, 'Cài đặt', 'Giọng đọc, sao lưu, giao diện', '/settings'],
   ] },
 ]

@@ -2492,5 +2492,538 @@
     "a": 1
    }
   ]
+ },
+ {
+  "id": 344,
+  "after": 401,
+  "title": "Tiếng quê",
+  "titleZh": "乡音",
+  "names": [],
+  "body": [
+   {
+    "zh": "离开 故乡 三十 年 ， 我 的 普通话 早已 说 得 字正腔圆|zìzhèng-qiāngyuán ， 没有 人 能 从 口音 里 听 出 我 的 来历 。",
+    "vi": "Xa quê ba mươi năm, tiếng phổ thông của tôi đã tròn vành rõ chữ từ lâu, không ai nghe giọng mà đoán được gốc gác của tôi."
+   },
+   {
+    "zh": "那 天 在 异乡|yìxiāng 的 菜市场 ， 我 忽然 听见 有人 用 家乡话 讨价还价 ， 双脚 像 被 钉|dìng 住 了 一般 。",
+    "vi": "Hôm ấy ở chợ nơi đất khách, tôi bỗng nghe có người mặc cả bằng tiếng quê, hai chân như bị đóng đinh xuống đất."
+   },
+   {
+    "zh": "我 走 上前 ， 想 用 家乡话 打 个 招呼 ， 话 到 嘴边 却 变得 生硬 而 陌生 。 对方 愣 了 一下 ， 客气 地 用 普通话 回答 我 。",
+    "vi": "Tôi bước tới, muốn chào bằng tiếng quê, nhưng lời đến miệng lại cứng nhắc và xa lạ. Người kia ngẩn ra rồi lịch sự trả lời bằng tiếng phổ thông."
+   },
+   {
+    "zh": "那 一刻 的 失落 ， 远远 超出 了 我 的 预料 。 原来 语言 也 会 像 久 无 人 住 的 老屋 ， 悄无声息|qiǎowú-shēngxī 地 荒废 。",
+    "vi": "Nỗi hụt hẫng lúc ấy vượt xa dự liệu của tôi. Hoá ra ngôn ngữ cũng như ngôi nhà cũ lâu không người ở, lặng lẽ hoang phế."
+   },
+   {
+    "zh": "从 此 以后 ， 我 每 周 都 给 年迈 的 叔父|shūfù 打 电话 ， 不 谈 要事 ， 只 为 听 他 用 乡音 絮絮叨叨|xùxu-dāodāo 地 讲 天气 和 庄稼 。",
+    "vi": "Từ đó tuần nào tôi cũng gọi cho người chú già, không bàn chuyện gì hệ trọng, chỉ để nghe chú kể lể về thời tiết và mùa màng bằng giọng quê."
+   },
+   {
+    "zh": "有些 根 ， 不 去 浇灌 ， 是 会 枯萎 的 。",
+    "vi": "Có những gốc rễ nếu không tưới sẽ khô héo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Chuyện gì khiến \"tôi\" đứng sững ở chợ?",
+    "o": [
+     "Bị mất ví",
+     "Gặp lại bạn cũ",
+     "Nghe tiếng quê"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Tác giả ví ngôn ngữ với gì?",
+    "o": [
+     "Dòng sông",
+     "Ngôi nhà cũ không người ở",
+     "Món ăn quê"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Vì sao \"tôi\" gọi cho chú mỗi tuần?",
+    "o": [
+     "Để bàn chuyện nhà đất",
+     "Để nghe giọng quê",
+     "Để vay tiền"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 345,
+  "after": 429,
+  "title": "Định luật Goodhart",
+  "titleZh": "指标 的 陷阱",
+  "names": [],
+  "body": [
+   {
+    "zh": "据说 ， 殖民|zhímín 时期 某 地 蛇 患 严重 ， 当局 便 宣布 ： 凡 上交 一 条 死蛇 ， 就 能 领取 赏金|shǎngjīn 。",
+    "vi": "Tương truyền thời thuộc địa, một nơi rắn hoành hành, chính quyền bèn tuyên bố: ai nộp một con rắn chết sẽ được thưởng tiền."
+   },
+   {
+    "zh": "起初 成效 显著 ， 可 没 过 多久 ， 上交 的 死蛇 数量 激增 ， 街头 的 蛇 却 不见 减少 。 原来 ， 有人 竟 在 家中 养起 了 蛇 。",
+    "vi": "Ban đầu hiệu quả rõ rệt, nhưng chẳng bao lâu số rắn chết nộp lên tăng vọt mà rắn ngoài đường không giảm. Hoá ra có người nuôi rắn trong nhà."
+   },
+   {
+    "zh": "当局 发觉 后 取消 了 奖励 ， 养蛇|yǎngshé 人 索性 将 蛇 全部 放生|fàngshēng ， 蛇 患 反而 变本加厉|biànběn-jiālì 。",
+    "vi": "Chính quyền phát hiện liền bãi bỏ thưởng, người nuôi dứt khoát thả hết rắn, nạn rắn lại càng trầm trọng."
+   },
+   {
+    "zh": "这 则 故事 的 真伪 尚 有 争议 ， 但 它 揭示 的 道理 却 屡见不鲜 ： 当 一 项 指标 变成 目标 时 ， 它 就 不再 是 一 个 好 的 指标 。",
+    "vi": "Câu chuyện thật giả còn tranh cãi, nhưng đạo lý nó vạch ra thì thấy khắp nơi: khi một chỉ số trở thành mục tiêu, nó không còn là chỉ số tốt nữa."
+   },
+   {
+    "zh": "学校 只 看 升学率|shēngxuélǜ ， 就 会 有人 牺牲 体育 课 ； 医院 只 看 手术 成功率|chénggōnglǜ ， 就 会 有人 拒收|jùshōu 重症 病人 。",
+    "vi": "Trường chỉ nhìn tỉ lệ đỗ thì sẽ có người hi sinh giờ thể dục; bệnh viện chỉ nhìn tỉ lệ mổ thành công thì sẽ có người từ chối bệnh nhân nặng."
+   },
+   {
+    "zh": "数字 能 帮助 我们 认识 现实 ， 却 无法 取代 现实 本身 。 制定 规则 的 人 ， 不妨 先 问 一句 ： 倘若 有人 钻空子|zuān_kòngzi ， 他 会 怎么 做 ？",
+    "vi": "Con số giúp ta nhận biết hiện thực nhưng không thay được chính hiện thực. Người đặt ra quy tắc nên hỏi trước: nếu có người lách luật, họ sẽ làm thế nào?"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vì sao số rắn chết nộp lên tăng vọt?",
+    "o": [
+     "Rắn di cư tới",
+     "Người dân săn giỏi hơn",
+     "Có người nuôi rắn để lấy thưởng"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Bài học chính là gì?",
+    "o": [
+     "Không nên bắt rắn",
+     "Phải tăng tiền thưởng",
+     "Chỉ số thành mục tiêu thì mất tác dụng"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Ví dụ về bệnh viện nói điều gì?",
+    "o": [
+     "Phí quá cao",
+     "Có thể từ chối bệnh nhân nặng",
+     "Thiếu bác sĩ"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Tác giả khuyên người đặt quy tắc điều gì?",
+    "o": [
+     "Giữ bí mật quy tắc",
+     "Nghĩ trước cách người ta lách luật",
+     "Bỏ hết con số"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 346,
+  "after": 435,
+  "title": "Nghệ thuật khoảng trắng",
+  "titleZh": "留白 的 艺术",
+  "names": [],
+  "body": [
+   {
+    "zh": "欣赏 中国 传统 绘画 时 ， 初学者 往往 会 纳闷 ： 为何 画面 上 总 有 大片 空白 ， 莫非 画家 没有 画 完 ？",
+    "vi": "Khi thưởng thức tranh truyền thống Trung Quốc, người mới thường thắc mắc: vì sao trên tranh luôn có khoảng trắng lớn, lẽ nào hoạ sĩ chưa vẽ xong?"
+   },
+   {
+    "zh": "其实 ， 这 正 是 “ 留白|liúbái ” 的 妙处 。 几 笔 勾勒 出 一 叶 小舟 ， 四周 不着一墨|bùzhuó-yīmò ， 观者 却 分明 感到 江水 浩渺|hàomiǎo ， 寒气 逼人 。",
+    "vi": "Thật ra đó chính là cái hay của \"lưu bạch\". Vài nét phác một con thuyền nhỏ, xung quanh không một vệt mực, người xem vẫn thấy rõ sông nước mênh mông, khí lạnh buốt người."
+   },
+   {
+    "zh": "空白 并非 一无所有 ， 而是 把 想象 的 余地 留 给 了 观众 。 画 到 七 分 ， 剩下 的 三 分 由 看画|kànhuà 的 人 来 完成 。",
+    "vi": "Khoảng trắng không phải trống rỗng mà là để chỗ cho người xem tưởng tượng. Vẽ bảy phần, ba phần còn lại do người ngắm hoàn thành."
+   },
+   {
+    "zh": "这 种 智慧 不仅 体现 在 画 中 。 高明 的 演说家|yǎnshuōjiā 懂得 适时 沉默 ， 体贴 的 朋友 懂得 点到为止|diǎndào-wéizhǐ 。",
+    "vi": "Trí tuệ ấy không chỉ thể hiện trong tranh. Diễn giả giỏi biết im lặng đúng lúc, người bạn tinh tế biết dừng đúng chỗ."
+   },
+   {
+    "zh": "反观 当下 ， 我们 恨不得|hènbude 把 日程 表 填 得 密不透风|mìbù-tòufēng ， 仿佛 片刻 的 空闲 都 是 罪过 。",
+    "vi": "Nhìn lại hiện nay, ta chỉ muốn lấp kín thời gian biểu không một kẽ hở, như thể rảnh rỗi một chút cũng là tội lỗi."
+   },
+   {
+    "zh": "或许 ， 生活 也 需要 几 处 留白|liúbái ， 好 让 风 能 吹 进来 。",
+    "vi": "Có lẽ cuộc sống cũng cần vài khoảng trắng để gió thổi vào."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Người mới xem tranh thường thắc mắc điều gì?",
+    "o": [
+     "Vì sao tranh đắt",
+     "Vì sao có nhiều khoảng trắng",
+     "Vì sao dùng mực đen"
+    ],
+    "a": 1
+   },
+   {
+    "q": "\"Lưu bạch\" có tác dụng gì?",
+    "o": [
+     "Để chỗ cho người xem tưởng tượng",
+     "Giúp vẽ nhanh hơn",
+     "Tiết kiệm mực"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Tác giả phê phán điều gì ở hiện tại?",
+    "o": [
+     "Lấp kín mọi khoảng thời gian",
+     "Nói chuyện quá nhiều",
+     "Vẽ tranh quá ít"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 347,
+  "after": 256,
+  "title": "Phỏng vấn nhà nghiên cứu biển sâu",
+  "titleZh": "深海 探访者",
+  "names": [
+   "不寒而栗"
+  ],
+  "body": [
+   {
+    "sp": "记者",
+    "zh": "您 曾 多次 乘 潜水器|qiánshuǐqì 下 到 数千 米 的 深海 ， 那里 究竟 是 怎样 的 景象 ？",
+    "vi": "Ông từng nhiều lần đi tàu lặn xuống biển sâu mấy nghìn mét, ở đó rốt cuộc là cảnh tượng thế nào?"
+   },
+   {
+    "sp": "周博士",
+    "zh": "过 了 两百 米 ， 阳光 便 急剧 减弱 ； 再 往下 ， 就 是 彻底 的 黑暗 。 但 黑暗 中 并不 寂寞 ， 到处 闪烁 着 生物 发出 的 微光 。",
+    "vi": "Qua hai trăm mét, ánh sáng giảm mạnh; xuống nữa là tối đen hoàn toàn. Nhưng trong bóng tối không hề cô quạnh, khắp nơi lấp lánh ánh sáng yếu do sinh vật phát ra."
+   },
+   {
+    "sp": "记者",
+    "zh": "在 如此 极端 的 环境 里 ， 生命 靠 什么 维持 ？",
+    "vi": "Trong môi trường khắc nghiệt như vậy, sự sống dựa vào đâu?"
+   },
+   {
+    "sp": "周博士",
+    "zh": "海底 热泉|rèquán 喷 出 的 矿物质 养活 了 大量 细菌 ， 它们 又 支撑 起 整 个 食物链|shíwùliàn 。 这 颠覆 了 “ 万物 生长 靠 太阳 ” 的 常识 。",
+    "vi": "Khoáng chất phun từ suối nóng đáy biển nuôi vô số vi khuẩn, chúng lại nâng đỡ cả chuỗi thức ăn. Điều này lật đổ thường thức \"vạn vật sống nhờ mặt trời\"."
+   },
+   {
+    "sp": "记者",
+    "zh": "有 没有 哪 个 瞬间 令 您 感到 恐惧 ？",
+    "vi": "Có khoảnh khắc nào khiến ông sợ không?"
+   },
+   {
+    "sp": "周博士",
+    "zh": "有 。 不 过 不 是 因为 黑暗 或 高压 ， 而是 在 一万 米 深处 ， 我 看见 了 一 个 塑料袋 。",
+    "vi": "Có. Nhưng không phải vì bóng tối hay áp suất, mà vì ở độ sâu mười nghìn mét, tôi thấy một chiếc túi ni lông."
+   },
+   {
+    "sp": "记者",
+    "zh": "这 比 任何 怪物 都 令人 不寒而栗|bùhán-érlì 。",
+    "vi": "Điều đó đáng sợ hơn bất cứ quái vật nào."
+   },
+   {
+    "sp": "周博士",
+    "zh": "是 的 。 人类 尚未 抵达 的 地方 ， 我们 的 垃圾 已经 先 到 了 。",
+    "vi": "Đúng vậy. Nơi con người chưa đến, rác của chúng ta đã tới trước."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Trong bóng tối biển sâu có gì?",
+    "o": [
+     "Ánh nắng yếu",
+     "Ánh sáng do sinh vật phát ra",
+     "Không có gì cả"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Sự sống ở đáy biển dựa vào đâu?",
+    "o": [
+     "Ánh mặt trời",
+     "Khoáng chất từ suối nóng",
+     "Thức ăn do tàu thả"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Điều gì khiến tiến sĩ Chu sợ?",
+    "o": [
+     "Áp suất nước",
+     "Quái vật",
+     "Một chiếc túi ni lông"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 348,
+  "after": 387,
+  "title": "Có nên xoá ký ức đau buồn?",
+  "titleZh": "该 不 该 删除 痛苦 的 记忆",
+  "names": [
+   "因噎废食"
+  ],
+  "body": [
+   {
+    "sp": "主持人",
+    "zh": "假如 有 一 种 药 能 抹去 痛苦 的 记忆 ， 您 会 服用 吗 ？",
+    "vi": "Nếu có loại thuốc xoá được ký ức đau buồn, hai vị có uống không?"
+   },
+   {
+    "sp": "赵医生",
+    "zh": "作为 医生 ， 我 倾向于 支持 。 有些 患者 被 创伤 折磨 多年 ， 任何 能 减轻 痛苦 的 手段 都 值得 尝试 。",
+    "vi": "Là bác sĩ, tôi nghiêng về ủng hộ. Có bệnh nhân bị chấn thương giày vò nhiều năm, cách nào giảm được đau khổ đều đáng thử."
+   },
+   {
+    "sp": "钱教授",
+    "zh": "恕 我 直言 ， 记忆 塑造 了 一 个 人 的 人格 。 抹去 痛苦 ， 恐怕 也 会 连同 从 中 得到 的 成长 一并 抹去 。",
+    "vi": "Xin nói thẳng, ký ức định hình nhân cách một người. Xoá đau khổ e rằng xoá luôn cả sự trưởng thành từ đó."
+   },
+   {
+    "sp": "赵医生",
+    "zh": "这 番 话 对 旁人 来说 很 动听 ， 对 夜夜 惊醒 的 人 却 未免 残酷 。",
+    "vi": "Lời này với người ngoài nghe rất hay, nhưng với người đêm đêm giật mình tỉnh giấc thì e là tàn nhẫn."
+   },
+   {
+    "sp": "钱教授",
+    "zh": "我 并非 主张 袖手旁观|xiùshǒu-pángguān 。 我 担心 的 是 滥用 ： 若 有人 为了 逃避 责任 而 抹去 自己 的 过错 呢 ？",
+    "vi": "Tôi không chủ trương khoanh tay đứng nhìn. Tôi lo lạm dụng: nếu có người xoá lỗi lầm của mình để trốn trách nhiệm thì sao?"
+   },
+   {
+    "sp": "赵医生",
+    "zh": "那 就 应当 严格 限定 适用 范围 ， 而 不 是 因噎废食|yīnyē-fèishí 。",
+    "vi": "Vậy thì nên giới hạn chặt phạm vi áp dụng chứ không phải vì sợ nghẹn mà bỏ ăn."
+   },
+   {
+    "sp": "主持人",
+    "zh": "两 位 的 分歧 ， 或许 正 说明 这 个 问题 不 只 属于 医学 。",
+    "vi": "Sự khác biệt của hai vị có lẽ cho thấy vấn đề này không chỉ thuộc về y học."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Bác sĩ Triệu ủng hộ vì sao?",
+    "o": [
+     "Ký ức không quan trọng",
+     "Thuốc rẻ",
+     "Giảm đau khổ cho bệnh nhân"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Giáo sư Tiền lo điều gì?",
+    "o": [
+     "Bị lạm dụng để trốn trách nhiệm",
+     "Bệnh nhân quên uống",
+     "Thuốc quá đắt"
+    ],
+    "a": 0
+   },
+   {
+    "q": "\"因噎废食\" ở đây ý nói gì?",
+    "o": [
+     "Uống thuốc sai liều",
+     "Vì sợ rủi ro mà bỏ luôn việc có ích",
+     "Ăn uống không điều độ"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 349,
+  "after": 431,
+  "title": "Đọc chậm trong thời đại nhanh",
+  "titleZh": "慢读 的 价值",
+  "names": [
+   "蜻蜓点水"
+  ],
+  "body": [
+   {
+    "zh": "曾 有人 做 过 统计 ： 如今 人们 每 天 阅读 的 文字 总量 堪比|kānbǐ 一 部 中篇 小说 ， 然而 能 复述 出 其中 三 句 话 的 人 却 寥寥无几|liáoliáo-wújǐ 。",
+    "vi": "Từng có người thống kê: ngày nay lượng chữ mỗi người đọc hằng ngày sánh với một cuốn tiểu thuyết vừa, nhưng số người thuật lại được ba câu trong đó thì đếm trên đầu ngón tay."
+   },
+   {
+    "zh": "我们 在 屏幕 上 滑动 手指 ， 目光 如 蜻蜓点水|qīngtíng-diǎnshuǐ 般 掠过 标题 ， 误 把 “ 看见 ” 当作 “ 读懂 ” 。",
+    "vi": "Ta lướt ngón tay trên màn hình, ánh mắt lướt qua tiêu đề như chuồn chuồn chạm nước, lầm \"nhìn thấy\" là \"đọc hiểu\"."
+   },
+   {
+    "zh": "慢读|màndú 则 要求 我们 停 下来 ： 在 一 个 词 前 犹豫 ， 在 一 句 话 旁 批注|pīzhù ， 甚至 合上 书 ， 望 着 窗外 发呆 。",
+    "vi": "Đọc chậm thì đòi hỏi ta dừng lại: ngập ngừng trước một từ, ghi chú bên một câu, thậm chí gấp sách nhìn ra cửa sổ thẫn thờ."
+   },
+   {
+    "zh": "这样 的 阅读 效率 低下 ， 却 能 让 文字 沉淀 为 自己 的 血肉 。",
+    "vi": "Đọc như thế năng suất thấp, nhưng giúp con chữ lắng thành máu thịt của mình."
+   },
+   {
+    "zh": "当然 ， 并非 所有 文字 都 值得 慢读|màndú 。 学会 取舍 ， 该 快 则 快 ， 该 慢 则 慢 ， 才 是 成熟 的 读者 。",
+    "vi": "Tất nhiên không phải chữ nào cũng đáng đọc chậm. Biết chọn bỏ, lúc cần nhanh thì nhanh, cần chậm thì chậm, mới là người đọc chín chắn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Vấn đề của người đọc ngày nay là gì?",
+    "o": [
+     "Đọc nhiều nhưng nhớ ít",
+     "Đọc quá ít chữ",
+     "Không có sách hay"
+    ],
+    "a": 0
+   },
+   {
+    "q": "\"蜻蜓点水\" ở đây tả điều gì?",
+    "o": [
+     "Thích thiên nhiên",
+     "Đọc rất kỹ",
+     "Đọc lướt qua"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Tác giả cho rằng người đọc chín chắn là người thế nào?",
+    "o": [
+     "Chỉ đọc sách giấy",
+     "Luôn đọc chậm",
+     "Biết lúc nào nên đọc nhanh, lúc nào chậm"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 350,
+  "after": 396,
+  "title": "Người lạ trên chuyến tàu đêm",
+  "titleZh": "夜车 上 的 陌生人",
+  "names": [],
+  "body": [
+   {
+    "zh": "火车 驶入 夜色 ， 车厢 里 的 灯 暗 了 下来 。 对面 铺位|pùwèi 的 老人 迟迟 没有 躺 下 ， 怀里 紧紧 抱 着 一 个 布包 。",
+    "vi": "Tàu chạy vào màn đêm, đèn trong toa mờ dần. Cụ già giường đối diện mãi chưa nằm, ôm chặt một bọc vải trong lòng."
+   },
+   {
+    "zh": "我 起初 有些 戒备 ， 后来 见 他 频频 看 表 ， 便 忍不住 搭话|dāhuà 。 他 说 ， 他 要 去 一千 多 公里 外 的 海边 ， 带 老伴儿 去 看 日出 。",
+    "vi": "Ban đầu tôi hơi đề phòng, sau thấy cụ liên tục nhìn đồng hồ bèn bắt chuyện. Cụ nói cụ đi ra biển cách hơn nghìn cây số, đưa bà nhà đi ngắm mặt trời mọc."
+   },
+   {
+    "zh": "“ 她 在 哪 个 车厢 ？ ” 我 随口 问道 。 老人 低头 抚摸|fǔmō 着 布包 ， 没有 作声|zuòshēng 。",
+    "vi": "\"Bà ở toa nào ạ?\", tôi buột miệng hỏi. Cụ cúi đầu vuốt ve bọc vải, không nói gì."
+   },
+   {
+    "zh": "我 恍然大悟|huǎngrán-dàwù ， 一时 不知 如何 是 好 。 倒 是 他 先 笑 了 ： “ 年轻 时 答应 过 她 ， 一直 拖 着 。 总 以为 来日方长|láirì-fāngcháng 。 ”",
+    "vi": "Tôi chợt hiểu ra, nhất thời không biết làm sao. Cụ lại cười trước: \"Hồi trẻ hứa với bà ấy, cứ lần lữa mãi. Cứ tưởng ngày còn dài.\""
+   },
+   {
+    "zh": "天 亮 时 我 醒 来 ， 对面 已经 空 了 ， 枕边 留着 一 个 橘子 。 窗外 ， 太阳 正 从 海面 上 升起 。",
+    "vi": "Trời sáng tôi tỉnh dậy, giường đối diện đã trống, bên gối để lại một quả quýt. Ngoài cửa sổ, mặt trời đang nhô lên từ mặt biển."
+   },
+   {
+    "zh": "我 掏出 手机 ， 给 妻子 发 了 一 条 信息 ： “ 这 个 周末 ， 我们 去 看海|kànhǎi 吧 。 ”",
+    "vi": "Tôi rút điện thoại nhắn cho vợ: \"Cuối tuần này mình đi ngắm biển nhé.\""
+   }
+  ],
+  "questions": [
+   {
+    "q": "Trong bọc vải có lẽ là gì?",
+    "o": [
+     "Di cốt người vợ",
+     "Tiền",
+     "Thức ăn"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Câu \"来日方长\" cho thấy cụ già tiếc điều gì?",
+    "o": [
+     "Trì hoãn lời hứa quá lâu",
+     "Đi nhầm tàu",
+     "Không mang đủ tiền"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Cuối cùng \"tôi\" làm gì?",
+    "o": [
+     "Mua một quả quýt",
+     "Nhắn vợ cùng đi ngắm biển",
+     "Đi tìm cụ già"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 351,
+  "after": 424,
+  "title": "Vì sao người xưa trồng trúc?",
+  "titleZh": "竹 与 文人",
+  "names": [
+   "宋代",
+   "苏轼"
+  ],
+  "body": [
+   {
+    "zh": "“ 宁可|nìngkě 食 无 肉 ， 不可 居 无 竹 。 ” 宋代 文人 苏轼|Sū_Shì 的 这 句 诗 ， 道出 了 历代 读书人|dúshūrén 对 竹子 的 偏爱 。",
+    "vi": "\"Thà bữa ăn không thịt, chứ chỗ ở không thể thiếu trúc.\" Câu thơ của văn nhân đời Tống Tô Thức nói lên lòng yêu trúc của kẻ sĩ bao đời."
+   },
+   {
+    "zh": "竹子 中空 而 挺拔|tǐngbá ， 被 视为 虚心 与 正直 的 象征 ； 它 四季 常青 ， 风雪 中 弯而不折|wān'érbùzhé ， 又 寄托 着 坚韧 的 品格 。",
+    "vi": "Trúc rỗng ruột mà thẳng tắp, được coi là biểu tượng của khiêm tốn và chính trực; bốn mùa xanh tươi, trong gió tuyết cong mà không gãy, lại gửi gắm phẩm chất kiên cường."
+   },
+   {
+    "zh": "除了 精神 上 的 寓意 ， 竹子 还 渗透 到 日常 生活 的 方方面面 ： 竹筷 、 竹椅 、 竹笛 ， 甚至 早期 的 书籍 也 写 在 竹简|zhújiǎn 上 。",
+    "vi": "Ngoài ngụ ý tinh thần, trúc còn thấm vào mọi mặt đời sống: đũa trúc, ghế trúc, sáo trúc, thậm chí sách thời đầu cũng viết trên thẻ tre."
+   },
+   {
+    "zh": "近年来 ， 由于 生长 迅速 、 可 降解|jiàngjiě ， 竹子 又 被 当作 塑料 的 替代品|tìdàipǐn 而 备受|bèishòu 关注 。",
+    "vi": "Mấy năm gần đây, nhờ lớn nhanh và phân huỷ được, trúc lại được chú ý như vật liệu thay nhựa."
+   },
+   {
+    "zh": "从 诗人 的 窗前 到 环保 的 前沿 ， 这 种 古老 的 植物 焕发|huànfā 出 了 新 的 生机 。",
+    "vi": "Từ trước cửa sổ thi nhân đến tuyến đầu bảo vệ môi trường, loài cây cổ xưa này bừng lên sức sống mới."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Trúc tượng trưng cho phẩm chất gì?",
+    "o": [
+     "Khiêm tốn, chính trực, kiên cường",
+     "Sự lười biếng",
+     "Giàu sang"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Sách thời đầu được viết trên gì?",
+    "o": [
+     "Thẻ tre",
+     "Đá",
+     "Nhựa"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Vì sao gần đây trúc được chú ý?",
+    "o": [
+     "Giá tăng cao",
+     "Có thể thay thế nhựa",
+     "Có thể làm thuốc"
+    ],
+    "a": 1
+   }
+  ]
  }
 ]

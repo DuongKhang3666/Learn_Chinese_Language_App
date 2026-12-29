@@ -75,7 +75,7 @@ fun buildQuestions(
  */
 fun buildQuestion(item: StudyItem, type: QType, pool: List<StudyItem>, rnd: kotlin.random.Random = kotlin.random.Random): Question {
     if (type == QType.HANZI_TO_PINYIN) {
-        val variants = toneVariants(item.pinyin).shuffled(rnd).take(3)
+        val variants = toneVariants(item.pinyin, item.hanzi).shuffled(rnd).take(3)
         if (variants.size == 3) {
             val fakes = variants.mapIndexed { k, p -> item.copy(key = "tone:$k", pinyin = p) }
             return Question(item, type, (fakes + item).shuffled(rnd))

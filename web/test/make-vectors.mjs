@@ -106,6 +106,49 @@ const browse = {
     return { level, cls, topic, by, options: groupOptions(f), groups: groupWords(words.map(brief).filter((w) => matches(f, w)), by).map((g) => ({ key: g.key, words: g.words.map((w) => w.simplified) })) }
   }),
 }
+// Chấm câu (nghe chép, luyện nói) và điểm thi nói
+const { matchScore } = await app.load('match')
+const { isPunct, sameSound, speakScore, speakTimes } = await app.load('extras')
+const py = { 我: 'wo3', 你: 'ni3', 是: 'shi4', 十: 'shi2', 事: 'shi4' }
+const match = [
+  ['她是我朋友。', '他是我朋友', false], ['我想喝茶。', '我喝茶', false], ['我想喝茶。', '我想喝一杯茶', false], ['今天很冷。', '', false],
+  ['你是我朋友', '你事我朋友', true], ['你是我朋友', '你十我朋友', true], ['OK，好的', '好的', false],
+].map(([zh, got, byPinyin]) => { const [flags, score] = matchScore(sameSound(zh), sameSound(got), new Map(Object.entries(py)), byPinyin); return { zh, got, byPinyin, flags, score } })
+const kinds = { 3: [...Array(8).fill('repeat'), ...Array(5).fill('photo'), 'answer', 'answer'], 4: ['retell', 'retell', 'story', 'answer', 'answer'] }
+const speak = {
+  py, match,
+  punct: ['。', '，', '你好', '3', '……', '？”', 'A'].map((t) => [t, isPunct(t)]),
+  times: [3, 4, 5, 6].flatMap((l) => ['repeat', 'photo', 'retell', 'story', 'answer'].map((k) => [l, k, ...speakTimes(l, k)])),
+  scores: [[3, () => 2], [3, (i) => i % 3], [3, () => 1], [4, () => 2], [4, (i) => (i ? 1 : 0)], [6, () => 0]].map(([level, f]) => {
+    const ks = kinds[level === 3 ? 3 : 4]
+    const grades = ks.map((_, i) => f(i))
+    return { level, kinds: ks, grades, score: speakScore(level, ks.map((t) => ({ t })), grades) }
+  }),
+}
+// Chia câu thành bài: [từ, chủ đề, từ loại, chặng, câu]
+const S = await app.load('sets')
+const refs = Array.from({ length: 48 }, (_, i) => ({ id: i + 1, wordId: 1 + (i >> 1), topic: 1 + (i % 3), pos: ['n', 'v,n', 'a', 'd'][(i >> 1) % 4], unitNo: 1 + (i >> 4), zh: i === 7 ? '句1' : `句${i + 1}` }))
+const ordered = S.orderRefs(refs)
+const sets = {
+  refs: refs.map((r) => [r.wordId, r.topic, r.pos, r.unitNo, r.zh]),
+  ordered: ordered.map((r) => r.id),
+  groups: ['T', 'C', 'U'].flatMap((by) => S.groupRefs(ordered, by)),
+  few: S.groupRefs(ordered.slice(0, 14), 'T').map((g) => g.key),
+  options: S.setByOptions(refs), many: S.setByOptions(refs.map((r, i) => ({ ...r, unitNo: i }))),
+  sizes: [1, 5, 14, 15, 25, 47, 299, 1000].map((n) => [n, S.splitSets(Array.from({ length: n }, (_, i) => i)).map((x) => x.length)]),
+  key: S.setFlagKey('lc', 3, 'T', '12', 4),
+  words: [799, 850].map((n) => [n, S.splitSets(Array.from({ length: n }, (_, i) => i), S.MAX_WORD_SETS).map((x) => x.length)]),
+  near: ['但是', '着', '汉语'].map((w) => [w, S.nearWords(w)]),
+  grammar: (() => {
+    const g = [
+      { id: 60, level: 4, afterLesson: 9, orderNo: 1, title: 'a', pattern: '即使 / 哪怕 + giả thiết, (Chủ ngữ) + 也 + kết quả', body: '', examples: JSON.stringify([{ zh: '即使 下雨 ， 我 也 去 。', py: 'p', vi: 'v' }, { zh: '我 去 。', py: 'p2', vi: 'v2' }]) },
+      { id: 90, level: 6, afterLesson: 3, orderNo: 1, title: 'b', pattern: 'Số + Lượng từ', body: '', examples: JSON.stringify([{ zh: '三 本 书 。', py: 'p', vi: 'v' }]) },
+    ]
+    const l = [{ level: 4, lesson: 9, unitNo: 7 }, { level: 6, lesson: 3, unitNo: 13 }]
+    return { in: g.map((x) => [x.id, x.level, x.afterLesson, x.pattern, x.examples]), lessons: l.map((x) => [x.level, x.lesson, x.unitNo]),
+      out: S.grammarSentences(g, l).map((x) => [x.ref.id, x.ref.wordId, x.ref.unitNo, x.ref.zh, x.row.seg, x.row.word, x.row.translation, x.keys.join(',')]) }
+  })(),
+}
 const backup = {
   app: 'hoctiengtrung', version: 1, exportedAt: START,
   cards: [
@@ -117,5 +160,5 @@ const backup = {
   lessons: [{ level: 1, lesson: 1, completedAt: START, bestScore: 90 }],
   flags: [{ key: 'pinyin_done', value: START }, { key: 'g:1', value: START }],
 }
-writeFileSync(resolve(import.meta.dirname, '../../tools/testdata/vectors.json'), JSON.stringify({ fsrs, pinyin, search, remap, next, exam, syllables, browse, backup }, null, 1) + '\n')
+writeFileSync(resolve(import.meta.dirname, '../../tools/testdata/vectors.json'), JSON.stringify({ fsrs, pinyin, search, remap, next, exam, syllables, browse, speak, sets, backup }, null, 1) + '\n')
 await app.close()

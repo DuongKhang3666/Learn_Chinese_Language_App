@@ -1,18 +1,26 @@
+import { useState } from 'preact/hooks'
 import * as R from '../data/repo'
 import { userVersion } from '../data/user'
 import { EmptyState, Page, PinyinText } from '../ui/components'
+import { LevelChips } from '../ui/level'
 import { nav } from '../ui/router'
 
 /** Từ hay quên: quên từ R.LEECH_LAPSES lần trở lên, cùng các thẻ đang tạm ẩn. Port từ Android LeechScreen. */
 export function Leeches() {
   userVersion.value
-  const list = R.leeches()
+  const all = R.leeches()
+  const levels = [...new Set(all.map((x) => x.item.level))].sort((a, b) => a - b)
+  const [pick, setPick] = useState(0)
+  // Chỉ lọc theo cấp khi có từ của nhiều cấp.
+  const level = levels.includes(pick) ? pick : 0
+  const list = level ? all.filter((x) => x.item.level === level) : all
   return (
     <Page title="Từ hay quên">
       <p class="small muted">
         Những từ bạn đã quên từ {R.LEECH_LAPSES} lần trở lên. Mẹo: xem nghĩa từng chữ và âm Hán Việt, đọc to câu ví dụ,
         tự đặt một câu với từ, hoặc luyện viết. Từ quá khó có thể tạm ẩn khỏi lịch ôn.
       </p>
+      {levels.length > 1 && <LevelChips value={level} levels={[0, ...levels]} onChange={setPick} />}
       {list.length === 0 && <EmptyState title="Chưa có từ nào hay quên" body="Khi một từ bị quên nhiều lần, nó sẽ hiện ở đây." />}
       <div class="list">
         {list.map(({ card, item }) => (

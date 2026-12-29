@@ -9,21 +9,26 @@ import { useLeave } from './ui/motion'
 import { justNavigated, match, nav, route, TABS } from './ui/router'
 import { Course } from './screens/Course'
 import { Dict, WordPage } from './screens/Dict'
-import { Grammar } from './screens/Grammar'
+import { Grammar, GrammarList } from './screens/Grammar'
 import { Home, Onboarding } from './screens/Home'
 import { Lesson } from './screens/Lesson'
 import { AddWord, MyWords } from './screens/MyWords'
 import { Pinyin } from './screens/Pinyin'
-import { Quiz } from './screens/Quiz'
+import { ListenList, ListenRun } from './screens/Listen'
 import { Exam } from './screens/Exam'
-import { QuickTest, SentencePractice } from './screens/Practice'
+import { QuickTest } from './screens/Practice'
 import { Reading, ReadingList } from './screens/Reading'
-import { SentenceWriting, Speaking } from './screens/Skills'
 import { Review } from './screens/Review'
 import { More, Settings } from './screens/Settings'
 import { Stats } from './screens/Stats'
 import { Leeches } from './screens/Leeches'
 import { Browse } from './screens/Browse'
+import { CharPage, RadicalPage, RadicalQuiz, Radicals } from './screens/Chars'
+import { ConfuseList, ConfusePage, ConfuseQuiz, MistakeDrill, MistakeTopics } from './screens/Traps'
+import { SetHub, SetList, SetRunner } from './screens/SentenceSets'
+import type { SetBy, Tool } from './data/sets'
+import { RolePlay, SituationPage, Situations } from './screens/Situations'
+import { SpeakExam, SpeakExams } from './screens/SpeakExam'
 import { Topics } from './screens/Topics'
 import { Writing } from './screens/Writing'
 
@@ -37,6 +42,7 @@ const SCREENS: Screen[] = [
   ['/more', () => <More />],
   ['/lesson/:level/:lesson', (p) => <Lesson key={`${p.level}/${p.lesson}`} level={Number(p.level)} lesson={Number(p.lesson)} />],
   ['/grammar/:id', (p) => <Grammar key={p.id} id={Number(p.id)} />],
+  ['/grammar', () => <GrammarList />],
   ['/reading/:id', (p) => <Reading key={p.id} id={Number(p.id)} />],
   ['/readings', () => <ReadingList />],
   ['/word/:hanzi', (p) => <WordPage key={p.hanzi} hanzi={p.hanzi} />],
@@ -44,12 +50,32 @@ const SCREENS: Screen[] = [
   ['/add/:hanzi', (p) => <AddWord key={p.hanzi} initial={p.hanzi} />],
   ['/topics', () => <Topics />],
   ['/words/:level/:cls/:topic', (p) => <Browse key={`${p.level}${p.cls}${p.topic}`} start={{ level: Number(p.level), cls: p.cls === '-' ? '' : p.cls, topic: Number(p.topic) }} />],
-  ['/quiz', () => <Quiz />],
-  ['/sentences', () => <SentencePractice />],
+  ['/char/:ch', (p) => <CharPage key={p.ch} ch={p.ch} />],
+  ['/radicals', () => <Radicals />],
+  ['/radicals/:no', (p) => <RadicalPage key={p.no} no={Number(p.no)} />],
+  ['/radical-quiz/:mode', (p) => <RadicalQuiz key={p.mode} mode={p.mode} />],
+  ['/confuse', () => <ConfuseList />],
+  ['/confuse/:id', (p) => <ConfusePage key={p.id} id={Number(p.id)} />],
+  ['/confuse-quiz/:mode', (p) => <ConfuseQuiz key={p.mode} mode={p.mode} />],
+  ['/mistakes', () => <MistakeTopics />],
+  ['/mistakes/:code', (p) => <MistakeDrill key={p.code} code={p.code} />],
+  ['/sentences', () => <SetHub key="lc" tool="lc" />],
+  ['/sentencewriting', () => <SetHub key="vc" tool="vc" />],
+  ['/dictation', () => <SetHub key="nc" tool="nc" />],
+  ['/speaking', () => <SetHub key="ln" tool="ln" />],
+  ['/sets/:tool/:level/:by/:key', (p) => <SetList key={`${p.tool}${p.level}${p.by}${p.key}`} tool={p.tool as Tool} level={Number(p.level)} by={p.by as SetBy} k={p.key} />],
+  ['/sets/:tool/:level/:by/:key/:no', (p) => <SetRunner key={`${p.tool}${p.level}${p.by}${p.key}${p.no}`} tool={p.tool as Tool} level={Number(p.level)} by={p.by} k={p.key} no={Number(p.no)} />],
+  ['/situations', () => <Situations />],
+  ['/situations/:id', (p) => <SituationPage key={p.id} id={Number(p.id)} />],
+  ['/roleplay/:id', (p) => <RolePlay key={p.id} id={Number(p.id)} />],
+  ['/speak-exam', () => <SpeakExams />],
+  ['/speak-exam/:id', (p) => <SpeakExam key={p.id} id={Number(p.id)} />],
+  ['/quiz', () => <SetHub key="tv" tool="tv" />],
+  ['/grammar-practice', () => <SetHub key="np" tool="np" />],
+  ['/listen', () => <ListenList />],
+  ['/listen/:id', (p) => <ListenRun key={p.id} id={Number(p.id)} />],
   ['/exam', () => <Exam />],
   ['/quick-test', () => <QuickTest />],
-  ['/speaking', () => <Speaking />],
-  ['/sentencewriting', () => <SentenceWriting />],
   ['/pinyin', () => <Pinyin />],
   ['/mywords', () => <MyWords />],
   ['/stats', () => <Stats />],

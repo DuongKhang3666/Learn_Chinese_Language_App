@@ -2,6 +2,29 @@
 
 Tải các bản cũ ở [Releases](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases). Bản 2.0 đến 2.3 không phát hành riêng, mọi thay đổi nằm trong 2.3.1.
 
+## 2.5
+
+- Mọi mục luyện tập đều chọn được cấp HSK. Chọn cấp ở một mục thì các mục khác mở đúng cấp đó.
+- Luyện câu, Viết câu, Nghe chép, Luyện nói: thay lượt ngẫu nhiên bằng các bài cố định khoảng 10 câu, chia theo chủ đề, chặng hoặc từ loại của từng cấp. App nhớ điểm cao nhất của từng bài, từ 70% là đạt. Vẫn có nút làm nhanh 10 câu.
+- Luyện câu chọn được từng dạng: sắp xếp câu, điền từ, đọc hiểu, nghe hiểu, nghe từ. Viết câu có thêm cách dịch có gợi ý, chạm các từ để ghép.
+- Bài đọc xếp theo cấp HSK và 10 thể loại, mở từng nhóm một, có nút đọc tiếp.
+- Mục lục Ngữ pháp mới: theo cấp HSK, từng chặng.
+- Trắc nghiệm: mọi từ của từng cấp chia thành 1.091 bài khoảng 10 từ, xếp theo chủ đề, chặng hoặc từ loại, app nhớ điểm từng bài. Câu chọn cách đọc không còn đưa ra đáp án sai trùng với biến điệu (nǐ hǎo và ní hǎo, 一半).
+- Bài tập ngữ pháp (mới): 262 bài điền từ, sắp xếp câu, đọc hiểu, nghe hiểu, lấy từ ví dụ của mọi bài ngữ pháp.
+- Nghe đoạn văn (mới): 341 bài, nghe khi chưa thấy chữ, trả lời câu hỏi rồi nghe lại từng câu.
+- Bài đọc 294 → 341 bài, đề thi thử 10 → 14 đề (HSK 4 đến 7–9 có thêm đề số 2).
+- Bộ thủ, Từ vựng theo chủ đề, Tìm chỗ sai, Từ hay quên lọc được theo cấp.
+- Bộ thủ: 214 bộ có âm Hán Việt, nghĩa và các dạng viết, xếp theo số nét, mở ra các chữ cùng bộ. Có bài trắc nghiệm và gợi ý nhớ.
+- Trang của từng chữ: cấu tạo (hình thanh, hội ý, tượng hình), phần gợi nghĩa, phần gợi âm, các chữ có chung phần gợi âm. Mở từ trang chi tiết của từ.
+- Từ dễ nhầm: 200 nhóm HSK 1 đến 7–9 với cách phân biệt, ví dụ, câu điền từ và bài ngữ pháp liên quan. Trang chi tiết của từ có dòng "Dễ nhầm với…".
+- Tìm chỗ sai: 314 câu mắc lỗi thường gặp, chia 15 chủ điểm, chạm vào chỗ sai để xem câu đúng và lý do.
+- Nghe chép: ghép từ hoặc gõ cả câu, chữ sai và chữ thiếu được tô đỏ.
+- Tình huống giao tiếp: 94 hội thoại từ HSK 1 đến 7–9, có nghe cả bài, mẫu câu cần nhớ và đóng vai.
+- Thi nói: 12 đề HSK 3–6 theo cấu trúc phần nói của HSK mới, tính giờ, ghi âm, nghe lại cạnh bài mẫu rồi tự chấm. Android xin quyền dùng micro khi bắt đầu đề; không cho quyền vẫn làm được.
+- Mục Thêm chia lại thành "Đọc và viết câu" và "Nghe và nói".
+- Pinyin của câu ví dụ viết hoa đầu câu thứ hai trở đi.
+- Thi thử: ghi đúng ngày thi chính thức theo đề cương mới (13/12/2026).
+
 ## 2.4.1
 
 - Web: hết lỗi "Không mở được dữ liệu" khi mất mạng ngay sau một bản cập nhật. Bản mới chỉ thay bản cũ khi đã tải đủ dữ liệu; mạng rớt giữa chừng thì vẫn dùng bản cũ.

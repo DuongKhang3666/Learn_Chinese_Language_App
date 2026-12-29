@@ -1902,5 +1902,537 @@
     "a": 1
    }
   ]
+ },
+ {
+  "id": 336,
+  "after": 31,
+  "title": "Cuốn sổ công thức của mẹ",
+  "titleZh": "母亲 的 菜谱",
+  "names": [
+   "亲手",
+   "抽屉",
+   "空白",
+   "菜谱"
+  ],
+  "body": [
+   {
+    "zh": "母亲 去世 后 ， 我 在 厨房 的 抽屉 里 发现 了 一 本 旧 笔记本 ， 里面 全 是 她 亲手 写 的 菜谱|càipǔ 。",
+    "vi": "Sau khi mẹ mất, tôi tìm thấy trong ngăn kéo bếp một cuốn sổ cũ, bên trong toàn công thức nấu ăn mẹ tự tay viết."
+   },
+   {
+    "zh": "奇怪 的 是 ， 这些 菜谱|càipǔ 几乎 都 不 完整 ： “ 盐 ， 放 到 你 觉得 合适 为止 ” ； “ 火 不要 太 大 ， 像 你 父亲 发脾气 之前 那样 ” 。",
+    "vi": "Lạ là hầu hết công thức đều không đầy đủ: \"Muối, cho đến khi con thấy vừa\"; \"Lửa đừng to quá, như lúc bố con sắp nổi giận\"."
+   },
+   {
+    "zh": "我 一边 读 一边 笑 ， 笑 着 笑 着 就 流 下 了 眼泪 。",
+    "vi": "Tôi vừa đọc vừa cười, cười một lúc thì rơi nước mắt."
+   },
+   {
+    "zh": "周末 ， 我 按照 其中 一 页 做 了 红烧肉|hóngshāoròu 。 第一 次 太 咸 ， 第二 次 太 硬 ， 直到 第五 次 ， 女儿 才 说 ： “ 有 姥姥|lǎolao 的 味道 了 。 ”",
+    "vi": "Cuối tuần, tôi làm món thịt kho theo một trang trong đó. Lần đầu quá mặn, lần hai quá dai, đến lần thứ năm con gái mới nói: \"Có vị của bà ngoại rồi.\""
+   },
+   {
+    "zh": "那 一刻 我 忽然 明白 ， 母亲 留 给 我 的 并 不 是 菜谱|càipǔ ， 而是 一 次 又 一 次 重新 尝试 的 耐心 。",
+    "vi": "Khoảnh khắc ấy tôi chợt hiểu, thứ mẹ để lại không phải công thức mà là sự kiên nhẫn thử lại hết lần này đến lần khác."
+   },
+   {
+    "zh": "我 在 那 一 页 的 空白 处 写 上 ： “ 第五 次 ， 成功 。 ” 将来 ， 这 本 笔记 会 传 给 女儿 。",
+    "vi": "Tôi viết vào chỗ trống trang ấy: \"Lần thứ năm, thành công.\" Sau này cuốn sổ sẽ truyền cho con gái."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Các công thức của mẹ có gì đặc biệt?",
+    "o": [
+     "Không ghi rõ lượng chính xác",
+     "Viết bằng tiếng nước ngoài",
+     "Chỉ có món ngọt"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Đến lần thứ mấy món thịt mới thành công?",
+    "o": [
+     "Lần đầu tiên",
+     "Lần thứ năm",
+     "Lần thứ hai"
+    ],
+    "a": 1
+   },
+   {
+    "q": "\"Tôi\" hiểu ra mẹ để lại điều gì?",
+    "o": [
+     "Một món tiền",
+     "Sự kiên nhẫn thử lại",
+     "Bí quyết mở quán"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 337,
+  "after": 70,
+  "title": "Hiệu ứng khán giả",
+  "titleZh": "旁观者 效应",
+  "names": [],
+  "body": [
+   {
+    "zh": "假如 你 在 街 上 突然 晕倒|yūndǎo ， 周围 的 人 越 多 ， 你 得到 帮助 的 可能性 就 越 大 吗 ？",
+    "vi": "Giả sử bạn đột nhiên ngất trên phố, càng nhiều người xung quanh thì khả năng được giúp càng cao chăng?"
+   },
+   {
+    "zh": "心理学家 的 实验 给出 了 相反 的 答案 。 当 只有 一 个 人 在场 时 ， 大多数 人 会 立即 行动 ； 而 当 有 五 个 人 在场 时 ， 行动 的 人 反而 明显 减少 。",
+    "vi": "Thí nghiệm của các nhà tâm lý cho đáp án ngược lại. Khi chỉ có một người ở đó, đa số sẽ hành động ngay; còn khi có năm người, số người hành động lại giảm rõ rệt."
+   },
+   {
+    "zh": "原因 之一 是 责任 被 分散 了 ： 每 个 人 都 以为 别人 会 去 帮忙 。",
+    "vi": "Một nguyên nhân là trách nhiệm bị phân tán: ai cũng tưởng người khác sẽ giúp."
+   },
+   {
+    "zh": "另 一 个 原因 是 ， 人们 习惯 观察 别人 的 反应 。 看到 大家 都 很 平静 ， 就 会 误以为|wùyǐwéi 事情 并 不 严重 。",
+    "vi": "Nguyên nhân khác là người ta quen nhìn phản ứng của người khác. Thấy ai cũng bình thản thì tưởng nhầm sự việc không nghiêm trọng."
+   },
+   {
+    "zh": "了解 这 一 现象 之后 ， 专家 建议 ： 需要 帮助 时 ， 不要 对 着 人群 喊 “ 救命 ” ， 而 应该 指 着 一 个 具体 的 人 说 ： “ 穿 蓝 衣服 的 先生 ， 请 您 打 急救 电话 ！ ”",
+    "vi": "Hiểu hiện tượng này rồi, chuyên gia khuyên: khi cần giúp, đừng hô \"cứu với\" vào đám đông mà nên chỉ vào một người cụ thể: \"Anh mặc áo xanh ơi, xin gọi cấp cứu giúp tôi!\""
+   }
+  ],
+  "questions": [
+   {
+    "q": "Thí nghiệm cho thấy điều gì?",
+    "o": [
+     "Càng đông người, càng ít người hành động",
+     "Số người không ảnh hưởng gì",
+     "Càng đông càng dễ được giúp"
+    ],
+    "a": 0
+   },
+   {
+    "q": "\"Trách nhiệm bị phân tán\" nghĩa là gì?",
+    "o": [
+     "Ai cũng tưởng người khác sẽ giúp",
+     "Cảnh sát chịu trách nhiệm",
+     "Mỗi người giúp một ít"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Khi cần giúp nên làm gì?",
+    "o": [
+     "Chỉ vào một người cụ thể để nhờ",
+     "Im lặng chờ",
+     "Hô thật to với đám đông"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 338,
+  "after": 137,
+  "title": "Giấy — một phát minh thay đổi thế giới",
+  "titleZh": "改变 世界 的 纸",
+  "names": [
+   "丝绸",
+   "丝绸之路",
+   "蔡伦"
+  ],
+  "body": [
+   {
+    "zh": "在 纸 出现 以前 ， 中国 人 把 字 写 在 竹子 或者 丝绸 上 。 竹子 太 重 ， 丝绸 太 贵 ， 都 不 便于 普及 。",
+    "vi": "Trước khi có giấy, người Trung Quốc viết chữ lên tre hoặc lụa. Tre quá nặng, lụa quá đắt, đều khó phổ biến."
+   },
+   {
+    "zh": "据说 有 一 位 学者 出门 讲学 ， 要 用 五 辆 车 来 装 书 。",
+    "vi": "Tương truyền có học giả đi giảng học phải dùng năm cỗ xe chở sách."
+   },
+   {
+    "zh": "大约 在 公元 一百 零五 年 ， 蔡伦|Cài_Lún 总结 前人 的 经验 ， 改进 了 造纸 的 方法 。 他 用 树皮|shùpí 、 旧 布 等 便宜 的 材料 ， 造 出 了 又 轻 又 结实 的 纸 。",
+    "vi": "Khoảng năm 105, Thái Luân tổng kết kinh nghiệm người trước, cải tiến cách làm giấy. Ông dùng vỏ cây, vải cũ và vật liệu rẻ làm ra loại giấy vừa nhẹ vừa bền."
+   },
+   {
+    "zh": "从此 ， 普通 人 也 有 了 读书 写字 的 机会 ， 知识 的 传播 速度 大大 加快 。",
+    "vi": "Từ đó người thường cũng có cơ hội đọc viết, tri thức lan truyền nhanh hơn hẳn."
+   },
+   {
+    "zh": "后来 ， 造纸 技术 沿着 丝绸之路|Sīchóu_zhī_Lù 传 到 了 中亚 和 欧洲 ， 对 世界 文化 产生 了 深远 的 影响 。",
+    "vi": "Về sau kỹ thuật làm giấy theo Con đường tơ lụa truyền đến Trung Á và châu Âu, ảnh hưởng sâu xa đến văn hoá thế giới."
+   },
+   {
+    "zh": "今天 ， 虽然 屏幕 正在 取代 纸张 ， 但 每 当 翻开 一 本 新书 ， 闻 到 淡淡 的 纸 香 ， 我们 依然 能 感受 到 这 项 古老 发明 的 魅力 。",
+    "vi": "Ngày nay tuy màn hình đang thay giấy, nhưng mỗi khi mở một cuốn sách mới, ngửi mùi giấy thoang thoảng, ta vẫn cảm nhận được sức hút của phát minh xưa."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Trước khi có giấy, lụa có nhược điểm gì?",
+    "o": [
+     "Quá đắt",
+     "Quá nặng",
+     "Dễ cháy"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Thái Luân dùng vật liệu gì?",
+    "o": [
+     "Vỏ cây và vải cũ",
+     "Da thú",
+     "Lụa và tre"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Giấy có tác dụng gì với người thường?",
+    "o": [
+     "Có cơ hội đọc viết",
+     "Kiếm được nhiều tiền",
+     "Đi buôn dễ hơn"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Kỹ thuật làm giấy truyền sang châu Âu bằng đường nào?",
+    "o": [
+     "Con đường tơ lụa",
+     "Đường hàng không",
+     "Qua thư từ"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 339,
+  "after": 134,
+  "title": "Tập trung là một cơ bắp",
+  "titleZh": "专注力 可以 训练",
+  "names": [
+   "归结",
+   "意志",
+   "退化"
+  ],
+  "body": [
+   {
+    "zh": "你 有 没有 这样 的 经历 ： 坐 下来 准备 看书 ， 不到 十 分钟 就 忍不住 拿 起 手机 ？",
+    "vi": "Bạn có từng thế này chưa: ngồi xuống định đọc sách, chưa đến mười phút đã không nhịn được cầm điện thoại?"
+   },
+   {
+    "zh": "很 多 人 把 这 归结 为 自己 意志 薄弱 。 实际上 ， 专注力|zhuānzhùlì 就 像 肌肉 ， 长期 不用 会 退化 ， 经过 训练 又 能 恢复 。",
+    "vi": "Nhiều người quy cho ý chí yếu. Thực ra sự tập trung giống cơ bắp, lâu không dùng thì thoái hoá, qua rèn luyện lại phục hồi."
+   },
+   {
+    "zh": "第一 步 是 减少 干扰 ： 把 手机 放 到 另 一 个 房间 ， 比 放 在 桌子 上 关机 更 有效 。",
+    "vi": "Bước một là giảm nhiễu: để điện thoại ở phòng khác hiệu quả hơn tắt máy đặt trên bàn."
+   },
+   {
+    "zh": "第二 步 是 从 短 时间 开始 。 先 专心 学习 二十五 分钟 ， 再 休息 五 分钟 ， 逐渐 延长 。",
+    "vi": "Bước hai là bắt đầu từ thời gian ngắn. Tập trung học hai mươi lăm phút rồi nghỉ năm phút, dần kéo dài."
+   },
+   {
+    "zh": "第三 步 往往 被 人 忽略 ： 休息 时 不要 刷|shuā 手机 ， 而 应该 站 起来 走走 ， 或者 看看 窗外 ， 让 大脑 真正 放松 。",
+    "vi": "Bước ba thường bị bỏ qua: lúc nghỉ đừng lướt điện thoại mà nên đứng dậy đi lại hoặc nhìn ra cửa sổ để não thật sự thư giãn."
+   },
+   {
+    "zh": "坚持 一 个 月 ， 你 会 惊讶 地 发现 ， 原来 自己 能够 安静 地 读 完 一 整 本 书 。",
+    "vi": "Kiên trì một tháng, bạn sẽ ngạc nhiên nhận ra hoá ra mình có thể yên lặng đọc hết cả cuốn sách."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Tác giả ví sự tập trung với gì?",
+    "o": [
+     "Cuốn sách",
+     "Cơ bắp",
+     "Điện thoại"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Để điện thoại ở đâu hiệu quả nhất?",
+    "o": [
+     "Phòng khác",
+     "Trên bàn, tắt máy",
+     "Trong túi áo"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Lúc nghỉ nên làm gì?",
+    "o": [
+     "Đi lại hoặc nhìn ra cửa sổ",
+     "Tiếp tục học",
+     "Lướt điện thoại"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 340,
+  "after": 121,
+  "title": "Ông lão mất ngựa",
+  "titleZh": "塞翁失马",
+  "names": [
+   "塞翁失马",
+   "征",
+   "性命",
+   "焉知非福",
+   "福气",
+   "转化",
+   "边境"
+  ],
+  "body": [
+   {
+    "zh": "从前 ， 边境 上 住 着 一 位 老人 。 一 天 ， 他 家 的 马 忽然 跑 丢 了 ， 邻居 们 都 来 安慰 他 。",
+    "vi": "Ngày xưa ở vùng biên giới có một ông lão. Một hôm ngựa nhà ông bỗng chạy mất, hàng xóm đều đến an ủi."
+   },
+   {
+    "zh": "老人 却 平静 地 说 ： “ 谁 知道 这 会 不 会 是 件 好事 呢 ？ ”",
+    "vi": "Ông lão bình thản nói: \"Ai biết đây có phải chuyện tốt không?\""
+   },
+   {
+    "zh": "几 个 月 后 ， 那 匹 马 不但 自己 回来 了 ， 还 带 回 了 一 匹 好马 。 邻居 们 纷纷 前来 祝贺 ， 老人 却 说 ： “ 这 也许 会 带来 麻烦 。 ”",
+    "vi": "Vài tháng sau, con ngựa không những tự về mà còn dẫn theo một con ngựa tốt. Hàng xóm kéo đến chúc mừng, ông lão lại nói: \"Việc này có lẽ sẽ mang phiền phức.\""
+   },
+   {
+    "zh": "果然 ， 他 的 儿子 骑马 时 摔断 了 腿 。 大家 又 为 他 难过 ， 老人 依然 说 ： “ 说不定 是 福气 。 ”",
+    "vi": "Quả nhiên con trai ông cưỡi ngựa bị ngã gãy chân. Mọi người lại buồn thay, ông vẫn nói: \"Biết đâu là phúc.\""
+   },
+   {
+    "zh": "一 年 后 ， 战争 爆发 ， 年轻 人 都 被 征 去 当兵 ， 十 个 人 中 有 九 个 没有 回来 。 他 的 儿子 因为 腿 伤 留 在 家中 ， 保住 了 性命 。",
+    "vi": "Một năm sau chiến tranh nổ ra, thanh niên đều bị bắt đi lính, mười người chín không về. Con trai ông vì chân bị thương ở lại nhà, giữ được mạng."
+   },
+   {
+    "zh": "“ 塞翁失马|sàiwēng-shīmǎ ， 焉知非福|yānzhī-fēifú ” ， 这 个 成语 提醒 我们 ： 好事 和 坏事 常常 会 互相 转化 。",
+    "vi": "\"Tái ông thất mã, yên tri phi phúc\", câu thành ngữ nhắc ta: chuyện tốt và chuyện xấu thường chuyển hoá lẫn nhau."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Khi mất ngựa, ông lão nghĩ gì?",
+    "o": [
+     "Quá buồn",
+     "Có thể là chuyện tốt",
+     "Hàng xóm lấy trộm"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Vì sao con trai không phải đi lính?",
+    "o": [
+     "Còn quá nhỏ",
+     "Bị thương ở chân",
+     "Trốn vào núi"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Ý nghĩa câu thành ngữ?",
+    "o": [
+     "Hàng xóm luôn đúng",
+     "Nên nuôi nhiều ngựa",
+     "Phúc hoạ có thể chuyển hoá lẫn nhau"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "id": 341,
+  "after": 71,
+  "title": "Bức thư gửi ban quản lý",
+  "titleZh": "给 物业 的 一 封 信",
+  "names": [
+   "住户"
+  ],
+  "body": [
+   {
+    "zh": "尊敬 的 物业|wùyè 经理 ： 您好 ！ 我 是 三 号 楼 的 住户|zhùhù 。",
+    "vi": "Kính gửi quản lý toà nhà: Xin chào! Tôi là cư dân toà số ba."
+   },
+   {
+    "zh": "近来 ， 我们 楼 的 电梯 频繁 发生 故障 ， 仅 上 个 月 就 停运 了 六 次 ， 其中 一 次 还 把 两 位 老人 困|kùn 在 里面 将近 四十 分钟 。",
+    "vi": "Gần đây thang máy toà nhà liên tục trục trặc, riêng tháng trước dừng hoạt động sáu lần, trong đó một lần còn làm hai cụ già mắc kẹt gần bốn mươi phút."
+   },
+   {
+    "zh": "据 我 了解 ， 这 部 电梯 已经 使用 了 十八 年 ， 而 每 次 维修 都 只 是 临时 处理 ， 并 没有 解决 根本 问题 。",
+    "vi": "Theo tôi biết, thang máy này đã dùng mười tám năm, mà mỗi lần sửa chỉ là xử lý tạm, chưa giải quyết tận gốc."
+   },
+   {
+    "zh": "为此 ， 我 代表 全 楼 居民 提出 三 点 要求 ： 第一 ， 请 专业 机构 进行 全面 检查 ； 第二 ， 公布 历次 维修 的 记录 ； 第三 ， 在 月底 之前 召开 居民 会议 ， 讨论 是否 更换 电梯 。",
+    "vi": "Vì vậy tôi thay mặt cư dân toàn nhà nêu ba yêu cầu: một, mời đơn vị chuyên môn kiểm tra toàn diện; hai, công bố hồ sơ các lần sửa; ba, họp cư dân trước cuối tháng, bàn có thay thang máy không."
+   },
+   {
+    "zh": "安全 无 小事 ， 希望 贵 公司 给予 重视 ， 并 尽快 答复 。 谢谢 ！",
+    "vi": "An toàn không có chuyện nhỏ, mong quý công ty coi trọng và sớm trả lời. Xin cảm ơn!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Thư viết về vấn đề gì?",
+    "o": [
+     "Thang máy hay hỏng",
+     "Phí quản lý",
+     "Tiếng ồn"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Người viết cho rằng việc sửa chữa thế nào?",
+    "o": [
+     "Rất tốt",
+     "Chỉ xử lý tạm thời",
+     "Quá tốn kém"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Yêu cầu nào KHÔNG có trong thư?",
+    "o": [
+     "Bồi thường tiền cho cư dân",
+     "Kiểm tra toàn diện",
+     "Công bố hồ sơ sửa chữa"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "id": 342,
+  "after": 85,
+  "title": "Một thành phố không ô tô",
+  "titleZh": "没有 汽车 的 城市",
+  "names": [
+   "私家车"
+  ],
+  "body": [
+   {
+    "sp": "主持人",
+    "zh": "有 的 城市 正在 尝试 让 市中心 完全 禁止 私家车|sījiāchē 通行 ， 您 怎么 看 ？",
+    "vi": "Có thành phố đang thử cấm hẳn xe riêng ở trung tâm, ông nghĩ sao?"
+   },
+   {
+    "sp": "陈教授",
+    "zh": "我 认为 这 是 大势所趋|dàshì-suǒqū 。 试验 区域 的 空气 质量 明显 改善 ， 交通 事故 也 减少 了 一半 。",
+    "vi": "Tôi cho rằng đây là xu thế tất yếu. Chất lượng không khí khu thí điểm cải thiện rõ, tai nạn giao thông giảm một nửa."
+   },
+   {
+    "sp": "刘女士",
+    "zh": "可是 我 在 市中心 开店 ， 担心 顾客 会 因此 减少 。",
+    "vi": "Nhưng tôi mở cửa hàng ở trung tâm, lo khách sẽ vì thế mà giảm."
+   },
+   {
+    "sp": "陈教授",
+    "zh": "恰恰 相反 ， 步行 的 人 停留 时间 更 长 ， 不少 商店 的 营业额|yíngyè'é 反而 上升 了 。",
+    "vi": "Hoàn toàn ngược lại, người đi bộ nán lại lâu hơn, doanh thu nhiều cửa hàng còn tăng."
+   },
+   {
+    "sp": "刘女士",
+    "zh": "那 老人 和 残疾人 怎么 办 ？ 送货 的 车辆 又 怎么 安排 ？",
+    "vi": "Thế người già và người khuyết tật thì sao? Xe giao hàng thì sắp xếp thế nào?"
+   },
+   {
+    "sp": "陈教授",
+    "zh": "这 正 是 政策 能否 成功 的 关键 。 必须 配备|pèibèi 免费 的 电动 小巴 ， 并 规定 送货 的 时间段 。",
+    "vi": "Đây chính là mấu chốt để chính sách thành công. Phải có xe buýt điện nhỏ miễn phí và quy định khung giờ giao hàng."
+   },
+   {
+    "sp": "主持人",
+    "zh": "看来 ， 光 靠 禁止 是 不够 的 ， 还 要 给 人们 更 好 的 选择 。",
+    "vi": "Xem ra chỉ cấm thôi chưa đủ, còn phải cho người dân lựa chọn tốt hơn."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Khu thí điểm có kết quả gì?",
+    "o": [
+     "Đường đông hơn",
+     "Cửa hàng đóng cửa",
+     "Không khí tốt hơn, tai nạn giảm"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Bà Lưu lo điều gì?",
+    "o": [
+     "Khách đến cửa hàng ít đi",
+     "Giá thuê tăng",
+     "Không khí ô nhiễm"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Người dẫn kết luận thế nào?",
+    "o": [
+     "Nên bỏ chính sách",
+     "Cần cho người dân lựa chọn tốt hơn",
+     "Cấm là đủ"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "id": 343,
+  "after": 116,
+  "title": "Kho hạt giống dưới băng",
+  "titleZh": "冰雪 下 的 种子库",
+  "names": [
+   "备份",
+   "安心"
+  ],
+  "body": [
+   {
+    "zh": "在 靠近 北极 的 一 座 小岛 上 ， 有 一 座 建 在 山体|shāntǐ 里 的 特殊 仓库 ， 里面 保存 着 来自 世界 各地 的 上百万 份 种子 。",
+    "vi": "Trên một hòn đảo nhỏ gần Bắc Cực có một nhà kho đặc biệt xây trong núi, cất giữ hơn triệu mẫu hạt giống từ khắp thế giới."
+   },
+   {
+    "zh": "它 的 作用 类似 于 电脑 的 备份|bèifèn ： 一旦 某 个 国家 的 种子 因为 战争 、 灾害 而 消失 ， 就 可以 从 这里 取回 。",
+    "vi": "Nó có tác dụng như bản sao lưu của máy tính: một khi hạt giống của nước nào đó mất vì chiến tranh, thiên tai thì có thể lấy lại từ đây."
+   },
+   {
+    "zh": "之所以 选择 这里 ， 是 因为 气候 寒冷 干燥 ， 即使 停电 ， 种子 也 能 在 低温 中 保存 很 长 时间 。",
+    "vi": "Sở dĩ chọn nơi này vì khí hậu lạnh khô, dù mất điện hạt giống vẫn bảo quản được lâu ở nhiệt độ thấp."
+   },
+   {
+    "zh": "这 座 仓库 平时 不 对 外 开放 ， 只有 送 种子 的 时候 才 打开 几 次 。",
+    "vi": "Kho thường ngày không mở cho bên ngoài, chỉ mở vài lần khi có hạt giống đưa tới."
+   },
+   {
+    "zh": "有人 把 它 称为 “ 人类 最后 的 粮仓|liángcāng ” 。 我们 希望 永远 不 需要 它 ， 但 它 的 存在 让 人 安心 。",
+    "vi": "Có người gọi nó là \"vựa lương thực cuối cùng của loài người\". Ta mong không bao giờ cần đến nó, nhưng sự tồn tại của nó khiến người ta yên lòng."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Nhà kho cất giữ gì?",
+    "o": [
+     "Sách cổ",
+     "Máy tính",
+     "Hạt giống"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Vì sao chọn hòn đảo này?",
+    "o": [
+     "Khí hậu lạnh khô",
+     "Gần thành phố lớn",
+     "Đất đai màu mỡ"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Khi nào kho được mở?",
+    "o": [
+     "Mỗi ngày",
+     "Khi có hạt giống gửi đến",
+     "Khi có khách du lịch"
+    ],
+    "a": 1
+   }
+  ]
  }
 ]

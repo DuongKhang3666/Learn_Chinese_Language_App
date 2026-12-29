@@ -57,6 +57,7 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 
 ## Nội dung biên soạn (`tools/curated/`)
 - `grammar_*.json` và `reading_*.json` có `id` cố định (khoá tiến độ `g:<id>` và `r:<id>`), **không đánh lại id**. Bài mới lấy id lớn nhất + 1.
+- Bài đọc mới phải có thể loại trong `reading_kinds.tsv` (mã ở `data/Readings.kt` = `web/src/data/readings.ts`).
 - `after` = bài từ vựng đứng trước. Trên lộ trình, ở cùng một vị trí thì thứ tự là: từ vựng → ngữ pháp → bài đọc.
 - Bài đọc chỉ dùng từ đã học đến `after`; từ ngoài phạm vi phải nằm trong `names`.
 - Chữ đa âm đứng một mình: `tools/polyphones.py` chọn cách đọc theo từ đứng cạnh; ghi `字|pīnyīn` thì luôn thắng. Pinyin sai của một từ: sửa ở `words_z_syllabus.tsv`.
@@ -65,12 +66,21 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 
 ## Luyện câu và thi thử
 - `examples.seg` = câu đã tách từ (chỉ câu biên soạn tay; câu Tatoeba để rỗng). Bài tập mức câu và đề thi thử chỉ dùng câu có `seg`.
-- Android: `ui/practice/` (`SentenceQuestions.kt`, `PracticeScreens.kt`); web: `screens/sentences.tsx`, `screens/Practice.tsx`. "Kiểm tra nhanh" (đề ngẫu nhiên, route quicktest / quick-test) có thêm câu nghe/đọc đoạn lấy từ bài đọc (`passageQuestions`).
+- Luyện câu (`lc`), Viết câu (`vc`), Nghe chép (`nc`), Luyện nói (`ln`) chung một khung: cấp HSK → nhóm (T = chủ đề, U = chặng, C = từ loại) → bài cố định ~10 câu. Chia bài: `data/Sets.kt` = `web/src/data/sets.ts` (vector "sets"); màn hình: `ui/practice/SetScreens.kt` = `screens/SentenceSets.tsx`. Điểm cao nhất ở bảng flags, khoá `<công cụ>:<cấp>-<cách chia><nhóm>-<số bài>` (có trong sao lưu, không tính XP). Đổi câu ví dụ hoặc cách chia thì bài đổi câu, điểm cũ vẫn giữ.
+- Trắc nghiệm (`tv`, mọi từ của cấp, tối đa `MAX_WORD_SETS` bài mỗi nhóm) và Bài tập ngữ pháp (`np`, câu ví dụ trong `grammar_*.json`, nhóm theo chặng, từ HSK 5 theo "Vòng N") cũng chạy trên khung này: `ui/quiz/QuizScreen.kt` = `Quiz.tsx`, `GrammarRun(Screen)`. Từ khoá điền chỗ trống lấy từ `pattern` (`patternKeys`), đáp án nhiễu tránh nhóm gần nghĩa `NEAR`.
+- Nghe đoạn văn: `ui/practice/ListenScreens.kt` = `screens/Listen.tsx`, lấy bài từ bảng readings, điểm ở cờ `nd:<id bài đọc>`, đạt từ 70%.
+- Đáp án nhiễu về thanh (`toneVariants`) phải bỏ cách đọc trùng biến điệu (thanh 3 + 3, 一, 不).
+- Mục luyện tập nào cũng phải chọn được cấp HSK: dùng `LevelChips` + `rememberLevel()` (`ui/components/Level.kt`) = `useLevel` (`web/src/ui/level.tsx`), cấp nhớ chung cho mọi mục. Danh sách dài chia nhóm mở từng cái: `ui/components/Groups.kt` = `web/src/ui/groups.tsx` (Bài đọc theo `readings.kind`, Ngữ pháp theo chặng).
+- Câu hỏi: Android `ui/practice/` (`SentenceQuestions.kt`, `PracticeScreens.kt`); web: `screens/sentences.tsx`, `screens/Practice.tsx`. "Kiểm tra nhanh" (đề ngẫu nhiên, route quicktest / quick-test) có thêm câu nghe/đọc đoạn lấy từ bài đọc (`passageQuestions`).
 - Thi thử = đề soạn sẵn theo cấu trúc HSK mới: `tools/curated/exam_<cấp>_<số>.txt` → `tools/exams.py` (cú pháp ở đầu file) → bảng `exams`. Chấm điểm: `ui/practice/Exam.kt` = `web/src/data/exam.ts`; màn hình `ExamScreen.kt` = `screens/Exam.tsx`. Không chép câu hỏi của đề thật.
 - **Không dùng emoji của hệ thống làm hình.** Emoji trong đề/chủ đề/huy hiệu chỉ là mã gọi hình `assets/pic/<mã Unicode>.webp` (Fluent Emoji 3D, MIT); ảnh chụp ghi `@tên`, khai báo ở `tools/curated/photos.tsv` (chỉ CC0/phạm vi công cộng). Hiện bằng `Pic`/`PicText`: `ui/components/Pic.kt` = `web/src/ui/pic.tsx`. Dấu nhỏ (khoá, cảnh báo, đúng/sai) dùng icon Material / lucide.
   Thêm hình: `python -I tools/build_pics.py --fluent <kho fluentui-emoji>` hoặc `--photos <thư mục ảnh gốc>` (cần Pillow), rồi `check_curated.py pics`. Web chép `assets/pic` vào `public/pic` khi build.
-- Luyện nói và Viết câu: Android `ui/practice/SkillScreens.kt`, web `screens/Skills.tsx` (`matchScore` = LCS theo chữ Hán). Hội thoại nhiều giọng: `Speaker.speakDialogue` / `speakDialogue` trong `web/src/data/tts.ts`.
-- Điểm cao nhất lưu cục bộ (SharedPreferences `exam`: `paper_<id>`, `best_<cấp>`, `quick_<cấp>`; localStorage `exam.paper.<id>`, `exam.best.<cấp>`, `exam.quick.<cấp>`), không nằm trong file sao lưu.
+- Luyện nói và Viết câu: Android `ui/practice/SkillScreens.kt`, web `screens/Skills.tsx`, chấm điểm ở `web/src/data/match.ts` (`matchScore` = LCS theo chữ Hán). Hội thoại nhiều giọng: `Speaker.speakDialogue` / `speakDialogue` trong `web/src/data/tts.ts`.
+- Nội dung luyện thêm (`tools/curated/confuse.txt`, `mistakes.txt`, `situations.txt`, `speak.txt` → `tools/extras.py` → bảng `extras`): id cố định, khoá tiến độ `cf: er: st: sp:<id>` và `bt:<số bộ thủ>` trong bảng flags. Logic `data/Extras.kt` = `web/src/data/extras.ts`, `data/Radicals.kt` = `radicals.ts`. Kiểm tra: `check_curated.py extras`.
+  - Màn hình: `ui/practice/TrapScreens.kt` = `Traps.tsx` (từ dễ nhầm, tìm chỗ sai), `DictationScreen.kt` = `Dictation.tsx`, `SituationScreens.kt` = `Situations.tsx`, `SpeakExamScreen.kt` = `SpeakExam.tsx`, `ui/dict/CharScreens.kt` = `Chars.tsx` (chữ, bộ thủ).
+  - Bài trắc nghiệm mới dùng khung chung `ui/practice/Drill.kt` = `screens/Drill.tsx`, không viết lại phần kết quả và bảng đáp án.
+  - Ghi âm: `tts/Recorder.kt` = `web/src/data/recorder.ts`. Bản ghi chỉ là tạm, xoá khi rời đề; không có micro thì vẫn phải làm được đề.
+- Điểm cao nhất lưu cục bộ (SharedPreferences `exam`: `paper_<id>`, `best_<cấp>`, `quick_<cấp>`, `speak_<id>`; localStorage `exam.paper.<id>`, `exam.best.<cấp>`, `exam.quick.<cấp>`, `exam.speak.<id>`), không nằm trong file sao lưu.
 
 ## Thuật toán ôn tập
 `srs/Fsrs.kt` — FSRS-5, tham số mặc định; bước học 1 phút/10 phút, học lại 10 phút; thẻ ở trạng thái ôn tập

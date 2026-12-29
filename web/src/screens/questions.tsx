@@ -31,7 +31,7 @@ export function buildQuestion(item: StudyItem, type: QType, pool: StudyItem[]): 
     return { item, type, options, answerIndex: options.findIndex((o) => o.key === item.key) }
   }
   if (type === 'HANZI_TO_PINYIN') {
-    const variants = shuffle(toneVariants(item.pinyin)).slice(0, 3)
+    const variants = shuffle(toneVariants(item.pinyin, item.hanzi)).slice(0, 3)
     if (variants.length === 3) return make(variants.map((p, k) => ({ ...item, key: `tone:${k}`, pinyin: p })))
   }
   const seen = new Set<string>()
