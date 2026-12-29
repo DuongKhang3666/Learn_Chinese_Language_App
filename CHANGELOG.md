@@ -2,6 +2,11 @@
 
 Tải các bản cũ ở [Releases](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases). Bản 2.0 đến 2.3 không phát hành riêng, mọi thay đổi nằm trong 2.3.1.
 
+## 2.5.2
+
+- Thêm mục Hướng dẫn sử dụng ở tab Thêm, dưới Cài đặt: mỗi ngày học gì, khi nào chọn Quên, Khó, Được, Dễ, màu của từng thanh điệu, nên luyện mục nào, mẹo dùng nhanh, sao lưu và đổi máy, cách tải giọng đọc tiếng Trung. Từ hướng dẫn mở thẳng được các mục luyện tập.
+- Màn chào lần đầu chỉ chỗ xem hướng dẫn.
+
 ## 2.5.1
 
 - Ghép câu (Viết câu, Nghe chép, sắp xếp câu, bài tập ngữ pháp): chạm một từ thì từ bay vào ô và biến khỏi hàng dưới, không bấm trùng được nữa. Kéo được từ vào giữa câu, kéo ra ngoài, đổi chỗ trong câu.

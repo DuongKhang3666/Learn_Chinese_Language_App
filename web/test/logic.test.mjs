@@ -133,3 +133,12 @@ test('Câu có chỗ trống: tìm từ ở chỗ trống', async () => {
   assert.deepEqual(clozeFills('你好(A)＿＿？', '你好(A)吗？'), ['吗'])
   assert.equal(clozeFills('他＿＿高。', '弟弟比他更高。'), null)
 })
+
+test('Hướng dẫn sử dụng: nút nào cũng mở được màn có thật', async () => {
+  const { guide } = await app.load('guide')
+  const { match } = await import('./routes.mjs')
+  assert.deepEqual(guide.map((s) => s.id), ['start', 'review', 'pinyin', 'practice', 'tips', 'backup', 'sound'])
+  const links = guide.flatMap((s) => s.blocks).flatMap((b) => b.go ?? []).map((g) => g[2])
+  assert.ok(links.length > 15)
+  assert.deepEqual(links.filter((l) => !match(l)), [])
+})

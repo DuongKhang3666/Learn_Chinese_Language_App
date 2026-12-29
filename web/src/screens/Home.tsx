@@ -150,6 +150,7 @@ export function Onboarding() {
           <li>Ôn tập mỗi ngày: app xếp lịch ôn đúng lúc bạn sắp quên.</li>
           <li>Luyện viết chữ, trắc nghiệm, và tự thêm từ gặp ngoài đời.</li>
         </ol>
+        <p class="small muted">Xem kỹ hơn lúc nào cũng được: tab Thêm, mục Hướng dẫn sử dụng.</p>
       </Card>
       <Card>
         <div class="title-m">Số từ mới mỗi ngày: {perDay}</div>

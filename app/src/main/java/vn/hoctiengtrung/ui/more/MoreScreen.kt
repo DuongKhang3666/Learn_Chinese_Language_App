@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.Label
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.ShowChart
@@ -98,6 +99,7 @@ fun MoreScreen(nav: Nav) {
             Item(Icons.Filled.EmojiEvents, "Thi thử HSK", "Đề theo cấu trúc HSK mới, tính giờ, chấm điểm", Routes.EXAM),
             Item(Icons.Filled.Mic, "Thi nói", "12 đề HSK 3–6: tính giờ, ghi âm, tự chấm", Routes.SPEAK_EXAMS),
             Item(Icons.Filled.Settings, "Cài đặt", "Giọng đọc, nhắc học, sao lưu, giao diện", Routes.SETTINGS),
+            Item(Icons.AutoMirrored.Filled.HelpOutline, "Hướng dẫn sử dụng", "Học mỗi ngày thế nào, nên luyện mục nào", Routes.GUIDE),
         )
     }
 }

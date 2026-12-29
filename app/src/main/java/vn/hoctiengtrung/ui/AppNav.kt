@@ -68,6 +68,7 @@ import vn.hoctiengtrung.ui.dict.RadicalsScreen
 import vn.hoctiengtrung.ui.dict.WordScreen
 import vn.hoctiengtrung.ui.home.HomeScreen
 import vn.hoctiengtrung.ui.home.OnboardingScreen
+import vn.hoctiengtrung.ui.more.GuideScreen
 import vn.hoctiengtrung.ui.more.MoreScreen
 import vn.hoctiengtrung.ui.mywords.AddWordScreen
 import vn.hoctiengtrung.ui.mywords.MyWordsScreen
@@ -110,6 +111,7 @@ object Routes {
     const val ADD_WORD = "addword?hanzi={hanzi}"
     const val STATS = "stats"
     const val SETTINGS = "settings"
+    const val GUIDE = "guide"
     const val GRAMMAR = "grammar/{id}"
     const val READING = "reading/{id}"
     const val READINGS = "readings"
@@ -306,6 +308,7 @@ fun AppNav(startOnboarding: Boolean) {
             }
             composable(Routes.STATS) { StatsScreen(nav) }
             composable(Routes.SETTINGS) { SettingsScreen(nav) }
+            composable(Routes.GUIDE) { GuideScreen(nav) }
             composable(Routes.GRAMMAR, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
                 GrammarScreen(nav, e.arguments!!.getInt("id"))
             }

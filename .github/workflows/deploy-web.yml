@@ -8,6 +8,7 @@ on:
       - 'app/src/main/assets/content.db'
       - 'app/src/main/assets/audio/**'
       - 'app/src/main/assets/pic/**'
+      - 'app/src/main/assets/guide.json'
       - 'tools/testdata/**'
       - '.github/workflows/deploy-web.yml'
   workflow_dispatch:

@@ -392,6 +392,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                 "3. Ôn tập mỗi ngày: app tự nhắc đúng lúc bạn sắp quên.",
                 "4. Luyện viết chữ, trắc nghiệm, và tự thêm từ gặp ngoài đời.",
             ).forEach { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(vertical = 2.dp)) }
+            Text("Xem kỹ hơn lúc nào cũng được: tab Thêm, mục Hướng dẫn sử dụng.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
         }
         SectionCard {
             Text("Số từ mới mỗi ngày: ${perDay.toInt()}", style = MaterialTheme.typography.titleMedium)

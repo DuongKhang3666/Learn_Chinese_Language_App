@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { BookOpenText, ChartLine, CircleCheck, ChevronRight, Bookmark, TriangleAlert, FileText, Tags, ListChecks, ListTree, Headphones, Shuffle, Trophy, PenLine, Shapes, Split, SearchX, Ear, MessagesSquare, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
+import { BookOpenText, ChartLine, CircleCheck, CircleHelp, ChevronRight, Bookmark, TriangleAlert, FileText, Tags, ListChecks, ListTree, Headphones, Shuffle, Trophy, PenLine, Shapes, Split, SearchX, Ear, MessagesSquare, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
 import { audioPacks, refreshSavedPacks, savedPacks, savePack } from '../data/audio'
 import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
@@ -184,6 +184,7 @@ const GROUPS: { title: string; tone: string; items: [ComponentChildren, string, 
     [<Trophy />, 'Thi thử HSK', 'Đề theo cấu trúc HSK mới, tính giờ, chấm điểm', '/exam'],
     [<Mic />, 'Thi nói', '12 đề HSK 3–6: tính giờ, ghi âm, tự chấm', '/speak-exam'],
     [<SettingsIcon />, 'Cài đặt', 'Giọng đọc, sao lưu, giao diện', '/settings'],
+    [<CircleHelp />, 'Hướng dẫn sử dụng', 'Học mỗi ngày thế nào, nên luyện mục nào', '/guide'],
   ] },
 ]
 

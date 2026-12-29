@@ -97,6 +97,8 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 - `words.pos` = mã từ loại do `tools/word_class.py` đặt (đề cương trước, nhãn tự động chỉ cho từ cấp 8; sửa từ xếp sai ở `FIXED`). Thêm mã thì thêm tên ở cả hai file Browse.
 - `TOPIC_ICONS` (theo id chủ đề) có ở `TopicScreen.kt` và `Topics.tsx`. Phông Lexend tạo bằng `tools/build_font.py` (tự ghép dấu pinyin thanh 3).
 
+- Hướng dẫn sử dụng (Thêm → dưới Cài đặt): nội dung ở `app/src/main/assets/guide.json`, dùng chung cho cả hai bản (`only` = chỉ hiện ở một bản, đường dẫn viết theo web). Màn hình `ui/more/GuideScreen.kt` = `screens/Guide.tsx`. Đổi tên nút, đổi cách làm hoặc thêm mục luyện tập thì sửa file này.
+
 ## Chuyển động và rung
 - Thời lượng ở `Motion` (Kit.kt) và biến `--fast/--mid/--slow` (styles.css): 120 / 220 / 280 ms. Chỉ chuyển động khi người dùng vừa làm gì đó, không có hiệu ứng lặp để trang trí.
 - Mở ra êm thì đóng lại cũng phải êm. Dùng đồ có sẵn, đừng viết `AnimatedContent` / `@keyframes` riêng cho từng màn:

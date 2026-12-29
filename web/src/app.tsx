@@ -21,6 +21,7 @@ import { Reading, ReadingList } from './screens/Reading'
 import { Review } from './screens/Review'
 import { More, Settings } from './screens/Settings'
 import { Stats } from './screens/Stats'
+import { Guide } from './screens/Guide'
 import { Leeches } from './screens/Leeches'
 import { Browse } from './screens/Browse'
 import { CharPage, RadicalPage, RadicalQuiz, Radicals } from './screens/Chars'
@@ -81,6 +82,7 @@ const SCREENS: Screen[] = [
   ['/stats', () => <Stats />],
   ['/leeches', () => <Leeches />],
   ['/settings', () => <Settings />],
+  ['/guide', () => <Guide />],
 ]
 
 function current(path: string): ComponentChildren {

@@ -1017,3 +1017,15 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 .fold-list .list-row { border-bottom: 0; border-top: 1px solid var(--outline-v); padding-left: 24px; }
 .turn { transition: transform var(--mid) var(--out); }
 .turn.on { transform: rotate(180deg); }
+
+/* Hướng dẫn sử dụng */
+.guide { padding: 2px 0 8px; line-height: 1.55; }
+.guide > p, .guide > dl, .guide > ol { margin: 0; padding: 6px 16px; }
+.guide > ol { padding-left: 38px; }
+.guide dl > div + div { margin-top: 10px; }
+.guide dt { font-weight: 600; }
+.guide dd { margin: 0; color: var(--on-variant); }
+.guide-rows { margin-top: 8px; border-bottom: 1px solid var(--outline-v); }
+.guide-rows:last-child { border-bottom: 0; margin-bottom: -8px; }
+.guide-tone { display: grid; justify-items: center; width: 48px; flex: none; font-size: 18px; font-weight: 600; }
+.guide-tone > [lang] { font-family: var(--cjk); font-weight: 400; }

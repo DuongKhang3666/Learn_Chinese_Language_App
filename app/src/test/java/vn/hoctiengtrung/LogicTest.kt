@@ -11,12 +11,14 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import vn.hoctiengtrung.data.GuideBlock
 import vn.hoctiengtrung.data.MAX_WORD_SETS
 import vn.hoctiengtrung.data.SetBy
 import vn.hoctiengtrung.data.content.GrammarEntity
 import vn.hoctiengtrung.data.content.LessonInfo
 import vn.hoctiengtrung.data.grammarSentences
 import vn.hoctiengtrung.data.nearWords
+import vn.hoctiengtrung.data.parseGuide
 import vn.hoctiengtrung.data.content.SentenceRef
 import vn.hoctiengtrung.data.groupRefs
 import vn.hoctiengtrung.data.orderRefs
@@ -244,5 +246,15 @@ class LogicTest {
         assertEquals(listOf("虽然", "但是"), clozeFills("＿＿很累，＿＿很高兴。", "虽然很累，但是很高兴。"))
         assertEquals(listOf("吗"), clozeFills("你好(A)＿＿？", "你好(A)吗？"))
         assertEquals(null, clozeFills("他＿＿高。", "弟弟比他更高。"))
+    }
+
+    @Test fun `huong dan su dung - nut nao cung mo duoc man co that`() {
+        val guide = parseGuide(java.io.File("src/main/assets/guide.json").readText())
+        assertEquals(listOf("start", "review", "pinyin", "practice", "tips", "backup", "sound"), guide.map { it.id })
+        val nav = java.io.File("src/main/java/vn/hoctiengtrung/ui/AppNav.kt").readText()
+        val routes = Regex("const val \\w+ = \"([^\"]+)\"").findAll(nav).map { it.groupValues[1] }.toSet()
+        val links = guide.flatMap { it.blocks }.filterIsInstance<GuideBlock.Links>().flatMap { it.items }.map { it[2] }
+        assertTrue(links.size > 15)
+        assertEquals(emptyList<String>(), links.filter { (if (it == "writing/") "writing/{text}" else it) !in routes })
     }
 }

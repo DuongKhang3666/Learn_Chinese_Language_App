@@ -20,7 +20,7 @@ App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề c�
 
 Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng. Ảnh trong trang này chụp từ bản web với tiến độ học mẫu; bản Android có cùng giao diện.
 
-**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-251) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
+**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-252) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
 
 ## Nội dung
 
@@ -183,6 +183,7 @@ Chọn cấp HSK, rồi chọn nhóm câu theo chủ đề, chặng hoặc từ 
 - **Thống kê**: chuỗi ngày, tỉ lệ nhớ thực tế, dự báo số từ cần ôn 14 ngày tới, tiến độ từng cấp.
 - **XP và huy hiệu**: mỗi lượt ôn 2 XP, bài từ vựng 20, ngữ pháp 15, bài đọc 25. Có 27 huy hiệu.
 - **Từ của tôi**: thêm từ gặp ngoài đời, app tự điền pinyin và nghĩa nếu có trong từ điển.
+- **Hướng dẫn sử dụng**: 7 phần ngắn, chạm để mở, có nút đi thẳng tới mục cần luyện.
 - **Cài đặt**: số từ mỗi ngày, giọng đọc và tốc độ, giờ nhắc học, nền sáng hoặc tối, sao lưu và khôi phục.
 
 ### Nền tối
@@ -207,7 +208,11 @@ Hai bản dùng chung nội dung, thuật toán ôn tập và file sao lưu.
 | Rung khi trả lời | Có | Tuỳ trình duyệt, iPhone không có |
 | Tiến độ lưu ở | Bộ nhớ của app | Bộ nhớ của trình duyệt, nên sao lưu thường xuyên |
 
-## Có gì mới ở bản 2.5.1
+## Có gì mới ở bản 2.5.2
+
+- **Hướng dẫn sử dụng** ngay trong app (tab Thêm, dưới Cài đặt): mỗi ngày học gì, khi nào chọn Quên, Khó, Được, Dễ, nên luyện mục nào, cách sao lưu và tải giọng đọc.
+
+Các mục thêm từ bản 2.5.1:
 
 - **Kéo thả từ để ghép câu**: chạm thì từ bay vào ô, kéo thì đặt được vào giữa câu, đổi chỗ hoặc kéo ra ngoài. Có ở Viết câu, Nghe chép, sắp xếp câu và bài tập ngữ pháp.
 - **Nghe cả bài có tô sáng câu đang đọc**, ở Bài đọc và Tình huống giao tiếp.
