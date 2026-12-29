@@ -1,5 +1,12 @@
 package vn.hoctiengtrung.ui.reading
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.runtime.collectAsState
+import vn.hoctiengtrung.ui.components.Motion
+import vn.hoctiengtrung.ui.components.Swap
 import vn.hoctiengtrung.ui.components.Reveal
 import vn.hoctiengtrung.ui.components.PhaseContent
 import androidx.compose.material3.ModalBottomSheet
@@ -124,6 +131,7 @@ fun ReadingScreen(nav: Nav, id: Int) {
     var finished by remember { mutableStateOf(false) }
     var next by remember { mutableStateOf<PathItem?>(null) }
     var lookup by remember { mutableStateOf<ReadingToken?>(null) }
+    val spoken by speaker.line.collectAsState()
 
     LaunchedEffect(id) {
         val e = repo.reading(id)
@@ -185,10 +193,16 @@ fun ReadingScreen(nav: Nav, id: Int) {
                 }
             }
 
-            SectionCard {
-                paras.forEachIndexed { i, p ->
-                    if (i > 0) Spacer(Modifier.height(14.dp))
-                    ParagraphView(p, showPinyin == true, showVi, onWord = { t -> lookup = t; speaker.speak(t.zh) }, onSpeak = { speaker.speak(p.text) })
+            SectionCard(padding = PaddingValues(10.dp)) {
+                Swap(if (showPinyin == true) 1 else 0, showPinyin == true, fade = true) { py ->
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        paras.forEachIndexed { i, p ->
+                            val bg by animateColorAsState(MaterialTheme.colorScheme.primaryContainer.let { if (spoken == i) it else it.copy(alpha = 0f) }, tween(Motion.MID), label = "spoken")
+                            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).drawBehind { drawRect(bg) }.padding(horizontal = 6.dp, vertical = 6.dp)) {
+                                ParagraphView(p, py, showVi, onWord = { t -> lookup = t; speaker.speak(t.zh) }, onSpeak = { speaker.speak(p.text) })
+                            }
+                        }
+                    }
                 }
             }
 

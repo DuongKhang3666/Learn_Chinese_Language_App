@@ -1,11 +1,12 @@
 import { useMemo } from 'preact/hooks'
-import { Check, ChevronRight, Lightbulb } from 'lucide-preact'
+import { ChevronRight, Lightbulb } from 'lucide-preact'
 import { content, type Extra } from '../data/content'
 import { confuseData, extraFlag, fillQuestions, isPunct, join, mistakeData, type FillQuestion, type Mistake } from '../data/extras'
 import * as R from '../data/repo'
 import { flags, setFlag, userVersion } from '../data/user'
 import { Card, EmptyState, ExampleRow, Page, PinyinText, SpeakButton } from '../ui/components'
 import { LevelChips, useLevel } from '../ui/level'
+import { Cloze, Fold, Swap, Tick } from '../ui/motion'
 import { nav } from '../ui/router'
 import { Drill, Options } from './Drill'
 
@@ -29,15 +30,15 @@ export function ConfuseList() {
     <Page title="Từ dễ nhầm" footer={<button type="button" class="btn filled block lg" onClick={() => nav.go(`/confuse-quiz/l${level}`)}>Luyện 10 câu {R.levelName(level)}</button>}>
       <p class="muted">{all.length} nhóm từ gần nghĩa hay dùng lẫn. Mỗi nhóm có cách phân biệt, ví dụ và câu điền từ.</p>
       <LevelChips value={level} levels={LEVELS} onChange={setLevel} />
-      <Card class="word-group">
+      <Swap on={level}><Card class="word-group">
         {rows.map((e) => (
           <button type="button" class="list-row" key={e.id} onClick={() => nav.go(`/confuse/${e.id}`)}>
             <span class="grow"><span class="title-l block" lang="zh-CN">{e.title}</span><span class="small muted block">{confuseData(e).tip}</span></span>
-            {done(e) && <Check size={20} class="ok-text" aria-label="Đã làm đúng" />}
+            <Tick id={extraFlag(e)} done={done(e)} label="Đã làm đúng" />
             <ChevronRight size={20} class="muted" />
           </button>
         ))}
-      </Card>
+      </Card></Swap>
     </Page>
   )
 }
@@ -87,7 +88,7 @@ export function ConfuseQuiz({ mode }: { mode: string }) {
         <>
           <Card class="q-prompt">
             <div class="label">Chọn từ đúng cho chỗ trống</div>
-            <div class="sent-l" lang="zh-CN">{chosen < 0 ? q.before : q.zh}</div>
+            <div class="sent-l" lang="zh-CN"><Cloze text={q.before} full={chosen < 0 ? undefined : q.zh} /></div>
             <div class="center muted">{q.vi}</div>
           </Card>
           <Options wide answer={q.answer} chosen={chosen} onPick={(i) => answer(i, i === q.answer)} items={q.options.map((o) => <span class="title-l" lang="zh-CN">{o}</span>)} />
@@ -115,15 +116,15 @@ export function MistakeTopics() {
     <Page title="Tìm chỗ sai" footer={<button type="button" class="btn filled block lg" onClick={() => nav.go(`/mistakes/l${level}`)}>Làm {Math.min(QUIZ_SIZE, total)} câu {R.levelName(level)}</button>}>
       <p class="muted">Mỗi câu có một lỗi người học hay mắc. Chạm vào chỗ sai, app hiện câu đúng và lý do.</p>
       <LevelChips value={level} levels={LEVELS} onChange={setLevel} />
-      <Card class="word-group">
+      <Swap on={level}><Card class="word-group">
         {topics.map(([code, es]) => (
           <button type="button" class="list-row" key={code} onClick={() => nav.go(`/mistakes/${code}-${level}`)}>
             <span class="grow"><span class="title-m block">{es[0].title}</span><span class="small muted block">Đã tìm đúng {es.filter(done).length}/{es.length} câu</span></span>
-            {es.every(done) && <Check size={20} class="ok-text" aria-label="Đã xong" />}
+            <Tick id={`${code}-${level}`} done={es.every(done)} label="Đã xong" />
             <ChevronRight size={20} class="muted" />
           </button>
         ))}
-      </Card>
+      </Card></Swap>
       <button type="button" class="btn outlined block" onClick={() => nav.go('/mistakes/all')}>Trộn mọi cấp đã học</button>
     </Page>
   )
@@ -156,12 +157,12 @@ export function MistakeDrill({ code }: { code: string }) {
             </div>
             <div class="center muted">{d.vi}</div>
           </Card>
-          {chosen >= 0 && (
+          <Fold open={chosen >= 0}>{() => (
             <Card tone="secondary">
               <div class="label">Câu đúng</div>
               <ExampleRow zh={join(d.zh)} pinyin={d.py} vi={d.vi} />
             </Card>
-          )}
+          )}</Fold>
         </>
       )}
       explain={({ d }) => d.n}

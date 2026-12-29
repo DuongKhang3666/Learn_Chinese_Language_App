@@ -1,5 +1,11 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.AnswerMark
+import vn.hoctiengtrung.ui.components.answerMotion
+import vn.hoctiengtrung.ui.components.Cloze
+import vn.hoctiengtrung.ui.components.Reveal
+import vn.hoctiengtrung.ui.components.Tick
+import vn.hoctiengtrung.ui.components.Swap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,7 +24,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -35,6 +40,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -87,9 +93,6 @@ fun BottomButton(text: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun DoneMark(desc: String) = Icon(Icons.Filled.Check, contentDescription = desc, tint = extraColors.ok)
-
-@Composable
 private fun Arrow() = Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
 
 // ====================================================================== từ dễ nhầm
@@ -97,7 +100,7 @@ private fun Arrow() = Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, content
 @Composable
 fun ConfuseListScreen(nav: Nav) {
     val repo = LocalContainer.current.repository
-    val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
+    val flags by remember { repo.flags() }.collectAsState(initial = null)
     var all by remember { mutableStateOf<List<ExtraEntity>>(emptyList()) }
     LaunchedEffect(Unit) { all = repo.extras("cf") }
     val pick = rememberLevel(LEVELS)
@@ -107,25 +110,26 @@ fun ConfuseListScreen(nav: Nav) {
         topBar = { BackTopBar("Từ dễ nhầm", onBack = { nav.back() }) },
         bottomBar = { if (level > 0) BottomButton("Luyện 10 câu ${levelName(level)}") { nav.go(Routes.confuseQuiz("l$level")) } },
     ) { padding ->
-        if (all.isEmpty() || level == 0) return@Scaffold
+        val seen = flags
+        if (all.isEmpty() || level == 0 || seen == null) return@Scaffold
         val rows = remember(all, level) { all.filter { it.level == level }.map { it to it.confuse().tip } }
         LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { Text("${all.size} nhóm từ gần nghĩa hay dùng lẫn. Mỗi nhóm có cách phân biệt, ví dụ và câu điền từ.", style = typo.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             item { LevelChips(level, LEVELS) { pick.pick(it) } }
             item {
-                SectionCard(padding = PaddingValues(vertical = 4.dp)) {
-                    rows.forEachIndexed { i, (e, tip) ->
+                Swap(level, rows) { shown -> SectionCard(padding = PaddingValues(vertical = 4.dp)) {
+                    shown.forEachIndexed { i, (e, tip) ->
                         if (i > 0) HorizontalDivider()
                         ClickableRow({ nav.go(Routes.confuse(e.id)) }) {
                             Column(Modifier.weight(1f)) {
                                 Text(e.title, style = typo.titleLarge)
                                 Text(tip, style = typo.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            if (e.flag in flags) DoneMark("Đã làm đúng")
+                            Tick(e.flag, e.flag in seen, "Đã làm đúng")
                             Arrow()
                         }
                     }
-                }
+                } }
             }
         }
     }
@@ -193,7 +197,7 @@ fun ConfuseQuizScreen(nav: Nav, mode: String) {
             SectionCard {
                 Column(Modifier.fillMaxWidth().heightIn(min = 150.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically)) {
                     Text("Chọn từ đúng cho chỗ trống", style = typo.labelLarge, color = muted)
-                    Text(if (chosen < 0) q.before else q.zh, style = typo.headlineSmall, textAlign = TextAlign.Center)
+                    Cloze(q.before, q.zh.takeIf { chosen >= 0 }, typo.headlineSmall)
                     Text(q.vi, color = muted, textAlign = TextAlign.Center)
                 }
             }
@@ -217,7 +221,7 @@ fun ConfuseQuizScreen(nav: Nav, mode: String) {
 @Composable
 fun MistakeTopicsScreen(nav: Nav) {
     val repo = LocalContainer.current.repository
-    val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
+    val flags by remember { repo.flags() }.collectAsState(initial = null)
     var all by remember { mutableStateOf<List<ExtraEntity>>(emptyList()) }
     LaunchedEffect(Unit) { all = repo.extras("er") }
     val pick = rememberLevel(LEVELS)
@@ -228,25 +232,26 @@ fun MistakeTopicsScreen(nav: Nav) {
         topBar = { BackTopBar("Tìm chỗ sai", onBack = { nav.back() }) },
         bottomBar = { if (topics.isNotEmpty()) BottomButton("Làm ${minOf(QUIZ_SIZE, topics.sumOf { it.size })} câu ${levelName(level)}") { nav.go(Routes.mistakes("l$level")) } },
     ) { padding ->
-        if (topics.isEmpty()) return@Scaffold
+        val seen = flags
+        if (topics.isEmpty() || seen == null) return@Scaffold
         LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { Text("Mỗi câu có một lỗi người học hay mắc. Chạm vào chỗ sai, app hiện câu đúng và lý do.", style = typo.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             item { LevelChips(level, LEVELS) { pick.pick(it) } }
             item {
-                SectionCard(padding = PaddingValues(vertical = 4.dp)) {
-                    topics.forEachIndexed { i, es ->
-                        val n = es.count { it.flag in flags }
+                Swap(level, topics) { shown -> SectionCard(padding = PaddingValues(vertical = 4.dp)) {
+                    shown.forEachIndexed { i, es ->
+                        val n = es.count { it.flag in seen }
                         if (i > 0) HorizontalDivider()
-                        ClickableRow({ nav.go(Routes.mistakes("${es[0].sub}-$level")) }) {
+                        ClickableRow({ nav.go(Routes.mistakes("${es[0].sub}-${es[0].level}")) }) {
                             Column(Modifier.weight(1f)) {
                                 Text(es[0].title, style = typo.titleMedium)
                                 Text("Đã tìm đúng $n/${es.size} câu", style = typo.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            if (n == es.size) DoneMark("Đã xong")
+                            Tick("${es[0].sub}-${es[0].level}", n == es.size, "Đã xong")
                             Arrow()
                         }
                     }
-                }
+                } }
             }
             item { OutlinedButton(onClick = { nav.go(Routes.mistakes("all")) }, modifier = Modifier.fillMaxWidth()) { Text("Trộn mọi cấp đã học") } }
         }
@@ -291,9 +296,11 @@ fun MistakeDrillScreen(nav: Nav, code: String) {
                     Text(q.d.vi, color = muted, textAlign = TextAlign.Center)
                 }
             }
-            if (chosen >= 0) SectionCard(container = extraColors.okContainer) {
-                Text("Câu đúng", style = typo.labelLarge)
-                ExampleLine(joinSeg(q.d.zh), q.d.pinyin, q.d.vi)
+            Reveal(q.d.takeIf { chosen >= 0 }) { d ->
+                SectionCard(container = extraColors.okContainer) {
+                    Text("Câu đúng", style = typo.labelLarge)
+                    ExampleLine(joinSeg(d.zh), d.pinyin, d.vi)
+                }
             }
         },
         explain = { q, _ -> Text(q.d.note) },
@@ -310,11 +317,12 @@ fun MistakeDrillScreen(nav: Nav, code: String) {
 private fun WrongToken(text: String, bad: Boolean, missed: Boolean, enabled: Boolean, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     Surface(
+        Modifier.answerMotion(if (bad) AnswerMark.CORRECT else if (missed) AnswerMark.WRONG else AnswerMark.NONE),
         shape = RoundedCornerShape(12.dp), color = if (bad) cs.errorContainer else cs.surfaceContainerLow, contentColor = if (bad) cs.onErrorContainer else cs.onSurface,
-        border = BorderStroke(if (missed) 2.dp else 1.5.dp, if (bad) cs.error else if (missed) cs.outline else cs.outlineVariant),
+        border = BorderStroke(if (bad) 2.5.dp else if (missed) 2.dp else 1.5.dp, if (bad) cs.error else if (missed) cs.outline else cs.outlineVariant),
     ) {
         Text(
-            text, fontSize = 23.sp, lineHeight = 32.sp, textDecoration = if (bad) TextDecoration.LineThrough else null,
+            text, fontSize = 23.sp, lineHeight = 32.sp, fontWeight = if (bad) FontWeight.SemiBold else null,
             modifier = Modifier.clickable(enabled = enabled, onClick = onClick).padding(horizontal = 10.dp, vertical = 7.dp),
         )
     }

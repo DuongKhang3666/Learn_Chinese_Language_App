@@ -113,3 +113,23 @@ test('Đề thi: điểm từng phần, trọng số, câu tự chấm', () => {
 test('Khoá âm tiết của bản ghi âm', () => {
   for (const [py, key] of vectors.syllables) assert.equal(audio.syllableKey(py), key)
 })
+
+test('Ô ghép từ: xếp hàng và chỗ thả', async () => {
+  const { flow, dropAt } = await app.load('tiles')
+  const w = [40, 60, 50, 40]
+  assert.deepEqual(flow(w, 110, 8, 50, false).at, [[0, 0], [48, 0], [0, 50], [58, 50]])
+  assert.deepEqual(flow(w, 110, 8, 50, true).at, [[1, 0], [49, 0], [6, 50], [64, 50]])
+  assert.equal(flow([], 110, 8, 50, true).rows, 0)
+  // trước chữ đầu, giữa hai chữ, cuối hàng 1, đầu hàng 2, sau chữ cuối, dưới cùng, phía trên khung
+  const at = [[5, 10], [45, 10], [109, 10], [5, 60], [109, 60], [5, 300], [5, -20]]
+  assert.deepEqual(at.map(([x, y]) => dropAt(w, 110, 8, 50, x, y)), [0, 1, 2, 2, 4, 4, 0])
+  assert.equal(dropAt([], 110, 8, 50, 5, 5), 0)
+})
+
+test('Câu có chỗ trống: tìm từ ở chỗ trống', async () => {
+  const { clozeFills } = await app.load('cloze')
+  assert.deepEqual(clozeFills('弟弟比他＿＿高。', '弟弟比他更高。'), ['更'])
+  assert.deepEqual(clozeFills('＿＿很累，＿＿很高兴。', '虽然很累，但是很高兴。'), ['虽然', '但是'])
+  assert.deepEqual(clozeFills('你好(A)＿＿？', '你好(A)吗？'), ['吗'])
+  assert.equal(clozeFills('他＿＿高。', '弟弟比他更高。'), null)
+})

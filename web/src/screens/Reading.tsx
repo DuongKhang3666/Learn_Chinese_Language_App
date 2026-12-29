@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { Check, Volume2 } from 'lucide-preact'
+import { Volume2 } from 'lucide-preact'
 import { content, type Reading as ReadingRow } from '../data/content'
 import { readingGroups } from '../data/readings'
 import * as R from '../data/repo'
 import { settings } from '../data/settings'
-import { speak, speakDialogue, stopSpeaking } from '../data/tts'
+import { speak, speakDialogue, spokenLine, stopSpeaking } from '../data/tts'
 import { flags, userVersion } from '../data/user'
 import { Card, Chip, Hanzi, LevelBadge, Page, PinyinText, Progress, SpeakButton, TtsWarning } from '../ui/components'
 import { answerFeedback, Celebrate } from '../ui/feedback'
-import { Fold, useLeave } from '../ui/motion'
+import { Fold, Swap, Tick, useLeave } from '../ui/motion'
 import { FoldGroups } from '../ui/groups'
 import { LevelChips, useLevel } from '../ui/level'
 import { Pic } from '../ui/pic'
@@ -85,9 +85,9 @@ export function Reading({ id }: { id: number }) {
       </div>
 
       <Card>
-        <div class="reading">
+        <Swap fade on={Number(showPy)}><div class="reading">
           {paras.map((p, i) => (
-            <div class="reading-para" key={i}>
+            <div class={`reading-para ${spokenLine.value === i ? 'spoken' : ''}`} key={i}>
               <div class="row gap align-top">
                 <div class={`reading-text ${showPy ? 'ruby' : ''}`} lang="zh-CN">
                   {p.sp && <TokenView tok={[p.sp.map((x) => x[0]).join('') + '：', p.sp.map((x) => x[1]).join(' ')]} showPy={showPy} bold />}
@@ -102,7 +102,7 @@ export function Reading({ id }: { id: number }) {
               {p.vi && <Fold open={showVi}>{() => <div class="reading-vi">{p.vi}</div>}</Fold>}
             </div>
           ))}
-        </div>
+        </div></Swap>
       </Card>
 
       {questions.length > 0 && <h3 class="section-title">Câu hỏi đọc hiểu</h3>}
@@ -204,15 +204,15 @@ export function ReadingList() {
         <Progress value={done / rows.length} />
         {next && <button type="button" class="btn filled block" onClick={() => nav.go(`/reading/${next.id}`)}>Đọc tiếp: {next.title}</button>}
       </Card>
-      <FoldGroups store="readings" level={level} open={next?.kind} groups={readingGroups(rows).map((g) => ({
+      <Swap on={level}><FoldGroups store="readings" level={level} open={next?.kind} groups={readingGroups(rows).map((g) => ({
         key: g.code, title: g.label, mark: <Pic e={g.icon} size={40} />, total: g.rows.length, done: g.rows.filter(isRead).length,
         body: () => g.rows.map((r) => (
           <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/reading/${r.id}`)}>
             <span class="grow"><span class="title-m block" lang="zh-CN">{r.titleZh}</span><span class="small muted block">{r.title}, sau bài {r.afterLesson}</span></span>
-            {isRead(r) && <Check size={20} class="ok-text" aria-label="Đã đọc" />}
+            <Tick id={R.readingFlag(r.id)} done={isRead(r)} label="Đã đọc" />
           </button>
         )),
-      }))} />
+      }))} /></Swap>
     </Page>
   )
 }

@@ -102,6 +102,9 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 - Mở ra êm thì đóng lại cũng phải êm. Dùng đồ có sẵn, đừng viết `AnimatedContent` / `@keyframes` riêng cho từng màn:
   - Android `ui/components/Transitions.kt`: `PhaseContent` (đổi chặng trong một màn), `StepContent` (câu / trang kế, ở Kit.kt), `NextContent` (thẻ kế), `Reveal` (mở ra / thu lại), `SheetSlot` (chỗ của `AnswerSheet`), `rowMotion()` (dòng danh sách). Nội dung đang rời đi vẫn được vẽ lại, nên chỉ số phải chặn biên và trạng thái đã trả lời đọc qua `held()`.
   - Web `ui/motion.tsx`: `Page phase=…`, `Step` / `useStep`, `Fold`, `useLeave` / `ghost` (Preact gỡ phần tử ngay nên để lại bản sao chạy nốt hiệu ứng rời đi).
+  - Cả hai bản, cùng tên: `Swap` (danh sách đổi theo cấp HSK / cách chia nhóm; trong LazyColumn dùng `swapMotion()`), `Tick` + `rememberJust` / `useJust` (dấu xong nảy lên đúng một lần khi vừa xong; Android phải đọc xong cờ rồi mới vẽ, đừng để `initial = emptyMap()`), `rememberSeen` / `useSeen` (số ở Trang chủ chạy từ lần xem trước), `Cloze` (từ đúng rơi vào chỗ trống ＿＿), `Segmented` (thanh chọn có ô nền trượt, không dùng `SegmentedButton` của material3).
+- Ghép câu từ các ô chữ (Viết câu, Nghe chép, Sắp xếp câu, bài tập ngữ pháp): dùng chung `WordTiles` (`ui/components/WordTiles.kt` = `web/src/ui/tiles.tsx`, phép tính ở `data/tiles.ts`). Mỗi từ là một phần tử suốt câu, chạm thì bay, kéo thì theo tay; trạng thái chỉ là danh sách chỉ số đã chọn.
+- Câu đang đọc trong "Nghe cả bài": `Speaker.line` = `spokenLine` (`data/tts.ts`), -1 khi không đọc.
 - Rung và phản hồi: Android `ui/components/Feedback.kt`, web `ui/feedback.tsx` + khối "chuyển động" trong `styles.css`. Tôn trọng cài đặt giảm chuyển động của máy; rung tắt được trong Cài đặt.
 
 ## Quy ước

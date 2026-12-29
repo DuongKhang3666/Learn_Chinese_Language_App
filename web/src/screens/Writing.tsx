@@ -285,7 +285,7 @@ function CharPractice({ ch, practiced }: { ch: CharInfo; practiced: boolean }) {
       </Card>
       <Segmented value={mode} options={[{ id: 0, label: 'Xem thứ tự nét' }, { id: 1, label: 'Tự viết' }]}
         onChange={(m) => { setMode(m); setResetKey(resetKey + 1); setPlayKey(playKey + 1) }} />
-      <Card class="board">
+      <Card class={`board ${mode === 1 && finished ? 'finished' : ''}`}>
         {mode === 0
           ? <StrokeAnimation data={data} playKey={playKey} />
           : <StrokeQuiz data={data} resetKey={resetKey} showOutline={showOutline} onProgress={(done, mistakes) => {

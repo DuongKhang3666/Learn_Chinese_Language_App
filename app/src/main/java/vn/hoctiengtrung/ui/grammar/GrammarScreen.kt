@@ -1,14 +1,12 @@
 package vn.hoctiengtrung.ui.grammar
 
+import vn.hoctiengtrung.ui.components.WordTiles
 import vn.hoctiengtrung.ui.components.StepContent
 import vn.hoctiengtrung.ui.components.PhaseContent
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.runtime.key
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.clickable
 import androidx.activity.compose.BackHandler
-import vn.hoctiengtrung.ui.components.WordToken
-import vn.hoctiengtrung.ui.components.TokenTray
 import vn.hoctiengtrung.ui.components.StudyBar
 import vn.hoctiengtrung.ui.components.AnswerSheet
 import vn.hoctiengtrung.ui.components.Celebrate
@@ -18,13 +16,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,7 +36,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -196,13 +191,13 @@ private fun GrammarPage(
 
 /** Một câu trong bài sắp xếp: giữ riêng từng câu để câu cũ vẫn nguyên vẹn khi trượt ra. */
 private class OrderState(val ex: GrammarExample) {
-    val pool: List<IndexedValue<String>> = run {
-        var s = ex.tokens.withIndex().shuffled()
+    val pool: List<Int> = run {
+        var s = ex.tokens.indices.shuffled()
         var tries = 0
-        while (s.map { it.index } == ex.tokens.indices.toList() && tries++ < 5 && ex.tokens.size > 1) s = ex.tokens.withIndex().shuffled()
+        while (s == ex.tokens.indices.toList() && tries++ < 5 && ex.tokens.size > 1) s = ex.tokens.indices.shuffled()
         s
     }
-    val chosen = mutableStateListOf<Int>()
+    var chosen by mutableStateOf(emptyList<Int>())
     var checked by mutableStateOf<Boolean?>(null)
 }
 
@@ -240,7 +235,7 @@ private fun OrderingPractice(title: String, examples: List<GrammarExample>, onBa
                 Text(ex.pinyin, style = MaterialTheme.typography.bodyMedium)
                 if (!ok) Text(
                     "Xếp lại câu này", style = MaterialTheme.typography.labelLarge, textDecoration = TextDecoration.Underline,
-                    modifier = Modifier.clickable { now.chosen.clear(); now.checked = null }.padding(vertical = 8.dp),
+                    modifier = Modifier.clickable { now.chosen = emptyList(); now.checked = null }.padding(vertical = 8.dp),
                 )
             }
         },
@@ -250,15 +245,10 @@ private fun OrderingPractice(title: String, examples: List<GrammarExample>, onBa
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("Sắp xếp thành câu đúng", style = MaterialTheme.typography.titleMedium)
                 SectionCard { Text(q.ex.vi, style = MaterialTheme.typography.titleMedium) }
-                TokenTray { q.chosen.forEach { t -> key(t) { WordToken(q.ex.tokens[t], { q.chosen.remove(t) }, enabled = q.checked == null, placed = true) } } }
-                FlowRow(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    q.pool.forEach { (t, token) ->
-                        WordToken(token, { q.chosen.add(t); speaker.speak(token) }, enabled = q.checked == null, used = t in q.chosen)
-                    }
-                }
+                WordTiles(
+                    q.ex.tokens, q.chosen, { q.chosen = it }, bank = q.pool, enabled = q.checked == null,
+                    onPick = { speaker.speak(q.ex.tokens[it]) },
+                )
             }
         }
     }

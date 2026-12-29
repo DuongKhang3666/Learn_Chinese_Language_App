@@ -5,6 +5,7 @@ import { userVersion } from '../data/user'
 import { Card, Page, Progress } from '../ui/components'
 import { Pic } from '../ui/pic'
 import { ALL_LEVELS, LevelChips } from '../ui/level'
+import { Swap } from '../ui/motion'
 import { nav, useKept } from '../ui/router'
 import { openWords } from './Browse'
 
@@ -32,7 +33,7 @@ export function Topics() {
     <Page title="Từ vựng theo chủ đề" onBack={() => nav.back()}>
       <p class="body-l">Chọn cấp HSK rồi chọn chủ đề để xem các từ của chủ đề đó.</p>
       <LevelChips value={st.level} levels={[0, ...ALL_LEVELS]} onChange={(level) => set({ level })} />
-      <div class="topic-grid">
+      <Swap on={st.level}><div class="topic-grid">
         {rows.map((t) => (
           <Card key={t.id} class="topic-tile" onClick={() => openWords({ topic: t.id, level: st.level })}>
             <Pic e={topicIcon(t.id)} size={44} />
@@ -41,7 +42,7 @@ export function Topics() {
             <Progress value={t.total ? t.learned / t.total : 0} />
           </Card>
         ))}
-      </div>
+      </div></Swap>
     </Page>
   )
 }

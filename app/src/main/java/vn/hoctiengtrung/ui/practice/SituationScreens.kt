@@ -1,5 +1,13 @@
 package vn.hoctiengtrung.ui.practice
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateColorAsState
+import vn.hoctiengtrung.ui.components.countUp
+import vn.hoctiengtrung.ui.components.Motion
+import vn.hoctiengtrung.ui.components.Reveal
+import vn.hoctiengtrung.ui.components.Tick
+import vn.hoctiengtrung.ui.components.Swap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,7 +28,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -71,14 +78,13 @@ import vn.hoctiengtrung.ui.components.StepContent
 import vn.hoctiengtrung.ui.components.StudyBar
 import vn.hoctiengtrung.ui.components.TtsWarning
 import vn.hoctiengtrung.ui.components.held
-import vn.hoctiengtrung.ui.theme.extraColors
 
 // Hội thoại theo tình huống. Bản web: screens/Situations.tsx (giữ 1:1).
 
 @Composable
 fun SituationListScreen(nav: Nav) {
     val repo = LocalContainer.current.repository
-    val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
+    val flags by remember { repo.flags() }.collectAsState(initial = null)
     var all by remember { mutableStateOf<List<Pair<ExtraEntity, String>>>(emptyList()) }
     LaunchedEffect(Unit) { all = repo.extras("st").map { it to it.situation().icon } }
     val pick = rememberLevel()
@@ -87,14 +93,15 @@ fun SituationListScreen(nav: Nav) {
     val typo = MaterialTheme.typography
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Scaffold(topBar = { BackTopBar("Tình huống giao tiếp", onBack = { nav.back() }) }) { padding ->
-        if (rows.isEmpty()) return@Scaffold
+        val done = flags
+        if (rows.isEmpty() || done == null) return@Scaffold
         LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { Text("${all.size} hội thoại. Nghe, học mẫu câu, rồi đóng một vai để tự nói.", style = typo.bodyMedium, color = muted) }
             item { LevelChips(level) { pick.pick(it) } }
-            item { Text("${levelName(level)}: đã đóng vai ${rows.count { it.first.flag in flags }}/${rows.size} tình huống.", style = typo.bodySmall, color = muted) }
+            item { Text("${levelName(level)}: đã đóng vai ${rows.count { it.first.flag in done }}/${rows.size} tình huống.", style = typo.bodySmall, color = muted) }
             item {
-                SectionCard(padding = PaddingValues(vertical = 4.dp)) {
-                    rows.forEachIndexed { i, (e, icon) ->
+                Swap(level, rows) { shown -> SectionCard(padding = PaddingValues(vertical = 4.dp)) {
+                    shown.forEachIndexed { i, (e, icon) ->
                         if (i > 0) HorizontalDivider()
                         ClickableRow({ nav.go(Routes.situation(e.id)) }) {
                             Pic(icon, 40.dp)
@@ -102,11 +109,11 @@ fun SituationListScreen(nav: Nav) {
                                 Text(e.title, style = typo.titleMedium)
                                 Text(e.sub, style = typo.bodyMedium, color = muted)
                             }
-                            if (e.flag in flags) Icon(Icons.Filled.Check, contentDescription = "Đã đóng vai", tint = extraColors.ok)
+                            Tick(e.flag, e.flag in done, "Đã đóng vai")
                             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = muted)
                         }
                     }
-                }
+                } }
             }
         }
     }
@@ -126,6 +133,7 @@ fun SituationScreen(nav: Nav, id: Int) {
     val speaker = LocalContainer.current.speaker
     var showPinyin by rememberSaveable { mutableStateOf(true) }
     var showVi by rememberSaveable { mutableStateOf(true) }
+    val spoken by speaker.line.collectAsState()
     val (e, d) = rememberSituation(id) ?: return
     val typo = MaterialTheme.typography
     Scaffold(
@@ -155,7 +163,7 @@ fun SituationScreen(nav: Nav, id: Int) {
                     }
                 }
             }
-            itemsIndexed(d.lines) { i, t -> Bubble(t, if (i < 2) (if (t.who == "A") d.a else d.b) else null, showPinyin, showVi) { speaker.speak(joinSeg(t.zh)) } }
+            itemsIndexed(d.lines) { i, t -> Bubble(t, if (i < 2) (if (t.who == "A") d.a else d.b) else null, showPinyin, showVi, spoken == i) { speaker.speak(joinSeg(t.zh)) } }
             item {
                 SectionCard {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -170,23 +178,25 @@ fun SituationScreen(nav: Nav, id: Int) {
 
 /** Lời của A bên trái, của người học (B) bên phải. */
 @Composable
-private fun Bubble(t: Turn, name: String?, showPinyin: Boolean, showVi: Boolean, onClick: () -> Unit) {
+private fun Bubble(t: Turn, name: String?, showPinyin: Boolean, showVi: Boolean, spoken: Boolean, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val typo = MaterialTheme.typography
     val mine = t.who == "B"
+    val ring by animateColorAsState(if (spoken) cs.primary else cs.primary.copy(alpha = 0f), tween(Motion.MID), label = "spoken")
     Box(Modifier.fillMaxWidth(), contentAlignment = if (mine) Alignment.CenterEnd else Alignment.CenterStart) {
         Surface(
             onClick = onClick,
             shape = RoundedCornerShape(18.dp, 18.dp, if (mine) 5.dp else 18.dp, if (mine) 18.dp else 5.dp),
             color = if (mine) cs.primaryContainer else cs.surfaceContainerLowest,
             contentColor = if (mine) cs.onPrimaryContainer else cs.onSurface,
+            border = BorderStroke(2.dp, ring),
             modifier = Modifier.padding(start = if (mine) 44.dp else 0.dp, end = if (mine) 0.dp else 44.dp),
         ) {
             Column(Modifier.padding(14.dp, 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 name?.let { Text(it, style = typo.labelMedium) }
                 Text(joinSeg(t.zh), style = typo.titleLarge)
-                if (showPinyin) PinyinText(t.pinyin, style = typo.bodyMedium)
-                if (showVi) Text(t.vi, style = typo.bodyMedium)
+                Reveal(t.pinyin.takeIf { showPinyin }) { PinyinText(it, style = typo.bodyMedium) }
+                Reveal(t.vi.takeIf { showVi }) { Text(it, style = typo.bodyMedium) }
             }
         }
     }
@@ -237,14 +247,14 @@ fun RolePlayScreen(nav: Nav, id: Int) {
                             style = typo.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                         )
                         if (t.who == "B") Text(t.vi, style = typo.titleLarge, textAlign = TextAlign.Center)
-                        if (t.who == "A" || open) {
+                        Reveal(t.takeIf { it.who == "A" || open }) { Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(joinSeg(t.zh), style = typo.headlineSmall, textAlign = TextAlign.Center)
                             PinyinText(t.pinyin, style = typo.bodyLarge.copy(textAlign = TextAlign.Center))
                             if (t.who == "A") Text(t.vi, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                             FilledTonalButton(onClick = { speaker.speak(joinSeg(t.zh)) }) {
                                 Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(18.dp)); Spacer(Modifier.size(6.dp)); Text("Nghe")
                             }
-                        }
+                        } }
                     }
                 }
             } else Column(
@@ -252,7 +262,7 @@ fun RolePlayScreen(nav: Nav, id: Int) {
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Celebrate(if (good == mine) "满分" else "真棒", party = good * 10 >= mine * 7)
-                Text("$good/$mine", style = typo.displayMedium)
+                Text("${countUp(good)}/$mine", style = typo.displayMedium)
                 Text(if (good == mine) "Bạn nói được cả vai này." else "Nghe lại các câu chưa nói được rồi thử lần nữa nhé.", style = typo.titleMedium, textAlign = TextAlign.Center)
                 Button(onClick = { good = 0; shown = false; at = 0 }, modifier = Modifier.fillMaxWidth()) { Text("Đóng vai lại") }
                 OutlinedButton(onClick = { nav.back() }, modifier = Modifier.fillMaxWidth()) { Text("Xong") }

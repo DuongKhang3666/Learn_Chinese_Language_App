@@ -1,5 +1,8 @@
 package vn.hoctiengtrung
 
+import vn.hoctiengtrung.ui.components.clozeFills
+import vn.hoctiengtrung.ui.components.dropAt
+import vn.hoctiengtrung.ui.components.flow
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
@@ -223,5 +226,23 @@ class LogicTest {
             g.getJSONArray("out").arrays().map { a -> (0 until a.length()).map { a.get(it).toString() } },
             grammarSentences(grammar, lessons).map { listOf("${it.ref.id}", "${it.ref.wordId}", "${it.ref.unitNo}", it.ref.zh, it.row.seg, it.row.word, it.row.translation, it.keys.joinToString(",")) },
         )
+    }
+
+    @Test fun `o ghep tu - xep hang va cho tha`() {
+        val w = listOf(40f, 60f, 50f, 40f)
+        assertEquals(listOf(0f to 0f, 48f to 0f, 0f to 50f, 58f to 50f), flow(w, 110f, 8f, 50f, false).at.map { it.x to it.y })
+        assertEquals(listOf(1f to 0f, 49f to 0f, 6f to 50f, 64f to 50f), flow(w, 110f, 8f, 50f, true).at.map { it.x to it.y })
+        assertEquals(0, flow(emptyList(), 110f, 8f, 50f, true).rows)
+        // trước chữ đầu, giữa hai chữ, cuối hàng 1, đầu hàng 2, sau chữ cuối, dưới cùng, phía trên khung
+        val at = listOf(5f to 10f, 45f to 10f, 109f to 10f, 5f to 60f, 109f to 60f, 5f to 300f, 5f to -20f)
+        assertEquals(listOf(0, 1, 2, 2, 4, 4, 0), at.map { (x, y) -> dropAt(w, 110f, 8f, 50f, x, y) })
+        assertEquals(0, dropAt(emptyList(), 110f, 8f, 50f, 5f, 5f))
+    }
+
+    @Test fun `cau co cho trong - tim tu o cho trong`() {
+        assertEquals(listOf("更"), clozeFills("弟弟比他＿＿高。", "弟弟比他更高。"))
+        assertEquals(listOf("虽然", "但是"), clozeFills("＿＿很累，＿＿很高兴。", "虽然很累，但是很高兴。"))
+        assertEquals(listOf("吗"), clozeFills("你好(A)＿＿？", "你好(A)吗？"))
+        assertEquals(null, clozeFills("他＿＿高。", "弟弟比他更高。"))
     }
 }

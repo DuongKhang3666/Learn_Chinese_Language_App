@@ -11,6 +11,7 @@ import { stopSpeaking } from '../data/tts'
 import { Card, Chip, EmptyState, Page, Progress, Segmented, TtsWarning } from '../ui/components'
 import { Celebrate, CountUp } from '../ui/feedback'
 import { LevelChips, useLevel } from '../ui/level'
+import { Swap, Tick, useJust } from '../ui/motion'
 import { Pic } from '../ui/pic'
 import { nav, useKept } from '../ui/router'
 import { DictationRun } from './Dictation'
@@ -33,7 +34,7 @@ export const TOOLS: Record<Tool, ToolInfo> = {
     ['LISTEN_FILL', 'Nghe từ', 'Nghe câu rồi chọn từ nghe thấy.'],
   ] },
   vc: { title: 'Viết câu', intro: 'Chọn cấp, cách viết rồi chọn một nhóm câu. App chấm từng câu và nhớ điểm cao nhất của từng bài.', modes: [
-    ['hint', 'Dịch có gợi ý', 'Có sẵn các từ của câu, chạm để ghép hoặc tự gõ.'],
+    ['hint', 'Dịch có gợi ý', 'Có sẵn các từ của câu, chạm từng từ để ghép.'],
     ['translate', 'Dịch Việt → Trung', 'Tự viết cả câu, chỉ được gợi ý một từ.'],
     ['compose', 'Đặt câu với từ', 'Tự nghĩ một câu có dùng từ cho sẵn.'],
   ] },
@@ -109,7 +110,7 @@ export function SetHub({ tool }: { tool: Tool }) {
           <div class="chips">
             {info.modes.map(([id, name]) => <Chip key={id} selected={mode === id} onClick={() => { localStorage.setItem(`pick.${tool}`, id); setMode(id) }}>{name}</Chip>)}
           </div>
-          <div class="small muted">{info.modes.find(([id]) => id === mode)?.[2]}</div>
+          <Swap fade on={info.modes.findIndex(([id]) => id === mode)}><div class="small muted">{info.modes.find(([id]) => id === mode)?.[2]}</div></Swap>
         </Card>
       )}
       <Card class="word-group">
@@ -126,7 +127,7 @@ export function SetHub({ tool }: { tool: Tool }) {
       </Card>
       <h2 class="section-title">Bài theo nhóm, {R.levelName(level)}</h2>
       {options.length > 1 && <Segmented value={by} options={options.map((id) => ({ id, label: S.SET_BY_LABEL[id] }))} onChange={(b) => set({ by: b })} />}
-      <Card class="word-group">
+      <Swap on={level * 10 + options.indexOf(by)}><Card class="word-group">
         {groups.map((g) => {
           const passed = Array.from({ length: g.sets }, (_, i) => scoreOf(tool, level, by, g.key, i + 1)).filter((s) => s >= S.PASS).length
           return (
@@ -137,11 +138,12 @@ export function SetHub({ tool }: { tool: Tool }) {
                 <span class="small muted block">{passed > 0 ? `Đạt ${passed}/${g.sets} bài` : `${g.sets} bài`}</span>
                 {passed > 0 && <Progress value={passed / g.sets} />}
               </span>
-              {passed === g.sets ? <Check size={20} class="ok-text" aria-label="Đã đạt hết" /> : <ChevronRight size={20} class="muted" />}
+              <Tick id={`${tool}${level}${by}${g.key}`} done={passed === g.sets} label="Đã đạt hết" />
+              {passed < g.sets && <ChevronRight size={20} class="muted" />}
             </button>
           )
         })}
-      </Card>
+      </Card></Swap>
     </Page>
   )
 }
@@ -151,6 +153,18 @@ export function SetHub({ tool }: { tool: Tool }) {
 const setsOf = (tool: Tool, level: number, by: SetBy, key: string) => {
   const g = S.groupRefs(refsOf(tool, level), by).find((x) => x.key === key)
   return g ? split(tool, g.ids) : []
+}
+
+function SetTile({ id, no, state, score, count, onClick }: { id: string; no: number; state: string; score: number; count: string; onClick: () => void }) {
+  const done = score >= S.PASS
+  const just = useJust(id, done)
+  return (
+    <button type="button" class={`set-tile ${state} ${just ? 'just' : ''}`} onClick={onClick} aria-label={`Bài ${no}, ${count}${score < 0 ? ', chưa làm' : `, cao nhất ${score}%${done ? ', đã đạt' : ''}`}`}>
+      {done && <Check size={14} class="tile-check" />}
+      <span class="title-m">{no}</span>
+      <span class="tiny">{score < 0 ? count : `${score}%`}</span>
+    </button>
+  )
 }
 
 export function SetList({ tool, level, by, k }: { tool: Tool; level: number; by: SetBy; k: string }) {
@@ -177,14 +191,7 @@ export function SetList({ tool, level, by, k }: { tool: Tool; level: number; by:
         {sets.map((ids, i) => {
           const s = scores[i]
           const state = s >= S.PASS ? 'done' : i + 1 === next ? 'next' : ''
-          return (
-            <button type="button" key={i} class={`set-tile ${state}`} onClick={() => nav.go(setsPath(tool, level, by, k, i + 1))}
-              aria-label={`Bài ${i + 1}, ${ids.length} ${unitOf(tool)}${s < 0 ? ', chưa làm' : `, cao nhất ${s}%${s >= S.PASS ? ', đã đạt' : ''}`}`}>
-              {s >= S.PASS && <Check size={14} class="tile-check" />}
-              <span class="title-m">{i + 1}</span>
-              <span class="tiny">{s < 0 ? `${ids.length} ${unitOf(tool)}` : `${s}%`}</span>
-            </button>
-          )
+          return <SetTile key={i} id={S.setFlagKey(tool, level, by, k, i + 1)} no={i + 1} state={state} score={s} count={`${ids.length} ${unitOf(tool)}`} onClick={() => nav.go(setsPath(tool, level, by, k, i + 1))} />
         })}
       </div>
       <p class="small muted">Từ {S.PASS}% là đạt. Các bài đầu gặp trước trên lộ trình.</p>

@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from 'preact/hooks'
-import { Check } from 'lucide-preact'
 import { content, type Reading, type SentenceRow } from '../data/content'
 import { readingGroups } from '../data/readings'
 import * as R from '../data/repo'
@@ -9,6 +8,7 @@ import { flags, userVersion } from '../data/user'
 import { Card, EmptyState, Page, Progress, TtsWarning } from '../ui/components'
 import { FoldGroups } from '../ui/groups'
 import { LevelChips, useLevel } from '../ui/level'
+import { Swap, Tick } from '../ui/motion'
 import { Pic } from '../ui/pic'
 import { nav } from '../ui/router'
 import { Drill } from './Drill'
@@ -36,18 +36,18 @@ export function ListenList() {
         <Progress value={done / rows.length} />
         {next && <button type="button" class="btn filled block" onClick={() => nav.go(`/listen/${next.id}`)}>Nghe bài tiếp theo</button>}
       </Card>
-      <FoldGroups store="listen" level={level} open={next?.kind} groups={readingGroups(rows).map((g) => ({
+      <Swap on={level}><FoldGroups store="listen" level={level} open={next?.kind} groups={readingGroups(rows).map((g) => ({
         key: g.code, title: g.label, mark: <Pic e={g.icon} size={40} />, total: g.rows.length, done: g.rows.filter(passed).length,
         body: () => g.rows.map((r) => {
           const best = flags.get(listenFlag(r.id))
           return (
             <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/listen/${r.id}`)}>
               <span class="grow"><span class="title-m block">{r.title}</span><span class="small muted block">{best == null ? 'Chưa nghe' : `Cao nhất ${best}%`}</span></span>
-              {passed(r) && <Check size={20} class="ok-text" aria-label="Đã đạt" />}
+              <Tick id={listenFlag(r.id)} done={passed(r)} label="Đã đạt" />
             </button>
           )
         }),
-      }))} />
+      }))} /></Swap>
     </Page>
   )
 }

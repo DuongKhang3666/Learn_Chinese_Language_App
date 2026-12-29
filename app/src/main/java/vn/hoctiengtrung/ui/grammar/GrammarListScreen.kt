@@ -52,7 +52,7 @@ fun GrammarListScreen(nav: Nav) {
     val open = rememberFold(level, if (rows.isEmpty() || f == null) null else units.firstOrNull { next in it.second }?.first?.first?.toString() ?: "-")
     val groups = units.map { (u, gs) ->
         FoldGroup(u.first.toString(), u.second, { MarkBox(u.first.toString()) }, gs.size, gs.count(::isDone), gs.map { g ->
-            FoldRow(g.title, g.pattern, isDone(g), "Đã học") { nav.go(Routes.grammar(g.id)) }
+            FoldRow("g:${g.id}", g.title, g.pattern, isDone(g), "Đã học") { nav.go(Routes.grammar(g.id)) }
         })
     }
     Scaffold(topBar = { BackTopBar("Ngữ pháp", onBack = { nav.back() }) }) { padding ->

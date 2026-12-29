@@ -30,7 +30,7 @@ import vn.hoctiengtrung.ui.theme.extraColors
 // Danh sách chia nhóm, mở từng nhóm một. Bản web: ui/groups.tsx
 
 class FoldGroup(val key: String, val title: String, val mark: @Composable () -> Unit, val total: Int, val done: Int, val rows: List<FoldRow>)
-class FoldRow(val title: String, val sub: String, val done: Boolean, val doneLabel: String, val go: () -> Unit)
+class FoldRow(val id: String, val title: String, val sub: String, val done: Boolean, val doneLabel: String, val go: () -> Unit)
 
 /**
  * Nhóm đang mở: chỉ một nhóm, nhớ khi sang màn khác rồi quay lại. Rỗng = chưa chọn, "-" = đóng hết.
@@ -47,7 +47,7 @@ fun LazyListScope.foldGroups(level: Int, groups: List<FoldGroup>, open: MutableS
     items(groups, key = { "$level-${it.key}" }) { g ->
         val on = open.value == g.key
         val muted = MaterialTheme.colorScheme.onSurfaceVariant
-        SectionCard(padding = PaddingValues(0.dp)) {
+        SectionCard(swapMotion(), padding = PaddingValues(0.dp)) {
             ClickableRow({ open.value = if (on) "-" else g.key }) {
                 g.mark()
                 Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
@@ -66,7 +66,7 @@ fun LazyListScope.foldGroups(level: Int, groups: List<FoldGroup>, open: MutableS
                                 Text(r.title, style = MaterialTheme.typography.titleMedium)
                                 if (r.sub.isNotEmpty()) Text(r.sub, style = MaterialTheme.typography.bodySmall, color = muted)
                             }
-                            if (r.done) Icon(Icons.Filled.Check, contentDescription = r.doneLabel, tint = extraColors.ok)
+                            Tick(r.id, r.done, r.doneLabel)
                         }
                     }
                 }

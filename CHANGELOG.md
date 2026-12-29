@@ -2,6 +2,16 @@
 
 Tải các bản cũ ở [Releases](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases). Bản 2.0 đến 2.3 không phát hành riêng, mọi thay đổi nằm trong 2.3.1.
 
+## 2.5.1
+
+- Ghép câu (Viết câu, Nghe chép, sắp xếp câu, bài tập ngữ pháp): chạm một từ thì từ bay vào ô và biến khỏi hàng dưới, không bấm trùng được nữa. Kéo được từ vào giữa câu, kéo ra ngoài, đổi chỗ trong câu.
+- Nghe cả bài ở Bài đọc và Tình huống giao tiếp: câu đang đọc được tô sáng.
+- Câu điền từ: trả lời xong thì từ đúng hiện vào chỗ trống.
+- Trang chủ: học xong quay lại thì vòng từ mới, số từ cần ôn và XP chạy từ số cũ lên số mới.
+- Bài vừa làm xong có dấu nảy lên trong danh sách.
+- Đổi cấp HSK, cách chia nhóm, bật tắt pinyin và bản dịch, hiện đáp án: chuyển êm thay vì đổi đột ngột.
+- Tìm chỗ sai: bỏ gạch ngang trên từ sai vì chữ 了 bị gạch trông giống chữ 子, thay bằng viền đỏ đậm.
+
 ## 2.5
 
 - Mọi mục luyện tập đều chọn được cấp HSK. Chọn cấp ở một mục thì các mục khác mở đúng cấp đó.

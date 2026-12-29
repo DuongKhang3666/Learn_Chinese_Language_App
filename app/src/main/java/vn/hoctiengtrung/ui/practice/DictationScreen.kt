@@ -1,9 +1,10 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.PhaseContent
+import vn.hoctiengtrung.ui.components.WordTiles
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.MaterialTheme
@@ -29,8 +30,6 @@ import vn.hoctiengtrung.ui.components.OutlinedButton
 import vn.hoctiengtrung.ui.components.PinyinText
 import vn.hoctiengtrung.ui.components.PlayIconButton
 import vn.hoctiengtrung.ui.components.SectionCard
-import vn.hoctiengtrung.ui.components.TokenTray
-import vn.hoctiengtrung.ui.components.WordToken
 
 // Nghe chép chính tả. Bản web: screens/Dictation.tsx (giữ 1:1). [mode]: "tiles" = ghép từ, "type" = gõ cả câu.
 
@@ -71,7 +70,7 @@ private fun DictationView(q: Dictation, mode: String, answered: Boolean, onAnswe
             OutlinedButton(onClick = { speaker.speak(q.zh, slow = true) }) { Text("Nghe chậm") }
         }
     }
-    if (answered) {
+    PhaseContent(answered) { end -> if (end) {
         SectionCard {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Câu đúng, chữ đỏ là chữ bạn thiếu hoặc viết khác", style = typo.labelLarge, textAlign = TextAlign.Center)
@@ -84,18 +83,12 @@ private fun DictationView(q: Dictation, mode: String, answered: Boolean, onAnswe
                 Text("Bạn viết: ${got.ifBlank { "chưa viết gì" }}", style = typo.bodyMedium, color = muted, textAlign = TextAlign.Center)
             }
         }
-        return
-    }
+    } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
     if (mode == "tiles") {
-        TokenTray {
-            if (picked.isEmpty()) Text("Chạm các từ bên dưới", style = typo.bodyMedium, color = muted)
-            picked.forEach { i -> WordToken(q.tiles[i], onClick = { picked = picked - i }, placed = true) }
-        }
-        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            q.tiles.forEachIndexed { i, t -> WordToken(t, onClick = { if (i !in picked) picked = picked + i }, used = i in picked) }
-        }
+        WordTiles(q.tiles, picked, { picked = it }, hint = "Chạm hoặc kéo từ vào đây")
     } else {
         OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), label = { Text("Gõ câu bạn nghe được") }, minLines = 2, textStyle = typo.headlineSmall)
     }
     Button(onClick = { onAnswer(result().second == 100) }, enabled = got.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text("Kiểm tra") }
+    } }
 }

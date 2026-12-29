@@ -5,6 +5,7 @@ import { M_OK, matchScore } from '../data/match'
 import * as R from '../data/repo'
 import { speak } from '../data/tts'
 import { Card, PinyinText } from '../ui/components'
+import { WordTiles } from '../ui/tiles'
 import { Drill } from './Drill'
 import type { SetRun } from './SentenceSets'
 import { ColoredSentence } from './Skills'
@@ -41,7 +42,7 @@ function DictationView({ q, mode, answered, onAnswer }: { q: Dictation; mode: Di
         <button type="button" class="btn outlined sm" onClick={() => speak(q.zh, true)}>Nghe chậm</button>
       </Card>
       {answered ? (
-        <Card>
+        <Card class="phase-in">
           <div class="label">Câu đúng, chữ đỏ là chữ bạn thiếu hoặc viết khác</div>
           <ColoredSentence text={q.zh} flags={flags} />
           <PinyinText pinyin={q.pinyin} class="center block" />
@@ -49,18 +50,7 @@ function DictationView({ q, mode, answered, onAnswer }: { q: Dictation; mode: Di
           <div class="small muted center">Bạn viết: <span lang="zh-CN">{got || 'chưa viết gì'}</span></div>
         </Card>
       ) : mode === 'tiles' ? (
-        <>
-          <div class="order-answer" lang="zh-CN">
-            {picked.length === 0 && <span class="muted small">Chạm các từ bên dưới</span>}
-            {picked.map((i) => <button type="button" key={i} class="order-tok" onClick={() => setPicked(picked.filter((x) => x !== i))}>{q.tiles[i]}</button>)}
-          </div>
-          <div class="order-bank" lang="zh-CN">
-            {q.tiles.map((t, i) => {
-              const used = picked.includes(i)
-              return <button type="button" key={i} class={`order-tok ${used ? 'used' : ''}`} disabled={used} onClick={() => setPicked([...picked, i])}>{t}</button>
-            })}
-          </div>
-        </>
+        <WordTiles tokens={q.tiles} picked={picked} onPicked={setPicked} hint="Chạm hoặc kéo từ vào đây" />
       ) : (
         <textarea class="text-input" lang="zh-CN" rows={2} placeholder="Gõ câu bạn nghe được" value={text} onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} />
       )}

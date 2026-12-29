@@ -13,6 +13,10 @@ export const ttsVoiceName = signal('')
 /** Các giọng tiếng Trung có trên máy (để chọn trong Cài đặt). */
 export const zhVoiceList = signal<{ name: string; label: string }[]>([])
 
+/** Câu đang được đọc trong một bài hội thoại (thứ tự trong lines), -1 khi không đọc. */
+export const spokenLine = signal(-1)
+let dialogue = 0
+
 const synth: SpeechSynthesis | undefined = typeof window !== 'undefined' ? window.speechSynthesis : undefined
 let voice: SpeechSynthesisVoice | null = null
 
@@ -125,7 +129,11 @@ function utter(text: string, slow: boolean) {
   synth.speak(u)
 }
 
+/** Lượt đọc cả bài bị thay hoặc dừng: bỏ dấu câu đang đọc, các sự kiện tới muộn của lượt cũ không còn tác dụng. */
+function endDialogue() { dialogue++; spokenLine.value = -1 }
+
 export function stopSpeaking() {
+  endDialogue()
   pending = null
   stopHuman()
   if (synth && (synth.speaking || synth.pending)) synth.cancel()
@@ -134,6 +142,7 @@ export function stopSpeaking() {
 export function speak(text: string, slow = false, fallback = text) {
   if (!text) return
   if (!unlocked) pending = { text, slow, fallback, at: Date.now() }
+  endDialogue()
   stopHuman()
   const row = settings.value.humanVoice ? audioRow(text) : undefined
   if (!row) { utter(text, slow); return }
@@ -159,12 +168,14 @@ export function speakDialogue(lines: [string, string][]) {
   const speakers: string[] = []
   lines.forEach(([s]) => { if (!speakers.includes(s)) speakers.push(s) })
   const pitches = [1, 0.72, 1.25, 0.9]
+  endDialogue()
+  const turn = dialogue
   stopHuman()
   if (synth.speaking || synth.pending) synth.cancel()
   synth.resume()
   unlocked = true
   pending = null
-  lines.forEach(([s, text]) => {
+  lines.forEach(([s, text], line) => {
     if (!text.trim()) return
     const i = Math.max(0, speakers.indexOf(s))
     const u = new SpeechSynthesisUtterance(text)
@@ -175,6 +186,8 @@ export function speakDialogue(lines: [string, string][]) {
     u.lang = v?.lang ?? 'zh-CN'
     u.rate = settings.value.ttsRate
     u.pitch = sex || !s ? sex || 1 : zh.length > 1 && i < zh.length ? 1 : pitches[i % pitches.length]
+    u.onstart = () => { if (turn === dialogue) spokenLine.value = line }
+    u.onend = u.onerror = () => { if (turn === dialogue && line === lines.length - 1) endDialogue() }
     synth.speak(u)
   })
 }

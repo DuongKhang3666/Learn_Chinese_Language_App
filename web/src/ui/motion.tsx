@@ -1,5 +1,7 @@
-import type { ComponentChildren } from 'preact'
+import { Fragment, type ComponentChildren } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { Check } from 'lucide-preact'
+import { clozeFills } from '../data/cloze'
 
 // Chuyển cảnh lúc đóng / rời đi. Preact gỡ phần tử ngay lập tức nên phải tự giữ lại thêm một nhịp.
 // Bản Android: ui/components/Transitions.kt. Thời lượng khai báo ở đầu styles.css.
@@ -74,4 +76,51 @@ export function Fold({ open, class: cls = '', children }: { open: boolean; class
   if (!open && !shown) return null
   if (open) last.current = children()
   return <div class={`fold ${open ? (closed.current ? 'opening' : '') : 'closing'}`}><div class={cls} inert={!open}>{last.current}</div></div>
+}
+
+/**
+ * Danh sách thay theo lựa chọn ở trên nó (cấp HSK, cách chia nhóm). Chọn mục đứng sau thì danh sách vào từ phải, đứng trước thì từ trái;
+ * fade: chỉ hiện dần tại chỗ. Lần đầu mở màn thì để cả trang lo.
+ */
+export function Swap({ on, fade, children }: { on: number; fade?: boolean; children: ComponentChildren }) {
+  const last = useRef({ on, cls: '' })
+  if (last.current.on !== on) last.current = { on, cls: fade ? 'fade-in' : on > last.current.on ? 'swap-next' : 'swap-back' }
+  return <div key={on} class={`step ${last.current.cls}`}>{children}</div>
+}
+
+/** Con số của lần xem trước: quay lại màn thì hiện số cũ một nhịp rồi mới sang số mới, để thấy mình vừa tiến thêm. */
+const shownBefore = new Map<string, number>()
+export function useSeen(id: string, value: number): number {
+  const [v, set] = useState(() => shownBefore.get(id) ?? value)
+  useEffect(() => {
+    shownBefore.set(id, value)
+    if (v === value) return
+    const t = setTimeout(() => set(value), reducedMotion() ? 0 : 260)
+    return () => clearTimeout(t)
+  }, [value])
+  return v
+}
+
+/** Những mục đã từng thấy là chưa xong. */
+const undone = new Set<string>()
+/** true khi mục vừa xong kể từ lần thấy trước (kể cả đã sang màn khác làm bài rồi quay lại): để dấu xong nảy lên đúng một lần. */
+export function useJust(id: string, done: boolean): boolean {
+  const r = useRef<{ id: string; done: boolean; just: boolean } | null>(null)
+  if (r.current?.id !== id || r.current.done !== done) r.current = { id, done, just: done && undone.delete(id) }
+  useEffect(() => { if (!done) undone.add(id) }, [id, done])
+  return r.current.just
+}
+
+/** Dấu đã xong ở cuối dòng danh sách. id: khoá tiến độ của mục. */
+export function Tick({ id, done, label }: { id: string; done: boolean; label: string }) {
+  const just = useJust(id, done)
+  return done ? <Check size={20} class={`ok-text ${just ? 'just' : ''}`} aria-label={label} /> : null
+}
+
+/** Câu có chỗ trống: trả lời xong (full = câu đủ chữ) thì từ đúng rơi vào chỗ trống. */
+export function Cloze({ text, full }: { text: string; full?: string }) {
+  const parts = text.split('＿＿')
+  const fills = full == null ? null : clozeFills(text, full)
+  if (full != null && !fills) return <>{full}</>
+  return <>{parts.map((p, i) => <Fragment key={i}>{i > 0 && (fills ? <b class="cloze">{fills[i - 1]}</b> : '＿＿')}{p}</Fragment>)}</>
 }

@@ -3,6 +3,7 @@ import * as R from '../data/repo'
 import { userVersion } from '../data/user'
 import { EmptyState, Page, PinyinText } from '../ui/components'
 import { LevelChips } from '../ui/level'
+import { Swap } from '../ui/motion'
 import { nav } from '../ui/router'
 
 /** Từ hay quên: quên từ R.LEECH_LAPSES lần trở lên, cùng các thẻ đang tạm ẩn. Port từ Android LeechScreen. */
@@ -22,7 +23,7 @@ export function Leeches() {
       </p>
       {levels.length > 1 && <LevelChips value={level} levels={[0, ...levels]} onChange={setPick} />}
       {list.length === 0 && <EmptyState title="Chưa có từ nào hay quên" body="Khi một từ bị quên nhiều lần, nó sẽ hiện ở đây." />}
-      <div class="list">
+      <Swap on={level}><div class="list">
         {list.map(({ card, item }) => (
           <div class="list-row" key={card.key}>
             <button type="button" class="word-col title-l link-like" lang="zh-CN" onClick={() => nav.go(`/word/${item.hanzi}`)}>{item.hanzi}</button>
@@ -37,7 +38,7 @@ export function Leeches() {
             </span>
           </div>
         ))}
-      </div>
+      </div></Swap>
     </Page>
   )
 }

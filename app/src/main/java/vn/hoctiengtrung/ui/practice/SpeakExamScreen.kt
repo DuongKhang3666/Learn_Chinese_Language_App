@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.Segmented
 import android.Manifest
 import android.content.Context
 import android.content.SharedPreferences
@@ -32,7 +33,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -397,11 +397,7 @@ private fun GradeCard(vm: SpeakExamVM, i: Int, it: SpeakItem) {
                     Text(s.vi, style = typo.bodyMedium, color = muted)
                 }
             }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("Chưa được", "Tạm được", "Tốt").forEachIndexed { g, label ->
-                    FilterChip(selected = vm.grades[i] == g, onClick = { vm.grades[i] = g }, label = { Text(label) })
-                }
-            }
+            Segmented(listOf("Chưa được", "Tạm được", "Tốt"), vm.grades[i] ?: -1, Modifier.padding(top = 4.dp)) { vm.grades[i] = it }
         }
     }
 }

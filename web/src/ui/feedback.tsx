@@ -10,6 +10,8 @@ function vibrate(pattern: number | number[]) {
   try { navigator.vibrate?.(pattern) } catch { /* trình duyệt chặn */ }
 }
 
+/** Nhấc một ô chữ lên để kéo. */
+export const liftFeedback = () => vibrate(8)
 export const answerFeedback = (ok: boolean) => vibrate(ok ? 12 : [28, 50, 28])
 
 /**
@@ -49,15 +51,16 @@ export function AnswerSheet({ ok, children, next, onNext }: { ok: boolean; child
 }
 
 /** Số đếm tăng dần tới giá trị ở màn kết quả. */
-export function CountUp({ value }: { value: number }) {
-  const [n, setN] = useState(reducedMotion() ? value : 0)
+export function CountUp({ value, from = 0 }: { value: number; from?: number }) {
+  const [n, setN] = useState(reducedMotion() ? value : from)
   const raf = useRef(0)
   useEffect(() => {
     if (reducedMotion()) return setN(value)
+    if (n === value) return
     const t0 = performance.now()
     const step = (t: number) => {
       const k = Math.min(1, (t - t0) / 700)
-      setN(Math.round(value * (1 - (1 - k) ** 3)))
+      setN(Math.round(n + (value - n) * (1 - (1 - k) ** 3)))
       if (k < 1) raf.current = requestAnimationFrame(step)
     }
     raf.current = requestAnimationFrame(step)

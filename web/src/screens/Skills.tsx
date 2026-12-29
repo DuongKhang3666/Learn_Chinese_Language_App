@@ -7,6 +7,7 @@ import * as R from '../data/repo'
 import { speak, stopSpeaking } from '../data/tts'
 import { Card, Chip, Page, PinyinText } from '../ui/components'
 import { Fold, useStep } from '../ui/motion'
+import { WordTiles } from '../ui/tiles'
 import { SetResult, type SetRun } from './SentenceSets'
 
 // Port 1:1 từ Android: ui/practice/SkillScreens.kt
@@ -130,14 +131,16 @@ export function SpeakingRun({ run }: { run: SetRun }) {
 
 // ====================================================================== Viết câu
 
-/** run.mode: hint = có sẵn các từ, translate = tự dịch, compose = đặt câu với từ. */
+/** run.mode: hint = ghép từ các từ có sẵn (mỗi từ dùng một lần), translate = tự dịch, compose = đặt câu với từ. */
 export function WritingRun({ run }: { run: SetRun }) {
   const { row, index, total, percent, score, next, again } = useRows(run, true)
   const compose = run.mode === 'compose'
   const hints = useMemo(() => (row && run.mode === 'hint' ? R.shuffle(row.seg.split(' ').filter((t) => t && !isPunct(t))) : []), [row])
-  const [input, setInput] = useState('')
+  const [text, setText] = useState('')
+  const [picked, setPicked] = useState<number[]>([])
   const [checked, setChecked] = useState(false)
-  const reset = () => { setInput(''); setChecked(false) }
+  const input = run.mode === 'hint' ? picked.map((i) => hints[i]).join('') : text
+  const reset = () => { setText(''); setPicked([]); setChecked(false) }
 
   const result = useMemo(() => (row && checked && !compose ? matchScore(row.zh, input, new Map(), false) : null), [row, checked])
   const samples = useMemo(() => {
@@ -178,13 +181,14 @@ export function WritingRun({ run }: { run: SetRun }) {
           </>
         )}
       </StepCard>
-      <textarea class="text-input" lang="zh-CN" rows={3} placeholder="Câu tiếng Trung của bạn" value={input} disabled={checked}
-        onInput={(e) => setInput((e.target as HTMLTextAreaElement).value)} />
-      {!checked && hints.length > 0 && (
-        <div class="order-bank" lang="zh-CN">
-          {hints.map((t, i) => <button type="button" key={i} class="order-tok" onClick={() => setInput(input + t)}>{t}</button>)}
-          {input && <button type="button" class="btn text" lang="vi" onClick={() => setInput('')}>Xoá hết</button>}
-        </div>
+      {run.mode === 'hint' ? (
+        <>
+          <WordTiles key={row.zh} tokens={hints} picked={picked} onPicked={setPicked} disabled={checked} showBank={!checked} hint="Chạm hoặc kéo từ vào đây. Chạm lại hoặc kéo ra để bỏ." />
+          {!checked && <div class="center"><button type="button" class="btn text" disabled={!picked.length} onClick={() => setPicked([])}>Xoá hết</button></div>}
+        </>
+      ) : (
+        <textarea class="text-input" lang="zh-CN" rows={3} placeholder="Câu tiếng Trung của bạn" value={text} disabled={checked}
+          onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} />
       )}
       <Fold open={checked}>{() => (
         <Card>

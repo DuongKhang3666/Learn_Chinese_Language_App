@@ -3,7 +3,8 @@ import type { Reading, SentenceRow } from '../data/content'
 import * as R from '../data/repo'
 import { speak, speakDialogue } from '../data/tts'
 import { PinyinText, PlayIcon } from '../ui/components'
-import { useStep } from '../ui/motion'
+import { Cloze, Fold, useStep } from '../ui/motion'
+import { WordTiles } from '../ui/tiles'
 
 // Port 1:1 từ Android: ui/practice/SentenceQuestions.kt
 
@@ -146,10 +147,10 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
                     <PlayIcon class="xl" size={40} label="Nghe lại" onPlay={() => q.passage && speakDialogue(q.passage)} />
                   </div>
                 )}
-                {(q.kind === 'PASSAGE_READ' || show) && (
+                <Fold open={q.kind === 'PASSAGE_READ' || show} class="fill">{() => (
                   <div class="passage" lang="zh-CN">{q.row.zh.split('\n').map((l, i) => <div key={i}>{l}</div>)}</div>
-                )}
-                {show && <div class="small muted">{q.row.translation.split('\n').map((l, i) => <div key={i}>{l}</div>)}</div>}
+                )}</Fold>
+                <Fold open={show}>{() => <div class="small muted">{q.row.translation.split('\n').map((l, i) => <div key={i}>{l}</div>)}</div>}</Fold>
                 <div class="title-m center" lang="zh-CN">{q.prompt}</div>
               </>
             )}
@@ -159,21 +160,21 @@ export function SentenceQuestionView({ q, answered, chosen, reveal, onAnswer }: 
                 <button type="button" class="btn text" onClick={() => speak(q.row.zh, true)}>Nghe chậm</button>
               </div>
             )}
-            {q.kind === 'LISTEN_FILL' && <div class="sent-l" lang="zh-CN">{q.blanked}</div>}
+            {q.kind === 'LISTEN_FILL' && <div class="sent-l" lang="zh-CN"><Cloze text={q.blanked} full={show ? q.row.zh : undefined} /></div>}
             {q.kind === 'MEANING' && <div class="sent-l" lang="zh-CN">{q.row.zh}</div>}
             {q.kind === 'FILL' && (
               <>
-                <div class="sent-l" lang="zh-CN">{q.blanked}</div>
+                <div class="sent-l" lang="zh-CN"><Cloze text={q.blanked} full={show ? q.row.zh : undefined} /></div>
                 {(reveal || answered) && <div class="small muted center">{q.row.translation}</div>}
               </>
             )}
-            {show && !passage && (
+            <Fold open={show && !passage} class="col center gap-s">{() => (
               <>
-                {listen && <div class="title-l center" lang="zh-CN">{q.row.zh}</div>}
+                {q.kind === 'LISTEN' && <div class="title-l center" lang="zh-CN">{q.row.zh}</div>}
                 <PinyinText pinyin={q.row.pinyin} class="small" />
                 {q.kind === 'LISTEN_FILL' && <div class="small center">{q.row.translation}</div>}
               </>
-            )}
+            )}</Fold>
           </div>
           <div class="options">
             {q.options.map((opt, i) => {
@@ -204,27 +205,14 @@ function OrderView({ q, answered, reveal, onAnswer }: { q: SQuestion; answered: 
   return (
     <>
       <div class="body-l center">{q.row.translation}</div>
-      <div class="order-answer">
-        {picked.map((i) => (
-          <button type="button" key={i} class="order-tok" lang="zh-CN" disabled={answered} onClick={() => setPicked(picked.filter((x) => x !== i))}>{q.tokens[i]}</button>
-        ))}
-        {picked.length === q.tokens.length && q.tail && <span class="title-l" lang="zh-CN">{q.tail}</span>}
-      </div>
-      <div class="order-bank">
-        {shuffled.map((i) => {
-          const used = picked.includes(i)
-          return (
-            <button type="button" key={i} class={`order-tok ${used ? 'used' : ''}`} lang="zh-CN" disabled={answered || used} onClick={() => setPicked([...picked, i])}>{q.tokens[i]}</button>
-          )
-        })}
-      </div>
+      <WordTiles key={q.row.zh} tokens={q.tokens} bank={shuffled} picked={picked} onPicked={setPicked} disabled={answered} tail={q.tail} />
       {!answered ? (
         <div class="row-c">
           <button type="button" class="btn outlined" disabled={!picked.length} onClick={() => setPicked([])}>Xếp lại</button>
           <button type="button" class="btn filled" disabled={picked.length !== q.tokens.length} onClick={() => onAnswer(0, ok)}>Kiểm tra</button>
         </div>
       ) : reveal && (
-        <div class="center">
+        <div class="center fade-in">
           <div class={`title-m ${ok ? 'accent-ok' : 'accent-error'}`}>{ok ? 'Chính xác!' : 'Chưa đúng. Câu đúng:'}</div>
           <div class="title-l" lang="zh-CN">{q.row.zh}</div>
           <PinyinText pinyin={q.row.pinyin} class="small" />

@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
-import { Check, ChevronRight, Volume2 } from 'lucide-preact'
+import { ChevronRight, Volume2 } from 'lucide-preact'
 import { content, type Extra } from '../data/content'
 import { extraFlag, join, situationData, type Situation } from '../data/extras'
 import * as R from '../data/repo'
 import { flags, setFlag, userVersion } from '../data/user'
-import { speak, speakDialogue, stopSpeaking } from '../data/tts'
+import { speak, speakDialogue, spokenLine, stopSpeaking } from '../data/tts'
 import { Card, Chip, EmptyState, ExampleRow, Page, PinyinText, TtsWarning } from '../ui/components'
-import { Celebrate } from '../ui/feedback'
-import { Step } from '../ui/motion'
+import { Celebrate, CountUp } from '../ui/feedback'
+import { Fold, Step, Swap, Tick } from '../ui/motion'
 import { LevelChips, useLevel } from '../ui/level'
 import { Pic } from '../ui/pic'
 import { nav, useKept } from '../ui/router'
@@ -25,16 +25,16 @@ export function Situations() {
       <p class="muted">{all.length} hội thoại. Nghe, học mẫu câu, rồi đóng một vai để tự nói.</p>
       <LevelChips value={level} levels={levels} onChange={setLevel} />
       <div class="small muted">{R.levelName(level)}: đã đóng vai {rows.filter((e) => flags.has(extraFlag(e))).length}/{rows.length} tình huống.</div>
-      <Card class="word-group">
+      <Swap on={level}><Card class="word-group">
         {rows.map((e) => (
           <button type="button" class="list-row" key={e.id} onClick={() => nav.go(`/situations/${e.id}`)}>
             <Pic e={situationData(e).icon} size={40} />
             <span class="grow"><span class="title-m block">{e.title}</span><span class="small muted block" lang="zh-CN">{e.sub}</span></span>
-            {flags.has(extraFlag(e)) && <Check size={20} class="ok-text" aria-label="Đã đóng vai" />}
+            <Tick id={extraFlag(e)} done={flags.has(extraFlag(e))} label="Đã đóng vai" />
             <ChevronRight size={20} class="muted" />
           </button>
         ))}
-      </Card>
+      </Card></Swap>
     </Page>
   )
 }
@@ -67,11 +67,11 @@ export function SituationPage({ id }: { id: number }) {
       </div>
       <div class="chat">
         {d.l.map(([who, zh, py, vi], i) => (
-          <button type="button" key={i} class={`bubble ${who}`} onClick={() => speak(join(zh))} aria-label={`Nghe câu của ${who === 'A' ? d.a : d.b}`}>
+          <button type="button" key={i} class={`bubble ${who} ${spokenLine.value === i ? 'spoken' : ''}`} onClick={() => speak(join(zh))} aria-label={`Nghe câu của ${who === 'A' ? d.a : d.b}`}>
             {(i === 0 || (i === 1)) && <span class="tiny muted block">{who === 'A' ? d.a : d.b}</span>}
             <span class="ex-zh block" lang="zh-CN">{join(zh)}</span>
-            {st.py && <PinyinText pinyin={py} class="small block" />}
-            {st.vi && <span class="small muted block">{vi}</span>}
+            <Fold open={st.py}>{() => <PinyinText pinyin={py} class="small block" />}</Fold>
+            <Fold open={st.vi}>{() => <span class="small muted block">{vi}</span>}</Fold>
           </button>
         ))}
       </div>
@@ -99,7 +99,7 @@ export function RolePlay({ id }: { id: number }) {
       <Page phase="result" title={e.title}>
         <div class="result">
           <Celebrate seal={good === mine ? '满分' : '真棒'} party={good * 10 >= mine * 7} />
-          <div class="display">{good}/{mine}</div>
+          <div class="display"><CountUp value={good} />/{mine}</div>
           <div class="title-m center">{good === mine ? 'Bạn nói được cả vai này.' : 'Nghe lại các câu chưa nói được rồi thử lần nữa nhé.'}</div>
           <button type="button" class="btn filled block" onClick={() => { setGood(0); setShown(false); setAt(0) }}>Đóng vai lại</button>
           <button type="button" class="btn outlined block" onClick={() => nav.back()}>Xong</button>
@@ -124,14 +124,14 @@ export function RolePlay({ id }: { id: number }) {
         <Card class="q-prompt">
           <div class="label">{who === 'A' ? `${d.a} nói` : `Đến lượt bạn (${d.b.toLowerCase()}). Hãy nói to câu này:`}</div>
           {who === 'B' && <div class="title-l center">{vi}</div>}
-          {(who === 'A' || shown) && (
+          <Fold open={who === 'A' || shown} class="col center gap-s">{() => (
             <>
               <div class="sent-l" lang="zh-CN">{join(zh)}</div>
               <PinyinText pinyin={py} class="center block" />
               {who === 'A' && <div class="center muted">{vi}</div>}
               <button type="button" class="btn tonal sm" onClick={() => speak(join(zh))}><Volume2 size={18} /> Nghe</button>
             </>
-          )}
+          )}</Fold>
         </Card>
       </Step>
     </Page>

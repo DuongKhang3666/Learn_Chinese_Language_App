@@ -1,5 +1,10 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.pop
+import vn.hoctiengtrung.ui.components.rememberJust
+import vn.hoctiengtrung.ui.components.Tick
+import vn.hoctiengtrung.ui.components.Swap
+import vn.hoctiengtrung.ui.components.Segmented
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -32,9 +37,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -116,7 +118,7 @@ private val TOOLS = mapOf(
     "vc" to ToolInfo(
         "Viết câu", "Chọn cấp, cách viết rồi chọn một nhóm câu. App chấm từng câu và nhớ điểm cao nhất của từng bài.",
         listOf(
-            Mode("hint", "Dịch có gợi ý", "Có sẵn các từ của câu, chạm để ghép hoặc tự gõ."),
+            Mode("hint", "Dịch có gợi ý", "Có sẵn các từ của câu, chạm từng từ để ghép."),
             Mode("translate", "Dịch Việt → Trung", "Tự viết cả câu, chỉ được gợi ý một từ."),
             Mode("compose", "Đặt câu với từ", "Tự nghĩ một câu có dùng từ cho sẵn."),
         ),
@@ -207,7 +209,7 @@ fun SetHubScreen(nav: Nav, tool: String) {
         options = opts
         groups = level to list
     }
-    val flags by remember { repo.flags() }.collectAsState(initial = emptyMap())
+    val flags by remember { repo.flags() }.collectAsState(initial = null)
     val typo = MaterialTheme.typography
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Scaffold(topBar = { BackTopBar(info.title, onBack = { nav.back() }) }) { padding ->
@@ -223,7 +225,7 @@ fun SetHubScreen(nav: Nav, tool: String) {
                         FilterChip(selected = mode == m, onClick = { prefs.edit().putString("mode_$tool", m.id).apply(); mode = m }, label = { Text(m.name) })
                     }
                 }
-                Text(mode?.hint.orEmpty(), style = typo.bodySmall, color = muted)
+                Swap(info.modes.indexOf(mode), mode?.hint.orEmpty(), fade = true) { Text(it, style = typo.bodySmall, color = muted) }
             }
             SectionCard(padding = PaddingValues(vertical = 4.dp)) {
                 QuickRow(Icons.Filled.Shuffle, "Làm nhanh 10 câu", "Trộn mọi ${if (tool == "np") "bài ngữ pháp" else "chủ đề"} của ${levelName(level)}", MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primaryContainer) { nav.go(Routes.setRun(tool, level, "q", "mix", 1)) }
@@ -231,15 +233,12 @@ fun SetHubScreen(nav: Nav, tool: String) {
                 QuickRow(Icons.Filled.History, when (tool) { "np" -> "Ngữ pháp đã học"; "tv" -> "Từ đã học"; else -> "Câu của từ đã học" }, if (tool == "np") "Câu của những bài đã xong trên lộ trình" else "Lấy từ những từ có trong ôn tập", MaterialTheme.colorScheme.tertiary, MaterialTheme.colorScheme.tertiaryContainer) { nav.go(Routes.setRun(tool, 0, "q", "learned", 1)) }
             }
             SectionTitle("Bài theo nhóm, ${levelName(level)}")
-            if (options.size > 1) SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                options.forEachIndexed { i, o ->
-                    SegmentedButton(selected = by == o, onClick = { wantBy = o }, shape = SegmentedButtonDefaults.itemShape(i, options.size)) { Text(o.label, maxLines = 1) }
-                }
-            }
-            groups?.let { (lv, gs) ->
+            if (options.size > 1) Segmented(options.map { it.label }, options.indexOf(by)) { wantBy = options[it] }
+            val done = flags
+            if (done != null) groups?.let { got -> Swap(got.first * 10 + (got.second.firstOrNull()?.by?.ordinal ?: 0), got) { (lv, gs) ->
                 SectionCard(padding = PaddingValues(vertical = 4.dp)) {
                     gs.forEachIndexed { i, g ->
-                        val passed = g.sets.indices.count { (flags[setFlagKey(tool, lv, g.by, g.key, it + 1)] ?: -1) >= PASS }
+                        val passed = g.sets.indices.count { (done[setFlagKey(tool, lv, g.by, g.key, it + 1)] ?: -1) >= PASS }
                         if (i > 0) HorizontalDivider()
                         ClickableRow({ nav.go(Routes.sets(tool, lv, g.by.name, g.key)) }) {
                             GroupMark(g.by, g.key)
@@ -248,11 +247,12 @@ fun SetHubScreen(nav: Nav, tool: String) {
                                 Text(if (passed > 0) "Đạt $passed/${g.sets.size} bài" else "${g.sets.size} bài", style = typo.bodySmall, color = muted)
                                 if (passed > 0) LinearProgressIndicator({ passed.toFloat() / g.sets.size }, Modifier.fillMaxWidth().padding(top = 6.dp))
                             }
-                            if (passed == g.sets.size) Icon(Icons.Filled.Check, contentDescription = "Đã đạt hết", tint = extraColors.ok) else Arrow()
+                            Tick("$tool$lv${g.by}${g.key}", passed == g.sets.size, "Đã đạt hết")
+                            if (passed < g.sets.size) Arrow()
                         }
                     }
                 }
-            }
+            } }
         }
     }
 }
@@ -309,7 +309,7 @@ fun SetListScreen(nav: Nav, tool: String, level: Int, by: String, key: String) {
                     }
                 }
             }
-            itemsIndexed(scores) { i, s -> SetTile(i + 1, "${g.sets[i].size} ${unitOf(tool)}", s, i + 1 == next) { nav.go(Routes.setRun(tool, level, by, key, i + 1)) } }
+            itemsIndexed(scores) { i, s -> SetTile(setFlagKey(tool, level, setBy, key, i + 1), i + 1, "${g.sets[i].size} ${unitOf(tool)}", s, i + 1 == next) { nav.go(Routes.setRun(tool, level, by, key, i + 1)) } }
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text("Từ $PASS% là đạt. Các bài đầu gặp trước trên lộ trình.", style = typo.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -318,12 +318,13 @@ fun SetListScreen(nav: Nav, tool: String, level: Int, by: String, key: String) {
 }
 
 @Composable
-private fun SetTile(no: Int, count: String, score: Int, next: Boolean, onClick: () -> Unit) {
+private fun SetTile(id: String, no: Int, count: String, score: Int, next: Boolean, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val x = extraColors
     val done = score >= PASS
+    val just = rememberJust(id, done)
     Surface(
-        Modifier.clearAndSetSemantics { contentDescription = "Bài $no, $count" + if (score < 0) ", chưa làm" else ", cao nhất $score%" + if (done) ", đã đạt" else "" },
+        Modifier.pop(just, from = 1f).clearAndSetSemantics { contentDescription = "Bài $no, $count" + if (score < 0) ", chưa làm" else ", cao nhất $score%" + if (done) ", đã đạt" else "" },
         RoundedCornerShape(14.dp),
         color = if (done) x.okContainer else if (next) cs.primaryContainer else cs.surfaceContainerLowest,
         contentColor = if (done) x.onOkContainer else if (next) cs.onPrimaryContainer else cs.onSurface,
@@ -334,7 +335,7 @@ private fun SetTile(no: Int, count: String, score: Int, next: Boolean, onClick: 
                 Text("$no", style = MaterialTheme.typography.titleMedium)
                 Text(if (score < 0) count else "$score%", style = MaterialTheme.typography.labelSmall)
             }
-            if (done) Icon(Icons.Filled.Check, contentDescription = null, tint = x.ok, modifier = Modifier.align(Alignment.TopEnd).padding(5.dp).size(14.dp))
+            if (done) Icon(Icons.Filled.Check, contentDescription = null, tint = x.ok, modifier = Modifier.align(Alignment.TopEnd).padding(5.dp).size(14.dp).pop(just))
         }
     }
 }

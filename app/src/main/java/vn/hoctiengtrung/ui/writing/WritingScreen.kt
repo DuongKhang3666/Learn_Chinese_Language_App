@@ -1,5 +1,8 @@
 package vn.hoctiengtrung.ui.writing
 
+import vn.hoctiengtrung.ui.components.AnswerMark
+import vn.hoctiengtrung.ui.components.answerMotion
+import vn.hoctiengtrung.ui.components.Segmented
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import vn.hoctiengtrung.ui.components.rowMotion
 import vn.hoctiengtrung.ui.components.Chevron
@@ -37,9 +40,6 @@ import androidx.compose.material3.MaterialTheme
 import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -447,17 +447,9 @@ private fun CharPractice(ch: CharEntity, practicedAt: Long?) {
         }
     }
 
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-        listOf("Xem thứ tự nét", "Tự viết").forEachIndexed { i, label ->
-            SegmentedButton(
-                selected = mode == i,
-                onClick = { mode = i; resetKey++; playKey++ },
-                shape = SegmentedButtonDefaults.itemShape(i, 2),
-            ) { Text(label) }
-        }
-    }
+    Segmented(listOf("Xem thứ tự nét", "Tự viết"), mode) { mode = it; resetKey++; playKey++ }
 
-    SectionCard(container = cs.surfaceContainerLowest) {
+    SectionCard(Modifier.answerMotion(if (mode == 1 && finished) AnswerMark.CORRECT else AnswerMark.NONE), container = cs.surfaceContainerLowest) {
         if (mode == 0) {
             StrokeAnimation(data, playKey, inkColor = cs.onSurface, outlineColor = cs.outlineVariant.copy(alpha = 0.5f), gridColor = cs.primary.copy(alpha = 0.25f))
         } else {

@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'preact/hooks'
-import { Check } from 'lucide-preact'
 import { content } from '../data/content'
 import * as R from '../data/repo'
 import { speak } from '../data/tts'
@@ -8,7 +7,8 @@ import { Card, ExampleRow, Page, Progress, TtsWarning } from '../ui/components'
 import { AnswerSheet, answerFeedback, Celebrate } from '../ui/feedback'
 import { FoldGroups } from '../ui/groups'
 import { LevelChips, useLevel } from '../ui/level'
-import { Step } from '../ui/motion'
+import { Step, Swap, Tick } from '../ui/motion'
+import { WordTiles } from '../ui/tiles'
 import { nav } from '../ui/router'
 
 interface GrammarExample { zh: string; tokens: string[]; pinyin: string; vi: string }
@@ -125,16 +125,7 @@ function OrderingPractice({ title, onBack, examples, onDone }: { title: string; 
       <h2 class="title-m">Sắp xếp thành câu đúng</h2>
       <Step key={index}>
       <Card><div class="title-m">{ex.vi}</div></Card>
-      <div class="answer-box" aria-label="Câu đang ghép">
-        {chosen.map((i) => (
-          <button type="button" key={i} class="token outlined" lang="zh-CN" onClick={() => checked === null && setChosen(chosen.filter((x) => x !== i))}>{ex.tokens[i]}</button>
-        ))}
-      </div>
-      <div class="token-pool">
-        {pool.filter((i) => !chosen.includes(i)).map((i) => (
-          <button type="button" key={i} class="token filled" lang="zh-CN" onClick={() => { if (checked === null) { setChosen([...chosen, i]); speak(ex.tokens[i]) } }}>{ex.tokens[i]}</button>
-        ))}
-      </div>
+      <WordTiles tokens={ex.tokens} bank={pool} picked={chosen} onPicked={setChosen} onPick={(i) => speak(ex.tokens[i])} disabled={checked !== null} />
       </Step>
     </Page>
   )
@@ -167,15 +158,15 @@ export function GrammarList() {
         <Progress value={done / rows.length} />
         {next && <button type="button" class="btn filled block" onClick={() => nav.go(`/grammar/${next.id}`)}>Học tiếp: {next.title}</button>}
       </Card>
-      <FoldGroups store="grammar" level={level} open={groups.find(([, g]) => next && g.rows.includes(next))?.[0].toString()} groups={groups.map(([no, g]) => ({
+      <Swap on={level}><FoldGroups store="grammar" level={level} open={groups.find(([, g]) => next && g.rows.includes(next))?.[0].toString()} groups={groups.map(([no, g]) => ({
         key: String(no), title: g.title, mark: <span class="icon-circle">{no}</span>, total: g.rows.length, done: g.rows.filter(isDone).length,
         body: () => g.rows.map((r) => (
           <button type="button" class="list-row" key={r.id} onClick={() => nav.go(`/grammar/${r.id}`)}>
             <span class="grow"><span class="title-m block">{r.title}</span><span class="small muted block">{r.pattern}</span></span>
-            {isDone(r) && <Check size={20} class="ok-text" aria-label="Đã học" />}
+            <Tick id={`g:${r.id}`} done={isDone(r)} label="Đã học" />
           </button>
         )),
-      }))} />
+      }))} /></Swap>
     </Page>
   )
 }

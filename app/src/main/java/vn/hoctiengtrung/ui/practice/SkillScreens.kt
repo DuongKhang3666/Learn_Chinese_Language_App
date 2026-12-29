@@ -1,10 +1,10 @@
 package vn.hoctiengtrung.ui.practice
 
+import vn.hoctiengtrung.ui.components.WordTiles
 import vn.hoctiengtrung.ui.components.Reveal
 import vn.hoctiengtrung.ui.components.PhaseContent
 import vn.hoctiengtrung.ui.components.StepContent
 import vn.hoctiengtrung.ui.components.StudyBar
-import vn.hoctiengtrung.ui.components.WordToken
 import vn.hoctiengtrung.ui.components.held
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
@@ -23,6 +23,7 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -208,6 +209,11 @@ class RowsVM(private val run: SetRun, private val first: Boolean) : ViewModel() 
     var index by mutableIntStateOf(0); private set
     private val scores = mutableStateMapOf<Int, Int>()
 
+    /** Viết câu có gợi ý: thứ tự các từ đã chạm. Để ở đây cùng [hints] để xoay máy không lệch nhau. */
+    var picked by mutableStateOf<List<Int>>(emptyList())
+    private val shuffled = mutableMapOf<String, List<String>>()
+    fun hints(r: SentenceRow) = shuffled.getOrPut(r.zh) { r.seg.split(' ').filter { it.isNotBlank() && !isPunct(it) }.shuffled() }
+
     val percent: Int? get() = if (scores.isEmpty()) null else Math.round(scores.values.sum() / rows.size.toFloat())
 
     init { start() }
@@ -216,7 +222,7 @@ class RowsVM(private val run: SetRun, private val first: Boolean) : ViewModel() 
         viewModelScope.launch {
             loading = true
             rows = run.rows()
-            index = 0; scores.clear()
+            index = 0; scores.clear(); shuffled.clear(); picked = emptyList()
             loading = false
         }
     }
@@ -356,7 +362,7 @@ private class Checked(val row: SentenceRow, val input: String, val result: Pair<
     val longEnough = input.count(::isHan) >= row.word.length + 3
 }
 
-/** run.mode: hint = có sẵn các từ, translate = tự dịch, compose = đặt câu với từ. */
+/** run.mode: hint = ghép từ các từ có sẵn (mỗi từ dùng một lần), translate = tự dịch, compose = đặt câu với từ. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WritingRunScreen(nav: Nav, run: SetRun) {
@@ -365,13 +371,14 @@ fun WritingRunScreen(nav: Nav, run: SetRun) {
     val scope = rememberCoroutineScope()
     val vm: RowsVM = viewModel(key = "rows:${run.store}") { RowsVM(run, first = true) }
     val compose = run.mode == "compose"
-    var input by rememberSaveable { mutableStateOf("") }
+    var typed by rememberSaveable { mutableStateOf("") }
     var checked by remember { mutableStateOf<Checked?>(null) }
     val row = vm.rows.getOrNull(vm.index)
+    val input = if (run.mode == "hint") row?.let { r -> vm.picked.joinToString("") { vm.hints(r)[it] } }.orEmpty() else typed
     val typo = MaterialTheme.typography
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
 
-    fun reset() { input = ""; checked = null }
+    fun reset() { typed = ""; vm.picked = emptyList(); checked = null }
     fun check(r: SentenceRow) {
         if (compose) scope.launch {
             val samples = repo.wordBySimplified(r.word)?.let { repo.examples(it.id) }.orEmpty().take(3).map { "${it.zh} — ${it.translation}" }
@@ -394,7 +401,6 @@ fun WritingRunScreen(nav: Nav, run: SetRun) {
     }) { r ->
         // Câu đang trượt đi giữ nguyên bài đã viết, không bị xoá trắng giữa chừng.
         val live = r == row
-        val text = held(live, input)
         val done = held(live, checked)
         SectionCard {
             if (!compose) {
@@ -408,20 +414,24 @@ fun WritingRunScreen(nav: Nav, run: SetRun) {
                 Text(r.wordMeaning.split(';').take(2).joinToString("; "), style = typo.bodyMedium)
             }
         }
-        OutlinedTextField(
-            value = text, onValueChange = { input = it }, enabled = done == null, label = { Text("Câu tiếng Trung của bạn") },
-            modifier = Modifier.fillMaxWidth(), minLines = 2, textStyle = typo.headlineSmall,
-        )
         if (run.mode == "hint") {
-            val hints = remember(r) { r.seg.split(' ').filter { it.isNotBlank() && !isPunct(it) }.shuffled() }
-            Reveal(if (done == null) hints else null) { ts ->
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ts.forEach { t -> WordToken(t, { input += t }) }
-                    }
-                    TextButton(onClick = { input = "" }, enabled = text.isNotEmpty()) { Text("Xoá hết") }
+            val hints = remember(r) { vm.hints(r) }
+            val picked = held(live, vm.picked)
+            WordTiles(
+                hints, picked, { if (live) vm.picked = it }, enabled = live && done == null, showBank = done == null,
+                hint = "Chạm hoặc kéo từ vào đây. Chạm lại hoặc kéo ra để bỏ.",
+            )
+            Reveal(if (done == null) hints else null) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    TextButton(onClick = { if (live) vm.picked = emptyList() }, enabled = picked.isNotEmpty()) { Text("Xoá hết") }
                 }
             }
+        } else {
+            val text = held(live, typed)
+            OutlinedTextField(
+                value = text, onValueChange = { typed = it }, enabled = done == null, label = { Text("Câu tiếng Trung của bạn") },
+                modifier = Modifier.fillMaxWidth(), minLines = 2, textStyle = typo.headlineSmall,
+            )
         }
         Reveal(done) { c ->
             SectionCard {

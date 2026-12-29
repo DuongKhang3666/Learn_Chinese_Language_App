@@ -20,7 +20,7 @@ App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề c�
 
 Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng. Ảnh trong trang này chụp từ bản web với tiến độ học mẫu; bản Android có cùng giao diện.
 
-**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-25) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
+**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-251) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
 
 ## Nội dung
 
@@ -139,7 +139,7 @@ Chọn cấp HSK rồi làm lần lượt từng bài. App nhớ điểm cao nh�
 Chọn cấp HSK, rồi chọn nhóm câu theo chủ đề, chặng hoặc từ loại. Mỗi nhóm chia thành các bài khoảng 10 câu, app nhớ điểm cao nhất và chỉ ra bài nên làm tiếp.
 
 - **Luyện câu**: sắp xếp câu, điền từ, đọc hiểu, nghe hiểu, nghe từ, hoặc trộn các dạng.
-- **Viết câu**: dịch có gợi ý (chạm các từ để ghép), tự dịch Việt → Trung, hoặc đặt câu với từ cho trước.
+- **Viết câu**: dịch có gợi ý (chạm hoặc kéo từng từ vào ô để ghép câu, kéo để đổi chỗ), tự dịch Việt → Trung, hoặc đặt câu với từ cho trước.
 - **Luyện nói**: nghe câu mẫu rồi đọc to, app chấm từng chữ và cả thanh điệu.
 - **Luyện viết chữ**: xem thứ tự nét rồi tự viết. Chữ tìm được theo bài HSK, theo số nét, hoặc theo bảng 1.200 chữ đề cương yêu cầu viết tay.
 
@@ -207,7 +207,14 @@ Hai bản dùng chung nội dung, thuật toán ôn tập và file sao lưu.
 | Rung khi trả lời | Có | Tuỳ trình duyệt, iPhone không có |
 | Tiến độ lưu ở | Bộ nhớ của app | Bộ nhớ của trình duyệt, nên sao lưu thường xuyên |
 
-## Có gì mới ở bản 2.5
+## Có gì mới ở bản 2.5.1
+
+- **Kéo thả từ để ghép câu**: chạm thì từ bay vào ô, kéo thì đặt được vào giữa câu, đổi chỗ hoặc kéo ra ngoài. Có ở Viết câu, Nghe chép, sắp xếp câu và bài tập ngữ pháp.
+- **Nghe cả bài có tô sáng câu đang đọc**, ở Bài đọc và Tình huống giao tiếp.
+- **Thấy ngay mình vừa tiến thêm**: số trên Trang chủ chạy từ số cũ lên số mới, bài vừa xong có dấu nảy lên.
+- **Chuyển cảnh êm hơn** khi đổi cấp HSK, đổi cách chia nhóm, hiện đáp án, bật tắt pinyin và bản dịch.
+
+Các mục thêm từ bản 2.5:
 
 - **Mọi mục luyện tập chia theo cấp HSK**: luyện câu, viết câu, nghe chép, luyện nói có bài cố định theo chủ đề, chặng, từ loại và nhớ điểm từng bài. Bài đọc xếp theo cấp và thể loại.
 - **Nhiều bài tập hơn**: trắc nghiệm phủ mọi từ của từng cấp (1.091 bài), thêm mục Bài tập ngữ pháp (262 bài) và Nghe đoạn văn (341 bài).

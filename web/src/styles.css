@@ -271,9 +271,9 @@ svg { flex-shrink: 0; }
   transition: transform var(--fast) var(--out), box-shadow var(--fast) var(--out), background var(--fast);
   text-decoration: none; touch-action: manipulation;
 }
-.btn.filled, .btn.tonal, .btn.outlined, .option, .rating, .order-tok, .token { --edge: var(--outline-v); box-shadow: 0 4px 0 var(--edge); margin-bottom: 4px; }
+.btn.filled, .btn.tonal, .btn.outlined, .option, .rating, .order-tok { --edge: var(--outline-v); box-shadow: 0 4px 0 var(--edge); margin-bottom: 4px; }
 .btn.filled:active:not(:disabled), .btn.tonal:active:not(:disabled), .btn.outlined:active:not(:disabled),
-.option:active:not(:disabled), .rating:active, .order-tok:active:not(:disabled), .token:active { transform: translateY(4px); box-shadow: 0 0 0 var(--edge); }
+.option:active:not(:disabled), .rating:active, .order-tok:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--edge); }
 .btn.filled { background: var(--primary); color: var(--on-primary); --edge: var(--primary-edge); }
 .btn.tonal { background: var(--primary-c); color: var(--on-primary-c); --edge: color-mix(in srgb, var(--primary) 28%, var(--primary-c)); }
 .btn.outlined { background: var(--card); border: 1.5px solid var(--outline-v); color: var(--primary); }
@@ -333,12 +333,20 @@ svg { flex-shrink: 0; }
   font-size: 11.5px; font-weight: 600; white-space: nowrap; vertical-align: middle;
 }
 
-.segmented { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface-high); }
+.segmented { position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface-high); }
 .segmented button {
-  flex: 1; min-height: 40px; padding: 0 8px; border-radius: 11px;
-  border: 0; background: none; font-size: 14px; font-weight: 500; transition: background var(--mid), color var(--mid);
+  position: relative; flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 8px; border-radius: 11px;
+  border: 0; background: none; font-size: 14px; font-weight: 500; transition: color var(--mid);
 }
-.segmented button.on { background: var(--card); color: var(--primary); font-weight: 600; box-shadow: 0 1px 3px rgb(20 35 80 / .15); }
+.segmented button.on { color: var(--primary); font-weight: 600; }
+/* Ô nền trượt sang lựa chọn mới; --at = -1: chưa chọn gì. */
+.segmented::before {
+  content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px;
+  width: calc((100% - 4px * (var(--n) + 1)) / var(--n)); border-radius: 11px;
+  background: var(--card); box-shadow: 0 1px 3px rgb(20 35 80 / .15);
+  transform: translateX(calc(max(var(--at), 0) * (100% + 4px))); opacity: calc(var(--at) + 1);
+  transition: transform var(--slow) var(--out), opacity var(--mid);
+}
 
 .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
 .tabs::-webkit-scrollbar { display: none; }
@@ -647,14 +655,6 @@ button.list-row:active { background: var(--surface-high); }
   background: var(--tertiary-c); color: var(--on-tertiary-c);
   font-family: var(--cjk); font-size: 19px; font-weight: 600; text-align: center;
 }
-.answer-box {
-  display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start;
-  min-height: 72px; padding: 12px;
-  border: 2px dashed var(--grid-line); border-radius: 16px; background: var(--surface-low);
-}
-.token-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.token { min-height: 46px; padding: 0 14px; border-radius: 12px; font-size: 20px; border: 1.5px solid var(--outline-v); background: var(--card); touch-action: manipulation; transition: transform var(--fast) var(--out), box-shadow var(--fast) var(--out); animation: grow-in var(--mid) var(--spring); }
-.token.outlined { background: var(--primary-c); border-color: var(--primary); }
 
 /* ------------------------------------------------------------------ bài đọc */
 
@@ -734,6 +734,10 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 @keyframes from-left { from { opacity: 0; transform: translateX(-28px); } }
 @keyframes flip-in { from { opacity: .3; transform: rotateY(-80deg); } }
 @keyframes deal { from { opacity: 0; transform: translateY(14px) scale(.95); } }
+@keyframes swap-next { from { opacity: 0; transform: translateX(20px); } }
+@keyframes swap-back { from { opacity: 0; transform: translateX(-20px); } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(14px) scale(.7); } }
+@keyframes tick { from { transform: scale(0) rotate(-30deg); } }
 @keyframes grow-in { from { opacity: 0; transform: scale(.86); } }
 @keyframes sheet-up { from { transform: translateY(100%); } }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 16px); } }
@@ -770,6 +774,26 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 .ghost.ghost.leave-fade, .ghost.ghost.leave-toast { animation: leave-fade var(--fast) ease-in forwards; }
 .ghost *, .ghost *::before, .ghost *::after { animation: none !important; }
 .slide-in { animation: from-right var(--slow) var(--out); }
+/* Danh sách đổi theo cấp, cách chia nhóm (Swap). */
+.swap-next { animation: swap-next var(--slow) var(--out); }
+.swap-back { animation: swap-back var(--slow) var(--out); }
+.phase-in { animation: phase-in var(--slow) var(--out); }
+/* Từ đúng rơi vào chỗ trống. */
+.cloze { display: inline-block; color: var(--primary); border-bottom: 2px solid currentColor; line-height: 1.2; animation: drop-in var(--slow) var(--spring); }
+/* Vừa xong kể từ lần thấy trước: nảy lên một lần, đợi trang vào xong. */
+.ok-text.just, .set-tile.just .tile-check, .week .just i svg { animation: tick .42s 260ms var(--spring) backwards; }
+.set-tile.just, .week .just i { animation: right .42s 260ms var(--out); }
+.board.finished { animation: right .3s var(--out); }
+.wtoken.bad { animation: right .3s var(--out); }
+.wtoken.missed { animation: shake .35s ease-out; }
+/* Câu đang được đọc trong bài. */
+.reading-para { margin: -6px -8px; padding: 6px 8px; border-radius: 12px; }
+.reading-para, .bubble { transition: background var(--mid), box-shadow var(--mid), transform var(--fast) var(--out); }
+.reading-para.spoken { background: var(--primary-c); }
+.bubble.spoken { box-shadow: 0 0 0 2px var(--primary); }
+.q-prompt > .fold { align-self: stretch; }
+.q-prompt > .fold.opening { animation: unfold var(--slow) var(--out), gap-in-s var(--slow) var(--out); }
+@keyframes gap-in-s { from { margin-top: -10px; } }
 .slide-back { animation: from-left var(--slow) var(--out); }
 .review-card.front { animation: deal var(--slow) var(--out); }
 .review-card.front.undone { animation: from-left var(--slow) var(--out); }
@@ -813,17 +837,25 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 .link { background: none; border: 0; padding: 0; color: inherit; text-align: left; cursor: pointer; }
 .sent-l { font-size: 26px; line-height: 1.5; text-align: center; margin-top: 8px; }
 .option.picked { border-color: var(--primary); }
-.order-answer {
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 76px; margin: 16px 0;
-  padding: 12px; border-radius: 16px; border: 2px dashed var(--grid-line); background: var(--surface-low);
-}
-.order-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+.tiles { position: relative; margin: 4px 0; }
+.tiles.ready { transition: height var(--slow) var(--out); }
+.tiles-tray { position: absolute; inset: 0 0 auto; border-radius: 16px; border: 2px dashed var(--grid-line); background: var(--surface-low); }
+.tiles-hint { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px 14px; text-align: center; transition: opacity var(--mid); }
+.tiles-tail { position: absolute; left: -2px; top: -2px; display: grid; place-items: center; transition: opacity var(--mid); }
+.tiles-slot { position: absolute; border: 1.5px dashed var(--outline-v); border-radius: 12px; transition: opacity var(--mid); }
+.tiles .off { opacity: 0; pointer-events: none; }
+/* Kéo dọc trên ô chữ là kéo ô, không phải cuộn trang. */
+.tile { position: absolute; left: 0; top: 0; z-index: 1; display: flex; max-width: calc(100% - 28px); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; will-change: transform; }
+.tiles.ready .tile { transition: transform var(--slow) var(--out), opacity var(--mid); }
+.tile.top { z-index: 2; }
+.tiles .tile.drag { z-index: 3; transition: none; }
 .order-tok {
-  font-size: 22px; padding: 6px 14px; border-radius: 12px; border: 1.5px solid var(--outline-v); touch-action: manipulation;
-  background: var(--card); color: inherit; cursor: pointer; transition: transform var(--fast) var(--out), box-shadow var(--fast) var(--out);
+  font-size: 22px; padding: 6px 14px; border-radius: 12px; border: 1.5px solid var(--outline-v); touch-action: none;
+  background: var(--card); color: inherit; cursor: pointer;
+  transition: transform var(--fast) var(--out), box-shadow var(--fast) var(--out), background var(--mid), border-color var(--mid);
 }
-.order-answer .order-tok { background: var(--primary-c); border-color: var(--primary); --edge: color-mix(in srgb, var(--primary) 40%, var(--primary-c)); animation: grow-in var(--mid) var(--spring); }
-.order-tok.used { background: transparent; box-shadow: none; color: transparent; border-style: dashed; }
+.tile.placed .order-tok { background: var(--primary-c); border-color: var(--primary); --edge: color-mix(in srgb, var(--primary) 40%, var(--primary-c)); }
+.tile.drag .order-tok, .tile.drag .order-tok:active:not(:disabled) { transform: scale(1.07); box-shadow: 0 4px 0 var(--edge), 0 12px 22px rgb(10 20 51 / .22); cursor: grabbing; }
 .exam-level { display: flex; align-items: center; gap: 8px; }
 .exam-level.on { outline: 2px solid var(--primary); }
 .exam-head { display: flex; justify-content: space-between; align-items: center; }
@@ -957,7 +989,7 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 }
 .wtoken:active:not(:disabled) { background: var(--primary-c); }
 .wtoken:disabled { color: inherit; opacity: 1; }
-.wtoken.bad { background: var(--error-c); color: var(--on-error-c); border-color: var(--error); text-decoration: line-through; }
+.wtoken.bad { background: var(--error-c); color: var(--on-error-c); border-color: var(--error); box-shadow: 0 0 0 1px var(--error); font-weight: 600; }
 .wtoken.missed { border-style: dashed; border-color: var(--outline); }
 
 /* hội thoại, thi nói */

@@ -6,6 +6,8 @@ import * as R from '../data/repo'
 import { settings, updateSettings } from '../data/settings'
 import { flags, persistent, userVersion } from '../data/user'
 import { Card, Progress, Ring, Slider, toast, TtsWarning, Zi } from '../ui/components'
+import { CountUp } from '../ui/feedback'
+import { useJust, useSeen } from '../ui/motion'
 import { nav } from '../ui/router'
 import { xpInfo } from '../data/xp'
 
@@ -207,9 +209,18 @@ function NextCard({ next, rest, newToday, pinyinDone, due }: { next: R.PathItem;
   return <Hero label={where} title={next.title || (next.kind === 'vocab' ? `Bài ${next.lesson}` : '')} sub={sub} ch={sampleChar(next)} action={rest ? 'Học thêm' : 'Học tiếp'} onAction={open} />
 }
 
+function Day({ name, hit, now }: { name: string; hit: boolean; now: boolean }) {
+  const just = useJust(`day${R.today()}${name}`, hit)
+  return <span class={`${hit ? 'hit' : ''} ${now ? 'now' : ''} ${just ? 'just' : ''}`}><i>{hit && <Check size={16} strokeWidth={3.5} />}</i>{name}</span>
+}
+
 /** Hôm nay: vòng từ mới, số từ cần ôn, bảy ngày gần nhất và cấp độ. */
 function TodayCard({ newToday, goal, due }: { newToday: number; goal: number; due: number }) {
   const x = xpInfo()
+  // Vừa học xong quay lại: vòng và số chạy từ lần xem trước tới số mới.
+  const learned = useSeen('home.new', newToday)
+  const waiting = useSeen('home.due', due)
+  const xp = useSeen('home.xp', x.into / x.size)
   const counts = R.dayCounts(7)
   const days = Array.from({ length: 7 }, (_, i) => {
     const d = new Date()
@@ -218,21 +229,21 @@ function TodayCard({ newToday, goal, due }: { newToday: number; goal: number; du
   })
   return (
     <Card class="today">
-      <Ring value={newToday / goal} size={92} width={10} color={newToday >= goal ? 'var(--secondary)' : undefined}>
-        <span class={`today-num ${`${newToday}/${goal}`.length > 4 ? 'long' : ''}`}>{newToday}/{goal}</span><br /><span class="tiny">từ mới</span>
+      <Ring value={learned / goal} size={92} width={10} color={learned >= goal ? 'var(--secondary)' : undefined}>
+        <span class={`today-num ${`${newToday}/${goal}`.length > 4 ? 'long' : ''}`}><CountUp value={learned} from={learned} />/{goal}</span><br /><span class="tiny">từ mới</span>
       </Ring>
       <div class="column gap">
-        <div><span class="today-num">{due}</span> <span class="muted">từ cần ôn</span></div>
+        <div><span class="today-num"><CountUp value={waiting} from={waiting} /></span> <span class="muted">từ cần ôn</span></div>
         {due > 0
           ? <button type="button" class="btn tonal block" onClick={() => nav.tab('/review')}>Ôn tập</button>
           : <div class="small muted">Chưa có từ nào đến hạn. Từ sắp quên sẽ hiện ở đây.</div>}
       </div>
       <button type="button" class="week" aria-label="Bảy ngày gần nhất, mở thống kê" onClick={() => nav.go('/stats')}>
-        {days.map((d) => <span key={d.name} class={`${d.hit ? 'hit' : ''} ${d.now ? 'now' : ''}`}><i>{d.hit && <Check size={16} strokeWidth={3.5} />}</i>{d.name}</span>)}
+        {days.map((d) => <Day key={d.name} {...d} />)}
       </button>
       <button type="button" class="xp" onClick={() => nav.go('/stats')}>
         <span class="row between small"><b>Cấp {x.level}</b><span class="muted">{x.today > 0 ? `+${x.today} XP hôm nay, còn` : 'còn'} {x.size - x.into} XP lên cấp {x.level + 1}</span></span>
-        <Progress value={x.into / x.size} />
+        <Progress value={xp} />
       </button>
     </Card>
   )

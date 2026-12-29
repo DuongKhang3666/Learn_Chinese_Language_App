@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -66,6 +67,22 @@ class Speaker(private val context: Context, loadAudio: suspend () -> List<AudioE
     @Volatile private var recordings: Map<String, AudioEntity> = emptyMap()
     private var humanVoice = true
     private var player: MediaPlayer? = null
+
+    /** Câu đang được đọc trong một bài hội thoại (thứ tự trong lines), -1 khi không đọc. */
+    private val _line = MutableStateFlow(-1)
+    val line: StateFlow<Int> = _line
+    @Volatile private var turn = 0
+    @Volatile private var lastLine = -1
+
+    /** Lượt đọc cả bài bị thay hoặc dừng: bỏ dấu câu đang đọc, báo hiệu tới muộn của lượt cũ không còn tác dụng. */
+    private fun endDialogue() { turn++; _line.value = -1 }
+
+    private val progress = object : UtteranceProgressListener() {
+        private fun lineOf(id: String?) = id?.removePrefix("dlg$turn-")?.takeIf { it != id }?.toIntOrNull()
+        override fun onStart(id: String?) { lineOf(id)?.let { _line.value = it } }
+        override fun onDone(id: String?) { if (lineOf(id) == lastLine) endDialogue() }
+        @Deprecated("Deprecated in Java") override fun onError(id: String?) = onDone(id)
+    }
     private val handler = Handler(Looper.getMainLooper())
 
     init {
@@ -121,6 +138,7 @@ class Speaker(private val context: Context, loadAudio: suspend () -> List<AudioE
             val pkg = t.defaultEngine
             t.engines.firstOrNull { it.name == pkg }?.label ?: pkg
         }.getOrDefault("")
+        t.setOnUtteranceProgressListener(progress)
         val result = t.setLanguage(Locale.SIMPLIFIED_CHINESE)
         _status.value = when (result) {
             TextToSpeech.LANG_MISSING_DATA -> Status.MISSING_DATA
@@ -169,6 +187,7 @@ class Speaker(private val context: Context, loadAudio: suspend () -> List<AudioE
     }
 
     fun speak(text: String, slow: Boolean = false) {
+        endDialogue()
         stopRecording(player)
         handler.removeCallbacksAndMessages(null)
         val row = if (humanVoice) recordings[text] else null
@@ -211,6 +230,7 @@ class Speaker(private val context: Context, loadAudio: suspend () -> List<AudioE
     val busy: Boolean get() = player != null || runCatching { tts?.isSpeaking == true }.getOrDefault(false)
 
     fun stop() {
+        endDialogue()
         handler.removeCallbacksAndMessages(null)
         stopRecording(player)
         tts?.stop()
@@ -229,6 +249,7 @@ class Speaker(private val context: Context, loadAudio: suspend () -> List<AudioE
      * (giọng khác nếu máy có nhiều giọng, nếu không thì đổi cao độ).
      */
     fun speakDialogue(lines: List<Pair<String, String>>) {
+        endDialogue()
         stopRecording(player)
         if (_status.value == Status.READY && lines.isNotEmpty()) retrying { dialogueTts(it, lines) }
     }
@@ -238,13 +259,14 @@ class Speaker(private val context: Context, loadAudio: suspend () -> List<AudioE
         val default = t.voice
         val order = lines.map { it.first }.distinct()
         t.setSpeechRate(rate)
+        lastLine = lines.lastIndex
         lines.forEachIndexed { i, (sp, text) ->
             val k = order.indexOf(sp).coerceAtLeast(0)
             // Đề thi ghi rõ 男 / 女: giữ một giọng, đổi cao độ để luôn phân biệt được nam nữ.
             val sex = when (sp) { "男" -> 0.7f; "女" -> 1.15f; else -> 0f }
             if (sex > 0f || sp.isEmpty()) default?.let { t.voice = it } else if (voices.size > 1) t.voice = voices[k % voices.size]
             t.setPitch(if (sex > 0f) sex else if (sp.isEmpty() || voices.size > 1) 1f else listOf(1f, 0.72f, 1.25f, 0.9f)[k % 4])
-            if (t.speak(text, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "dlg$i") != TextToSpeech.SUCCESS) return false
+            if (t.speak(text, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "dlg$turn-$i") != TextToSpeech.SUCCESS) return false
             t.playSilentUtterance(350, TextToSpeech.QUEUE_ADD, "gap$i")
         }
         t.setPitch(1f)

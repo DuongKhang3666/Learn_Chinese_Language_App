@@ -1,5 +1,9 @@
 package vn.hoctiengtrung.ui.home
 
+import kotlin.math.roundToInt
+import vn.hoctiengtrung.ui.components.pop
+import vn.hoctiengtrung.ui.components.rememberJust
+import vn.hoctiengtrung.ui.components.rememberSeen
 import androidx.compose.foundation.layout.systemBarsPadding
 import vn.hoctiengtrung.data.user.DayCount
 import androidx.compose.runtime.SideEffect
@@ -141,7 +145,7 @@ fun HomeScreen(nav: Nav) {
         val xp by remember { repo.xp() }.collectAsState(initial = Last.xp)
         val days by remember { repo.dayCounts(7) }.collectAsState(initial = Last.days)
         SideEffect { Last.xp = xp; Last.days = days }
-        TodayCard(nav, newToday, settings.newPerDay.coerceAtLeast(1), due, xp, days.filter { it.total > 0 }.map { it.day }.toSet())
+        TodayCard(nav, newToday, settings.newPerDay.coerceAtLeast(1), due, xp, days?.filter { it.total > 0 }?.map { it.day }?.toSet())
 
         TtsWarning()
 
@@ -184,7 +188,7 @@ private object Last {
     var flags: Map<String, Long> = emptyMap()
     var next: NextInfo? = null
     var xp: XpInfo? = null
-    var days: List<DayCount> = emptyList()
+    var days: List<DayCount>? = null
 }
 
 private suspend fun nextInfo(repo: Repository): NextInfo? = repo.nextItem()?.let { p ->
@@ -271,15 +275,18 @@ private fun HeroCard(
 
 /** Hôm nay: vòng từ mới, số từ cần ôn, bảy ngày gần nhất và cấp độ. [active] = những ngày có ôn tập. */
 @Composable
-private fun TodayCard(nav: Nav, newToday: Int, goal: Int, due: Int, xp: XpInfo?, active: Set<String>) {
+private fun TodayCard(nav: Nav, newToday: Int, goal: Int, due: Int, xp: XpInfo?, active: Set<String>?) {
     val cs = MaterialTheme.colorScheme
     val muted = cs.onSurfaceVariant
     val gold = extraColors.gold
+    // Vừa học xong quay lại: vòng và số chạy từ lần xem trước tới số mới.
+    val learned = rememberSeen("new", newToday.toFloat())
+    val waiting = rememberSeen("due", due.toFloat())
     SectionCard {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Ring(newToday.toFloat() / goal, size = 92.dp, width = 10.dp) {
+            Ring(learned / goal, size = 92.dp, width = 10.dp) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    val num = "$newToday/$goal"
+                    val num = "${learned.roundToInt()}/$goal"
                     // "12/10" trở lên dùng chữ nhỏ hơn để không chạm vòng.
                     Text(num, style = if (num.length > 4) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     Text("từ mới", style = MaterialTheme.typography.labelSmall, color = muted)
@@ -287,7 +294,7 @@ private fun TodayCard(nav: Nav, newToday: Int, goal: Int, due: Int, xp: XpInfo?,
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.Bottom) {
-                    Text("$due", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.alignByBaseline())
+                    Text("${waiting.roundToInt()}", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.alignByBaseline())
                     Text(" từ cần ôn", style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.alignByBaseline())
                 }
                 if (due > 0) FilledTonalButton(onClick = { nav.tab(Routes.REVIEW) }, modifier = Modifier.fillMaxWidth()) { Text("Ôn tập") }
@@ -300,13 +307,14 @@ private fun TodayCard(nav: Nav, newToday: Int, goal: Int, due: Int, xp: XpInfo?,
             val today = LocalDate.now()
             (6 downTo 0).forEach { back ->
                 val d = today.minusDays(back.toLong())
-                val hit = d.toString() in active
+                val hit = active != null && d.toString() in active
+                val just = rememberJust("day$d", hit, ready = active != null)
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Box(
-                        Modifier.size(34.dp).then(if (back == 0) Modifier.border(2.dp, gold, CircleShape) else Modifier).padding(3.dp)
+                        Modifier.pop(just, from = 1f).size(34.dp).then(if (back == 0) Modifier.border(2.dp, gold, CircleShape) else Modifier).padding(3.dp)
                             .background(if (hit) gold else cs.surfaceContainerHighest, CircleShape),
                         contentAlignment = Alignment.Center,
-                    ) { if (hit) Icon(Icons.Filled.Check, contentDescription = "Có học", tint = Color(0xFF3A2300), modifier = Modifier.size(18.dp)) }
+                    ) { if (hit) Icon(Icons.Filled.Check, contentDescription = "Có học", tint = Color(0xFF3A2300), modifier = Modifier.size(18.dp).pop(just)) }
                     Text(
                         if (d.dayOfWeek.value == 7) "CN" else "T${d.dayOfWeek.value + 1}", style = MaterialTheme.typography.labelSmall,
                         color = if (back == 0) cs.onSurface else muted, fontWeight = if (back == 0) FontWeight.Bold else null,
@@ -324,7 +332,8 @@ private fun TodayCard(nav: Nav, newToday: Int, goal: Int, due: Int, xp: XpInfo?,
                         style = MaterialTheme.typography.bodySmall, color = muted,
                     )
                 }
-                LinearProgressIndicator({ it.intoLevel.toFloat() / it.levelSize.coerceAtLeast(1) }, Modifier.fillMaxWidth().padding(top = 8.dp), color = gold, height = 8.dp)
+                val into = rememberSeen("xp", it.intoLevel.toFloat() / it.levelSize.coerceAtLeast(1))
+                LinearProgressIndicator({ into }, Modifier.fillMaxWidth().padding(top = 8.dp), color = gold, height = 8.dp)
             }
         }
     }

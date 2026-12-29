@@ -6,6 +6,7 @@ import * as R from '../data/repo'
 import { flags, setFlag, userVersion } from '../data/user'
 import { Card, EmptyState, LevelBadge, Page, PinyinText, Segmented, SpeakButton, Zi } from '../ui/components'
 import { LevelChips, useLevel } from '../ui/level'
+import { Fold, Swap } from '../ui/motion'
 import { nav, useKept } from '../ui/router'
 import { WordRow } from './Browse'
 import { Drill, Options } from './Drill'
@@ -136,9 +137,9 @@ export function Radicals() {
     <Page title="Bộ thủ" footer={<button type="button" class="btn filled block lg" onClick={() => nav.go(`/radical-quiz/${st.mode === 'level' ? `l${level}` : st.mode}`)}>Luyện 10 câu{st.mode === 'level' ? ` ${R.levelName(level)}` : ''}</button>}>
       <p class="muted">Bộ thủ là phần cho biết chữ nói về việc gì. Nhớ các bộ hay gặp thì đoán được nghĩa của nhiều chữ mới.</p>
       <Segmented value={st.mode} options={[{ id: 'level', label: 'Theo cấp' }, { id: 'common', label: 'Hay gặp' }, { id: 'strokes', label: 'Đủ 214 bộ' }]} onChange={(mode) => set({ mode })} />
-      {st.mode === 'level' && <LevelChips value={level} onChange={setLevel} />}
+      <Fold open={st.mode === 'level'}>{() => <LevelChips value={level} onChange={setLevel} />}</Fold>
       {known > 0 && <div class="small muted">Đã trả lời đúng {known}/214 bộ.</div>}
-      {groups.map(([name, rs]) => (
+      <Swap on={['level', 'common', 'strokes'].indexOf(st.mode) * 10 + (st.mode === 'level' ? level : 0)}>{groups.map(([name, rs]) => (
         <Card key={name}>
           <div class="title-s">{name}</div>
           <div class="char-grid radicals">
@@ -153,7 +154,7 @@ export function Radicals() {
             ))}
           </div>
         </Card>
-      ))}
+      ))}</Swap>
     </Page>
   )
 }

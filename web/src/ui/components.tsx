@@ -153,7 +153,7 @@ export function Chip({ selected, onClick, disabled, children }: { selected?: boo
 
 export function Segmented<T extends string | number>({ value, options, onChange }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <div class="segmented" role="radiogroup">
+    <div class="segmented" role="radiogroup" style={{ '--n': options.length, '--at': options.findIndex((o) => o.id === value) }}>
       {options.map((o) => (
         <button type="button" role="radio" aria-checked={o.id === value} class={o.id === value ? 'on' : ''} onClick={() => onChange(o.id)}>{o.label}</button>
       ))}

@@ -1,5 +1,8 @@
 package vn.hoctiengtrung.ui.dict
 
+import vn.hoctiengtrung.ui.components.Reveal
+import vn.hoctiengtrung.ui.components.swapMotion
+import vn.hoctiengtrung.ui.components.Segmented
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,9 +33,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -287,6 +287,7 @@ fun RadicalsScreen(nav: Nav) {
     var counts by remember { mutableStateOf<Map<Int, Int>>(emptyMap()) }
     /** level = theo cấp HSK, common = hay gặp, strokes = đủ 214 bộ. */
     var mode by rememberSaveable { mutableStateOf("level") }
+    val modes = listOf("level", "common", "strokes")
     val pick = rememberLevel()
     val level = pick.level
     var ofLevel by remember { mutableStateOf<Pair<Int, List<RadicalEntity>>?>(null) }
@@ -312,17 +313,15 @@ fun RadicalsScreen(nav: Nav) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("Bộ thủ là phần cho biết chữ nói về việc gì. Nhớ các bộ hay gặp thì đoán được nghĩa của nhiều chữ mới.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                        listOf("level" to "Theo cấp", "common" to "Hay gặp", "strokes" to "Đủ 214 bộ").forEachIndexed { i, (id, t) ->
-                            SegmentedButton(selected = mode == id, onClick = { mode = id }, shape = SegmentedButtonDefaults.itemShape(i, 3)) { Text(t, maxLines = 1) }
-                        }
+                    Column {
+                        Segmented(listOf("Theo cấp", "Hay gặp", "Đủ 214 bộ"), modes.indexOf(mode)) { mode = modes[it] }
+                        Reveal(level.takeIf { mode == "level" }) { l -> LevelChips(l, modifier = Modifier.padding(top = 12.dp)) { pick.pick(it) } }
                     }
-                    if (mode == "level") LevelChips(level) { pick.pick(it) }
                     if (known > 0) Text("Đã trả lời đúng $known/214 bộ.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             items(groups, key = { it.first }) { (name, rs) ->
-                SectionCard {
+                SectionCard(swapMotion()) {
                     Text(name, style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.size(8.dp))
                     Grid(rs, 4) { r, m ->

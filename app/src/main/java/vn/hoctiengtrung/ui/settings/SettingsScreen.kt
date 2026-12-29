@@ -1,5 +1,6 @@
 package vn.hoctiengtrung.ui.settings
 
+import vn.hoctiengtrung.ui.components.Segmented
 import vn.hoctiengtrung.ui.theme.extraColors
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.filled.Warning
@@ -26,9 +27,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import vn.hoctiengtrung.ui.components.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -179,15 +177,7 @@ fun SettingsScreen(nav: Nav) {
 
             SectionTitle("Giao diện")
             SectionCard {
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    listOf("Theo máy", "Sáng", "Tối").forEachIndexed { i, label ->
-                        SegmentedButton(
-                            selected = s.theme == i,
-                            onClick = { update { it.copy(theme = i) } },
-                            shape = SegmentedButtonDefaults.itemShape(i, 3),
-                        ) { Text(label) }
-                    }
-                }
+                Segmented(listOf("Theo máy", "Sáng", "Tối"), s.theme) { i -> update { it.copy(theme = i) } }
             }
 
             SectionTitle("Dữ liệu")

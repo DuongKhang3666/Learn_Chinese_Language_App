@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -80,11 +79,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import vn.hoctiengtrung.ui.theme.extraColors
 
@@ -349,38 +346,6 @@ fun StepContent(step: Int, modifier: Modifier = Modifier, content: @Composable (
         step, modifier.fillMaxSize(), label = "step",
         transitionSpec = { stepTransform(targetState > initialState) },
     ) { i -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) { content(i) } }
-}
-
-/** Mảnh từ trong bài sắp xếp câu. [used] = đã đưa lên câu, chỗ cũ để trống. */
-@Composable
-fun WordToken(text: String, onClick: () -> Unit, enabled: Boolean = true, placed: Boolean = false, used: Boolean = false) {
-    val cs = MaterialTheme.colorScheme
-    val line = if (placed) cs.primary else cs.outlineVariant
-    val grow = remember { Animatable(if (used) 1f else .86f) }
-    LaunchedEffect(used) { grow.animateTo(1f, tween(Motion.MID, easing = Motion.spring)) }
-    PressSurface(
-        onClick, Modifier.graphicsLayer { scaleX = grow.value; scaleY = grow.value }, enabled && !used, RoundedCornerShape(12.dp),
-        container = if (used) cs.background else if (placed) cs.primaryContainer else cs.surfaceContainerLowest,
-        contentColor = if (used) Color.Transparent else if (placed) cs.onPrimaryContainer else cs.onSurface,
-        edge = if (used) Color.Transparent else line, border = BorderStroke(1.5.dp, line), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp), minHeight = 44.dp,
-    ) { Text(text, fontSize = 21.sp, lineHeight = 28.sp, fontWeight = FontWeight.Normal) }
-}
-
-/** Khung nét đứt chứa câu đang ghép. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun TokenTray(content: @Composable () -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    val line = extraColors.grid
-    FlowRow(
-        Modifier.fillMaxWidth().heightIn(min = 76.dp).clip(RoundedCornerShape(16.dp)).background(cs.surfaceContainerLow).drawBehind {
-            drawRoundRect(
-                line, cornerRadius = androidx.compose.ui.geometry.CornerRadius(16.dp.toPx()),
-                style = Stroke(3.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 6.dp.toPx()))),
-            )
-        }.padding(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) { content() }
 }
 
 /** Số đếm tăng dần tới giá trị ở màn kết quả. */
