@@ -76,6 +76,8 @@ import vn.hoctiengtrung.data.groupRefs
 import vn.hoctiengtrung.data.setByOptions
 import vn.hoctiengtrung.data.setFlagKey
 import vn.hoctiengtrung.data.splitSets
+import vn.hoctiengtrung.data.toneGroupName
+import vn.hoctiengtrung.data.toneItem
 import vn.hoctiengtrung.reminder.levelName
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.Routes
@@ -101,13 +103,13 @@ import vn.hoctiengtrung.ui.dict.topicIcon
 import vn.hoctiengtrung.ui.quiz.VocabRunScreen
 import vn.hoctiengtrung.ui.theme.extraColors
 
-// Khung chung của Luyện câu, Viết câu, Nghe chép, Luyện nói, Trắc nghiệm từ, Bài tập ngữ pháp: cấp HSK → nhóm câu → từng bài.
+// Khung chung của Luyện câu, Viết câu, Nghe chép, Luyện nói, Luyện thanh điệu, Trắc nghiệm từ, Bài tập ngữ pháp: cấp HSK → nhóm câu → từng bài.
 // Bản web: screens/SentenceSets.tsx (giữ 1:1).
 
 private class Mode(val id: String, val name: String, val hint: String)
 private class ToolInfo(val title: String, val intro: String, val modes: List<Mode>)
 
-/** lc = Luyện câu, vc = Viết câu, nc = Nghe chép, ln = Luyện nói, tv = Trắc nghiệm từ vựng, np = Bài tập ngữ pháp. */
+/** lc = Luyện câu, vc = Viết câu, nc = Nghe chép, ln = Luyện nói, td = Luyện thanh điệu, tv = Trắc nghiệm từ vựng, np = Bài tập ngữ pháp. */
 private val TOOLS = mapOf(
     "lc" to ToolInfo(
         "Luyện câu", "Chọn cấp, dạng bài rồi chọn một nhóm câu. Mỗi bài khoảng 10 câu, app nhớ điểm cao nhất của từng bài.",
@@ -135,7 +137,8 @@ private val TOOLS = mapOf(
             Mode("type", "Gõ cả câu", "Gõ bằng bàn phím tiếng Trung của máy. Gõ dấu câu hay không đều được."),
         ),
     ),
-    "ln" to ToolInfo("Luyện nói", "Nghe câu mẫu, bấm micro và đọc to. App nhận giọng nói rồi chấm từng chữ và thanh điệu.", emptyList()),
+    "ln" to ToolInfo("Luyện nói", "Nghe câu mẫu, bấm micro và đọc to. App nhận giọng nói rồi chấm từng chữ, sau đó bạn có thể chấm riêng thanh điệu của từng từ.", emptyList()),
+    "td" to ToolInfo("Luyện thanh điệu", "Đọc to từng từ, app đo cao độ giọng bạn rồi vẽ cạnh đường mẫu. Đọc sai thanh nào là thấy ngay, không cần mạng.", emptyList()),
     "tv" to ToolInfo(
         "Trắc nghiệm", "Mọi từ của từng cấp, chia thành các bài khoảng 10 từ. App nhớ điểm cao nhất của từng bài.",
         listOf(
@@ -160,9 +163,14 @@ private val TOOLS = mapOf(
 
 /** Câu (hoặc từ) của một cấp theo từng mục, và các cách chia nhóm. */
 private suspend fun refsOf(repo: Repository, tool: String, level: Int) =
-    when (tool) { "tv" -> repo.wordRefs(level); "np" -> repo.grammarRefs(level); else -> repo.sentenceRefs(level) }
-private fun byOptions(tool: String, refs: List<SentenceRef>) = if (tool == "np") listOf(SetBy.U) else setByOptions(refs)
-private fun unitOf(tool: String) = if (tool == "tv") "từ" else "câu"
+    when (tool) { "tv" -> repo.wordRefs(level); "td" -> repo.toneRefs(level); "np" -> repo.grammarRefs(level); else -> repo.sentenceRefs(level) }
+private fun byOptions(tool: String, refs: List<SentenceRef>) = when (tool) {
+    "np" -> listOf(SetBy.U)
+    "td" -> listOf(SetBy.P) + setByOptions(refs).filter { it != SetBy.C }
+    else -> setByOptions(refs)
+}
+private fun isWords(tool: String) = tool == "tv" || tool == "td"
+private fun unitOf(tool: String) = if (isWords(tool)) "từ" else "câu"
 
 private fun modeOf(tool: String, saved: String?) = TOOLS.getValue(tool).modes.let { ms -> ms.firstOrNull { it.id == saved } ?: ms.firstOrNull() }
 
@@ -177,14 +185,16 @@ private suspend fun groupsOf(repo: Repository, tool: String, level: Int, by: Set
             SetBy.T -> topics[g.key]
             SetBy.U -> if (tool == "np" && level >= GRAMMAR_ROUNDS_FROM) "Vòng ${g.key}" else units[g.key]
             SetBy.C -> WORD_CLASSES.firstOrNull { it.code == g.key }?.label
+            SetBy.P -> toneGroupName(g.key)
         }
-        GroupInfo(by, g.key, name ?: g.key, splitSets(g.ids, if (tool == "tv") MAX_WORD_SETS else MAX_SETS))
+        GroupInfo(by, g.key, name ?: g.key, splitSets(g.ids, if (isWords(tool)) MAX_WORD_SETS else MAX_SETS))
     }
 }
 
 @Composable
 private fun GroupMark(by: SetBy, key: String) {
     if (by == SetBy.T) Pic(topicIcon(key.toInt()), 40.dp)
+    else if (by == SetBy.P) ToneIcon(key)
     else MarkBox(if (by == SetBy.U) key else WORD_CLASSES.firstOrNull { it.code == key }?.sample.orEmpty().substringBefore(' ').take(2))
 }
 
@@ -204,8 +214,8 @@ fun SetHubScreen(nav: Nav, tool: String) {
     val pick = rememberLevel()
     val level = pick.level
     var mode by remember { mutableStateOf(modeOf(tool, prefs.getString("mode_$tool", null))) }
-    var wantBy by rememberSaveable { mutableStateOf(SetBy.T) }
-    var options by remember { mutableStateOf(if (tool == "np") listOf(SetBy.U) else SetBy.entries.toList()) }
+    var wantBy by rememberSaveable { mutableStateOf(if (tool == "td") SetBy.P else SetBy.T) }
+    var options by remember { mutableStateOf(byOptions(tool, emptyList())) }
     val by = if (wantBy in options) wantBy else options.first()
     // Nhóm của lựa chọn trước còn hiện cho tới khi nhóm mới tính xong, danh sách không chớp trắng.
     var groups by remember { mutableStateOf<Pair<Int, List<GroupInfo>>?>(null) }
@@ -236,9 +246,9 @@ fun SetHubScreen(nav: Nav, tool: String) {
                 Swap(info.modes.indexOf(mode), mode?.hint.orEmpty(), fade = true) { Text(it, style = typo.bodySmall, color = muted) }
             }
             SectionCard(padding = PaddingValues(vertical = 4.dp)) {
-                QuickRow(Icons.Filled.Shuffle, "Làm nhanh 10 câu", "Trộn mọi ${if (tool == "np") "bài ngữ pháp" else "chủ đề"} của ${levelName(level)}", MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primaryContainer) { nav.go(Routes.setRun(tool, level, "q", "mix", 1)) }
+                QuickRow(Icons.Filled.Shuffle, "Làm nhanh 10 ${unitOf(tool)}", "Trộn mọi ${if (tool == "np") "bài ngữ pháp" else "chủ đề"} của ${levelName(level)}", MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primaryContainer) { nav.go(Routes.setRun(tool, level, "q", "mix", 1)) }
                 HorizontalDivider()
-                QuickRow(Icons.Filled.History, when (tool) { "np" -> "Ngữ pháp đã học"; "tv" -> "Từ đã học"; else -> "Câu của từ đã học" }, if (tool == "np") "Câu của những bài đã xong trên lộ trình" else "Lấy từ những từ có trong ôn tập", MaterialTheme.colorScheme.tertiary, MaterialTheme.colorScheme.tertiaryContainer) { nav.go(Routes.setRun(tool, 0, "q", "learned", 1)) }
+                QuickRow(Icons.Filled.History, when (tool) { "np" -> "Ngữ pháp đã học"; "tv", "td" -> "Từ đã học"; else -> "Câu của từ đã học" }, if (tool == "np") "Câu của những bài đã xong trên lộ trình" else "Lấy từ những từ có trong ôn tập", MaterialTheme.colorScheme.tertiary, MaterialTheme.colorScheme.tertiaryContainer) { nav.go(Routes.setRun(tool, 0, "q", "learned", 1)) }
             }
             SectionTitle("Bài theo nhóm, ${levelName(level)}")
             if (options.size > 1) Segmented(options.map { it.label }, options.indexOf(by)) { wantBy = options[it] }
@@ -260,7 +270,7 @@ fun SetHubScreen(nav: Nav, tool: String) {
                     }
                 }
                 // Danh sách theo chủ đề, và theo chặng từ HSK 4, dài tới 28 dòng nên gom thành nhóm lớn.
-                val families = gs.groupBy { if (it.by == SetBy.T) topicFamily(it.key.toInt()) else if (it.by == SetBy.U) splitRound(it.name)?.first.orEmpty() else "" }.toList()
+                val families = gs.groupBy { if (it.by == SetBy.T) topicFamily(it.key.toInt()) else if (it.by == SetBy.P) (if (it.key.length == 1) "Một âm tiết" else "Bắt đầu bằng thanh ${it.key[0]}") else if (it.by == SetBy.U) splitRound(it.name)?.first.orEmpty() else "" }.toList()
                 val folds = rememberFolds(lv, by1) { listOfNotNull((families.firstOrNull { (_, l) -> l.any { passed(it) < it.sets.size } } ?: families.firstOrNull())?.first) }
                 if (families.size < 2) SectionCard(padding = PaddingValues(vertical = 4.dp)) {
                     gs.forEachIndexed { i, g -> if (i > 0) HorizontalDivider(); row(g) }
@@ -268,8 +278,8 @@ fun SetHubScreen(nav: Nav, tool: String) {
                     families.forEach { (name, l) ->
                         val n = l.sumOf(::passed)
                         val all = l.sumOf { it.sets.size }
-                        val mark: (@Composable () -> Unit)? = if (by1 == SetBy.T) ({ GroupMark(SetBy.T, l[0].key) }) else null
-                        FoldCard(name, "${l.size} ${if (by1 == SetBy.T) "chủ đề" else "chặng"}, ${passedText(n, all).lowercase()}", name in folds, { folds.toggle(name) }, done = n == all, mark = mark) {
+                        val mark: (@Composable () -> Unit)? = if (by1 == SetBy.T) ({ GroupMark(SetBy.T, l[0].key) }) else if (by1 == SetBy.P) ({ ToneIcon(l[0].key.take(1)) }) else null
+                        FoldCard(name, "${l.size} ${if (by1 == SetBy.T) "chủ đề" else if (by1 == SetBy.P) "nhóm" else "chặng"}, ${passedText(n, all).lowercase()}", name in folds, { folds.toggle(name) }, done = n == all, mark = mark) {
                             l.forEach { g -> HorizontalDivider(); Column(Modifier.padding(start = 8.dp)) { row(g) } }
                         }
                     }
@@ -408,6 +418,11 @@ fun SetRunScreen(nav: Nav, tool: String, level: Int, by: String, key: String, no
             if (!quick) repo.grammarSentences().filter { it.row.id in ids }.shuffled()
             else if (level == 0) repo.learnedGrammar(SET_SIZE) else repo.grammarSentences().filter { it.row.level == level }.shuffled().take(SET_SIZE)
         }
+        "td" -> ToneRunScreen(nav, run) {
+            if (!quick) repo.wordsById(all.getOrElse(no - 1) { emptyList() }).shuffled()
+            else if (level == 0) repo.practicePool(200).filter { toneItem(it.hanzi, it.pinyin) != null }.take(SET_SIZE)
+            else repo.wordsById(repo.toneRefs(level).shuffled().take(SET_SIZE).map { it.id })
+        }
         "vc" -> WritingRunScreen(nav, run)
         "nc" -> DictationRunScreen(nav, run)
         else -> SpeakingRunScreen(nav, run)
@@ -416,7 +431,7 @@ fun SetRunScreen(nav: Nav, tool: String, level: Int, by: String, key: String, no
 
 /** Kết quả của bài viết câu, luyện nói: điểm trung bình theo phần trăm. [percent] = null: lượt này không chấm được. */
 @Composable
-fun SetResult(nav: Nav, run: SetRun, percent: Int?, count: Int, onAgain: () -> Unit) {
+fun SetResult(nav: Nav, run: SetRun, percent: Int?, count: Int, onAgain: () -> Unit, extra: @Composable () -> Unit = {}) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -432,6 +447,7 @@ fun SetResult(nav: Nav, run: SetRun, percent: Int?, count: Int, onAgain: () -> U
             },
             style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
         )
+        extra()
         run.next?.let { Button(onClick = it.go, modifier = Modifier.fillMaxWidth()) { Text(it.label) } }
         if (run.next == null) Button(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Làm lại") }
         else OutlinedButton(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Làm lại") }

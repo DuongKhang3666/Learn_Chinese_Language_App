@@ -84,6 +84,7 @@ import vn.hoctiengtrung.ui.practice.SetRunScreen
 import vn.hoctiengtrung.ui.practice.RolePlayScreen
 import vn.hoctiengtrung.ui.practice.SituationListScreen
 import vn.hoctiengtrung.ui.practice.SituationScreen
+import vn.hoctiengtrung.ui.practice.WorkScreen
 import vn.hoctiengtrung.ui.practice.SpeakExamListScreen
 import vn.hoctiengtrung.ui.practice.SpeakExamScreen
 import vn.hoctiengtrung.ui.practice.ConfuseQuizScreen
@@ -142,14 +143,18 @@ object Routes {
     const val SET_RUN = "sets/{tool}/{level}/{by}/{key}/{no}"
     const val SITUATIONS = "situations"
     const val SITUATION = "situations/{id}"
-    const val ROLE_PLAY = "roleplay/{id}"
+    const val WORK = "work"
+    const val WORK_TALK = "work/{id}"
+    const val ROLE_PLAY = "roleplay/{kind}/{id}"
+    const val TONES = "tones"
     const val SPEAK_EXAMS = "speakexam"
     const val SPEAK_EXAM = "speakexam/{id}"
     /** [by] = tên [vn.hoctiengtrung.data.SetBy], hoặc "q" cho lượt làm nhanh. */
     fun sets(tool: String, level: Int, by: String, key: String) = "sets/$tool/$level/$by/$key"
     fun setRun(tool: String, level: Int, by: String, key: String, no: Int) = "sets/$tool/$level/$by/$key/$no"
-    fun situation(id: Int) = "situations/$id"
-    fun rolePlay(id: Int) = "roleplay/$id"
+    /** [kind]: st = Tình huống, wk = Đi làm. */
+    fun talk(kind: String, id: Int) = if (kind == "wk") "work/$id" else "situations/$id"
+    fun rolePlay(kind: String, id: Int) = "roleplay/$kind/$id"
     fun speakExam(id: Int) = "speakexam/$id"
     const val MISTAKE_TOPICS = "mistakes"
     const val MISTAKES = "mistakes/{code}"
@@ -346,8 +351,11 @@ fun AppNav(startOnboarding: Boolean) {
             }
             composable(Routes.GRAMMARS) { GrammarListScreen(nav) }
             composable(Routes.SITUATIONS) { SituationListScreen(nav) }
-            composable(Routes.SITUATION, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> SituationScreen(nav, e.arguments!!.getInt("id")) }
-            composable(Routes.ROLE_PLAY, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> RolePlayScreen(nav, e.arguments!!.getInt("id")) }
+            composable(Routes.SITUATION, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> SituationScreen(nav, "st", e.arguments!!.getInt("id")) }
+            composable(Routes.WORK) { WorkScreen(nav) }
+            composable(Routes.WORK_TALK, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> SituationScreen(nav, "wk", e.arguments!!.getInt("id")) }
+            composable(Routes.TONES) { SetHubScreen(nav, "td") }
+            composable(Routes.ROLE_PLAY, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> RolePlayScreen(nav, e.arguments!!.getString("kind")!!, e.arguments!!.getInt("id")) }
             composable(Routes.SPEAK_EXAMS) { SpeakExamListScreen(nav) }
             composable(Routes.SPEAK_EXAM, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e -> SpeakExamScreen(nav, e.arguments!!.getInt("id")) }
             composable(Routes.TOPICS) { vn.hoctiengtrung.ui.dict.TopicListScreen(nav) }

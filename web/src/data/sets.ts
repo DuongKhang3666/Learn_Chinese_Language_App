@@ -4,12 +4,12 @@ import type { Grammar, LessonInfo, SentenceRow } from './content'
 // Chia câu của một cấp HSK thành các bài cố định. Bản Android: data/Sets.kt (giữ 1:1, chung số liệu thử "sets" trong vectors.json).
 // Điểm từng bài nằm trong bảng flags: "<công cụ>:<cấp>-<cách chia><nhóm>-<số bài>" = phần trăm cao nhất.
 
-/** lc = Luyện câu, vc = Viết câu, nc = Nghe chép, ln = Luyện nói, tv = Trắc nghiệm từ vựng, np = Bài tập ngữ pháp. */
-export type Tool = 'lc' | 'vc' | 'nc' | 'ln' | 'tv' | 'np'
+/** lc = Luyện câu, vc = Viết câu, nc = Nghe chép, ln = Luyện nói, td = Luyện thanh điệu, tv = Trắc nghiệm từ vựng, np = Bài tập ngữ pháp. */
+export type Tool = 'lc' | 'vc' | 'nc' | 'ln' | 'td' | 'tv' | 'np'
 
-/** T = chủ đề, C = từ loại, U = chặng trên lộ trình. */
-export type SetBy = 'T' | 'C' | 'U'
-export const SET_BY_LABEL: Record<SetBy, string> = { T: 'Chủ đề', C: 'Từ loại', U: 'Chặng' }
+/** T = chủ đề, C = từ loại, U = chặng trên lộ trình, P = cặp thanh (Luyện thanh điệu để mã thanh "24" vào cột pos). */
+export type SetBy = 'T' | 'C' | 'U' | 'P'
+export const SET_BY_LABEL: Record<SetBy, string> = { T: 'Chủ đề', C: 'Từ loại', U: 'Chặng', P: 'Cặp thanh' }
 
 export const SET_SIZE = 10
 /** Nhóm rất lớn (động từ HSK 7–9) chỉ lấy chừng này bài đầu, là các từ thông dụng hơn. */
@@ -42,6 +42,7 @@ export function groupRefs(refs: SentenceRef[], by: SetBy): SentenceGroup[] {
   for (const r of refs) {
     if (by === 'T') put(String(r.topic), r.id)
     else if (by === 'U') put(String(r.unitNo), r.id)
+    else if (by === 'P') put(r.pos, r.id)
     else r.pos.split(',').forEach((c) => put(c, r.id))
   }
   const keys = by === 'C' ? WORD_CLASSES.map((c) => c.code).filter((c) => map.has(c)) : [...map.keys()].sort((a, b) => Number(a) - Number(b))

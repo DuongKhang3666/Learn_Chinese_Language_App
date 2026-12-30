@@ -196,14 +196,14 @@ def check_extras():
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import extras
 
-    seen, bad, hard = [], 0, Counter()
+    seen, bad, hard, work = [], 0, Counter(), set()
 
     def sent(raw):
         seen.append(raw)
         return " ".join(clean(t) for t in raw.split()), ""
 
     grammar = {g for (g,) in db.execute("SELECT id FROM grammar")}
-    for load in (extras.load_confuse, extras.load_mistakes, extras.load_situations, extras.load_speak):
+    for load in (extras.load_confuse, extras.load_mistakes, extras.load_situations, extras.load_work, extras.load_speak):
         items = load(sent)
         for x in items:
             name, d = f"{x['kind']}:{x['id']}", x["data"]
@@ -225,7 +225,17 @@ def check_extras():
                 if "".join(d["w"]) == d["zh"].replace(" ", ""):
                     print(f"LỖI {name}: câu sai giống câu đúng"); bad += 1
                 texts = [d["zh"]]
-            elif x["kind"] == "st":
+            elif x["kind"] in ("st", "wk"):
+                if x["kind"] == "wk":
+                    said = {t for s in [l[1] for l in d["l"]] + [k[0] for k in d["k"]] for t in s.split()}
+                    for w in d["w"]:
+                        if w not in WORDS:
+                            print(f"LỖI {name}: {w} không có trong bảng từ"); bad += 1
+                        if w not in said:
+                            print(f"LỖI {name}: {w} không xuất hiện trong bài"); bad += 1
+                        if w in work:
+                            print(f"LỖI {name}: {w} đã có ở bài khác"); bad += 1
+                        work.add(w)
                 texts = [l[1] for l in d["l"]] + [k[0] for k in d["k"]]
             else:
                 texts = [i["zh"] for i in d] + [i["q"] for i in d if "q" in i]

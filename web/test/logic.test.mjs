@@ -1,7 +1,9 @@
 // Logic dùng chung với Android: cùng bộ số liệu tools/testdata/vectors.json (xem app/src/test).
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import { loadApp, vectors } from './load.mjs'
+import { synth } from './tone-synth.mjs'
 
 let app, fsrs, pinyin, layout, exam, audio
 before(async () => {
@@ -155,4 +157,45 @@ test('Gom danh sách: chủ đề, vòng, đoạn đều nhau', async () => {
   assert.deepEqual(F.evenRanges(38, 10), [[0, 9], [9, 19], [19, 28], [28, 38]])
   assert.deepEqual(F.evenRanges(7, 10), [[0, 7]])
   assert.deepEqual(F.groupInOrder([3, 1, 3, 2, 1], (x) => x), [[3, [3, 3]], [1, [1, 1]], [2, [2]]])
+})
+
+test('Chấm thanh điệu: dò cao độ, quãng giọng, nhận thanh giống Android', async () => {
+  const P = await app.load('pitch')
+  const model = JSON.parse(readFileSync(new URL('../../app/src/main/assets/tones.json', import.meta.url), 'utf8'))
+  const v = vectors.pitch
+  const near = (a, b, e = 0.002) => { assert.equal(a.length, b.length); a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) <= e, `${x} ≠ ${b[i]}`)) }
+  let hist = []
+  for (const w of v.words) {
+    const t = P.track(synth(w.syl, w.gap))
+    near(t.st, w.st)
+    hist = P.addRange(hist, t)
+    near(P.rangeOf(hist), w.range)
+    const c = P.contour(t, P.rangeOf(hist))
+    assert.equal(c.x.length, w.len)
+    const g = P.guessTones(c, w.syl.length, w.tones[1] === 5, model)
+    assert.deepEqual(g.map((x) => x.span), w.spans)
+    const marks = P.spoken(w.tones).filter((x) => x < 5).map((k, i) => P.judge(g[i], k))
+    assert.deepEqual(marks, w.marks)
+    assert.equal(P.toneScore(marks), w.points)
+  }
+  // Im lặng thì không chấm.
+  assert.equal(P.contour(P.track(new Float32Array(16000)), [24, 5]), null)
+  for (const [zh, py, want] of v.items) assert.deepEqual(P.toneItem(zh, py), want)
+  for (const [k, name] of v.names) assert.equal(P.toneGroupName(k), name)
+  near(P.toneShape(model, [3, 1]).flat(), v.shape.flat(), 1e-9)
+  assert.deepEqual(v.groups.map((g) => g.key), ['3', '11', '24'])
+  for (const [levels, step, st] of v.clips) assert.equal(P.clipState(levels, step), st)
+  assert.deepEqual(v.clips.map((c) => c[2]), ['wait', 'silent', 'speaking', 'speaking', 'end', 'end', 'silent', 'wait'])
+  for (const [py, want] of v.marked) assert.equal(P.markTone(py), want)
+  assert.deepEqual(v.marked.map((m) => m[1]).join(' '), 'hǎo nǚ guì liú xué dōu de ér lüè shuǐ m')
+  for (const [seg, py, want] of v.chunks) assert.deepEqual(P.toneChunks(seg, py), want)
+  assert.deepEqual(v.chunks[1][2].map((c) => c.zh), ['个', '纸箱', '大', '复印', '机', '在', '会议', '室', '我', '说', '去'])
+})
+
+test('Đóng vai: chia lượt và chọn phương án nghe được giống Android', async () => {
+  const X = await app.load('extras')
+  const M = await app.load('match')
+  for (const [who, want] of vectors.talk.turns) assert.deepEqual(X.turnsOf(who.map((w, i) => [w, String(i), '', ''])).map((t) => [t.a.map((l) => Number(l[1])), t.b ? Number(t.b[1]) : -1]), want)
+  for (const [zh, py, rd, want] of vectors.talk.read) assert.deepEqual(M.sentencePinyin(zh, py, new Map(Object.entries(rd))), want, zh)
+  for (const [zh, py, alts, rd, want] of vectors.talk.best) assert.deepEqual(M.bestMatch(zh, py, alts, new Map(Object.entries(rd))), want)
 })

@@ -57,6 +57,7 @@ import kotlinx.coroutines.launch
 import vn.hoctiengtrung.data.PathItem
 import vn.hoctiengtrung.data.Repository
 import vn.hoctiengtrung.data.StudyItem
+import vn.hoctiengtrung.data.WORK_LEVEL
 import vn.hoctiengtrung.reminder.levelName
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.Routes
@@ -141,7 +142,7 @@ class LessonVM(private val repo: Repository, val level: Int, val lesson: Int) : 
         viewModelScope.launch {
             val score = if (words.isEmpty()) 0 else results.count { it.value } * 100 / words.size
             repo.completeLesson(level, lesson, results.toMap(), score)
-            next = repo.nextItem()
+            next = if (level == WORK_LEVEL) null else repo.nextItem()
             phase = Phase.RESULT
         }
     }

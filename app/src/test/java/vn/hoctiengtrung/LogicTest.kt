@@ -11,6 +11,28 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import vn.hoctiengtrung.data.ToneChunk
+import vn.hoctiengtrung.data.ToneMark
+import vn.hoctiengtrung.data.Turn
+import vn.hoctiengtrung.data.clipState
+import vn.hoctiengtrung.data.markTone
+import vn.hoctiengtrung.data.toneChunks
+import vn.hoctiengtrung.data.turnsOf
+import vn.hoctiengtrung.ui.practice.BestMatch
+import vn.hoctiengtrung.ui.practice.bestMatch
+import vn.hoctiengtrung.ui.practice.sentencePinyin
+import vn.hoctiengtrung.data.addRange
+import vn.hoctiengtrung.data.contour
+import vn.hoctiengtrung.data.guessTones
+import vn.hoctiengtrung.data.judge
+import vn.hoctiengtrung.data.parseToneModel
+import vn.hoctiengtrung.data.rangeOf
+import vn.hoctiengtrung.data.spokenTones
+import vn.hoctiengtrung.data.toneGroupName
+import vn.hoctiengtrung.data.toneItem
+import vn.hoctiengtrung.data.toneScore
+import vn.hoctiengtrung.data.toneShape
+import vn.hoctiengtrung.data.track
 import vn.hoctiengtrung.data.GuideBlock
 import vn.hoctiengtrung.data.MAX_WORD_SETS
 import vn.hoctiengtrung.data.SetBy
@@ -272,5 +294,83 @@ class LogicTest {
         assertEquals(null, splitRound("Chào hỏi, làm quen"))
         assertEquals(listOf(0..8, 9..18, 19..27, 28..37), evenRanges(38, 10))
         assertEquals(listOf(0..6), evenRanges(7, 10))
+    }
+
+    /** Tiếng thử có cao độ biết trước. Bản web: test/tone-synth.mjs */
+    private fun synth(syllables: List<Pair<List<Double>, Int>>, gap: Int): FloatArray {
+        val x = FloatArray((syllables.sumOf { it.second } + gap * (syllables.size - 1) + 40) * 160)
+        var at = 20 * 160
+        for ((pts, frames) in syllables) {
+            val n = frames * 160
+            var phase = 0.0
+            for (i in 0 until n) {
+                val p = i / (n - 1.0) * 4
+                val k = minOf(3, p.toInt())
+                phase += 2 * Math.PI * 55 * Math.pow(2.0, (pts[k] + (pts[k + 1] - pts[k]) * (p - k)) / 12) / 16000
+                val env = minOf(1.0, i / 800.0, (n - i) / 800.0)
+                x[at + i] = ((1..5).sumOf { Math.sin(phase * it) / it } * env * 0.3).toFloat()
+            }
+            at += n + gap * 160
+        }
+        return x
+    }
+
+    @Test fun `cham thanh dieu giong ban web`() {
+        val v = vectors.getJSONObject("pitch")
+        val model = parseToneModel(java.io.File("src/main/assets/tones.json").readText())
+        fun nums(a: JSONArray) = List(a.length()) { a.getDouble(it) }
+        fun near(a: List<Double>, b: List<Double>, e: Double = 0.002) { assertEquals(a.size, b.size); a.zip(b).forEach { (x, y) -> assertEquals(x, y, e) } }
+        var hist = emptyList<Double>()
+        v.getJSONArray("words").objects().forEach { w ->
+            val syl = w.getJSONArray("syl").arrays().map { nums(it.getJSONArray(0)) to it.getInt(1) }
+            val tones = nums(w.getJSONArray("tones")).map { it.toInt() }
+            val t = track(synth(syl, w.getInt("gap")))
+            near(nums(w.getJSONArray("st")), t.st.toList())
+            hist = addRange(hist, t)
+            val range = rangeOf(hist)
+            near(nums(w.getJSONArray("range")), range.toList())
+            val c = contour(t, range)!!
+            assertEquals(w.getInt("len"), c.x.size)
+            val g = guessTones(c, syl.size, tones.getOrNull(1) == 5, model)!!
+            assertEquals(w.getJSONArray("spans").arrays().map { it.getInt(0) to it.getInt(1) }, g.map { it.from to it.to })
+            val marks = spokenTones(tones).filter { it < 5 }.mapIndexed { i, k -> judge(g[i], k) }
+            assertEquals(w.getJSONArray("marks").objects().map { ToneMark(it.getInt("want"), it.getInt("heard"), it.getInt("state")) }, marks)
+            assertEquals(w.getInt("points"), toneScore(marks))
+        }
+        assertEquals(null, contour(track(FloatArray(16000)), 24.0 to 5.0))
+        v.getJSONArray("items").arrays().forEach { r -> assertEquals(r.optJSONArray(2)?.let { nums(it).map(Double::toInt) }, toneItem(r.getString(0), r.getString(1))) }
+        v.getJSONArray("names").arrays().forEach { assertEquals(it.getString(1), toneGroupName(it.getString(0))) }
+        near(v.getJSONArray("shape").arrays().flatMap(::nums), toneShape(model, listOf(3, 1)).flatten(), 1e-9)
+        v.getJSONArray("clips").arrays().forEach { assertEquals(it.getString(2), clipState(nums(it.getJSONArray(0)), it.getDouble(1)).name.lowercase()) }
+        v.getJSONArray("marked").arrays().forEach { assertEquals(it.getString(1), markTone(it.getString(0))) }
+        v.getJSONArray("chunks").arrays().forEach { r ->
+            val want = r.getJSONArray(2).objects().map { ToneChunk(it.getString("zh"), it.getString("pinyin"), nums(it.getJSONArray("tones")).map(Double::toInt), it.getInt("at")) }
+            assertEquals(want, toneChunks(r.getString(0), r.getJSONArray(1).strings()))
+        }
+    }
+
+    /** Lệch số phiên bản thì Room xoá sạch các bảng nội dung khi mở app. */
+    @Test fun `content db dung phien ban`() {
+        val v = java.io.RandomAccessFile("src/main/assets/content.db", "r").use { it.seek(60); it.readInt() }
+        assertEquals(vn.hoctiengtrung.data.content.ContentDatabase.VERSION, v)
+    }
+
+    @Test fun `dong vai chia luot va chon phuong an giong ban web`() {
+        val v = vectors.getJSONObject("talk")
+        v.getJSONArray("turns").arrays().forEach { r ->
+            val lines = r.getJSONArray(0).strings().mapIndexed { i, w -> Turn(w, "$i", "", "") }
+            val want = r.getJSONArray(1).arrays().map { t -> t.getJSONArray(0).let { a -> List(a.length()) { a.getInt(it) } } to t.getInt(1) }
+            assertEquals(want, turnsOf(lines).map { t -> t.a.map { it.zh.toInt() } to (t.b?.zh?.toInt() ?: -1) })
+        }
+        v.getJSONArray("read").arrays().forEach { r ->
+            val rd = r.getJSONObject(2).let { o -> o.keys().asSequence().associate { it[0] to o.getJSONArray(it).strings() } }
+            assertEquals(r.getJSONArray(3).strings(), sentencePinyin(r.getString(0), r.getString(1), rd))
+        }
+        v.getJSONArray("best").arrays().forEach { r ->
+            val rd = r.getJSONObject(3).let { o -> o.keys().asSequence().associate { it[0] to o.getJSONArray(it).strings() } }
+            val w = r.getJSONObject(4)
+            val flags = w.getJSONArray("flags").let { f -> List(f.length()) { f.getInt(it) } }
+            assertEquals(BestMatch(w.getString("text"), flags, w.getInt("score")), bestMatch(r.getString(0), r.getString(1), r.getJSONArray(2).strings(), rd))
+        }
     }
 }

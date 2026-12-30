@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'preact/hooks'
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { Mic, Volume2 } from 'lucide-preact'
 import { content, type SentenceRow } from '../data/content'
-import { HAN, hanOnly, M_OK, M_TONE, matchScore, readingsOf, sentencePinyin } from '../data/match'
+import { listen, canListen } from '../data/listen'
+import { bestMatch, HAN, hanOnly, M_OK, M_TONE, matchScore } from '../data/match'
 import { isPunct } from '../data/extras'
 import * as R from '../data/repo'
 import { speak, stopSpeaking } from '../data/tts'
@@ -9,6 +10,7 @@ import { Card, Chip, Page, PinyinText } from '../ui/components'
 import { Fold, useStep } from '../ui/motion'
 import { WordTiles } from '../ui/tiles'
 import { SetResult, type SetRun } from './SentenceSets'
+import { ToneButton, ToneSentence } from './Tones'
 
 // Port 1:1 từ Android: ui/practice/SkillScreens.kt
 
@@ -25,7 +27,7 @@ export function ColoredSentence({ text, flags }: { text: string; flags: number[]
   )
 }
 
-const verdict = (s: number) => (s >= 90 ? 'Xuất sắc!' : s >= 75 ? 'Tốt lắm!' : s >= 50 ? 'Khá, thử lại cho chuẩn hơn nhé.' : 'Chưa đúng, nghe mẫu rồi thử lại.')
+export const verdict = (s: number) => (s >= 90 ? 'Xuất sắc!' : s >= 75 ? 'Tốt lắm!' : s >= 50 ? 'Khá, thử lại cho chuẩn hơn nhé.' : 'Chưa đúng, nghe mẫu rồi thử lại.')
 
 /** Thẻ câu, trượt vào khi sang câu khác. */
 const StepCard = ({ children }: { children: preact.ComponentChildren }) => <Card class={useStep()}>{children}</Card>
@@ -46,52 +48,39 @@ function useRows(run: SetRun, first = false) {
 
 // ====================================================================== Luyện nói
 
-type Recognition = { lang: string; interimResults: boolean; maxAlternatives: number; start(): void; abort(): void; onresult: ((e: any) => void) | null; onerror: ((e: any) => void) | null; onend: (() => void) | null }
-const RecognitionCtor: (new () => Recognition) | undefined =
-  typeof window !== 'undefined' ? ((window as any).SpeechRecognition ?? (window as any).webkitSpeechRecognition) : undefined
-
 export function SpeakingRun({ run }: { run: SetRun }) {
   const { row, index, total, percent, score, next, again } = useRows(run)
   const [showPy, setShowPy] = useState(true)
   const [listening, setListening] = useState(false)
   const [heard, setHeard] = useState<string | null>(null)
   const [error, setError] = useState('')
-  const [rec, setRec] = useState<Recognition | null>(null)
-  useEffect(() => () => { stopSpeaking(); rec?.abort() }, [rec])
+  const stop = useRef(() => {})
+  useEffect(() => () => { stopSpeaking(); stop.current() }, [])
+  const [tones, setTones] = useState(false)
 
   const [result, setResult] = useState<[number[], number] | null>(null)
   useEffect(() => { if (heard == null) setResult(null) }, [heard])
 
-  const listen = () => {
-    if (!RecognitionCtor || !row) return
+  const say = () => {
+    if (!row) return
     stopSpeaking()
-    const r = new RecognitionCtor()
-    r.lang = 'zh-CN'
-    r.interimResults = false
-    r.maxAlternatives = 5
-    r.onresult = (e) => {
-      const res = e.results?.[0]
-      const alts: string[] = []
-      for (let k = 0; k < (res?.length ?? 0); k++) alts.push(String(res[k].transcript ?? ''))
-      if (!alts.length) return
-      // Chấm từng phương án nhận dạng, lấy phương án điểm cao nhất.
-      const rd = readingsOf(content.chars([...new Set(hanOnly(row.zh + alts.join('')))]))
-      const first = new Map([...rd].map(([k, v]) => [k, v[0]]))
-      const tpy = sentencePinyin(row.zh, row.pinyin, rd)
-      const best = alts.map((t) => [t, matchScore(row.zh, t, first, true, tpy)] as const).sort((x, y) => y[1][1] - x[1][1])[0]
-      setHeard(best[0])
-      setResult(best[1])
-      score(best[1][1])
-    }
-    r.onerror = (e) => setError(e?.error === 'not-allowed' ? 'Chưa cho phép dùng micro. Hãy bật quyền micro cho trang này.' : e?.error === 'no-speech' ? 'Không nghe thấy gì, hãy thử lại.' : e?.error === 'network' || navigator.onLine === false ? 'Nhận giọng nói cần có mạng trên máy này. Bạn vẫn nghe câu mẫu và đọc theo được.' : 'Không nhận được giọng nói, hãy thử lại.')
-    r.onend = () => setListening(false)
     setError('')
     setListening(true)
-    setRec(r)
-    r.start()
+    stop.current = listen({
+      heard: (alts) => {
+        const m = bestMatch(row.zh, row.pinyin, alts, R.readings(row.zh + alts.join('')))
+        setHeard(m.text)
+        setResult([m.flags, m.score])
+        score(m.score)
+      },
+      error: (msg, fatal) => setError(fatal ? `${msg} Bạn vẫn nghe câu mẫu và đọc theo được.` : msg),
+      end: () => setListening(false),
+    })
   }
+  const chunks = useMemo(() => (row ? R.sentenceTones(row.zh, row.seg, row.pinyin) : []), [row])
 
   if (!row) return <SetResult run={run} percent={percent} count={total} onAgain={again} />
+  if (tones) return <ToneSentence zh={row.zh} vi={row.translation} chunks={chunks} onBack={() => setTones(false)} />
   return (
     <Page phase="run" title={run.title} step={[index + 1, total]} footer={
       <div class="row gap">
@@ -99,7 +88,7 @@ export function SpeakingRun({ run }: { run: SetRun }) {
         <button type="button" class="btn filled grow lg" onClick={() => { setHeard(null); setError(''); next() }}>{index + 1 < total ? 'Câu tiếp' : 'Xem kết quả'}</button>
       </div>
     }>
-      {!RecognitionCtor && <Card tone="error"><div class="small">Trình duyệt này không hỗ trợ nhận giọng nói. Trên iPhone hãy dùng Safari (iOS 14.5 trở lên); trên máy tính dùng Chrome hoặc Edge.</div></Card>}
+      {!canListen && <Card tone="error"><div class="small">Trình duyệt này không hỗ trợ nhận giọng nói. Trên iPhone hãy dùng Safari (iOS 14.5 trở lên); trên máy tính dùng Chrome hoặc Edge. Chấm thanh từng từ vẫn dùng được.</div></Card>}
       <StepCard key={row.zh}>
         {result ? <ColoredSentence text={row.zh} flags={result[0]} /> : <div class="title-l center" lang="zh-CN">{row.zh}</div>}
         {showPy && <PinyinText pinyin={row.pinyin} class="small center block" />}
@@ -111,7 +100,7 @@ export function SpeakingRun({ run }: { run: SetRun }) {
         </div>
       </StepCard>
       <div class="center">
-        <button type="button" class={`icon-btn tonal xl ${listening ? 'on' : ''}`} aria-label="Bấm để nói" disabled={!RecognitionCtor || listening} onClick={listen}><Mic size={40} /></button>
+        <button type="button" class={`icon-btn tonal xl ${listening ? 'on' : ''}`} aria-label="Bấm để nói" disabled={!canListen || listening} onClick={say}><Mic size={40} /></button>
         <div class="label">{listening ? 'Đang nghe…' : 'Bấm để nói'}</div>
       </div>
       {error && <div class="small accent-error center">{error}</div>}
@@ -121,10 +110,12 @@ export function SpeakingRun({ run }: { run: SetRun }) {
           <div class="body-l">Máy nghe được: <span lang="zh-CN">{heard}</span></div>
           <div class="small">Xanh: đúng · Cam: đúng âm nhưng sai thanh · Đỏ: chưa nghe ra.</div>
           {result[0].some((x) => x === M_TONE) && (
-            <div class="small accent-tone">Có {result[0].filter((x) => x === M_TONE).length} chữ sai thanh — nghe chậm câu mẫu và chú ý cao độ của những chữ màu cam.</div>
+            <div class="small accent-tone">Có {result[0].filter((x) => x === M_TONE).length} chữ nghe ra sai thanh.</div>
           )}
+          <div class="small muted">Máy đoán chữ theo cả câu nên hay bỏ qua lỗi thanh điệu.</div>
         </Card>
       )}</Fold>
+      {chunks.length > 0 && <div class="center"><ToneButton onClick={() => { stop.current(); setListening(false); stopSpeaking(); setTones(true) }} /></div>}
     </Page>
   )
 }

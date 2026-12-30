@@ -62,6 +62,18 @@ test('Đề nói: đúng cấu trúc từng cấp, đủ 100 điểm', () => {
   }
 })
 
+test('Mọi câu biên soạn đều tách được pinyin từng chữ để chấm thanh', () => {
+  const rows = db.randomSentences(1, 8, 99, 99999)
+  const total = rows.length
+  const readings = match.readingsOf(db.chars([...new Set(rows.flatMap((r) => match.hanOnly(r.zh)))]))
+  const bad = []
+  for (const r of rows) {
+    if (!match.sentencePinyin(r.zh, r.pinyin, readings).length) bad.push(r.zh)
+  }
+  assert.ok(total > 10000, String(total))
+  assert.ok(bad.length < total * 0.005, `${bad.length}/${total}: ${bad.slice(0, 5).join(' ')}`)
+})
+
 test('Nghe chép: đủ từ để ghép lại câu', () => {
   const rows = db.randomSentences(2, 2, 14, 10)
   for (const d of x.dictations(rows, (a) => [...a])) {

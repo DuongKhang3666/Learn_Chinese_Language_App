@@ -20,7 +20,7 @@ Script đọc schema Room đã xuất ở `app/schemas/` và nội dung biên so
 
 - `lessons.txt`: chia bài theo chủ đề cho HSK 1–3. `topics.tsv`: chủ đề của từng từ; HSK 4 trở lên được `tools/topic_lessons.py` chia bài từ đó. `syllabus_grammar.tsv`: đối chiếu từng điểm ngữ pháp của đề cương với bài trong app.
 - Từ loại (cột `words.pos`): `tools/word_class.py` lấy từ đề cương và chia nhỏ thêm; từ ngoài đề cương dùng nhãn có sẵn của complete-hsk-vocabulary. Từ xếp sai thì sửa ở `FIXED` trong file đó.
-- `words_*.tsv`: nghĩa tiếng Việt, âm Hán Việt và câu ví dụ cho từng từ. Mỗi dòng có dạng
+- `words_w_work.tsv`: từ của lộ trình Đi làm chưa có ở nơi khác, xếp cấp 8. `words_*.tsv`: nghĩa tiếng Việt, âm Hán Việt và câu ví dụ cho từng từ. Mỗi dòng có dạng
   `chữ<TAB>Hán Việt<TAB>nghĩa<TAB>câu ví dụ (các từ cách nhau bởi dấu cách)<TAB>dịch câu`.
   Nếu một chữ đa âm cần đọc khác cách mặc định, ghi kèm cách đọc: `字|pīnyīn`, ví dụ `种|zhòng`.
 - `grammar_<cấp>.json`: các bài ngữ pháp của từng cấp HSK. Mỗi bài có `id` cố định (tiến độ lưu theo `g:<id>`) và `after` là số bài từ vựng mà bài ngữ pháp này đứng sau.
@@ -36,11 +36,14 @@ Script đọc schema Room đã xuất ở `app/schemas/` và nội dung biên so
   | `confuse.txt` | `cf` | 200 nhóm từ dễ nhầm | `cf:<id>` |
   | `mistakes.txt` | `er` | 314 câu sai, 15 chủ điểm | `er:<id>` |
   | `situations.txt` | `st` | 94 hội thoại theo tình huống, vai B là người học | `st:<id>` |
+  | `work.txt` | `wk` | 30 hội thoại Đi làm, mỗi bài khoảng 10 từ | `wk:<id>` (đóng vai), `wv:<id>` (điểm bài từ) |
   | `speak.txt` | `sp` | 12 đề thi nói HSK 3–6 | `sp:<id>` |
 
   `id` cố định, không đánh lại số. Mục mới lấy id lớn nhất + 1.
 
 Cách đọc của chữ đa âm đứng một mình chọn theo từ đứng cạnh bằng `tools/polyphones.py`. Bản ghi âm được `tools/audio_pack.py` gộp thành `app/src/main/assets/audio/*.bin`.
+
+`app/src/main/assets/tones.json` là mẫu cao độ của bốn thanh dùng cho Luyện thanh điệu: trung bình và độ lệch tính từ các bản ghi audio-cmn (âm tiết đơn, âm đầu và âm sau của từ hai âm tiết), không chứa bản ghi nào.
 
 Kiểm tra nội dung biên soạn trước khi build: `python -I tools/check_curated.py [reading|grammar|examples|extras|pics] [cấp…]`. Bài đọc không được dùng từ chưa học. Câu ví dụ phải chứa đúng từ đích, và mọi từ đều phải có trong từ điển.
 

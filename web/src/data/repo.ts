@@ -1,6 +1,10 @@
 import { content, type CharInfo, type DictEntry, type Radical, type Word } from './content'
 import { DAY_MS, Fsrs, MIN_MS, newCard, STATE_LEARNING, STATE_NEW, STATE_RELEARNING, STATE_REVIEW, type Card } from './fsrs'
+import { situationData, WORK_LEVEL, workWordsFlag } from './extras'
+import { hanOnly, readingsOf, sentencePinyin } from './match'
+import { toneChunks, toneItem } from './pitch'
 import * as S from './sets'
+import type { SentenceRef } from './sets'
 import { LAYOUT_FLAG, LESSON_BONUS_FLAG, nextAfterFrontier, remapLessons, toSearchText } from './layout'
 import { settings } from './settings'
 import * as U from './user'
@@ -27,7 +31,7 @@ export type PathItem =
   | { kind: 'grammar'; level: number; id: number; afterLesson: number; title: string }
   | { kind: 'reading'; level: number; id: number; afterLesson: number; title: string; titleZh: string }
 
-export const levelName = (level: number) => (level === 8 ? 'Mở rộng' : level === 7 ? 'HSK 7–9' : `HSK ${level}`)
+export const levelName = (level: number) => (level === WORK_LEVEL ? 'Đi làm' : level === 8 ? 'Mở rộng' : level === 7 ? 'HSK 7–9' : `HSK ${level}`)
 /** Các cấp thi HSK (không gồm cấp 8 = từ mở rộng ngoài đề cương). */
 export const HSK_LEVELS = [1, 2, 3, 4, 5, 6, 7]
 export const grammarFlag = (id: number) => `g:${id}`
@@ -113,8 +117,8 @@ export function path(): PathItem[] {
   return (pathCache = out)
 }
 
-export const lessonInfo = (level: number, lesson: number) => content.lessons().find((l) => l.level === level && l.lesson === lesson)
-export const isLessonDone = (level: number, lesson: number) => !!U.getLesson(level, lesson)
+export const lessonInfo = (level: number, lesson: number) => level === WORK_LEVEL ? content.extra('wk', lesson) : content.lessons().find((l) => l.level === level && l.lesson === lesson)
+export const isLessonDone = (level: number, lesson: number) => (level === WORK_LEVEL ? U.flags.has(workWordsFlag(lesson)) : !!U.getLesson(level, lesson))
 
 export function isDone(p: PathItem) {
   if (p.kind === 'vocab') return !!U.getLesson(p.level, p.lesson)
@@ -164,7 +168,12 @@ export function learnedCounts(): Map<string, number> {
 /** Số từ của một bài đã học từ trước (ở bài khác, hoặc tự thêm). */
 export const learnedInLesson = (level: number, lesson: number) => content.lessonWords(level, lesson).filter((w) => isLearned(wordKey(w.simplified))).length
 
-export const lessonWords = (level: number, lesson: number) => content.lessonWords(level, lesson).map(wordToItem)
+export const lessonWords = (level: number, lesson: number) => (level === WORK_LEVEL ? workWords(lesson) : content.lessonWords(level, lesson)).map(wordToItem)
+
+const workWords = (id: number) => {
+  const e = content.extra('wk', id)
+  return e ? (situationData(e).w ?? []).flatMap((w) => content.wordBySimplified(w) ?? []) : []
+}
 
 export const completeGrammar = (id: number) => U.setFlag(grammarFlag(id))
 export const completeReading = (id: number) => U.setFlag(readingFlag(id))
@@ -181,6 +190,7 @@ export function completeLesson(level: number, lesson: number, results: Map<strin
     if (card && card.state !== STATE_NEW) continue
     rateInternal(f, card ?? newCard(key, now), correct ? 3 : 1, now)
   }
+  if (level === WORK_LEVEL) return saveSetScore(workWordsFlag(lesson), score)
   const old = U.getLesson(level, lesson)
   U.putLesson({ level, lesson, completedAt: now, bestScore: Math.max(score, old?.bestScore ?? 0) })
 }
@@ -322,6 +332,18 @@ export function wordRefs(level: number) {
   if (!r) wordRefCache.set(level, r = content.wordRefs(level))
   return r
 }
+const toneCache = new Map<number, SentenceRef[]>()
+/** Từ chấm được thanh điệu của một cấp; cột pos là mã thanh ("24"). */
+export function toneRefs(level: number): SentenceRef[] {
+  let r = toneCache.get(level)
+  if (!r) toneCache.set(level, r = content.toneRefs(level).flatMap((w) => { const t = toneItem(w.zh, w.pinyin); return t ? [{ ...w, pos: t.join('') }] : [] }))
+  return r
+}
+/** Các cách đọc của từng chữ Hán có trong text. */
+export const readings = (text: string) => readingsOf(content.chars([...new Set(hanOnly(text))]))
+/** Các từ của câu chấm được thanh điệu. */
+export const sentenceTones = (zh: string, seg: string, pinyin: string) => toneChunks(seg, sentencePinyin(zh, pinyin, readings(zh)))
+export const isToneWord = (w: StudyItem) => !!toneItem(w.hanzi, w.pinyin)
 export const wordsById = (ids: number[]) => content.wordsById(ids).map(wordToItem)
 
 let grammarCache: S.GrammarSentence[] | null = null
@@ -338,7 +360,7 @@ export function saveSetScore(key: string, percent: number) {
 
 export const levelWords = (level: number, n: number) => content.randomWordsAt(level, n).map(wordToItem)
 
-export const distractors = (level: number, n: number) => content.randomWords(Math.max(level, 1), n).map(wordToItem)
+export const distractors = (level: number, n: number) => content.randomWords(level === WORK_LEVEL ? 4 : level, n).map(wordToItem)
 
 // ---------------------------------------------------------------- tra từ
 

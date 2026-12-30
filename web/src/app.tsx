@@ -28,7 +28,7 @@ import { CharPage, RadicalPage, RadicalQuiz, Radicals } from './screens/Chars'
 import { ConfuseList, ConfusePage, ConfuseQuiz, MistakeDrill, MistakeTopics } from './screens/Traps'
 import { SetHub, SetList, SetRunner } from './screens/SentenceSets'
 import type { SetBy, Tool } from './data/sets'
-import { RolePlay, SituationPage, Situations } from './screens/Situations'
+import { RolePlay, SituationPage, Situations, Work, type TalkKind } from './screens/Situations'
 import { SpeakExam, SpeakExams } from './screens/SpeakExam'
 import { Topics } from './screens/Topics'
 import { Writing } from './screens/Writing'
@@ -64,11 +64,14 @@ const SCREENS: Screen[] = [
   ['/sentencewriting', () => <SetHub key="vc" tool="vc" />],
   ['/dictation', () => <SetHub key="nc" tool="nc" />],
   ['/speaking', () => <SetHub key="ln" tool="ln" />],
+  ['/tones', () => <SetHub key="td" tool="td" />],
   ['/sets/:tool/:level/:by/:key', (p) => <SetList key={`${p.tool}${p.level}${p.by}${p.key}`} tool={p.tool as Tool} level={Number(p.level)} by={p.by as SetBy} k={p.key} />],
   ['/sets/:tool/:level/:by/:key/:no', (p) => <SetRunner key={`${p.tool}${p.level}${p.by}${p.key}${p.no}`} tool={p.tool as Tool} level={Number(p.level)} by={p.by} k={p.key} no={Number(p.no)} />],
   ['/situations', () => <Situations />],
-  ['/situations/:id', (p) => <SituationPage key={p.id} id={Number(p.id)} />],
-  ['/roleplay/:id', (p) => <RolePlay key={p.id} id={Number(p.id)} />],
+  ['/situations/:id', (p) => <SituationPage key={p.id} kind="st" id={Number(p.id)} />],
+  ['/work', () => <Work />],
+  ['/work/:id', (p) => <SituationPage key={`wk${p.id}`} kind="wk" id={Number(p.id)} />],
+  ['/roleplay/:kind/:id', (p) => <RolePlay key={p.kind + p.id} kind={p.kind as TalkKind} id={Number(p.id)} />],
   ['/speak-exam', () => <SpeakExams />],
   ['/speak-exam/:id', (p) => <SpeakExam key={p.id} id={Number(p.id)} />],
   ['/quiz', () => <SetHub key="tv" tool="tv" />],

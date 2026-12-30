@@ -2,6 +2,15 @@
 
 Tải các bản cũ ở [Releases](https://github.com/DuongKhang3666/Learn_Chinese_Language_App/releases). Bản 2.0 đến 2.3 không phát hành riêng, mọi thay đổi nằm trong 2.3.1.
 
+## 2.6
+
+- Tiếng Trung đi làm (mới): 30 hội thoại ở xưởng và văn phòng với 302 từ, chia 6 nhóm việc hoặc theo cấp HSK. Mỗi bài có 10 từ để học trước, từ học xong vào lịch ôn. Học được khi không có mạng.
+- Đóng vai ở Đi làm và Tình huống giao tiếp: bạn nói, app nghe, chấm điểm rồi đáp câu tiếp theo. Không nhận được giọng nói thì tự chấm.
+- Luyện thanh điệu (mới): đọc to từng từ, app đo cao độ giọng rồi vẽ cạnh đường mẫu, chỉ ra thanh đọc sai. Chia theo cấp HSK, cặp thanh, chủ đề, chặng. Không cần mạng, bản ghi không gửi đi đâu.
+- Luyện nói và phần kết quả đóng vai có nút chấm thanh từng từ.
+- Thêm 79 từ ngoài đề cương dùng khi đi làm (12.248 từ).
+- Sửa: khoảng 9% số câu, có các chữ như 女, 觉, 哪儿, không tách được pinyin từng chữ nên chấm nói kém chính xác.
+
 ## 2.5.3
 
 - Các trang dài gom thành nhóm, bấm vào dòng tiêu đề thì nội dung xổ xuống: Thêm, Cài đặt, Thống kê, Từ vựng theo chủ đề, Bộ thủ, Từ dễ nhầm, Luyện viết, danh sách bài luyện tập. Dòng tiêu đề có tóm tắt bên trong, phần đang học dở mở sẵn.

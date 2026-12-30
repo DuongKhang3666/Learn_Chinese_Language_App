@@ -187,6 +187,10 @@ export const content = {
   wordRefs: (level: number) =>
     all<SentenceRef>(`SELECT w.id, w.id AS wordId, w.topic, w.pos, l.unitNo, w.simplified AS zh FROM words w
      JOIN lessons l ON l.level = w.level AND l.lesson = w.lesson WHERE w.level = ? ORDER BY w.lesson, w.orderInLevel`, [level]),
+  /** Từ một, hai chữ của một cấp kèm pinyin, cho mục Luyện thanh điệu. */
+  toneRefs: (level: number) =>
+    all<SentenceRef & { pinyin: string }>(`SELECT w.id, w.id AS wordId, w.topic, w.pos, l.unitNo, w.simplified AS zh, w.pinyin FROM words w
+     JOIN lessons l ON l.level = w.level AND l.lesson = w.lesson WHERE w.level = ? AND length(w.simplified) <= 2 ORDER BY w.lesson, w.orderInLevel`, [level]),
   wordsById: (ids: number[]) => inChunks(ids.map(String), (m, c) => all<Word>(`SELECT * FROM words WHERE id IN (${m})`, c)),
   sentencesById: (ids: number[]) =>
     inChunks(ids.map(String), (m, c) => all<SentenceRow>(`SELECT e.id, e.zh, e.pinyin, e.translation, e.seg, w.simplified AS word, w.pinyin AS wordPinyin,

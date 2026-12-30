@@ -2,13 +2,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Ghi âm bài nói của người học (Thi nói); không bắt buộc máy có micro. -->
+    <!-- Ghi âm bài nói của người học (Thi nói, Luyện thanh điệu, Đóng vai); không bắt buộc máy có micro. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- Nhận giọng nói khi đóng vai hội thoại. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
         </intent>
     </queries>
 

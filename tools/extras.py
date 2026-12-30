@@ -11,6 +11,9 @@ mistakes.txt — câu sai (er)
 situations.txt — hội thoại (st)
     # id | cấp | hình | tên | tên tiếng Trung | bối cảnh | vai A | vai B (người học)
     A: câu | dịch                  * mẫu câu | dịch
+work.txt — lộ trình Đi làm (wk): như situations.txt, cấp là độ khó tương đương HSK
+    == tên nhóm bài
+    @ các từ của bài (mỗi từ chỉ ở một bài; tiến độ học từ: khoá "wv:<id>")
 speak.txt — đề thi nói (sp)
     # id | cấp | số đề
     repeat | câu | dịch            photo | hình | câu mẫu | dịch
@@ -92,14 +95,20 @@ def load_mistakes(sent):
     return out
 
 
-def load_situations(sent):
-    out = []
-    for at, line in lines("situations.txt"):
-        if line[0] == "#":
+def load_situations(sent, name="situations.txt", kind="st"):
+    out, group = [], ""
+    for at, line in lines(name):
+        if line.startswith("== "):
+            group = line[3:]
+        elif line[0] == "@":
+            cur["w"] = line[1:].split()
+        elif line[0] == "#":
             c = cells(line[1:])
             assert len(c) == 8, at
             cur = dict(icon=c[2], scene=c[5], a=c[6], b=c[7], l=[], k=[])
-            out.append(dict(kind="st", id=int(c[0]), level=int(c[1]), title=c[3], sub=c[4], data=cur))
+            if group:
+                cur["g"] = group
+            out.append(dict(kind=kind, id=int(c[0]), level=int(c[1]), title=c[3], sub=c[4], data=cur))
         elif line[0] == "*":
             zh, vi = cells(line[1:])
             cur["k"].append([*sent(zh), vi])
@@ -109,6 +118,26 @@ def load_situations(sent):
             assert who in "AB", at
             cur["l"].append([who, *sent(zh), vi])
     return out
+
+
+def load_work(sent):
+    return load_situations(sent, "work.txt", "wk")
+
+
+def load_work_units():
+    """[(tên nhóm, [từ])] của lộ trình Đi làm, theo thứ tự bài."""
+    out = []
+    for _, line in lines("work.txt"):
+        if line.startswith("== "):
+            out.append((line[3:], []))
+        elif line[0] == "@":
+            out[-1][1].extend(line[1:].split())
+    return out
+
+
+def work_sentences():
+    """(câu tách từ, dịch) của mọi lời thoại và mẫu câu trong lộ trình Đi làm."""
+    return [tuple(cells(line.split(":", 1)[1] if line[0] in "AB" else line[1:])) for _, line in lines("work.txt") if line[:2] in ("A:", "B:", "* ")]
 
 
 def load_speak(sent):
@@ -137,12 +166,12 @@ def load_speak(sent):
 
 
 def load_extras(sent):
-    out = load_confuse(sent) + load_mistakes(sent) + load_situations(sent) + load_speak(sent)
+    out = load_confuse(sent) + load_mistakes(sent) + load_situations(sent) + load_work(sent) + load_speak(sent)
     keys = [(x["kind"], x["id"]) for x in out]
     dup = {k for k in keys if keys.count(k) > 1}
     if dup:
         raise SystemExit(f"LỖI extras: id trùng {sorted(dup)}")
     for x in out:
         x["data"] = json.dumps(x["data"], ensure_ascii=False, separators=(",", ":"))
-    print("  luyện thêm:", {k: sum(1 for x in out if x["kind"] == k) for k in ("cf", "er", "st", "sp")})
+    print("  luyện thêm:", {k: sum(1 for x in out if x["kind"] == k) for k in ("cf", "er", "st", "wk", "sp")})
     return out

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { GraduationCap, Info, Palette, Save, UserRound, Volume2, BookOpenText, ChartLine, CircleCheck, CircleHelp, ChevronRight, Bookmark, TriangleAlert, FileText, Tags, ListChecks, ListTree, Headphones, Shuffle, Trophy, PenLine, Shapes, Split, SearchX, Ear, MessagesSquare, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
+import { AudioLines, BriefcaseBusiness, GraduationCap, Info, Palette, Save, UserRound, Volume2, BookOpenText, ChartLine, CircleCheck, CircleHelp, ChevronRight, Bookmark, TriangleAlert, FileText, Tags, ListChecks, ListTree, Headphones, Shuffle, Trophy, PenLine, Shapes, Split, SearchX, Ear, MessagesSquare, Mic, Speech, NotebookPen, Settings as SettingsIcon } from 'lucide-preact'
 import type { ComponentChildren } from 'preact'
 import { audioPacks, refreshSavedPacks, savedPacks, savePack } from '../data/audio'
 import { daysSinceBackup, importJson, saveBackup } from '../data/backup'
@@ -183,8 +183,10 @@ const GROUPS: { title: string; tone: string; icon: ComponentChildren; items: Ite
   { title: 'Nghe và nói', tone: 'secondary', icon: <Headphones />, items: [
     [<Headphones />, 'Nghe đoạn văn', '341 bài nghe theo cấp HSK và thể loại, có câu hỏi', '/listen'],
     [<Ear />, 'Nghe chép', 'Theo cấp HSK, chủ đề: nghe rồi viết lại câu', '/dictation'],
-    [<MessagesSquare />, 'Tình huống giao tiếp', '94 hội thoại từ HSK 1 đến 7–9, có đóng vai', '/situations'],
+    [<BriefcaseBusiness />, 'Tiếng Trung đi làm', '30 hội thoại, 302 từ: nhận ca, báo lỗi máy, giục hàng', '/work'],
+    [<MessagesSquare />, 'Tình huống giao tiếp', '94 hội thoại HSK 1 đến 7–9, app nghe và đáp lại', '/situations'],
     [<Speech />, 'Luyện nói', 'Theo cấp HSK, chủ đề: đọc to, máy chấm từng chữ', '/speaking'],
+    [<AudioLines />, 'Luyện thanh điệu', 'Đo cao độ giọng bạn, thấy ngay sai thanh nào', '/tones'],
   ] },
   { title: 'Thi thử', tone: 'plum', icon: <Trophy />, items: [
     [<Trophy />, 'Thi thử HSK', 'Đề theo cấu trúc HSK mới, tính giờ, chấm điểm', '/exam'],

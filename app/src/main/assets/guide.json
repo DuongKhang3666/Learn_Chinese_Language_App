@@ -51,8 +51,10 @@
       { "go": [
         ["Nghe rõ từng chữ", "Nghe chép", "/dictation"],
         ["Nghe hiểu cả đoạn", "Nghe đoạn văn", "/listen"],
-        ["Nói cho đúng thanh", "Luyện nói", "/speaking"],
+        ["Nói cho đúng thanh", "Luyện thanh điệu", "/tones"],
+        ["Nói trôi chảy cả câu", "Luyện nói", "/speaking"],
         ["Nói chuyện ngoài đời", "Tình huống giao tiếp", "/situations"],
+        ["Đi làm ở xưởng, văn phòng", "Tiếng Trung đi làm", "/work"],
         ["Đọc nhanh hơn", "Bài đọc", "/readings"],
         ["Tự viết được câu", "Viết câu", "/sentencewriting"],
         ["Nắm chắc ngữ pháp", "Bài tập ngữ pháp", "/grammar-practice"],
@@ -73,6 +75,8 @@
         ["Bấm nhầm khi ôn", "Bấm mũi tên quay lại ở góc trên để chọn lại mức nhớ."],
         ["Tìm từ", "Ở Tra từ, gõ chữ Hán, pinyin hoặc tiếng Việt, không dấu cũng được."],
         ["Từ gặp ngoài đời", "Thêm vào Từ của tôi, app tự đưa vào lịch ôn."],
+        ["Đóng vai mà máy không nghe được", "Bấm Không dùng micro, tự chấm để tập tiếp."],
+        ["App chấm thanh hay sai", "Ở Luyện thanh điệu, bấm Chỉnh lại quãng giọng rồi đọc bốn tiếng mẫu ở nơi yên tĩnh."],
         ["Nghe không kịp", "Bấm Nghe chậm, hoặc giảm tốc độ đọc trong Cài đặt."]
       ] },
       { "only": "web", "list": [["Dùng máy tính", "Khi ôn tập, phím cách để xem đáp án, phím 1 đến 4 để chọn mức nhớ."]] }
@@ -90,8 +94,8 @@
         "Ở máy mới, vào Cài đặt, mở phần Dữ liệu, bấm Khôi phục rồi chọn file."
       ] },
       { "p": "File dùng chung cho Android, iPhone và máy tính. Khôi phục sẽ thay toàn bộ tiến độ đang có trên máy đó. Điểm thi thử không nằm trong file." },
-      { "only": "android", "p": "App học được khi không có mạng ngay sau khi cài. Riêng Luyện nói cần máy có gói nhận giọng nói tiếng Trung ngoại tuyến." },
-      { "only": "web", "p": "Mở app lần đầu khi có mạng để tải dữ liệu, sau đó học được khi mất mạng. Luyện nói thường vẫn cần mạng. Trên iPhone nên thêm app vào màn hình chính bằng Safari." },
+      { "only": "android", "p": "App học được khi không có mạng ngay sau khi cài. Riêng Luyện nói và Đóng vai cần máy có gói nhận giọng nói tiếng Trung ngoại tuyến; Luyện thanh điệu thì không cần." },
+      { "only": "web", "p": "Mở app lần đầu khi có mạng để tải dữ liệu, sau đó học được khi mất mạng. Luyện nói và Đóng vai thường vẫn cần mạng, Luyện thanh điệu thì không cần. Trên iPhone nên thêm app vào màn hình chính bằng Safari." },
       { "go": [["Sao lưu và khôi phục", "Cài đặt, phần Dữ liệu", "/settings/dulieu"]] }
     ]
   },

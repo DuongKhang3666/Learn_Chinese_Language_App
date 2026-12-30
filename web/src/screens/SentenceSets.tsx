@@ -6,6 +6,7 @@ import { content, type SentenceRow } from '../data/content'
 import * as R from '../data/repo'
 import * as S from '../data/sets'
 import type { SetBy, Tool } from '../data/sets'
+import { toneGroupName } from '../data/pitch'
 import { groupInOrder, splitRound, topicFamily } from '../data/folds'
 import { flags, userVersion } from '../data/user'
 import { stopSpeaking } from '../data/tts'
@@ -20,9 +21,10 @@ import { DictationRun } from './Dictation'
 import { GrammarRun, SentenceRun } from './Practice'
 import { VocabRun } from './Quiz'
 import { SpeakingRun, WritingRun } from './Skills'
+import { ToneIcon, ToneRun } from './Tones'
 import { topicIcon } from './Topics'
 
-// Khung chung của Luyện câu, Viết câu, Nghe chép, Luyện nói, Trắc nghiệm từ, Bài tập ngữ pháp: cấp HSK → nhóm câu → từng bài.
+// Khung chung của Luyện câu, Viết câu, Nghe chép, Luyện nói, Luyện thanh điệu, Trắc nghiệm từ, Bài tập ngữ pháp: cấp HSK → nhóm câu → từng bài.
 // Bản Android: ui/practice/SetScreens.kt (giữ 1:1).
 
 interface ToolInfo { title: string; intro: string; modes: [id: string, name: string, hint: string][] }
@@ -44,7 +46,8 @@ export const TOOLS: Record<Tool, ToolInfo> = {
     ['tiles', 'Ghép từ', 'Chạm các từ theo thứ tự nghe được, có vài từ thừa.'],
     ['type', 'Gõ cả câu', 'Gõ bằng bàn phím tiếng Trung của máy. Gõ dấu câu hay không đều được.'],
   ] },
-  ln: { title: 'Luyện nói', intro: 'Nghe câu mẫu, bấm micro và đọc to. App nhận giọng nói rồi chấm từng chữ và thanh điệu.', modes: [] },
+  ln: { title: 'Luyện nói', intro: 'Nghe câu mẫu, bấm micro và đọc to. App nhận giọng nói rồi chấm từng chữ, sau đó bạn có thể chấm riêng thanh điệu của từng từ.', modes: [] },
+  td: { title: 'Luyện thanh điệu', intro: 'Đọc to từng từ, app đo cao độ giọng bạn rồi vẽ cạnh đường mẫu. Đọc sai thanh nào là thấy ngay, không cần mạng.', modes: [] },
   tv: { title: 'Trắc nghiệm', intro: 'Mọi từ của từng cấp, chia thành các bài khoảng 10 từ. App nhớ điểm cao nhất của từng bài.', modes: [
     ['mix', 'Trộn các dạng', 'Mỗi từ một dạng khác nhau.'],
     ['HANZI_TO_MEANING', 'Chọn nghĩa', 'Nhìn chữ Hán, chọn nghĩa đúng.'],
@@ -62,10 +65,10 @@ export const TOOLS: Record<Tool, ToolInfo> = {
 }
 
 /** Câu (hoặc từ) của một cấp theo từng mục, và các cách chia nhóm. */
-const refsOf = (tool: Tool, level: number) => (tool === 'tv' ? R.wordRefs(level) : tool === 'np' ? R.grammarRefs(level) : R.sentenceRefs(level))
-const byOptions = (tool: Tool, refs: S.SentenceRef[]): SetBy[] => (tool === 'np' ? ['U'] : S.setByOptions(refs))
-const split = (tool: Tool, ids: number[]) => S.splitSets(ids, tool === 'tv' ? S.MAX_WORD_SETS : undefined)
-const unitOf = (tool: Tool) => (tool === 'tv' ? 'từ' : 'câu')
+const refsOf = (tool: Tool, level: number) => (tool === 'tv' ? R.wordRefs(level) : tool === 'td' ? R.toneRefs(level) : tool === 'np' ? R.grammarRefs(level) : R.sentenceRefs(level))
+const byOptions = (tool: Tool, refs: S.SentenceRef[]): SetBy[] => (tool === 'np' ? ['U'] : tool === 'td' ? ['P', ...S.setByOptions(refs).filter((b) => b !== 'C')] : S.setByOptions(refs))
+const split = (tool: Tool, ids: number[]) => S.splitSets(ids, tool === 'tv' || tool === 'td' ? S.MAX_WORD_SETS : undefined)
+const unitOf = (tool: Tool) => (tool === 'tv' || tool === 'td' ? 'từ' : 'câu')
 
 const modeOf = (tool: Tool) => {
   const ms = TOOLS[tool].modes
@@ -80,12 +83,14 @@ const scoreOf = (tool: Tool, level: number, by: SetBy, key: string, no: number) 
 /** Tên và hình của một nhóm câu. */
 function groupLabel(tool: Tool, level: number, by: SetBy, key: string): string {
   if (tool === 'np' && level >= S.GRAMMAR_ROUNDS_FROM) return `Vòng ${key}`
+  if (by === 'P') return toneGroupName(key)
   if (by === 'C') return WORD_CLASSES.find((c) => c.code === key)?.label ?? key
   if (by === 'T') return content.topics().find((t) => t.id === Number(key))?.name ?? key
   return content.lessons().find((l) => l.level === level && l.unitNo === Number(key))?.unit ?? key
 }
 function GroupMark({ by, k }: { by: SetBy; k: string }) {
   if (by === 'T') return <Pic e={topicIcon(Number(k))} size={40} />
+  if (by === 'P') return <ToneIcon k={k} />
   return <span class="icon-circle" lang={by === 'C' ? 'zh-CN' : undefined}>{by === 'C' ? WORD_CLASSES.find((c) => c.code === k)?.sample.split(' ')[0].slice(0, 2) : k}</span>
 }
 
@@ -98,7 +103,7 @@ export function SetHub({ tool }: { tool: Tool }) {
   const info = TOOLS[tool]
   const [level, setLevel] = useLevel()
   const [mode, setMode] = useState(() => modeOf(tool))
-  const [st, set] = useKept(`sets${tool}`, () => ({ by: 'T' as SetBy }))
+  const [st, set] = useKept(`sets${tool}`, () => ({ by: (tool === 'td' ? 'P' : 'T') as SetBy }))
   const refs = refsOf(tool, level)
   const options = byOptions(tool, refs)
   const by = options.includes(st.by) ? st.by : options[0]
@@ -106,7 +111,7 @@ export function SetHub({ tool }: { tool: Tool }) {
   const rows = groups.map((g) => {
     const passed = Array.from({ length: g.sets }, (_, i) => scoreOf(tool, level, by, g.key, i + 1)).filter((s) => s >= S.PASS).length
     const round = by === 'U' ? splitRound(g.name) : null
-    return { ...g, passed, name: round ? round[1] : g.name, family: by === 'T' ? topicFamily(Number(g.key)) : round ? round[0] : '' }
+    return { ...g, passed, name: round ? round[1] : g.name, family: by === 'T' ? topicFamily(Number(g.key)) : by === 'P' ? (g.key.length === 1 ? 'Một âm tiết' : `Bắt đầu bằng thanh ${g.key[0]}`) : round ? round[0] : '' }
   })
   type Row = (typeof rows)[number]
   // Danh sách theo chủ đề, và theo chặng từ HSK 4, dài tới 28 dòng nên gom thành nhóm lớn.
@@ -141,12 +146,12 @@ export function SetHub({ tool }: { tool: Tool }) {
       <Card class="word-group">
         <button type="button" class="list-row" onClick={() => nav.go(setsPath(tool, level, 'q', 'mix', 1))}>
           <span class="icon-circle"><Shuffle size={20} /></span>
-          <span class="grow"><span class="title-m block">Làm nhanh 10 câu</span><span class="small muted block">Trộn mọi {tool === 'np' ? 'bài ngữ pháp' : 'chủ đề'} của {R.levelName(level)}</span></span>
+          <span class="grow"><span class="title-m block">Làm nhanh 10 {unitOf(tool)}</span><span class="small muted block">Trộn mọi {tool === 'np' ? 'bài ngữ pháp' : 'chủ đề'} của {R.levelName(level)}</span></span>
           <ChevronRight size={20} class="muted" />
         </button>
         <button type="button" class="list-row" onClick={() => nav.go(setsPath(tool, 0, 'q', 'learned', 1))}>
           <span class="icon-circle tertiary"><History size={20} /></span>
-          <span class="grow"><span class="title-m block">{tool === 'np' ? 'Ngữ pháp đã học' : tool === 'tv' ? 'Từ đã học' : 'Câu của từ đã học'}</span><span class="small muted block">{tool === 'np' ? 'Câu của những bài đã xong trên lộ trình' : 'Lấy từ những từ có trong ôn tập'}</span></span>
+          <span class="grow"><span class="title-m block">{tool === 'np' ? 'Ngữ pháp đã học' : tool === 'tv' || tool === 'td' ? 'Từ đã học' : 'Câu của từ đã học'}</span><span class="small muted block">{tool === 'np' ? 'Câu của những bài đã xong trên lộ trình' : 'Lấy từ những từ có trong ôn tập'}</span></span>
           <ChevronRight size={20} class="muted" />
         </button>
       </Card>
@@ -157,8 +162,8 @@ export function SetHub({ tool }: { tool: Tool }) {
         const sets = gs.reduce((n, g) => n + g.sets, 0)
         return (
           <FoldCard
-            key={name} title={name} sub={`${gs.length} ${by === 'T' ? 'chủ đề' : 'chặng'}, ${passedLabel(passed, sets).toLowerCase()}`} done={passed === sets}
-            mark={by === 'T' ? <GroupMark by="T" k={gs[0].key} /> : undefined} on={folds.has(name)} onToggle={() => folds.toggle(name)}
+            key={name} title={name} sub={`${gs.length} ${by === 'T' ? 'chủ đề' : by === 'P' ? 'nhóm' : 'chặng'}, ${passedLabel(passed, sets).toLowerCase()}`} done={passed === sets}
+            mark={by === 'T' ? <GroupMark by="T" k={gs[0].key} /> : by === 'P' ? <ToneIcon k={gs[0].key[0]} /> : undefined} on={folds.has(name)} onToggle={() => folds.toggle(name)}
           >{() => <div class="fold-list">{gs.map(row)}</div>}</FoldCard>
         )
       })}</Swap>
@@ -245,6 +250,7 @@ export function SetRunner({ tool, level, by, k, no }: { tool: Tool; level: numbe
   }
   const ids = sets[no - 1] ?? []
   if (tool === 'tv') return <VocabRun run={run} items={() => (!quick ? R.shuffle(R.wordsById(ids)) : level === 0 ? R.practicePool(S.SET_SIZE) : R.levelWords(level, S.SET_SIZE))} />
+  if (tool === 'td') return <ToneRun run={run} items={() => (!quick ? R.shuffle(R.wordsById(ids)) : level === 0 ? R.practicePool(200).filter(R.isToneWord).slice(0, S.SET_SIZE) : R.wordsById(R.shuffle(R.toneRefs(level)).slice(0, S.SET_SIZE).map((r) => r.id)))} />
   if (tool === 'np') return <GrammarRun run={run} items={() => (!quick ? R.shuffle(R.grammarSentences().filter((x) => ids.includes(x.row.id))) : level === 0 ? R.learnedGrammar(S.SET_SIZE) : R.shuffle(R.grammarSentences().filter((x) => x.row.level === level)).slice(0, S.SET_SIZE))} />
   if (tool === 'lc') return <SentenceRun run={run} />
   if (tool === 'vc') return <WritingRun run={run} />

@@ -51,6 +51,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -63,6 +64,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import vn.hoctiengtrung.data.ToneChunk
 import vn.hoctiengtrung.data.content.SentenceRow
 import vn.hoctiengtrung.ui.Nav
 import vn.hoctiengtrung.ui.components.BackTopBar
@@ -73,11 +75,11 @@ import java.text.Normalizer
 
 // ====================================================================== chấm điểm
 
-private fun isHan(c: Char) = Character.UnicodeScript.of(c.code) == Character.UnicodeScript.HAN
+fun isHan(c: Char) = Character.UnicodeScript.of(c.code) == Character.UnicodeScript.HAN
 
 /** Pinyin không dấu của một âm tiết ("hǎo" → "hao", "lǜ" → "lv"). */
 private fun plain(py: String) =
-    Normalizer.normalize(py.lowercase().replace("ü", "v"), Normalizer.Form.NFD).filter { it in 'a'..'z' }
+    Normalizer.normalize(py.lowercase(), Normalizer.Form.NFD).replace(Regex("u([\u0300-\u0304\u030c]?)\u0308"), "v").filter { it in 'a'..'z' }
 
 /** Thanh điệu của một âm tiết pinyin (có dấu, hoặc dạng "hao3"): 1–4, 5 = thanh nhẹ. */
 fun toneOf(py: String): Int {
@@ -96,6 +98,12 @@ fun toneOf(py: String): Int {
 const val M_MISS = 0
 const val M_OK = 1
 const val M_TONE = 2
+
+/** Cách đọc mà bảng chữ không ghi (bảng chỉ có cách thường gặp); 儿 đọc cuốn lưỡi chỉ còn "r". */
+private val MORE_READINGS: Map<Char, List<String>> = (
+    "觉jiao 便pian 长chang 地di 调tiao 着zhao 着zhuo 行hang 乐yue 了liao 重chong 的di 匙shi 弹tan 大dai 咳ke 和huo 都du 差chai 角jue 似shi 茄qie 还huan 仔zai 给ji 模mu 会kuai 没mo 盛cheng 率shuai 薄bo 称chen 曝bao 佛fo " +
+        "幢zhuang 恶wu 降xiang 剥bao 劲jing 咽ye 嚼jiao 露lou 勒le 吁yu 削xiao 得dei 吓he 埋man 省xing 塞se 拓tuo 爪zhua 藏zang 泊bo 扎za 强jiang 传zhuan 提di 蔓wan 伺si 朝zhao 卜bu 刹cha 血xie 贾gu 畜xu 落la 卡qia 儿r"
+    ).split(' ').groupBy({ it[0] }, { it.drop(1) })
 
 /**
  * Pinyin theo ngữ cảnh cho từng chữ Hán của câu mẫu ("hao3"…), dò theo pinyin của cả câu nên đúng
@@ -116,17 +124,24 @@ fun sentencePinyin(zh: String, pinyin: String, readings: Map<Char, List<String>>
         }
     }
     val text = letters.toString()
-    val out = mutableListOf<String>()
-    var pos = 0
-    for (ch in zh) {
-        if (!isHan(ch)) continue
-        val cands = readings[ch].orEmpty().map(::plain).filter { it.isNotEmpty() }.distinct().sortedByDescending { it.length }
-        val hit = cands.firstOrNull { text.startsWith(it, pos) } ?: return emptyList()
-        val t = (pos until pos + hit.length).map { tones[it] }.firstOrNull { it > 0 } ?: 5
-        out += hit + t
-        pos += hit.length
+    val han = zh.filter(::isHan)
+    val cands = han.map { ch -> (readings[ch].orEmpty().map(::plain).filter { it.isNotEmpty() } + MORE_READINGS[ch].orEmpty()).distinct().sortedByDescending { it.length } }
+    val out = ArrayList<String>()
+    val dead = HashSet<Pair<Int, Int>>()
+    // Thử cách đọc dài trước, kẹt ở chữ sau thì quay lại thử cách khác.
+    fun walk(i: Int, pos: Int): Boolean {
+        if (i == han.length) return true
+        if (i to pos in dead) return false
+        for (hit in cands[i]) {
+            if (!text.startsWith(hit, pos)) continue
+            out += hit + ((pos until pos + hit.length).map { tones[it] }.firstOrNull { it > 0 } ?: 5)
+            if (walk(i + 1, pos + hit.length)) return true
+            out.removeAt(out.size - 1)
+        }
+        dead += i to pos
+        return false
     }
-    return out
+    return if (walk(0, 0)) out else emptyList()
 }
 
 /** Các cách đọc của từng chữ, từ cột pinyin của bảng chữ ("hǎo,hào" hoặc "hǎo hào"). */
@@ -174,6 +189,20 @@ fun matchScore(
     val points = st.count { it == M_OK } * 2 + st.count { it == M_TONE }
     val score = points * 50 / maxOf(a.length, b.length)
     return st to score
+}
+
+data class BestMatch(val text: String, val flags: List<Int>, val score: Int)
+
+/** Máy nhận giọng nói đưa ra vài phương án: chấm từng phương án, lấy phương án điểm cao nhất. */
+fun bestMatch(target: String, pinyin: String, alts: List<String>, readings: Map<Char, List<String>>): BestMatch {
+    val first = readings.mapValues { it.value.first() }
+    val tpy = sentencePinyin(target, pinyin, readings)
+    var best = BestMatch("", emptyList(), -1)
+    for (t in alts) {
+        val (flags, score) = matchScore(target, t, first, byPinyin = true, targetPy = tpy)
+        if (score > best.score) best = BestMatch(t, flags, score)
+    }
+    return best
 }
 
 /** Câu mẫu: xanh = đúng, cam = sai thanh, đỏ = thiếu/sai. */
@@ -250,7 +279,7 @@ private fun RowsScreen(nav: Nav, run: SetRun, vm: RowsVM, bar: @Composable RowSc
                 "run" -> StepContent(vm.index.coerceAtMost(vm.rows.lastIndex)) { i ->
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { vm.rows.getOrNull(i)?.let { content(it) } }
                 }
-                else -> SetResult(nav, run, vm.percent, vm.rows.size) { vm.start() }
+                else -> SetResult(nav, run, vm.percent, vm.rows.size, onAgain = { vm.start() })
             }
         }
     }
@@ -265,7 +294,7 @@ private fun RowScope.BarButton(text: String, enabled: Boolean = true, outlined: 
 
 // ====================================================================== Luyện nói
 
-private class Spoken(val row: SentenceRow, val said: String, val states: List<Int>, val score: Int)
+private class Spoken(val row: SentenceRow, val best: BestMatch)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -284,13 +313,9 @@ fun SpeakingRunScreen(nav: Nav, run: SetRun) {
         val alts = res.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS).orEmpty()
         if (res.resultCode == Activity.RESULT_OK && alts.isNotEmpty() && row != null) {
             scope.launch {
-                // Máy trả về vài phương án nhận dạng: chấm từng phương án, lấy phương án điểm cao nhất.
-                val rd = readingsOf(repo.chars(row.zh + alts.joinToString("")))
-                val first = rd.mapValues { it.value.first() }
-                val tpy = sentencePinyin(row.zh, row.pinyin, rd)
-                val (said, best) = alts.map { it to matchScore(row.zh, it, first, byPinyin = true, targetPy = tpy) }.maxBy { it.second.second }
-                result = Spoken(row, said, best.first, best.second)
-                vm.score(best.second)
+                val best = bestMatch(row.zh, row.pinyin, alts, repo.readings(row.zh + alts.joinToString("")))
+                result = Spoken(row, best)
+                vm.score(best.score)
             }
         } else when (res.resultCode) {
             Activity.RESULT_OK -> Unit
@@ -315,14 +340,18 @@ fun SpeakingRunScreen(nav: Nav, run: SetRun) {
         }
     }
 
+    val chunks by produceState(emptyList<ToneChunk>(), row) { value = row?.let { repo.sentenceTones(it.zh, it.seg, it.pinyin) }.orEmpty() }
+    var tones by rememberSaveable { mutableStateOf(false) }
+    if (tones && row != null) return ToneSentence(row.zh, row.translation, chunks) { tones = false }
+
     RowsScreen(nav, run, vm, bar = {
         BarButton("Nói lại", enabled = result != null, outlined = true) { result = null }
         BarButton(if (vm.index + 1 < vm.rows.size) "Câu tiếp" else "Xem kết quả") { result = null; error = null; vm.next(run.finish) }
     }) { r ->
-        val res = result?.takeIf { it.row == r }
+        val res = result?.takeIf { it.row == r }?.best
         SectionCard {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (res != null) ColoredSentence(r.zh, res.states)
+                if (res != null) ColoredSentence(r.zh, res.flags)
                 else Text(r.zh, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp), textAlign = TextAlign.Center)
                 if (showPinyin || res != null) PinyinText(r.pinyin, style = MaterialTheme.typography.bodyLarge.copy(textAlign = TextAlign.Center))
                 Text(r.translation, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
@@ -345,12 +374,14 @@ fun SpeakingRunScreen(nav: Nav, run: SetRun) {
         Reveal(res) { x ->
             SectionCard {
                 Text("${x.score} điểm — ${verdict(x.score)}", style = MaterialTheme.typography.titleLarge, color = if (x.score >= 75) extraColors.ok else MaterialTheme.colorScheme.error)
-                Text("Máy nghe được: ${x.said}", style = MaterialTheme.typography.bodyLarge)
+                Text("Máy nghe được: ${x.text}", style = MaterialTheme.typography.bodyLarge)
                 Text("Xanh: đúng · Cam: đúng âm nhưng sai thanh · Đỏ: chưa nghe ra.", style = MaterialTheme.typography.bodySmall)
-                val toneWrong = x.states.count { it == M_TONE }
-                if (toneWrong > 0) Text("Có $toneWrong chữ sai thanh — nghe chậm câu mẫu và chú ý cao độ của những chữ màu cam.", style = MaterialTheme.typography.bodySmall, color = extraColors.hard)
+                val toneWrong = x.flags.count { it == M_TONE }
+                if (toneWrong > 0) Text("Có $toneWrong chữ nghe ra sai thanh.", style = MaterialTheme.typography.bodySmall, color = extraColors.hard)
+                Text("Máy đoán chữ theo cả câu nên hay bỏ qua lỗi thanh điệu.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        if (chunks.isNotEmpty()) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { ToneButton { speaker.stop(); tones = true } }
     }
 }
 

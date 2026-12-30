@@ -28,7 +28,7 @@ import re
 import sqlite3
 import sys
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audio_pack import pack_audio  # noqa: E402
@@ -36,7 +36,8 @@ from char_parts import char_columns, load_radicals  # noqa: E402
 from extras import load_extras  # noqa: E402
 from exams import count_items, exam_files, parse_exam  # noqa: E402
 import polyphones  # noqa: E402
-from topic_lessons import load_topics, topic_lessons  # noqa: E402
+from extras import load_work_units, work_sentences  # noqa: E402
+from topic_lessons import load_topics, split_even, topic_lessons  # noqa: E402
 from word_class import TIME_TOPIC, syllabus_codes, word_class  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -510,6 +511,15 @@ def load_char_levels(fn):
             for x in csv.DictReader(open(os.path.join(SYLLABUS_DIR, fn), encoding="utf-8-sig"))}
 
 
+def main_traditional(cv):
+    """Chữ giản thể → chữ phồn thể thường gặp nhất trong từ điển, cho từ mà từ điển không có."""
+    n = defaultdict(Counter)
+    for trad, simp, _, _ in cv:
+        for t, s in zip(trad, simp):
+            n[s][t] += 1
+    return {s: c.most_common(1)[0][0] for s, c in n.items()}
+
+
 def load_theme_lessons():
     """lessons.txt → {cấp: [(tên chặng, tên bài, [từ])]}"""
     out, level, unit = defaultdict(list), 0, ""
@@ -576,6 +586,12 @@ def main(raw):
         by_word.setdefault(w["s"], w)
     old_list = [w["s"] for w in by_word.values() if any(l.startswith("n") for l in w.get("l", []))]
     todo = list(syllabus) + [s for s in old_list if s not in syllabus]
+    # Từ của lộ trình Đi làm chưa có ở hai nguồn trên: vào cấp EXTRA_LEVEL, thành các bài sau cùng để không xê dịch bài cũ.
+    work_units, seen = load_work_units(), set(todo)
+    work_new = [(g, [w for w in ws if w not in seen]) for g, ws in work_units]
+    curated = load_curated_words()
+    todo += [w for _, ws in work_new for w in ws]
+    trad_char = main_traditional(cv)
     words = []
     for simp in todo:
         syl = syllabus.get(simp)
@@ -583,9 +599,10 @@ def main(raw):
         if w is None:
             # Từ mới chưa có trong complete-hsk-vocabulary: lấy từ CVDICT, khớp pinyin đề cương.
             c = by_simp.get(simp, [])
-            c = [x for x in c if plain(x[1]) == plain(syl[2])] or c
+            want_py = syl[2] if syl else curated[simp]["pinyin"]
+            c = [x for x in c if plain(x[1]) == plain(want_py)] or c
             low = [x for x in c if x[1][:1].islower()] or c
-            trad, pin = (low[0][0], low[0][1]) if low else (simp, syl[2])
+            trad, pin = (low[0][0], low[0][1]) if low else ("".join(trad_char.get(x, x) for x in simp), want_py)
             form = {"i": {"n": pin, "y": " ".join(numeric_to_marks(x) for x in pin.split())}, "t": trad, "m": []}
             w = {"s": simp, "f": [form]}
         else:
@@ -644,9 +661,12 @@ def main(raw):
         topic = topic_of[w["level"], w["simplified"]]
         w["topic"] = topic_id[topic]
         w["pos"] = word_class(w["simplified"], w["level"] < EXTRA_LEVEL, w["pos"], w["tags"], topic == TIME_TOPIC)
+    is_work = {w for _, ws in work_new for w in ws}
+    work_word = {w["simplified"]: w for w in words if w["simplified"] in is_work}
     by_level = defaultdict(list)
     for w in words:
-        by_level[w["level"]].append(w)
+        if w["simplified"] not in is_work:
+            by_level[w["level"]].append(w)
     words, lessons = [], []
     for level in sorted(by_level):
         ws = by_level[level]
@@ -665,6 +685,11 @@ def main(raw):
             for i, w in enumerate(unknown):
                 known.insert(round((i + 1) * step), w)
             groups = topic_lessons(level, known, lambda w: topic_of[level, w["simplified"]], topic_names)
+        if level == EXTRA_LEVEL:
+            for g, ws in work_new:
+                parts = split_even(ws, max(1, round(len(ws) / 12)))
+                for i, part in enumerate(parts, 1):
+                    groups.append(("Vòng 4 · Đi làm", g + (f" {i}" if len(parts) > 1 else ""), [work_word[x] for x in part]))
         order = 0
         units = []
         for ln, (unit, title, group) in enumerate(groups, 1):
@@ -677,12 +702,11 @@ def main(raw):
                 words.append(w)
                 w["id"], w["orderInLevel"], w["lesson"] = len(words), order, ln
                 order += 1
-    per_level = {level: len(ws) for level, ws in by_level.items()}
+    per_level = Counter(w["level"] for w in words)
     missing_vi = sum(1 for w in words if not w["meaningVi"])
     print(f"  {len(words)} từ; thiếu nghĩa tiếng Việt: {missing_vi}; theo cấp: {dict(per_level)}")
 
     # ---- Nội dung biên soạn tay (tools/curated/words_*.tsv): ghi đè Hán Việt, nghĩa, thêm câu ví dụ dễ.
-    curated = load_curated_words()
     word_by_simp = {w["simplified"]: w for w in words}
     unknown = [k for k in curated if k not in word_by_simp]
     if unknown:
@@ -920,6 +944,10 @@ def main(raw):
         own[k] = ([(cur["ex_zh"], cur["ex_vi"])] if cur and cur["ex_zh"] else []) + extra_curated.get(k, [])
         for zh, vi in own[k]:
             add_pool(zh, vi)
+    # Từ mới của lộ trình Đi làm lấy câu thứ hai ngay trong hội thoại của lộ trình.
+    for zh, vi in work_sentences():
+        for t in {x.split("|", 1)[0] for x in zh.split()} & is_work:
+            pool[t].setdefault(zh, vi)
     for level in range(1, 8):
         path = os.path.join(CURATED_DIR, f"grammar_{level}.json")
         for it in json.load(open(path, encoding="utf-8")):

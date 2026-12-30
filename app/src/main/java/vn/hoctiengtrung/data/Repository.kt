@@ -1,5 +1,7 @@
 package vn.hoctiengtrung.data
 
+import vn.hoctiengtrung.ui.practice.readingsOf
+import vn.hoctiengtrung.ui.practice.sentencePinyin
 import vn.hoctiengtrung.data.content.RadicalEntity
 import vn.hoctiengtrung.data.content.ExtraEntity
 import vn.hoctiengtrung.data.content.WordBrief
@@ -131,7 +133,14 @@ class Repository(
 
     suspend fun lessons(): List<LessonInfo> = c.lessons()
     suspend fun levelCounts(): List<LevelCount> = c.levelCounts()
-    suspend fun lessonWords(level: Int, lesson: Int): List<StudyItem> = c.lessonWords(level, lesson).map { it.toItem() }
+    suspend fun lessonWords(level: Int, lesson: Int): List<StudyItem> = (if (level == WORK_LEVEL) workWords(lesson) else c.lessonWords(level, lesson)).map { it.toItem() }
+
+    /** Từ của một bài Đi làm, theo thứ tự biên soạn. */
+    private suspend fun workWords(id: Int): List<WordEntity> {
+        val words = c.extra("wk", id)?.situation()?.words.orEmpty()
+        val found = c.wordsBySimplified(words).associateBy { it.simplified }
+        return words.mapNotNull { found[it] }
+    }
     fun lessonProgress(): Flow<List<LessonProgressEntity>> = u.lessonProgress()
 
     private var pathCache: List<PathItem>? = null
@@ -251,10 +260,13 @@ class Repository(
     suspend fun readingsAll(): List<ReadingEntity> = c.readingsAll()
     suspend fun completeReading(id: Int) = setFlag(readingFlag(id))
 
-    suspend fun lessonInfo(level: Int, lesson: Int): LessonInfo? = c.lessons().firstOrNull { it.level == level && it.lesson == lesson }
+    suspend fun lessonInfo(level: Int, lesson: Int): LessonInfo? =
+        if (level == WORK_LEVEL) c.extra("wk", lesson)?.let { LessonInfo(level, lesson, 0, "", it.title, 0) }
+        else c.lessons().firstOrNull { it.level == level && it.lesson == lesson }
 
     suspend fun isLessonDone(level: Int, lesson: Int) =
-        u.allLessonProgress().any { it.level == level && it.lesson == lesson }
+        if (level == WORK_LEVEL) u.allFlags().any { it.key == workWordsFlag(lesson) }
+        else u.allLessonProgress().any { it.level == level && it.lesson == lesson }
 
     /**
      * Hoàn thành bài học. Kết quả kiểm tra cuối bài được dùng làm lần ôn đầu tiên:
@@ -269,6 +281,7 @@ class Repository(
             if (card != null && card.state != Fsrs.STATE_NEW) continue
             rateInternal(fsrs, card ?: CardEntity(key = key, due = now), if (correct) 3 else 1, now)
         }
+        if (level == WORK_LEVEL) return saveSetScore(workWordsFlag(lesson), score)
         val old = u.allLessonProgress().firstOrNull { it.level == level && it.lesson == lesson }
         u.upsertLesson(LessonProgressEntity(level, lesson, now, maxOf(score, old?.bestScore ?: 0)))
     }
@@ -389,6 +402,12 @@ class Repository(
 
     /** Mọi từ của một cấp, để chia bài trắc nghiệm. */
     suspend fun wordRefs(level: Int) = wordRefCache[level] ?: c.wordRefs(level).also { wordRefCache[level] = it }
+    private val toneRefCache = java.util.concurrent.ConcurrentHashMap<Int, List<vn.hoctiengtrung.data.content.SentenceRef>>()
+    /** Từ chấm được thanh điệu của một cấp; cột pos là mã thanh ("24"). */
+    suspend fun toneRefs(level: Int) = toneRefCache[level] ?: c.toneRefs(level).mapNotNull { w ->
+        toneItem(w.zh, w.pinyin)?.let { vn.hoctiengtrung.data.content.SentenceRef(w.id, w.id, w.topic, it.joinToString(""), w.unitNo, w.zh) }
+    }.also { toneRefCache[level] = it }
+
     suspend fun wordsById(ids: List<Int>): List<StudyItem> = c.words(ids).map { it.toItem() }
 
     @Volatile private var grammarCache: List<GrammarSentence>? = null
@@ -423,7 +442,7 @@ class Repository(
         c.randomWordsAt(level, n).map { it.toItem() }
 
     suspend fun distractors(level: Int, n: Int): List<StudyItem> =
-        c.randomWords(maxOf(level, 1), n).map { it.toItem() }
+        c.randomWords(if (level == WORK_LEVEL) 4 else level, n).map { it.toItem() }
 
     // ------------------------------------------------------------------ tra từ / chi tiết
 
@@ -462,6 +481,11 @@ class Repository(
     }
 
     suspend fun charInfo(ch: String): CharEntity? = c.charInfo(ch)
+
+    /** Các cách đọc của từng chữ Hán có trong [text]. */
+    suspend fun readings(text: String): Map<Char, List<String>> = readingsOf(chars(text))
+    /** Các từ của câu chấm được thanh điệu. */
+    suspend fun sentenceTones(zh: String, seg: String, pinyin: String): List<ToneChunk> = toneChunks(seg, sentencePinyin(zh, pinyin, readings(zh)))
 
     // ------------------------------------------------------------------ luyện viết
 

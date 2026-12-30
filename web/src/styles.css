@@ -1034,3 +1034,19 @@ button.tok.word:active, button.tok.word:hover { background: var(--primary-c); }
 .guide-rows:last-child { border-bottom: 0; margin-bottom: -8px; }
 .guide-tone { display: grid; justify-items: center; width: 48px; flex: none; font-size: 18px; font-weight: 600; }
 .guide-tone > [lang] { font-family: var(--cjk); font-weight: 400; }
+
+/* ---------- luyện thanh điệu ---------- */
+.tone-card { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tone-chart { width: 100%; max-width: 420px; }
+.tone-chart path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tone-chart .grid { stroke: var(--outline); stroke-width: 1; opacity: .5; }
+.tone-chart .want { stroke: var(--primary-c); stroke-width: 18; }
+.tone-chart .got { stroke-width: 4.5; }
+.tone-icon { flex-shrink: 0; border-radius: 50%; background: var(--primary-c); }
+.tone-icon path { fill: none; stroke: var(--primary); stroke-width: 3.5; stroke-linecap: round; }
+.center-chips { justify-content: center; }
+.center-chips .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 17px; }
+.said-row { display: flex; gap: 12px; padding: 10px 0; text-align: left; }
+.said-row > svg { flex-shrink: 0; margin-top: 4px; }
+.said-row .btn { margin-top: 6px; }
+.plain-btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }

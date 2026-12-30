@@ -1,5 +1,6 @@
 import { useEffect } from 'preact/hooks'
 import { Check } from 'lucide-preact'
+import { WORK_LEVEL } from '../data/extras'
 import * as R from '../data/repo'
 import { settings } from '../data/settings'
 import { speak } from '../data/tts'
@@ -73,7 +74,7 @@ export function Lesson({ level, lesson }: { level: number; lesson: number }) {
     const correct = [...st.results.values()].filter(Boolean).length
     const score = st.words.length ? Math.floor((correct * 100) / st.words.length) : 0
     R.completeLesson(level, lesson, st.results, score)
-    set({ phase: 'result', next: R.nextItem() })
+    set({ phase: 'result', next: level === WORK_LEVEL ? null : R.nextItem() })
   }
 
   if (st.phase === 'overview') return <Overview st={st} title={title} topic={info?.title ?? ''} setAll={(v) => set({ words: v ? st.all : st.all.filter((w) => !st.known.has(w.key)) })} onQuiz={startQuiz} onLearn={() => set({ learnIndex: 0, phase: 'learn' })} onBack={leave} />

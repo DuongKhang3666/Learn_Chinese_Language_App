@@ -1,7 +1,8 @@
 // Tạo lại tools/testdata/vectors.json (chỉ khi cố ý đổi thuật toán): node test/make-vectors.mjs
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { loadApp } from './load.mjs'
+import { synth } from './tone-synth.mjs'
 
 const app = await loadApp()
 const { Fsrs, newCard } = await app.load('fsrs')
@@ -149,6 +150,54 @@ const sets = {
       out: S.grammarSentences(g, l).map((x) => [x.ref.id, x.ref.wordId, x.ref.unitNo, x.ref.zh, x.row.seg, x.row.word, x.row.translation, x.keys.join(',')]) }
   })(),
 }
+// Đo cao độ: [các âm tiết [5 điểm nửa cung, số khung], số khung lặng giữa hai âm, thanh]. Tiếng thử tự tổng hợp (tone-synth.mjs).
+const P = await app.load('pitch')
+const toneModel = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../app/src/main/assets/tones.json'), 'utf8'))
+const said = [
+  [[[[29, 29, 29, 29, 29], 34]], 0, [1]], [[[[24, 23.5, 24.5, 26.5, 29.5], 34]], 0, [2]], [[[[23, 20.5, 18.5, 18.5, 21.5], 48]], 0, [3]], [[[[30, 29, 26.5, 23, 20], 28]], 0, [4]],
+  [[[[24, 23, 24, 26, 29], 30], [[30, 29, 26, 23, 20], 28]], 6, [2, 4]], [[[[29, 29, 29, 29, 29], 30], [[28, 28, 28, 28, 28], 32]], 0, [1, 2]],
+  [[[[29.5, 28.5, 26, 22.5, 20.5], 28], [[21, 20.5, 20, 19.5, 19], 16]], 4, [4, 5]], [[[[24, 23, 24, 26, 29], 30], [[22, 20, 18, 17.5, 19], 40]], 5, [3, 3]],
+]
+let hist = []
+const pitch = {
+  words: said.map(([syl, gap, tones]) => {
+    const t = P.track(synth(syl, gap))
+    hist = P.addRange(hist, t)
+    const c = P.contour(t, P.rangeOf(hist))
+    const g = P.guessTones(c, syl.length, tones[1] === 5, toneModel)
+    const marks = P.spoken(tones).filter((x) => x < 5).map((w, i) => P.judge(g[i], w))
+    return { syl, gap, tones, st: t.st.map((x) => +x.toFixed(3)), range: P.rangeOf(hist), len: c.x.length, spans: g.map((x) => x.span), score: g.map((x) => x.score), marks, points: P.toneScore(marks) }
+  }),
+  items: [['学习', 'xué xí'], ['哪儿', 'nǎr'], ['不是', 'bú shì'], ['的', 'de'], ['觉得', 'jué de'], ['一', 'yī'], ['图书馆', 'tú shū guǎn'], ['你好', 'nǐ hǎo']].map(([zh, py]) => [zh, py, P.toneItem(zh, py)]),
+  names: ['2', '24', '15'].map((k) => [k, P.toneGroupName(k)]),
+  groups: S.groupRefs(ordered.map((r, i) => ({ ...r, pos: ['24', '3', '11'][i % 3] })), 'P'),
+  shape: P.toneShape(toneModel, [3, 1]),
+  clips: [[0, 0, 0], Array(60).fill(0.004), [0.004, 0.005, 0.06, 0.08, 0.07], [0.004, 0.05, 0.08, 0.06, ...Array(5).fill(0.004)], [0.004, 0.05, 0.08, 0.06, ...Array(8).fill(0.004)], [0.004, ...Array(70).fill(0.06)], Array(60).fill(0), [0.004, 0.09, ...Array(20).fill(0.004)]]
+    .map((levels) => [levels, 90, P.clipState(levels, 90)]),
+  marked: ['hao3', 'nv3', 'gui4', 'liu2', 'xue2', 'dou1', 'de5', 'er2', 'lve4', 'shui3', 'm2'].map((p) => [p, P.markTone(p)]),
+  chunks: [
+    ['我 是 今天 入职 的 新人 。', ['wo3', 'shi4', 'jin1', 'tian1', 'ru4', 'zhi2', 'de5', 'xin1', 'ren2']],
+    ['一 个 纸箱 不 大 ， 复印机 在 会议室 ， 我 说 我 去 。', ['yi1', 'ge4', 'zhi3', 'xiang1', 'bu4', 'da4', 'fu4', 'yin4', 'ji1', 'zai4', 'hui4', 'yi4', 'shi4', 'wo3', 'shuo1', 'wo3', 'qu4']],
+    ['你好 。', []],
+  ].map(([seg, py]) => [seg, py, P.toneChunks(seg, py)]),
+}
+const X = await app.load('extras')
+const MT = await app.load('match')
+const talk = {
+  turns: [['A', 'B', 'A', 'A', 'B'], ['B', 'A', 'B', 'A'], ['A']].map((who) => [who, X.turnsOf(who.map((w, i) => [w, String(i), '', ''])).map((t) => [t.a.map((l) => Number(l[1])), t.b ? Number(t.b[1]) : -1])]),
+  best: [
+    ['我想请假。', 'Wǒ xiǎng qǐngjià.', ['我想', '我想请嫁', '我要请假了'], { 我: ['wǒ'], 想: ['xiǎng'], 请: ['qǐng'], 假: ['jiǎ', 'jià'], 嫁: ['jià'], 要: ['yào'], 了: ['le', 'liǎo'] }],
+    ['好的。', 'Hǎo de.', ['号的', '豪的'], { 好: ['hǎo', 'hào'], 的: ['de', 'dí'], 号: ['hào'], 豪: ['háo'] }],
+    ['好的。', 'Hǎo de.', [], { 好: ['hǎo'], 的: ['de'] }],
+  ].map(([zh, py, alts, rd]) => [zh, py, alts, rd, MT.bestMatch(zh, py, alts, new Map(Object.entries(rd)))]),
+  read: [
+    ['他女儿睡觉。', "Tā nǚ'ér shuìjiào.", { 他: ['tā'], 女: ['nǚ'], 儿: ['ér'], 睡: ['shuì'], 觉: ['jué'] }],
+    ['音乐在哪儿？', 'Yīnyuè zài nǎr?', { 音: ['yīn'], 乐: ['lè'], 在: ['zài'], 哪: ['nǎ'], 儿: ['ér'] }],
+    ['方案', 'fāngàn', { 方: ['fāng', 'fān'], 案: ['àn'] }],
+    ['方干', 'fāngàn', { 方: ['fāng', 'fān'], 干: ['gàn'] }],
+    ['好', 'bù', { 好: ['hǎo'] }],
+  ].map(([zh, py, rd]) => [zh, py, rd, MT.sentencePinyin(zh, py, new Map(Object.entries(rd)))]),
+}
 const backup = {
   app: 'hoctiengtrung', version: 1, exportedAt: START,
   cards: [
@@ -160,5 +209,5 @@ const backup = {
   lessons: [{ level: 1, lesson: 1, completedAt: START, bestScore: 90 }],
   flags: [{ key: 'pinyin_done', value: START }, { key: 'g:1', value: START }],
 }
-writeFileSync(resolve(import.meta.dirname, '../../tools/testdata/vectors.json'), JSON.stringify({ fsrs, pinyin, search, remap, next, exam, syllables, browse, speak, sets, backup }, null, 1) + '\n')
+writeFileSync(resolve(import.meta.dirname, '../../tools/testdata/vectors.json'), JSON.stringify({ fsrs, pinyin, search, remap, next, exam, syllables, browse, speak, sets, pitch, talk, backup }, null, 1) + '\n')
 await app.close()

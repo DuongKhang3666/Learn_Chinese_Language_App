@@ -33,6 +33,8 @@ import androidx.compose.material.icons.filled.Draw
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Work
 import androidx.compose.material.icons.automirrored.filled.Rule
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Hearing
@@ -95,8 +97,10 @@ fun MoreScreen(nav: Nav) {
             nav, folds, "Nghe và nói", Icons.Filled.Headphones, x.ok, x.okContainer,
             Item(Icons.Filled.Headphones, "Nghe đoạn văn", "341 bài nghe theo cấp HSK và thể loại, có câu hỏi", Routes.LISTENS),
             Item(Icons.Filled.Hearing, "Nghe chép", "Theo cấp HSK, chủ đề: nghe rồi viết lại câu", Routes.DICTATION),
-            Item(Icons.Filled.Forum, "Tình huống giao tiếp", "94 hội thoại từ HSK 1 đến 7–9, có đóng vai", Routes.SITUATIONS),
+            Item(Icons.Filled.Work, "Tiếng Trung đi làm", "30 hội thoại, 302 từ: nhận ca, báo lỗi máy, giục hàng", Routes.WORK),
+            Item(Icons.Filled.Forum, "Tình huống giao tiếp", "94 hội thoại HSK 1 đến 7–9, app nghe và đáp lại", Routes.SITUATIONS),
             Item(Icons.Filled.RecordVoiceOver, "Luyện nói", "Theo cấp HSK, chủ đề: đọc to, máy chấm từng chữ", Routes.SPEAKING),
+            Item(Icons.Filled.GraphicEq, "Luyện thanh điệu", "Đo cao độ giọng bạn, thấy ngay sai thanh nào", Routes.TONES),
         )
         Group(
             nav, folds, "Thi thử", Icons.Filled.EmojiEvents, x.plum, x.plumContainer,

@@ -33,6 +33,10 @@ def needed():
     out = set(IN_CODE)
     for p in glob.glob(os.path.join(CURATED, "exam_*.txt")):
         out |= set(EMOJI.findall(open(p, encoding="utf-8").read()))
+    for name in ("situations.txt", "work.txt"):  # cột hình của dòng "# id | cấp | [nhóm |] hình | …"
+        for line in open(os.path.join(CURATED, name), encoding="utf-8"):
+            if line[0] == "#":
+                out |= set(EMOJI.findall(line))
     return {code(e): e for e in out}
 
 

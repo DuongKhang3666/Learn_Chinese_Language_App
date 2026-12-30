@@ -12,15 +12,16 @@ App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề c�
 
 **Trong app có gì**
 
-- 12.169 từ vựng, 770 bài ngữ pháp, 341 bài đọc và 14 đề thi thử, xếp sẵn thành một lộ trình.
+- 12.248 từ vựng, 770 bài ngữ pháp, 341 bài đọc và 14 đề thi thử, xếp sẵn thành một lộ trình.
 - Ôn tập ngắt quãng bằng thuật toán FSRS-5: từ nào sắp quên thì hỏi đúng lúc đó.
 - Giọng người thật cho khoảng 7.300 từ, pinyin tô màu theo thanh điệu, âm Hán Việt cho từng chữ.
+- 30 hội thoại đi làm và 94 tình huống hằng ngày: bạn nói, app nghe, chấm điểm và đáp lại.
 - Hơn 3.400 bài tập nhỏ chia theo cấp HSK, luyện đủ nghe, nói, đọc, viết và thứ tự nét chữ.
 - Tra từ theo cấp HSK, theo từ loại, theo chủ đề, kèm từ điển khoảng 122.600 mục.
 
 Đây là dự án cá nhân, viết để tự học, không phát hành trên cửa hàng ứng dụng. Ảnh trong trang này chụp từ bản web với tiến độ học mẫu; bản Android có cùng giao diện.
 
-**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-253) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
+**Mục lục:** [Nội dung](#nội-dung) · [Một ngày học](#một-ngày-học) · [Tính năng](#tính-năng) · [Android và web khác gì nhau](#android-và-web-khác-gì-nhau) · [Có gì mới](#có-gì-mới-ở-bản-26) · [Cài đặt](#cài-đặt) · [Câu hỏi thường gặp](#câu-hỏi-thường-gặp) · [Dành cho người phát triển](#dành-cho-người-phát-triển) · [Nguồn dữ liệu](#nguồn-dữ-liệu-và-giấy-phép)
 
 ## Nội dung
 
@@ -35,9 +36,10 @@ App học tiếng Trung cho người Việt, đi từ con số 0 theo **đề c�
 | HSK 7–9 | 5.562 | 442 | 247 | 42 | 2 |
 | **Cộng** | **10.896** | **863** | **770** | **341** | **14** |
 
-- **Từ mở rộng**: 1.273 từ thông dụng ngoài đề cương, chia 100 bài, học sau cùng.
-- **Câu ví dụ**: khoảng 25.400 câu, từ nào cũng có ít nhất 2 câu kèm pinyin và bản dịch.
+- **Từ mở rộng**: 1.352 từ thông dụng ngoài đề cương, chia 107 bài, học sau cùng.
+- **Câu ví dụ**: khoảng 25.500 câu, từ nào cũng có ít nhất 2 câu kèm pinyin và bản dịch.
 - **Chữ Hán**: hơn 3.100 chữ có thứ tự nét viết và cấu tạo; 214 bộ thủ.
+- **Đi làm**: 30 hội thoại, 302 từ.
 - **Luyện thêm**: 200 nhóm từ dễ nhầm, 12 đề thi nói (HSK 3–6), trắc nghiệm 214 bộ thủ, 1.200 chữ luyện viết tay.
 - **Giọng người thật**: khoảng 7.300 từ và các âm tiết pinyin.
 - **Từ điển Trung–Việt**: khoảng 122.600 mục.
@@ -74,7 +76,7 @@ Số từ mới mỗi ngày chọn được từ 5 đến 40, mặc định là 
 
 ![Danh sách từ của bài, thẻ học từ, kiểm tra cuối bài, màn hoàn thành](docs/screenshots/hoc-bai.webp)
 
-- Lộ trình có 963 bài từ vựng xếp theo chủ đề, xen với ngữ pháp và bài đọc. Mỗi loại một màu, nhìn là biết đã xong đến đâu.
+- Lộ trình có 970 bài từ vựng xếp theo chủ đề, xen với ngữ pháp và bài đọc. Mỗi loại một màu, nhìn là biết đã xong đến đâu.
 - Thẻ từ có nghĩa tiếng Việt, âm Hán Việt và nghĩa từng chữ, ví dụ 温室 = 温 ÔN ấm + 室 THẤT phòng.
 - Pinyin tô màu theo thanh điệu: 1 đỏ, 2 xanh lá, 3 xanh dương, 4 tím.
 - Từ đã biết được bỏ qua khi học. Muốn học lại cả bài thì bật một công tắc.
@@ -129,8 +131,16 @@ Chọn cấp HSK rồi làm lần lượt từng bài. App nhớ điểm cao nh�
 ![Nghe chép, hội thoại theo tình huống, đóng vai, thi nói](docs/screenshots/nghe-noi.webp)
 
 - **Nghe chép**: chọn cấp HSK và chủ đề, nghe câu rồi ghép từ hoặc gõ cả câu, có nghe chậm. Chữ sai, chữ thiếu được tô đỏ.
-- **Tình huống giao tiếp**: 94 hội thoại từ HSK 1 đến 7–9: mua sắm, hỏi đường, khám bệnh, thuê nhà, phỏng vấn… Nghe cả bài, học mẫu câu, rồi đóng một vai: app nói phần kia, đến lượt bạn chỉ hiện nghĩa tiếng Việt.
+- **Tình huống giao tiếp**: 94 hội thoại từ HSK 1 đến 7–9: mua sắm, hỏi đường, khám bệnh, thuê nhà, phỏng vấn… Nghe cả bài, học mẫu câu, rồi đóng một vai: đến lượt bạn chỉ hiện nghĩa tiếng Việt, bạn nói bằng tiếng Trung, app nghe, chấm điểm rồi đáp câu tiếp theo. Không dùng micro thì tự chấm.
 - **Thi nói HSK 3–6**: nhắc lại câu, tả tranh, kể lại đoạn vừa nghe, kể chuyện theo tranh, trả lời câu hỏi. Có đồng hồ chuẩn bị và đồng hồ nói. Bài nói được ghi âm để nghe lại cạnh bài mẫu; bản ghi chỉ nằm trên máy và bị xoá khi rời đề.
+
+### Đi làm và luyện thanh điệu
+
+![Danh sách bài đi làm, hội thoại báo lỗi máy, app nghe và chấm khi đóng vai, luyện thanh điệu](docs/screenshots/di-lam.webp)
+
+- **Tiếng Trung đi làm**: 30 hội thoại chia 6 nhóm: nhận việc và chia ca, trong xưởng, kho và chất lượng, lương và nhân sự, mua hàng, văn phòng và đối tác. Xem theo nhóm việc hoặc theo cấp HSK. Học 10 từ của bài, nghe hội thoại, rồi đóng vai.
+- **Luyện thanh điệu**: đọc to một từ, app vẽ đường lên xuống của giọng bạn cạnh đường mẫu và nhận xét từng âm tiết. Lần đầu đọc bốn tiếng để app biết quãng giọng của bạn. Chia theo cấp HSK, cặp thanh, chủ đề hoặc chặng. Tính ngay trên máy, không cần mạng, bản ghi không gửi đi đâu.
+- Kết quả chấm thanh là ước lượng, nên tham khảo thôi. Nơi yên tĩnh và nói gần micro thì chấm đúng hơn.
 
 ### Luyện câu, viết, nói
 
@@ -140,7 +150,7 @@ Chọn cấp HSK, rồi chọn nhóm câu theo chủ đề, chặng hoặc từ 
 
 - **Luyện câu**: sắp xếp câu, điền từ, đọc hiểu, nghe hiểu, nghe từ, hoặc trộn các dạng.
 - **Viết câu**: dịch có gợi ý (chạm hoặc kéo từng từ vào ô để ghép câu, kéo để đổi chỗ), tự dịch Việt → Trung, hoặc đặt câu với từ cho trước.
-- **Luyện nói**: nghe câu mẫu rồi đọc to, app chấm từng chữ và cả thanh điệu.
+- **Luyện nói**: nghe câu mẫu rồi đọc to, app chấm từng chữ. Muốn sửa thanh điệu thì bấm chấm thanh từng từ.
 - **Luyện viết chữ**: xem thứ tự nét rồi tự viết. Chữ tìm được theo bài HSK, theo số nét, hoặc theo bảng 1.200 chữ đề cương yêu cầu viết tay.
 
 ### Thi thử HSK
@@ -168,7 +178,7 @@ Chọn cấp HSK, rồi chọn nhóm câu theo chủ đề, chặng hoặc từ 
 
 ![Mục lục từ vựng, từ chia theo từ loại, 28 chủ đề, lọc kết quả tìm, chi tiết từ](docs/screenshots/tra-tu.webp)
 
-- **Mục lục**: chưa gõ gì thì thấy ngay 12.169 từ chia theo ba cách, không phải kéo một danh sách dài.
+- **Mục lục**: chưa gõ gì thì thấy ngay 12.248 từ chia theo ba cách, không phải kéo một danh sách dài.
   - Cấp HSK: 1 đến 6, 7–9 và Mở rộng, kèm tiến độ đã học.
   - 17 từ loại: danh từ, động từ, tính từ, phó từ, lượng từ, giới từ, trợ từ, thành ngữ…
   - 28 chủ đề: ăn uống, đi lại, công việc, cảm xúc…
@@ -201,40 +211,19 @@ Hai bản dùng chung nội dung, thuật toán ôn tập và file sao lưu.
 | | Android | Web (iPhone, iPad, máy tính) |
 |---|---|---|
 | Cài đặt | File APK | Mở trang web, thêm vào màn hình chính |
-| Dùng khi không có mạng | Ngay sau khi cài | Sau khi tải dữ liệu lần đầu (khoảng 18 MB) |
-| Luyện nói khi không có mạng | Cần gói nhận giọng nói tiếng Trung ngoại tuyến | Tuỳ máy, thường cần mạng |
+| Dùng khi không có mạng | Ngay sau khi cài | Sau khi tải dữ liệu lần đầu (khoảng 19 MB) |
+| Luyện nói, đóng vai khi không có mạng | Cần gói nhận giọng nói tiếng Trung ngoại tuyến | Tuỳ máy, thường cần mạng |
 | Giọng người thật | Có sẵn trong app | Tải theo cấp đang học, cả bộ 40 MB |
 | Nhắc học hằng ngày | Có | Không |
 | Rung khi trả lời | Có | Tuỳ trình duyệt, iPhone không có |
 | Tiến độ lưu ở | Bộ nhớ của app | Bộ nhớ của trình duyệt, nên sao lưu thường xuyên |
 
-## Có gì mới ở bản 2.5.3
+## Có gì mới ở bản 2.6
 
-- **Trang dài gom thành nhóm**: bấm vào dòng tiêu đề thì nội dung xổ xuống, bấm lại thì thu lên. Áp dụng cho Thêm, Cài đặt, Thống kê, Từ vựng theo chủ đề, Bộ thủ, Từ dễ nhầm, Luyện viết và các danh sách bài. Dòng tiêu đề có tóm tắt, phần đang học dở mở sẵn.
-- **Lộ trình và Ngữ pháp từ HSK 4 gom theo vòng**, không còn danh sách mấy chục chặng.
-
-Các mục thêm từ bản 2.5.2:
-
-- **Hướng dẫn sử dụng** ngay trong app (tab Thêm, dưới Cài đặt): mỗi ngày học gì, khi nào chọn Quên, Khó, Được, Dễ, nên luyện mục nào, cách sao lưu và tải giọng đọc.
-
-Các mục thêm từ bản 2.5.1:
-
-- **Kéo thả từ để ghép câu**: chạm thì từ bay vào ô, kéo thì đặt được vào giữa câu, đổi chỗ hoặc kéo ra ngoài. Có ở Viết câu, Nghe chép, sắp xếp câu và bài tập ngữ pháp.
-- **Nghe cả bài có tô sáng câu đang đọc**, ở Bài đọc và Tình huống giao tiếp.
-- **Thấy ngay mình vừa tiến thêm**: số trên Trang chủ chạy từ số cũ lên số mới, bài vừa xong có dấu nảy lên.
-- **Chuyển cảnh êm hơn** khi đổi cấp HSK, đổi cách chia nhóm, hiện đáp án, bật tắt pinyin và bản dịch.
-
-Các mục thêm từ bản 2.5:
-
-- **Mọi mục luyện tập chia theo cấp HSK**: luyện câu, viết câu, nghe chép, luyện nói có bài cố định theo chủ đề, chặng, từ loại và nhớ điểm từng bài. Bài đọc xếp theo cấp và thể loại.
-- **Nhiều bài tập hơn**: trắc nghiệm phủ mọi từ của từng cấp (1.091 bài), thêm mục Bài tập ngữ pháp (262 bài) và Nghe đoạn văn (341 bài).
-- **Thêm bài đọc và đề thi**: bài đọc từ 294 lên 341, đề thi thử từ 10 lên 14, cấp nào cũng có 2 đề.
-- **Bộ thủ và cấu tạo chữ**: 214 bộ thủ có tên và nghĩa tiếng Việt; mỗi chữ cho biết phần nào gợi nghĩa, phần nào gợi âm, kèm các chữ cùng bộ.
-- **Từ dễ nhầm**: 200 nhóm từ gần nghĩa, có cách phân biệt, ví dụ và câu điền từ.
-- **Tìm chỗ sai**: 314 câu mắc lỗi thường gặp, chia 15 chủ điểm.
-- **Nghe chép**: nghe câu rồi viết lại, app chỉ ra chữ sai hoặc thiếu.
-- **Tình huống giao tiếp**: 94 hội thoại từ làm quen đến bảo vệ luận văn, đủ các cấp, có đóng vai.
-- **Thi nói**: 12 đề HSK 3–6 theo cấu trúc mới, tính giờ, ghi âm và tự chấm.
+- **Tiếng Trung đi làm**: 30 hội thoại ở xưởng và văn phòng với 302 từ, từ ngày đầu đi làm, nhận ca, báo lỗi máy, kiểm hàng đến hỏi giá, giục giao hàng. Mỗi bài có 10 từ để học trước.
+- **Đóng vai có phản hồi**: bạn nói, app nghe, chấm điểm rồi đáp câu tiếp theo. Dùng được cho 30 bài đi làm và 94 tình huống có sẵn.
+- **Luyện thanh điệu**: app đo cao độ giọng bạn, vẽ cạnh đường mẫu và chỉ ra thanh đọc sai, không cần mạng. Trong Luyện nói cũng chấm được thanh của từng từ.
+- **Chấm nói chính xác hơn** ở những câu có các chữ như 女, 觉, 哪儿.
 
 Cập nhật từ bản cũ giữ nguyên thẻ ôn tập, XP và chuỗi ngày. Chi tiết từng bản ở [CHANGELOG.md](CHANGELOG.md).
 
@@ -254,7 +243,7 @@ Thư mục [`web/`](web) là bản web (PWA) có đủ tính năng như app Andr
 
 1. Mở **https://duongkhang3666.github.io/Learn_Chinese_Language_App/** bằng **Safari**.
 2. Bấm nút **Chia sẻ** → **Thêm vào MH chính**.
-3. Mở app từ màn hình chính. Lần đầu app tải khoảng 18 MB dữ liệu, sau đó dùng được khi không có mạng. Giọng người thật (40 MB) tự tải theo cấp đang học, hoặc tải hết một lần trong Cài đặt.
+3. Mở app từ màn hình chính. Lần đầu app tải khoảng 19 MB dữ liệu, sau đó dùng được khi không có mạng. Giọng người thật (40 MB) tự tải theo cấp đang học, hoặc tải hết một lần trong Cài đặt.
 
 Lưu ý:
 - Câu và bài đọc dùng giọng đọc của iOS. Nên tải giọng **Tingting** (Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung).
@@ -276,12 +265,12 @@ Không. Trên Android, cài đè APK mới lên bản cũ. Trên iPhone, mở ap
 Vào **Cài đặt → Dữ liệu → Sao lưu** trên máy cũ, gửi file sang máy mới, rồi chọn **Khôi phục**. Khôi phục sẽ thay toàn bộ tiến độ đang có trên máy mới.
 
 **Không có mạng thì học được không?**
-Được. Bài học, ôn tập, tra từ, bài đọc, luyện viết và thi thử đều chạy offline. Chỉ Luyện nói có thể cần mạng, vì máy phải nhận giọng nói tiếng Trung. Thi nói và Tình huống giao tiếp không cần mạng. Với bản web, hãy mở app một lần khi có mạng và chờ Cài đặt → Dữ liệu báo "Đã sẵn sàng dùng khi không có mạng".
+Được. Bài học, ôn tập, tra từ, bài đọc, luyện viết và thi thử đều chạy offline. Chỉ Luyện nói và phần app chấm khi đóng vai có thể cần mạng, vì máy phải nhận giọng nói tiếng Trung; mất mạng thì vẫn đóng vai và tự chấm được. Thi nói và Luyện thanh điệu không cần mạng. Với bản web, hãy mở app một lần khi có mạng và chờ Cài đặt → Dữ liệu báo "Đã sẵn sàng dùng khi không có mạng".
 
 **Bấm nghe mà không có tiếng?**
 Từ chưa có bản ghi, câu và bài đọc cần giọng tiếng Trung của máy. Xem mục [Giọng đọc](#giọng-đọc).
 
-**Luyện nói báo chưa có dịch vụ nhận giọng nói?**
+**Luyện nói hoặc đóng vai báo chưa có dịch vụ nhận giọng nói?**
 Trên Android, cài hoặc bật ứng dụng Google và tải gói tiếng Trung. Trên iPhone cần Safari, iOS 14.5 trở lên.
 
 **Đã học HSK 1 ở nơi khác thì có phải học lại từ đầu không?**
@@ -354,7 +343,7 @@ App dùng dữ liệu mở từ các nguồn sau:
 | Câu ví dụ tham khảo | [Tatoeba](https://tatoeba.org) | CC BY 2.0 FR |
 | Hình minh hoạ | [Fluent Emoji](https://github.com/microsoft/fluentui-emoji), © Microsoft Corporation | MIT |
 | Ảnh trong đề thi | 19 ảnh từ Wikimedia Commons, tác giả và trang gốc từng ảnh ở [`tools/curated/photos.tsv`](tools/curated/photos.tsv) | CC0, phạm vi công cộng |
-| Giọng người thật | [audio-cmn](https://github.com/hugolpz/audio-cmn) (Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez) | CC BY-SA 4.0 |
+| Giọng người thật, mẫu thanh điệu (`tones.json`) | [audio-cmn](https://github.com/hugolpz/audio-cmn) (Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez) | CC BY-SA 4.0 |
 | Phông chữ giao diện | [Lexend](https://github.com/googlefonts/lexend) (rút gọn bằng `tools/build_font.py`) | SIL OFL 1.1 |
 | Nét viết chữ Hán | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) | Arphic Public License |
 | Cấu tạo chữ, phần gợi nghĩa và gợi âm | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi), dẫn xuất từ Unihan và CJKlib | LGPL |

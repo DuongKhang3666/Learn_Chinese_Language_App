@@ -1,0 +1,384 @@
+// Lộ trình "Đi làm" (wk), tự soạn. Cú pháp: xem đầu file tools/extras.py. Vai B là người học. Không đánh lại id.
+// Mỗi từ ở dòng @ chỉ nằm trong một bài. Từ chưa có trong app thì ghi nghĩa ở words_work.tsv và chủ đề (cấp 8) ở topics.tsv.
+== Nhận việc, chia ca
+# 1 | 3 | 💼 | Ngày đầu đi làm | 第一天上班 | Ở phòng nhân sự của nhà máy | Nhân sự | Nhân viên mới
+@ 入职 新人 人事 工牌 工号 部门 主管 培训 试用期 安排
+A: 你好 ， 你 是 今天 入职 的 新人 吗 ？ | Chào bạn, bạn là người mới vào làm hôm nay à?
+B: 是 的 ， 我 叫 阿明|Ā_Míng 。 请问 在 这里 办 手续 吗 ？ | Vâng, tôi tên Minh. Xin hỏi làm thủ tục ở đây phải không?
+A: 对 。 这 是 你 的 工牌 ， 上面 有 你 的 工号 。 | Đúng rồi. Đây là thẻ nhân viên của bạn, trên đó có mã nhân viên.
+B: 谢谢 。 我 在 哪个 部门 ？ | Cảm ơn. Tôi ở bộ phận nào?
+A: 你 在 包装 部 ， 主管 姓 李|Lǐ 。 上午 先 参加 培训 。 | Bạn ở bộ phận đóng gói, quản lý họ Lý. Buổi sáng tham gia đào tạo trước.
+B: 好 的 。 试用期 是 多 长 时间 ？ | Vâng. Thời gian thử việc là bao lâu?
+A: 两 个 月 。 宿舍 已经 安排 好 了 ， 下班 以后 带 你 去 。 | Hai tháng. Ký túc xá đã sắp xếp xong, tan làm tôi đưa bạn đến.
+B: 太 好 了 ， 麻烦 你 了 。 | Tốt quá, phiền bạn rồi.
+* 我 是 今天 入职 的 新人 。 | Tôi là người mới vào làm hôm nay.
+* 试用期 是 多 长 时间 ？ | Thời gian thử việc là bao lâu?
+* 人事 部门 在 几 楼 ？ | Bộ phận nhân sự ở tầng mấy?
+# 2 | 3 | ☀ | Nhận ca | 接班 | Đầu ca sáng, cạnh dây chuyền | Đồng nghiệp ca đêm | Bạn (ca sáng)
+@ 接班 交班 早班 夜班 班长 生产线 产量 正常 记录 任务
+A: 早 ， 你 来 接班 了 ？ | Chào buổi sáng, bạn đến nhận ca à?
+B: 对 ， 我 上 早班 。 昨天 的 夜班 怎么样 ？ | Ừ, tôi làm ca sáng. Ca đêm qua thế nào?
+A: 一切 正常 ， 就是 二 号 生产线 停 过 十 分钟 。 | Mọi thứ bình thường, chỉ có dây chuyền số 2 dừng mười phút.
+B: 为什么 停 了 ？ | Sao lại dừng?
+A: 少 一 种 零件 ， 后来 送 来 了 。 我 都 写 在 记录 里 了 。 | Thiếu một loại linh kiện, sau đó có người mang đến. Tôi ghi hết trong sổ rồi.
+B: 好 ， 我 看看 。 昨晚 的 产量 是 多少 ？ | Được, để tôi xem. Sản lượng tối qua là bao nhiêu?
+A: 一千 二百 件 ， 比 任务 多 五十 件 。 | Một nghìn hai trăm chiếc, vượt nhiệm vụ năm mươi chiếc.
+B: 辛苦 了 ！ 班长 来 了 ， 我们 一起 交班 吧 。 | Vất vả rồi! Ca trưởng đến rồi, mình cùng bàn giao ca nhé.
+* 一切 正常 。 | Mọi thứ bình thường.
+* 昨晚 的 产量 是 多少 ？ | Sản lượng tối qua là bao nhiêu?
+# 3 | 3 | ⏰ | Đi làm muộn | 迟到 | Tổ trưởng hỏi vì sao đến muộn | Tổ trưởng | Bạn
+@ 打卡 考勤 迟到 上班 下班 扣钱 准时 提前 原因 堵车
+A: 你 今天 迟到 了 二十 分钟 ， 怎么 回事 ？ | Hôm nay bạn đi muộn hai mươi phút, có chuyện gì thế?
+B: 对不起 ， 组长 。 路上 堵车 ， 我 来 晚 了 。 | Xin lỗi tổ trưởng. Đường tắc nên tôi đến muộn.
+A: 你 打卡 了 吗 ？ | Bạn chấm công chưa?
+B: 打 了 ， 八 点 二十 打 的 。 会 扣钱 吗 ？ | Rồi ạ, chấm lúc tám giờ hai mươi. Có bị trừ tiền không?
+A: 第一 次 不 扣 ， 但是 考勤 上 要 写 原因 。 | Lần đầu không trừ, nhưng bảng chấm công phải ghi lý do.
+B: 明白 了 。 昨天 下班 太 晚 了 ， 明天 我 提前 出门 。 | Tôi hiểu rồi. Hôm qua tan làm muộn quá, mai tôi sẽ ra khỏi nhà sớm.
+A: 好 。 以后 要 是 晚 到 ， 先 给 我 打 电话 。 | Được. Sau này nếu đến muộn thì gọi cho tôi trước.
+B: 好 的 ， 我 一定 准时 上班 。 | Vâng, tôi nhất định đi làm đúng giờ.
+* 路上 堵车 ， 我 来 晚 了 。 | Đường tắc nên tôi đến muộn.
+* 会 扣钱 吗 ？ | Có bị trừ tiền không?
+# 4 | 4 | 🌕 | Tăng ca, đổi ca | 加班和换班 | Hàng gấp, tổ trưởng hỏi ai làm thêm | Tổ trưởng | Bạn
+@ 加班 加班费 换班 白班 倒班 轮班 同意 申请 临时 平时
+A: 这 批 货 很 急 ， 星期六 你 能 临时 加班 吗 ？ | Lô hàng này rất gấp, thứ bảy bạn làm thêm đột xuất được không?
+B: 星期六 我 上 白班 还是 夜班 ？ | Thứ bảy tôi làm ca ngày hay ca đêm?
+A: 白班 ， 八 点 到 五 点 。 | Ca ngày, tám giờ đến năm giờ.
+B: 加班费 怎么 算 ？ | Tiền làm thêm tính thế nào?
+A: 周末 是 平时 的 两 倍 。 | Cuối tuần gấp đôi ngày thường.
+B: 可以 。 不过 下 个 星期 我 想 和 小王|Xiǎo_Wáng 换班 。 | Được. Nhưng tuần sau tôi muốn đổi ca với Tiểu Vương.
+A: 他 同意 了 吗 ？ 你们 要 填 一 张 申请 表 。 | Cậu ấy đồng ý chưa? Hai bạn phải điền một tờ đơn.
+B: 他 同意 了 。 这个 月 我们 都 倒班 ， 他 也 想 换 。 | Cậu ấy đồng ý rồi. Tháng này chúng tôi đều làm xoay ca, cậu ấy cũng muốn đổi.
+* 加班费 怎么 算 ？ | Tiền làm thêm tính thế nào?
+* 我 想 和 他 换班 。 | Tôi muốn đổi ca với anh ấy.
+* 我们 三 个 人 轮班 。 | Ba người chúng tôi thay ca nhau.
+# 5 | 4 | 🤒 | Xin nghỉ | 请假 | Gặp quản lý xin nghỉ hai ngày | Quản lý | Bạn
+@ 请假 病假 事假 年假 批准 证明 发烧 处理 耽误 休息
+A: 听说 你 要 请假 ？ | Nghe nói bạn muốn xin nghỉ?
+B: 是 的 ， 主管 。 我 家里 有 事 ， 想 请 两 天 事假 。 | Vâng, thưa quản lý. Nhà tôi có việc, tôi muốn xin nghỉ việc riêng hai ngày.
+A: 哪 两 天 ？ | Hai ngày nào?
+B: 下 个 星期四 和 星期五 。 | Thứ năm và thứ sáu tuần sau.
+A: 事假 没有 工资 。 你 还有 年假 吗 ？ | Nghỉ việc riêng không có lương. Bạn còn phép năm không?
+B: 还有 三 天 。 那 我 请 年假 ， 可以 吗 ？ | Còn ba ngày. Vậy tôi xin nghỉ phép năm, được không ạ?
+A: 可以 ， 我 批准 了 。 你 休息 的 时候 ， 谁 帮 你 处理 工作 ？ | Được, tôi duyệt. Lúc bạn nghỉ, ai xử lý công việc giúp bạn?
+B: 小王|Xiǎo_Wáng 会 帮 我 ， 不会 耽误 生产 。 | Tiểu Vương sẽ giúp tôi, không làm chậm sản xuất đâu.
+* 我 想 请 两 天 年假 。 | Tôi muốn xin nghỉ phép năm hai ngày.
+* 我 发烧 了 ， 想 请 一 天 病假 。 | Tôi bị sốt, muốn xin nghỉ ốm một ngày.
+* 请 病假 要 有 医院 的 证明 。 | Xin nghỉ ốm phải có giấy của bệnh viện.
+== Trong xưởng
+# 6 | 4 | 🏭 | Vào dây chuyền | 上流水线 | Tổ trưởng giao việc cho bạn | Tổ trưởng | Bạn
+@ 流水线 组长 工人 负责 零件 安装 步骤 速度 熟练 配件
+A: 从 今天 起 ， 你 就 是 这 条 流水线 上 的 工人 了 。 | Từ hôm nay bạn là công nhân của dây chuyền này.
+B: 好 的 ， 组长 。 我 负责 什么 ？ | Vâng, tổ trưởng. Tôi phụ trách việc gì?
+A: 你 负责 安装 这个 小 零件 ， 一共 三 个 步骤 。 | Bạn phụ trách lắp linh kiện nhỏ này, tổng cộng ba bước.
+B: 您 能 慢 一点儿 再 做 一 遍 吗 ？ | Anh làm lại chậm một chút được không ạ?
+A: 没 问题 。 先 放 好 ， 再 转|zhuàn 两 圈 ， 最后 检查 一下 。 | Không vấn đề gì. Đặt vào trước, rồi xoay hai vòng, cuối cùng kiểm tra lại.
+B: 明白 了 。 我 做 得 慢 ， 怎么办 ？ | Tôi hiểu rồi. Tôi làm chậm thì sao ạ?
+A: 第一 天 不用 急 ， 熟练 了 速度 就 快 了 。 | Ngày đầu không cần vội, quen tay thì tốc độ sẽ nhanh.
+B: 谢谢 ！ 配件 用 完 了 ， 去 哪儿 拿 ？ | Cảm ơn! Hết phụ kiện thì lấy ở đâu ạ?
+* 我 负责 什么 ？ | Tôi phụ trách việc gì?
+* 您 能 再 做 一 遍 吗 ？ | Anh làm lại một lần nữa được không?
+# 7 | 4 | 💡 | Học chạy máy | 学操作机器 | Thợ cả dạy bạn dùng máy | Thợ cả | Bạn
+@ 机器 操作 按钮 开关 启动 说明书 温度 压力 设备 师傅
+A: 这 台 机器 你 以前 用 过 吗 ？ | Máy này trước đây bạn dùng chưa?
+B: 没 用 过 ， 师傅 。 您 能 教 我 怎么 操作 吗 ？ | Chưa ạ, thưa thầy. Thầy dạy tôi cách vận hành được không?
+A: 可以 。 先 打开 电源 开关 ， 再 按 这个 绿色 的 按钮 。 | Được. Bật công tắc nguồn trước, rồi ấn nút màu xanh lá này.
+B: 按 一下 就 启动 了 吗 ？ | Ấn một cái là máy chạy ạ?
+A: 对 。 启动 以后 要 看 温度 和 压力 。 | Đúng. Sau khi máy chạy phải xem nhiệt độ và áp suất.
+B: 温度 多少 才 正常 ？ | Nhiệt độ bao nhiêu mới là bình thường?
+A: 一百 八十 度 左右 。 太 高 就 马上 停机 。 | Khoảng một trăm tám mươi độ. Cao quá thì dừng máy ngay.
+B: 记住 了 。 这 台 设备 有 说明书 吗 ？ | Tôi nhớ rồi. Thiết bị này có sách hướng dẫn không ạ?
+* 您 能 教 我 怎么 操作 吗 ？ | Anh dạy tôi cách vận hành được không?
+* 太 高 就 马上 停机 。 | Cao quá thì dừng máy ngay.
+# 8 | 4 | 💥 | Báo lỗi máy | 机器出故障了 | Máy kêu lạ, bạn báo tổ trưởng | Tổ trưởng | Bạn
+@ 故障 停机 异响 漏油 报警 声音 坏 检查 电源 照片
+B: 组长 ， 三 号 机器 出 故障 了 ！ | Tổ trưởng ơi, máy số 3 bị hỏng rồi!
+A: 怎么 了 ？ | Sao thế?
+B: 刚才 有 异响 ， 后来 机器 就 报警 了 。 | Vừa nãy có tiếng kêu lạ, sau đó máy báo động.
+A: 你 停机 了 吗 ？ | Bạn dừng máy chưa?
+B: 停 了 ， 电源 也 关 了 。 下面 还 在 漏油 。 | Dừng rồi, nguồn điện cũng tắt rồi. Bên dưới còn đang rò dầu.
+A: 做 得 对 。 你 先 别 碰 它 ， 我 叫 人 来 检查 。 | Làm đúng rồi. Bạn đừng chạm vào máy, tôi gọi người đến kiểm tra.
+B: 好 的 。 要 拍 几 张 照片 吗 ？ | Vâng. Có cần chụp mấy tấm ảnh không ạ?
+A: 要 。 你 听见 的 是 什么 声音 ？ | Có. Bạn nghe thấy tiếng gì?
+B: 像 两 块 铁 撞 在 一起 ， 声音 很 大 。 | Như hai miếng sắt va vào nhau, tiếng rất to.
+* 机器 坏 了 ， 请 叫 人 来 修 。 | Máy hỏng rồi, xin gọi người đến sửa.
+* 机器 下面 在 漏油 。 | Bên dưới máy đang rò dầu.
+# 9 | 4 | 🔧 | Sửa và bảo dưỡng | 维修保养 | Thợ bảo trì đến xem máy | Thợ bảo trì | Bạn
+@ 维修 修理 保养 工具 漏水 停电 定期 清洁 磨损 恢复
+A: 是 你 叫 的 维修 吗 ？ 哪 台 机器 有 问题 ？ | Bạn gọi bảo trì phải không? Máy nào có vấn đề?
+B: 是 我 。 就是 这 台 ， 早上 停电 以后 就 漏水 了 。 | Là tôi. Chính máy này, sáng nay mất điện xong thì bị rò nước.
+A: 我 看看 。 有 一 个 零件 磨损 了 ， 要 换 。 | Để tôi xem. Có một linh kiện bị mòn, phải thay.
+B: 修理 要 多 长 时间 ？ | Sửa mất bao lâu ạ?
+A: 大概 一 个 小时 。 你 帮 我 拿 一下 工具 ， 好 吗 ？ | Khoảng một tiếng. Bạn lấy giúp tôi đồ nghề nhé?
+B: 好 ， 给 您 。 怎么 才 能 少 出 问题 呢 ？ | Vâng, đây ạ. Làm sao để máy ít hỏng hơn?
+A: 要 定期 保养 ， 每 个 星期 清洁 一 次 。 | Phải bảo dưỡng định kỳ, mỗi tuần làm sạch một lần.
+B: 明白 了 。 恢复 生产 以后 ， 我 会 告诉 班长 。 | Tôi hiểu rồi. Khi chạy lại được tôi sẽ báo ca trưởng.
+* 修理 要 多 长 时间 ？ | Sửa mất bao lâu?
+* 机器 要 定期 保养 。 | Máy móc phải bảo dưỡng định kỳ.
+# 10 | 4 | 🦺 | An toàn lao động | 安全第一 | Trước cửa xưởng | Cán bộ an toàn | Bạn
+@ 安全 安全帽 手套 口罩 耳塞 戴 规定 禁止 危险 遵守 车间
+A: 等 一下 ！ 进 车间 要 戴 安全帽 。 | Đợi đã! Vào xưởng phải đội mũ bảo hộ.
+B: 对不起 ， 我 忘 了 。 我 现在 就 去 拿 。 | Xin lỗi, tôi quên mất. Tôi đi lấy ngay.
+A: 手套 和 耳塞 也 要 戴 ， 里面 声音 很 大 。 | Găng tay và nút tai cũng phải đeo, trong đó ồn lắm.
+B: 口罩 也 要 戴 吗 ？ | Khẩu trang cũng phải đeo ạ?
+A: 要 ， 里面 灰 很 多 。 | Có, trong đó nhiều bụi.
+B: 好 的 。 车间 里 可以 用 手机 吗 ？ | Vâng. Trong xưởng dùng điện thoại được không ạ?
+A: 禁止 用 手机 ， 太 危险 了 。 这 是 规定 。 | Cấm dùng điện thoại, nguy hiểm lắm. Đây là quy định.
+B: 知道 了 ， 我 会 遵守 安全 规定 。 | Tôi biết rồi, tôi sẽ tuân thủ quy định an toàn.
+* 进 车间 要 戴 安全帽 。 | Vào xưởng phải đội mũ bảo hộ.
+* 我 会 遵守 规定 。 | Tôi sẽ tuân thủ quy định.
+# 11 | 5 | 🧯 | Tình huống khẩn cấp | 紧急情况 | Có người bị thương ở xưởng | Đồng nghiệp | Bạn
+@ 紧急 受伤 急救 灭火器 出口 救护车 流血 冒烟 楼梯 集合
+A: 快 来 人 ！ 有 人 受伤 了 ！ | Có ai không! Có người bị thương!
+B: 怎么 了 ？ 他 哪里 受伤 了 ？ | Sao thế? Anh ấy bị thương ở đâu?
+A: 他 的 手 被 机器 碰 到 了 ， 在 流血 。 | Tay anh ấy bị máy quệt vào, đang chảy máu.
+B: 先 别 动 他 。 急救 箱 在 门口 ， 我 去 拿 。 | Khoan động vào anh ấy. Hộp sơ cứu ở cửa, tôi đi lấy.
+A: 要 叫 救护车 吗 ？ | Có cần gọi xe cấp cứu không?
+B: 要 ， 我 马上 打 电话 。 你 先 把 机器 关 了 。 | Có, tôi gọi ngay. Bạn tắt máy trước đi.
+A: 你 看 ， 那边 在 冒烟 ！ | Nhìn kìa, đằng kia đang bốc khói!
+B: 灭火器 在 楼梯 旁边 ！ 请 大家 从 紧急 出口 出去 集合 ！ | Bình chữa cháy ở cạnh cầu thang! Mọi người ra tập hợp bằng cửa thoát hiểm!
+* 有 人 受伤 了 ！ | Có người bị thương!
+* 灭火器 在 哪儿 ？ | Bình chữa cháy ở đâu?
+== Kho và chất lượng
+# 12 | 4 | 📦 | Lĩnh vật liệu | 领料 | Ở cửa kho | Thủ kho | Bạn
+@ 仓库 领料 材料 原料 缺料 数量 签字 库存 登记 单子
+A: 你 要 领 什么 材料 ？ | Bạn cần lĩnh vật liệu gì?
+B: 我 来 领料 ， 这 是 单子 。 要 五十 公斤 原料 。 | Tôi đến lĩnh vật liệu, phiếu đây ạ. Cần năm mươi cân nguyên liệu.
+A: 仓库 里 只有 三十 公斤 了 。 | Trong kho chỉ còn ba mươi cân.
+B: 那 怎么办 ？ 下午 我们 会 缺料 的 。 | Vậy làm sao bây giờ? Chiều nay chúng tôi sẽ thiếu liệu mất.
+A: 新 的 下午 两 点 到 。 你 先 拿 三十 公斤 吧 。 | Hàng mới hai giờ chiều về. Bạn lấy ba mươi cân trước đi.
+B: 好 。 请 帮 我 看 一下 库存 ， 纸箱 还 够 吗 ？ | Vâng. Xem giúp tôi tồn kho, thùng giấy còn đủ không ạ?
+A: 够 。 请 看 一下 数量 ， 然后 在 这里 签字 。 | Đủ. Bạn xem lại số lượng, rồi ký vào đây.
+B: 数量 对 。 登记 好 了 ， 谢谢 。 | Số lượng đúng. Ghi sổ xong rồi, cảm ơn.
+* 我 来 领料 ， 这 是 单子 。 | Tôi đến lĩnh vật liệu, phiếu đây ạ.
+* 请 在 这里 签字 。 | Xin ký vào đây.
+# 13 | 5 | 🔬 | Kiểm hàng | 质检 | Báo kết quả kiểm một lô hàng | Trưởng phòng chất lượng | Bạn
+@ 质检 质量 检验 合格 标准 尺寸 误差 图纸 抽查 产品
+A: 这 批 产品 质检 过 了 吗 ？ | Lô sản phẩm này kiểm chất lượng chưa?
+B: 刚 检查 完 。 我 抽查 了 五十 个 ， 四十九 个 合格 。 | Vừa kiểm xong. Tôi kiểm ngẫu nhiên năm mươi cái, bốn mươi chín cái đạt.
+A: 不合格 的 是 什么 问题 ？ | Cái không đạt bị lỗi gì?
+B: 尺寸 不 对 ， 比 图纸 大 两 毫米 。 | Sai kích thước, to hơn bản vẽ hai mi-li-mét.
+A: 标准 的 误差 是 多少 ？ | Sai số cho phép theo tiêu chuẩn là bao nhiêu?
+B: 不 能 超过 半 毫米 。 | Không được quá nửa mi-li-mét.
+A: 那 再 检验 五十 个 吧 。 | Vậy kiểm thêm năm mươi cái nữa đi.
+B: 好 的 ， 质量 问题 我 会 写 在 报告 里 。 | Vâng, vấn đề chất lượng tôi sẽ ghi vào báo cáo.
+* 我 抽查 了 五十 个 。 | Tôi đã kiểm ngẫu nhiên năm mươi cái.
+* 尺寸 不 对 。 | Sai kích thước.
+# 14 | 5 | 📐 | Hàng lỗi, làm lại | 不良品返工 | Quản lý hỏi vì sao nhiều hàng lỗi | Quản lý | Bạn
+@ 不合格 不良品 次品 返工 报废 划痕 责任 严重 分开 减少
+A: 今天 的 不良品 怎么 这么 多 ？ | Sao hôm nay nhiều hàng lỗi thế?
+B: 主管 ， 这些 产品 上 有 划痕 ， 一共 三十 件 。 | Thưa quản lý, những sản phẩm này bị xước, tổng cộng ba mươi chiếc.
+A: 严重 吗 ？ 能 不 能 返工 ？ | Có nặng không? Làm lại được không?
+B: 二十 件 可以 返工 ， 十 件 太 严重 ， 只能 报废 。 | Hai mươi chiếc làm lại được, mười chiếc nặng quá, đành phải huỷ.
+A: 把 次品 和 好 的 分开 放 ， 别 弄 错 了 。 | Để riêng hàng lỗi với hàng tốt, đừng nhầm đấy.
+B: 已经 分开 了 ， 不合格 的 都 在 红色 的 箱子 里 。 | Để riêng rồi ạ, hàng không đạt đều ở trong thùng đỏ.
+A: 是 谁 的 责任 ？ | Trách nhiệm của ai?
+B: 是 机器 的 问题 。 修 好 以后 ， 次品 会 减少 的 。 | Là do máy. Sửa xong thì hàng lỗi sẽ giảm.
+* 这些 产品 上 有 划痕 。 | Những sản phẩm này bị xước.
+* 这 批 货 要 返工 。 | Lô hàng này phải làm lại.
+# 15 | 4 | 🏷 | Đóng gói, dán nhãn | 包装贴标签 | Cuối dây chuyền | Tổ trưởng | Bạn
+@ 包装 纸箱 标签 成品 半成品 贴 规格 装 整齐 重量
+A: 这些 成品 今天 要 包装 好 。 | Chỗ thành phẩm này hôm nay phải đóng gói xong.
+B: 一 个 纸箱 装 多少 件 ？ | Một thùng giấy đóng bao nhiêu chiếc ạ?
+A: 装 二十 件 ， 要 放 整齐 。 | Hai mươi chiếc, phải xếp ngay ngắn.
+B: 标签 贴 在 哪儿 ？ | Nhãn dán ở đâu ạ?
+A: 贴 在 箱子 上面 。 标签 上 要 有 规格 和 重量 。 | Dán ở mặt trên thùng. Trên nhãn phải có quy cách và trọng lượng.
+B: 那边 的 半成品 也 要 包装 吗 ？ | Chỗ bán thành phẩm bên kia có phải đóng gói không ạ?
+A: 不用 ， 半成品 先 放 着 ， 明天 再 做 。 | Không cần, bán thành phẩm cứ để đó, mai làm tiếp.
+B: 好 的 ， 我 现在 就 开始 装 。 | Vâng, tôi bắt đầu đóng ngay.
+* 一 个 纸箱 装 多少 件 ？ | Một thùng giấy đóng bao nhiêu chiếc?
+* 标签 贴 在 哪儿 ？ | Nhãn dán ở đâu?
+# 16 | 5 | 📋 | Kiểm kê kho | 盘点仓库 | Cuối tháng đếm hàng | Quản lý kho | Bạn
+@ 盘点 入库 出库 搬运 叉车 货架 表格 型号 核对 清楚
+A: 月底 了 ， 今天 我们 要 盘点 仓库 。 | Cuối tháng rồi, hôm nay chúng ta phải kiểm kê kho.
+B: 好 的 。 我 从 哪个 货架 开始 ？ | Vâng. Tôi bắt đầu từ kệ nào ạ?
+A: 从 一 号 货架 开始 。 先 核对 型号 ， 再 数|shǔ 数量 。 | Từ kệ số 1. Đối chiếu mã hàng trước, rồi đếm số lượng.
+B: 昨天 入库 的 货 也 要 数|shǔ 吗 ？ | Hàng nhập kho hôm qua có phải đếm không ạ?
+A: 要 。 入库 和 出库 都 要 写 在 表格 里 。 | Có. Nhập kho và xuất kho đều phải ghi vào bảng.
+B: 上面 的 箱子 太 高 了 ， 怎么 搬 ？ | Mấy thùng bên trên cao quá, chuyển thế nào ạ?
+A: 叫 开 叉车 的 师傅 帮 你 搬运 。 | Gọi bác lái xe nâng chuyển giúp.
+B: 明白 了 。 这个 数字 不 清楚 ， 我 再 数|shǔ 一 遍 。 | Tôi hiểu rồi. Con số này không rõ, tôi đếm lại một lần nữa.
+* 今天 我们 要 盘点 仓库 。 | Hôm nay chúng ta phải kiểm kê kho.
+* 我 再 核对 一 遍 。 | Tôi đối chiếu lại một lần nữa.
+== Lương, nhân sự
+# 17 | 4 | 🤝 | Phỏng vấn xin việc | 工厂面试 | Phỏng vấn ở công ty Trung Quốc | Trưởng phòng nhân sự | Người xin việc
+@ 面试 简历 经验 工厂 生产 待遇 要求 适应 岗位 录取
+A: 请 坐 。 我 看 了 你 的 简历 ， 你 在 工厂 工作 过 ？ | Mời ngồi. Tôi xem hồ sơ của bạn rồi, bạn từng làm ở nhà máy à?
+B: 是 的 ， 我 在 一 家 工厂 做 过 两 年 生产 。 | Vâng, tôi từng làm sản xuất hai năm ở một nhà máy.
+A: 为什么 想 换 工作 ？ | Vì sao bạn muốn đổi việc?
+B: 我 会 说 汉语 ， 想 找 一 个 更 适合 我 的 岗位 。 | Tôi biết tiếng Trung, muốn tìm một vị trí hợp với tôi hơn.
+A: 我们 有时候 要 加班 ， 你 能 适应 吗 ？ | Chúng tôi đôi khi phải tăng ca, bạn có thích nghi được không?
+B: 没 问题 ， 我 有 经验 。 请问 待遇 怎么样 ？ | Không vấn đề gì, tôi có kinh nghiệm. Xin hỏi đãi ngộ thế nào ạ?
+A: 工资 加 奖金 ， 公司 还 提供 宿舍 。 你 还有 什么 要求 ？ | Lương cộng thưởng, công ty còn cho ở ký túc xá. Bạn còn yêu cầu gì không?
+B: 没有 了 。 什么 时候 能 知道 面试 的 结果 ？ | Không ạ. Khi nào tôi biết kết quả phỏng vấn?
+* 我 有 两 年 工作 经验 。 | Tôi có hai năm kinh nghiệm làm việc.
+* 请问 待遇 怎么样 ？ | Xin hỏi đãi ngộ thế nào?
+* 恭喜 你 ， 你 被 录取 了 。 | Chúc mừng bạn, bạn trúng tuyển rồi.
+# 18 | 4 | 💰 | Hỏi phiếu lương | 工资条 | Lương tháng này bị thiếu | Kế toán | Bạn
+@ 工资 工资条 基本工资 奖金 社保 财务 扣除 计算 补发 到账 银行卡
+B: 你好 ， 我 想 问 一下 我 的 工资条 。 | Chào chị, tôi muốn hỏi về phiếu lương của tôi.
+A: 有 什么 问题 吗 ？ | Có vấn đề gì không?
+B: 这个 月 的 工资 少 了 五百 块 。 | Lương tháng này thiếu năm trăm tệ.
+A: 我 看看 。 基本工资 没 变 ， 奖金 也 对 。 | Để tôi xem. Lương cơ bản không đổi, thưởng cũng đúng.
+B: 可是 我 加班 了 十二 个 小时 ， 上面 只有 四 个 小时 。 | Nhưng tôi làm thêm mười hai tiếng, trên này chỉ có bốn tiếng.
+A: 对不起 ， 是 我们 算 错 了 。 下 个 星期 补发 给 你 。 | Xin lỗi, chúng tôi tính nhầm. Tuần sau sẽ trả bù cho bạn.
+B: 谢谢 。 请问 社保 也 是 从 工资 里 扣除 吗 ？ | Cảm ơn. Cho tôi hỏi bảo hiểm xã hội cũng trừ từ lương ạ?
+A: 对 。 钱 到账 以后 ， 你 再 查 一下 银行卡 。 | Đúng. Tiền về tài khoản rồi thì bạn kiểm tra lại thẻ ngân hàng nhé.
+* 这个 月 的 工资 少 了 五百 块 。 | Lương tháng này thiếu năm trăm tệ.
+* 工资 是 怎么 计算 的 ？ | Lương tính thế nào?
+* 工资 的 问题 要 问 财务 。 | Chuyện lương phải hỏi kế toán.
+# 19 | 5 | ✍ | Ký tiếp hay thôi việc | 续签合同 | Hợp đồng sắp hết hạn | Nhân sự | Bạn
+@ 合同 辞职 离职 到期 员工 手续 考虑 涨 续签 理由
+A: 你 的 合同 下 个 月 到期 ， 你 想 续签 吗 ？ | Hợp đồng của bạn tháng sau hết hạn, bạn muốn ký tiếp không?
+B: 我 还 在 考虑 。 工资 会 涨 吗 ？ | Tôi vẫn đang cân nhắc. Lương có tăng không ạ?
+A: 会 ， 老 员工 每 年 都 涨 工资 。 | Có, nhân viên cũ năm nào cũng tăng lương.
+B: 那 我 愿意 续签 。 新 合同 是 几 年 的 ？ | Vậy tôi đồng ý ký tiếp. Hợp đồng mới mấy năm ạ?
+A: 两 年 。 如果 想 提前 离职 ， 要 早 三十 天 告诉 我们 。 | Hai năm. Nếu muốn thôi việc sớm thì báo chúng tôi trước ba mươi ngày.
+B: 明白 。 我 有 一 个 朋友 想 辞职 ， 也 要 办 手续 吗 ？ | Tôi hiểu. Tôi có người bạn muốn xin thôi việc, cũng phải làm thủ tục ạ?
+A: 要 ， 还 要 写 清楚 理由 。 | Có, còn phải ghi rõ lý do.
+B: 好 的 ， 谢谢 。 我 明天 来 签 合同 。 | Vâng, cảm ơn. Mai tôi đến ký hợp đồng.
+* 合同 什么 时候 到期 ？ | Hợp đồng khi nào hết hạn?
+* 我 想 续签 合同 。 | Tôi muốn ký tiếp hợp đồng.
+# 20 | 3 | 🛌 | Ở ký túc xá | 住宿舍 | Báo hỏng đồ với người quản lý | Quản lý ký túc xá | Bạn
+@ 宿舍 食堂 空调 热水 室友 电费 钥匙 打扫 安静 洗衣机
+A: 你好 ， 你 住 几 楼 ？ | Chào bạn, bạn ở tầng mấy?
+B: 我 住 三 楼 。 宿舍 里 的 空调 坏 了 。 | Tôi ở tầng ba. Điều hoà trong phòng ký túc xá bị hỏng.
+A: 什么 时候 坏 的 ？ | Hỏng từ khi nào?
+B: 昨天 晚上 。 太 热 了 ， 我 和 室友 都 睡 不 好 。 | Tối qua. Nóng quá, tôi và bạn cùng phòng đều ngủ không ngon.
+A: 好 ， 我 下午 叫 人 来 修 。 还有 别的 问题 吗 ？ | Được, chiều tôi gọi người đến sửa. Còn vấn đề gì nữa không?
+B: 洗衣机 也 坏 了 ， 还 没有 热水 。 | Máy giặt cũng hỏng, lại không có nước nóng.
+A: 知道 了 。 你们 每 个 星期 要 打扫 一 次 房间 。 | Tôi biết rồi. Các bạn mỗi tuần phải dọn phòng một lần.
+B: 好 的 。 请问 食堂 晚上 几 点 关门 ？ | Vâng. Cho tôi hỏi nhà ăn tối mấy giờ đóng cửa ạ?
+* 宿舍 里 的 空调 坏 了 。 | Điều hoà trong phòng ký túc xá bị hỏng.
+* 我 的 钥匙 丢 了 。 | Tôi bị mất chìa khoá.
+* 每 个 月 的 电费 是 多少 ？ | Tiền điện mỗi tháng là bao nhiêu?
+* 请 安静 一点儿 ， 有 人 在 睡觉 。 | Xin giữ yên lặng một chút, có người đang ngủ.
+== Mua hàng, nhập hàng
+# 21 | 4 | 📞 | Hỏi giá | 询价 | Gọi cho xưởng bên Trung Quốc | Người bán | Bạn (người mua)
+@ 供应商 厂家 价格 报价 报价单 单价 批发 零售 现货 款式
+A: 您好 ， 请问 您 需要 什么 产品 ？ | Xin chào, xin hỏi anh chị cần sản phẩm gì?
+B: 你好 ， 我 在 越南 开 店 ， 想 批发 这 款 包 。 | Chào bạn, tôi mở cửa hàng ở Việt Nam, muốn mua sỉ mẫu túi này.
+A: 欢迎 ！ 我们 是 厂家 ， 价格 比 零售 便宜 很多 。 | Hoan nghênh! Chúng tôi là xưởng sản xuất, giá rẻ hơn bán lẻ nhiều.
+B: 单价 是 多少 ？ | Đơn giá là bao nhiêu?
+A: 一百 个 以上 ， 一 个 二十八 块 。 | Từ một trăm cái trở lên, mỗi cái hai mươi tám tệ.
+B: 有 现货 吗 ？ 有 几 种 款式 ？ | Có hàng sẵn không? Có mấy kiểu?
+A: 有 现货 ， 五 种 款式 。 我 发 一 份 报价单 给 您 。 | Có sẵn, năm kiểu. Tôi gửi anh chị một bảng báo giá.
+B: 好 的 ， 报价 的 时候 ， 请 写 清楚 运费 。 | Vâng, khi báo giá xin ghi rõ phí vận chuyển.
+* 单价 是 多少 ？ | Đơn giá là bao nhiêu?
+* 有 现货 吗 ？ | Có hàng sẵn không?
+* 请 发 一 份 报价单 给 我 。 | Xin gửi cho tôi một bảng báo giá.
+* 我们 在 找 新 的 供应商 。 | Chúng tôi đang tìm nhà cung cấp mới.
+# 22 | 4 | 🛍 | Mặc cả | 讲价 | Trả giá với xưởng | Người bán | Bạn (người mua)
+@ 讲价 便宜 优惠 打折 起订量 总价 成本 利润 合作 长期
+A: 报价单 您 看 了 吗 ？ 觉得 怎么样 ？ | Anh chị xem bảng báo giá chưa? Thấy thế nào ạ?
+B: 质量 不错 ， 就是 有点儿 贵 。 能 便宜 一点儿 吗 ？ | Chất lượng tốt, chỉ hơi đắt. Rẻ hơn một chút được không?
+A: 我们 的 成本 很 高 ， 这个 价格 利润 已经 很 低 了 。 | Giá vốn của chúng tôi cao, giá này lãi đã rất thấp rồi.
+B: 如果 我 订 五百 个 ， 可以 打折 吗 ？ | Nếu tôi đặt năm trăm cái thì có giảm giá không?
+A: 五百 个 的话 ， 可以 打 九 折 。 | Năm trăm cái thì giảm mười phần trăm được.
+B: 我 想 跟 你们 长期 合作 ， 再 优惠 一点儿 吧 。 | Tôi muốn hợp tác lâu dài với bên bạn, ưu đãi thêm chút nữa đi.
+A: 好 吧 ， 二十四 块 。 您 真 会 讲价 ！ | Thôi được, hai mươi tư tệ. Anh chị mặc cả giỏi thật!
+B: 谢谢 ！ 这 款 的 起订量 是 多少 ？ | Cảm ơn! Mẫu này đặt tối thiểu bao nhiêu?
+A: 一百 个 。 总价 我 马上 算 给 您 。 | Một trăm cái. Tôi tính tổng giá cho anh chị ngay.
+* 能 便宜 一点儿 吗 ？ | Rẻ hơn một chút được không?
+* 起订量 是 多少 ？ | Số lượng đặt tối thiểu là bao nhiêu?
+# 23 | 5 | 🎨 | Xem mẫu, đặt làm riêng | 看样品 | Mẫu đã đến, cần sửa màu | Người bán | Bạn (người mua)
+@ 样品 颜色 新款 定制 模具 开模 设计 修改 免费 寄
+A: 样品 您 收到 了 吗 ？ | Anh chị nhận được hàng mẫu chưa?
+B: 收到 了 。 做 得 很 好 ， 但是 颜色 太 深 了 。 | Nhận rồi. Làm rất đẹp, nhưng màu đậm quá.
+A: 可以 修改 ， 您 想 要 什么 颜色 ？ | Sửa được ạ, anh chị muốn màu gì?
+B: 浅 一点儿 的 蓝色 。 我们 想 定制 一 种 新款 。 | Xanh nhạt hơn một chút. Chúng tôi muốn đặt làm riêng một mẫu mới.
+A: 没 问题 ， 不过 新款 要 开模 。 | Không vấn đề gì, nhưng mẫu mới phải mở khuôn.
+B: 模具 要 多少 钱 ？ | Khuôn hết bao nhiêu tiền?
+A: 三千 块 。 订 一千 个 以上 就 免费 。 | Ba nghìn tệ. Đặt từ một nghìn cái trở lên thì miễn phí.
+B: 好 ， 设计 图 我 今天 发 给 你 。 请 再 寄 一 个 样品 给 我 。 | Được, hôm nay tôi gửi bản thiết kế. Xin gửi cho tôi thêm một hàng mẫu.
+* 请 寄 一 个 样品 给 我 。 | Xin gửi cho tôi một hàng mẫu.
+* 颜色 可以 修改 吗 ？ | Sửa màu được không?
+# 24 | 5 | 🧾 | Đặt hàng, đặt cọc | 下单付定金 | Chốt đơn với người bán | Người bán | Bạn (người mua)
+@ 下单 订单 订货 定金 尾款 付款 转账 盖章 收据 发票
+A: 您 决定 订货 了 吗 ？ | Anh chị quyết định đặt hàng chưa ạ?
+B: 决定 了 ， 我 今天 就 下单 ， 一共 五百 个 。 | Quyết định rồi, hôm nay tôi đặt luôn, tổng cộng năm trăm cái.
+A: 好 的 。 请 先 付 百分之三十 的 定金 。 | Vâng. Xin trả trước ba mươi phần trăm tiền cọc.
+B: 尾款 什么 时候 付 ？ | Phần còn lại trả khi nào?
+A: 发货 以前 付 。 您 怎么 付款 ？ | Trả trước khi gửi hàng. Anh chị thanh toán thế nào?
+B: 银行 转账 ， 可以 吗 ？ | Chuyển khoản ngân hàng được không?
+A: 可以 。 合同 盖章 以后 ， 我 发 给 您 。 | Được ạ. Hợp đồng đóng dấu xong tôi gửi anh chị.
+B: 好 。 付款 以后 ， 请 给 我 开 收据 和 发票 。 | Được. Sau khi thanh toán, xin viết cho tôi biên lai và hoá đơn.
+A: 没 问题 。 订单 有 变化 ， 请 早 一点儿 告诉 我 。 | Không vấn đề gì. Đơn hàng có thay đổi thì báo tôi sớm nhé.
+* 尾款 什么 时候 付 ？ | Phần còn lại trả khi nào?
+* 请 给 我 开 发票 。 | Xin xuất hoá đơn cho tôi.
+# 25 | 5 | 📱 | Giục giao hàng | 催货 | Quá hạn ba ngày mà chưa có hàng | Người bán | Bạn (người mua)
+@ 催 发货 交货 交期 延期 进度 推迟 按时 天数 损失
+B: 喂 ， 李|Lǐ 经理 ， 我 想 问 一下 订单 的 进度 。 | A lô, giám đốc Lý, tôi muốn hỏi tiến độ đơn hàng.
+A: 不好意思 ， 最近 原料 不 够 ， 可能 要 延期 几 天 。 | Ngại quá, dạo này thiếu nguyên liệu, có lẽ phải lùi mấy ngày.
+B: 合同 上 的 交期 是 十五 号 ， 今天 已经 十八 号 了 。 | Hạn giao trong hợp đồng là ngày mười lăm, hôm nay đã mười tám rồi.
+A: 我 知道 ， 工人 每 天 都 在 加班 。 | Tôi biết, công nhân ngày nào cũng tăng ca.
+B: 客户 一直 在 催 我 。 再 推迟 ， 我们 的 损失 很 大 。 | Khách cứ giục tôi mãi. Lùi nữa thì chúng tôi thiệt hại lớn.
+A: 真 对不起 ， 星期五 一定 发货 。 | Thật xin lỗi, thứ sáu nhất định gửi hàng.
+B: 能 不 能 先 发 一半 ？ | Gửi trước một nửa được không?
+A: 可以 ， 明天 先 发 两百 个 。 | Được, mai gửi trước hai trăm cái.
+B: 好 ， 请 把 单号 发 给 我 。 剩下 的 一定 要 按时 交货 。 | Được, gửi mã vận đơn cho tôi. Phần còn lại nhất định phải giao đúng hạn.
+* 我 想 问 一下 订单 的 进度 。 | Tôi muốn hỏi tiến độ đơn hàng.
+* 什么 时候 能 发货 ？ | Khi nào gửi hàng được?
+* 延期 的 天数 不 能 超过 三 天 。 | Số ngày trễ hạn không được quá ba ngày.
+# 26 | 5 | 🚢 | Vận chuyển, thông quan | 物流和清关 | Chọn đường vận chuyển về Việt Nam | Công ty vận chuyển | Bạn (người gửi)
+@ 物流 运费 海运 空运 陆运 集装箱 报关 清关 关税 海关
+A: 您 这 批 货 想 走 海运 还是 空运 ？ | Lô hàng này anh chị muốn đi đường biển hay đường hàng không?
+B: 哪 种 便宜 ？ | Loại nào rẻ?
+A: 海运 最 便宜 ， 但是 要 十 天 左右 。 空运 只 要 两 天 。 | Đường biển rẻ nhất nhưng mất khoảng mười ngày. Đường hàng không chỉ hai ngày.
+B: 从 广州 到 河内 ， 陆运 可以 吗 ？ | Từ Quảng Châu đến Hà Nội, đi đường bộ được không?
+A: 可以 ， 陆运 三 到 五 天 ， 运费 也 不 贵 。 | Được, đường bộ ba đến năm ngày, cước cũng không đắt.
+B: 那 就 走 陆运 。 报关 和 清关 你们 负责 吗 ？ | Vậy đi đường bộ. Bên bạn lo khai báo và thông quan chứ?
+A: 我们 都 负责 ， 关税 要 您 自己 付 。 | Chúng tôi lo hết, thuế nhập khẩu anh chị tự trả.
+B: 好 的 。 货 到 海关 的 时候 ， 请 通知 我 。 | Vâng. Khi hàng đến hải quan xin báo cho tôi.
+* 运费 是 多少 ？ | Cước vận chuyển là bao nhiêu?
+* 清关 要 几 天 ？ | Thông quan mất mấy ngày?
+* 在 哪儿 可以 查 物流 ？ | Tra hành trình hàng ở đâu?
+* 这 批 货 要 装 一 个 集装箱 。 | Lô hàng này phải xếp một công-ten-nơ.
+# 27 | 5 | 🚚 | Hàng thiếu, hàng vỡ | 收货有问题 | Gọi bộ phận chăm sóc sau bán | Chăm sóc khách hàng | Bạn (người mua)
+@ 收货 签收 验货 破损 退货 换货 赔偿 售后 投诉 单号
+A: 您好 ， 这里 是 售后 ， 有 什么 可以 帮 您 ？ | Xin chào, đây là bộ phận sau bán hàng, tôi giúp gì được ạ?
+B: 我 昨天 收货 ， 验货 的 时候 发现 少 了 二十 个 。 | Hôm qua tôi nhận hàng, lúc kiểm thì thấy thiếu hai mươi cái.
+A: 请 告诉 我 单号 。 箱子 有 破损 吗 ？ | Xin cho tôi mã vận đơn. Thùng có bị rách vỡ không ạ?
+B: 有 一 个 箱子 破损 了 ， 里面 的 杯子 也 坏 了 。 | Có một thùng bị rách, cốc bên trong cũng hỏng.
+A: 您 签收 的 时候 拍 照片 了 吗 ？ | Lúc ký nhận anh chị có chụp ảnh không?
+B: 拍 了 ， 我 马上 发 给 你 。 我 想 换货 ， 不 想 退货 。 | Có, tôi gửi ngay đây. Tôi muốn đổi hàng, không muốn trả hàng.
+A: 好 的 ， 少 的 我们 给 您 补发 ， 坏 的 也 会 赔偿 。 | Vâng, phần thiếu chúng tôi gửi bù, phần hỏng cũng sẽ bồi thường.
+B: 谢谢 。 要是 下 次 还 这样 ， 我 就 要 投诉 了 。 | Cảm ơn. Nếu lần sau còn thế này tôi sẽ khiếu nại đấy.
+* 验货 的 时候 发现 少 了 二十 个 。 | Lúc kiểm hàng thì thấy thiếu hai mươi cái.
+* 我 想 换货 。 | Tôi muốn đổi hàng.
+== Văn phòng, đối tác
+# 28 | 5 | 📈 | Báo cáo trong cuộc họp | 开会汇报 | Họp tổng kết tháng | Giám đốc | Bạn
+@ 会议室 汇报 计划 完成 目标 效率 提高 改进 方案 解决
+A: 大家 都 到 会议室 了 ， 你 先 汇报 一下 吧 。 | Mọi người đã đến phòng họp, bạn báo cáo trước đi.
+B: 好 的 。 这个 月 的 计划 我们 完成 了 百分之九十 。 | Vâng. Kế hoạch tháng này chúng tôi hoàn thành chín mươi phần trăm.
+A: 为什么 没有 达到 目标 ？ | Vì sao chưa đạt mục tiêu?
+B: 有 一 台 机器 常常 停 ， 影响 了 效率 。 | Có một máy hay dừng, ảnh hưởng đến hiệu suất.
+A: 你 有 什么 解决 方案 ？ | Bạn có phương án giải quyết gì?
+B: 我 建议 每 个 星期 保养 一 次 机器 。 | Tôi đề nghị mỗi tuần bảo dưỡng máy một lần.
+A: 很 好 ， 这样 可以 提高 产量 。 | Rất tốt, như thế có thể tăng sản lượng.
+B: 另外 ， 包装 的 步骤 也 需要 改进 。 | Ngoài ra, các bước đóng gói cũng cần cải tiến.
+* 我 先 汇报 一下 。 | Tôi xin báo cáo trước.
+* 我们 完成 了 百分之九十 。 | Chúng tôi đã hoàn thành chín mươi phần trăm.
+# 29 | 4 | 🖨 | Thư điện tử, in tài liệu | 邮件和文件 | Chuẩn bị giấy tờ cho khách | Đồng nghiệp | Bạn
+@ 邮件 附件 文件 打印 复印 复印机 发送 确认 回复 密码
+A: 你 收到 客户 的 邮件 了 吗 ？ | Bạn nhận được thư của khách chưa?
+B: 收到 了 ， 附件 里 有 新 的 合同 。 | Nhận rồi, trong tệp đính kèm có hợp đồng mới.
+A: 你 能 帮 我 打印 两 份 吗 ？ | Bạn in giúp tôi hai bản được không?
+B: 可以 ， 但是 复印机 没有 纸 了 。 | Được, nhưng máy photo hết giấy rồi.
+A: 纸 在 办公室 里 。 电脑 的 密码 你 知道 吗 ？ | Giấy ở trong văn phòng. Bạn biết mật khẩu máy tính không?
+B: 知道 。 这 份 文件 要 复印 几 份 ？ | Biết. Tài liệu này phải photo mấy bản?
+A: 三 份 就 够 了 。 别 忘 了 回复 客户 。 | Ba bản là đủ. Đừng quên trả lời khách nhé.
+B: 好 ， 我 先 请 经理 确认 ， 然后 马上 发送 。 | Được, tôi nhờ giám đốc xác nhận trước rồi gửi ngay.
+* 请 看 附件 。 | Xin xem tệp đính kèm.
+* 收到 请 回复 。 | Nhận được xin trả lời.
+# 30 | 4 | 🛫 | Đón khách Trung Quốc | 接待客户 | Đón khách ở sân bay rồi đưa đi xem xưởng | Khách | Bạn (phiên dịch)
+@ 客户 翻译 接机 名片 参观 出差 双方 微信 联系 满意
+A: 你好 ， 你 是 来 接机 的 吗 ？ | Chào bạn, bạn đến đón ở sân bay phải không?
+B: 是 的 ， 王|Wáng 经理 ， 欢迎 您 来 越南 出差 ！ 我 是 公司 的 翻译 。 | Vâng, giám đốc Vương, hoan nghênh anh sang Việt Nam công tác! Tôi là phiên dịch của công ty.
+A: 你 的 汉语 真 好 ！ 这 是 我 的 名片 。 | Tiếng Trung của bạn tốt thật! Đây là danh thiếp của tôi.
+B: 谢谢 。 我们 加 一下 微信 吧 ， 这样 联系 方便 。 | Cảm ơn anh. Mình kết bạn WeChat nhé, liên lạc cho tiện.
+A: 好 。 今天 怎么 安排 ？ | Được. Hôm nay sắp xếp thế nào?
+B: 先 去 酒店 休息 ， 下午 带 您 参观 车间 。 | Về khách sạn nghỉ trước, chiều tôi đưa anh đi thăm xưởng.
+A: 太 好 了 。 希望 双方 合作 顺利 。 | Tốt quá. Mong hai bên hợp tác thuận lợi.
+B: 有 什么 不 满意 的 地方 ， 请 随时 告诉 我 。 | Có chỗ nào chưa hài lòng, xin cứ cho tôi biết bất cứ lúc nào.
+* 我 去 机场 接 客户 。 | Tôi ra sân bay đón khách hàng.
+* 希望 双方 合作 顺利 。 | Mong hai bên hợp tác thuận lợi.

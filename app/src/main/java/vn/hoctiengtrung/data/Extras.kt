@@ -6,7 +6,7 @@ import vn.hoctiengtrung.data.content.ExtraEntity
 import vn.hoctiengtrung.data.content.SentenceRow
 
 // Nội dung luyện thêm (bảng extras). Bản web: web/src/data/extras.ts (giữ 1:1).
-// Khoá tiến độ: "cf:<id>", "er:<id>", "st:<id>", "sp:<id>", nằm trong file sao lưu.
+// Khoá tiến độ: "cf:<id>", "er:<id>", "st:<id>", "wk:<id>" (đóng vai), "wv:<id>" (điểm bài từ), "sp:<id>", nằm trong file sao lưu.
 
 data class Line(val zh: String, val pinyin: String, val vi: String)
 
@@ -60,16 +60,35 @@ fun isPunct(t: String) = t.none { it in '\u3400'..'\u9fff' || it in '0'..'9' }
 
 data class Turn(val who: String, val zh: String, val pinyin: String, val vi: String)
 
-/** [lines] = lời thoại, [key] = mẫu câu. Vai B là người học. */
-data class Situation(val icon: String, val scene: String, val a: String, val b: String, val lines: List<Turn>, val key: List<Line>)
+/** [lines] = lời thoại, [key] = mẫu câu. Vai B là người học. Chỉ có ở lộ trình Đi làm: nhóm bài [group] và các từ của bài [words]. */
+data class Situation(val icon: String, val scene: String, val a: String, val b: String, val lines: List<Turn>, val key: List<Line>, val group: String, val words: List<String>)
 
 fun ExtraEntity.situation(): Situation = JSONObject(data).run {
     Situation(
         getString("icon"), getString("scene"), getString("a"), getString("b"),
         getJSONArray("l").list { getJSONArray(it) }.map { Turn(it.getString(0), it.getString(1), it.getString(2), it.getString(3)) },
         getJSONArray("k").list { getJSONArray(it).line() },
+        optString("g"), optJSONArray("w")?.strings().orEmpty(),
     )
 }
+
+/** Một lượt đóng vai: máy nói các câu của [a], rồi người học nói câu [b] (null khi A nói câu cuối). */
+data class RoleTurn(val a: List<Turn>, val b: Turn?)
+
+fun turnsOf(lines: List<Turn>): List<RoleTurn> {
+    val out = ArrayList<RoleTurn>()
+    var a = ArrayList<Turn>()
+    for (l in lines) if (l.who == "A") a += l else { out += RoleTurn(a, l); a = ArrayList() }
+    if (a.isNotEmpty()) out += RoleTurn(a, null)
+    return out
+}
+
+/** Từ ngần này điểm thì coi như nói được câu, hội thoại đi tiếp. */
+const val TURN_PASS = 60
+
+/** Bài của lộ trình Đi làm dùng chung màn học từ với cấp số 0; điểm bài kiểm tra ở cờ này. */
+const val WORK_LEVEL = 0
+fun workWordsFlag(id: Int) = "wv:$id"
 
 /** Một phần của đề nói; [kind]: repeat, photo, retell, story, answer. */
 data class SpeakItem(val kind: String, val pics: List<String>, val question: Line?, val zh: String, val pinyin: String, val vi: String)

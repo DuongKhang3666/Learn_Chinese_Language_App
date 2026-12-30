@@ -195,6 +195,8 @@ data class ReadingEntity(
 /** Câu biên soạn của một cấp, chỉ các cột cần để chia bài ([vn.hoctiengtrung.data.orderRefs]). */
 data class SentenceRef(val id: Int, val wordId: Int, val topic: Int, val pos: String, val unitNo: Int, val zh: String)
 
+data class ToneRef(val id: Int, val topic: Int, val unitNo: Int, val zh: String, val pinyin: String)
+
 data class RadicalLevel(val radical: Int, val level: Int, val n: Int)
 
 data class LevelCount(val level: Int, val total: Int)
@@ -299,6 +301,13 @@ interface ContentDao {
            JOIN lessons l ON l.level = w.level AND l.lesson = w.lesson WHERE w.level = :level ORDER BY w.lesson, w.orderInLevel"""
     )
     suspend fun wordRefs(level: Int): List<SentenceRef>
+
+    /** Từ một, hai chữ của một cấp kèm pinyin, cho mục Luyện thanh điệu. */
+    @Query(
+        """SELECT w.id, w.topic, l.unitNo, w.simplified AS zh, w.pinyin FROM words w
+           JOIN lessons l ON l.level = w.level AND l.lesson = w.lesson WHERE w.level = :level AND length(w.simplified) <= 2 ORDER BY w.lesson, w.orderInLevel"""
+    )
+    suspend fun toneRefs(level: Int): List<ToneRef>
 
     @Query(
         """SELECT e.id, e.zh, e.pinyin, e.translation, e.seg, w.simplified AS word, w.pinyin AS wordPinyin,
@@ -418,7 +427,7 @@ abstract class ContentDatabase : RoomDatabase() {
 
     companion object {
         /** Tăng số này mỗi khi tạo lại assets/content.db để app chép bản mới. */
-        const val VERSION = 18
+        const val VERSION = 19
 
         fun create(context: Context): ContentDatabase =
             Room.databaseBuilder(context, ContentDatabase::class.java, "content.db")

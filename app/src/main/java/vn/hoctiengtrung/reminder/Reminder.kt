@@ -89,6 +89,7 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
 }
 
 fun levelName(level: Int) = when {
+    level == vn.hoctiengtrung.data.WORK_LEVEL -> "Đi làm"
     level == 8 -> "Mở rộng"
     level == 7 -> "HSK 7–9"
     else -> "HSK $level"

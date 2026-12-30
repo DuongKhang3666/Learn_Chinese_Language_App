@@ -21,6 +21,7 @@ APK: `app/build/outputs/apk/release/app-release.apk` (bản đã kiểm tra đư
   Được **tạo sẵn** bằng `tools/build_content.py` từ schema Room xuất ra ở `app/schemas/`.
   - Đổi entity nội dung → chạy `./gradlew :app:kspDebugKotlin` để xuất schema mới → chạy lại script.
   - Mỗi lần thay `content.db` phải **tăng `ContentDatabase.VERSION`** (và version trong `@Database`), nếu không máy đã cài vẫn dùng bản cũ.
+    Tăng số trước, chạy `:app:kspDebugKotlin`, rồi mới tạo `content.db`: file phải mang đúng số đó, lệch thì Room xoá sạch bảng nội dung (test `content db dung phien ban`).
 - `UserDatabase` (`user.db`): thẻ ôn tập, nhật ký ôn, từ tự thêm, tiến độ bài học. **Không được làm mất dữ liệu này** —
   đổi schema thì viết Migration, không dùng destructive migration.
 - Khoá thẻ: `w:<chữ giản thể>` (từ giáo trình) và `c:<id>` (từ tự thêm). Dùng chữ giản thể chứ không dùng id số,
@@ -60,6 +61,7 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 - Bài đọc mới phải có thể loại trong `reading_kinds.tsv` (mã ở `data/Readings.kt` = `web/src/data/readings.ts`).
 - `after` = bài từ vựng đứng trước. Trên lộ trình, ở cùng một vị trí thì thứ tự là: từ vựng → ngữ pháp → bài đọc.
 - Bài đọc chỉ dùng từ đã học đến `after`; từ ngoài phạm vi phải nằm trong `names`.
+- Tách pinyin cả câu ra từng chữ (`sentencePinyin`, dùng để chấm nói và chấm thanh): bảng chữ chỉ ghi cách đọc thường gặp, cách đọc khác thêm vào `MORE_READINGS` ở `SkillScreens.kt` = `web/src/data/match.ts` (test yêu cầu ≥ 99,5% câu tách được).
 - Chữ đa âm đứng một mình: `tools/polyphones.py` chọn cách đọc theo từ đứng cạnh; ghi `字|pīnyīn` thì luôn thắng. Pinyin sai của một từ: sửa ở `words_z_syllabus.tsv`.
 - Luôn chạy `python -I tools/check_curated.py` trước khi tạo lại content.db.
 - "Học tiếp" (`nextItem`): mục chưa xong đầu tiên sau bài từ vựng xa nhất đã xong kể từ lúc chuyển cách xếp bài (đọc trước bài đọc/ngữ pháp không tính); chưa học gì từ lúc đó thì lấy bài từ vựng chưa xong đầu tiên.
@@ -67,6 +69,7 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 ## Luyện câu và thi thử
 - `examples.seg` = câu đã tách từ (chỉ câu biên soạn tay; câu Tatoeba để rỗng). Bài tập mức câu và đề thi thử chỉ dùng câu có `seg`.
 - Luyện câu (`lc`), Viết câu (`vc`), Nghe chép (`nc`), Luyện nói (`ln`) chung một khung: cấp HSK → nhóm (T = chủ đề, U = chặng, C = từ loại) → bài cố định ~10 câu. Chia bài: `data/Sets.kt` = `web/src/data/sets.ts` (vector "sets"); màn hình: `ui/practice/SetScreens.kt` = `screens/SentenceSets.tsx`. Điểm cao nhất ở bảng flags, khoá `<công cụ>:<cấp>-<cách chia><nhóm>-<số bài>` (có trong sao lưu, không tính XP). Đổi câu ví dụ hoặc cách chia thì bài đổi câu, điểm cũ vẫn giữ.
+- Luyện thanh điệu (`td`, nhóm P = cặp thanh) chạy trên khung này nhưng không dùng nhận giọng nói: đo cao độ rồi so với mô hình `assets/tones.json`. Phép tính `data/Pitch.kt` = `web/src/data/pitch.ts` (vector "pitch"); ghi mẫu thô `tts/ClipRecorder.kt` = `web/src/data/clip.ts`; màn hình `ui/practice/ToneScreens.kt` = `screens/Tones.tsx`. `ToneSentence` mở đè từ Luyện nói và Đóng vai. Quãng giọng của người học lưu cục bộ (SharedPreferences `tone`, localStorage `tone.range`), không vào sao lưu.
 - Trắc nghiệm (`tv`, mọi từ của cấp, tối đa `MAX_WORD_SETS` bài mỗi nhóm) và Bài tập ngữ pháp (`np`, câu ví dụ trong `grammar_*.json`, nhóm theo chặng, từ HSK 5 theo "Vòng N") cũng chạy trên khung này: `ui/quiz/QuizScreen.kt` = `Quiz.tsx`, `GrammarRun(Screen)`. Từ khoá điền chỗ trống lấy từ `pattern` (`patternKeys`), đáp án nhiễu tránh nhóm gần nghĩa `NEAR`.
 - Nghe đoạn văn: `ui/practice/ListenScreens.kt` = `screens/Listen.tsx`, lấy bài từ bảng readings, điểm ở cờ `nd:<id bài đọc>`, đạt từ 70%.
 - Đáp án nhiễu về thanh (`toneVariants`) phải bỏ cách đọc trùng biến điệu (thanh 3 + 3, 一, 不).
@@ -76,7 +79,9 @@ sửa chữ sai bằng `HANVIET_OVERRIDES` trong script.
 - **Không dùng emoji của hệ thống làm hình.** Emoji trong đề/chủ đề/huy hiệu chỉ là mã gọi hình `assets/pic/<mã Unicode>.webp` (Fluent Emoji 3D, MIT); ảnh chụp ghi `@tên`, khai báo ở `tools/curated/photos.tsv` (chỉ CC0/phạm vi công cộng). Hiện bằng `Pic`/`PicText`: `ui/components/Pic.kt` = `web/src/ui/pic.tsx`. Dấu nhỏ (khoá, cảnh báo, đúng/sai) dùng icon Material / lucide.
   Thêm hình: `python -I tools/build_pics.py --fluent <kho fluentui-emoji>` hoặc `--photos <thư mục ảnh gốc>` (cần Pillow), rồi `check_curated.py pics`. Web chép `assets/pic` vào `public/pic` khi build.
 - Luyện nói và Viết câu: Android `ui/practice/SkillScreens.kt`, web `screens/Skills.tsx`, chấm điểm ở `web/src/data/match.ts` (`matchScore` = LCS theo chữ Hán). Hội thoại nhiều giọng: `Speaker.speakDialogue` / `speakDialogue` trong `web/src/data/tts.ts`.
-- Nội dung luyện thêm (`tools/curated/confuse.txt`, `mistakes.txt`, `situations.txt`, `speak.txt` → `tools/extras.py` → bảng `extras`): id cố định, khoá tiến độ `cf: er: st: sp:<id>` và `bt:<số bộ thủ>` trong bảng flags. Logic `data/Extras.kt` = `web/src/data/extras.ts`, `data/Radicals.kt` = `radicals.ts`. Kiểm tra: `check_curated.py extras`.
+- Nội dung luyện thêm (`tools/curated/confuse.txt`, `mistakes.txt`, `situations.txt`, `work.txt`, `speak.txt` → `tools/extras.py` → bảng `extras`): id cố định, khoá tiến độ `cf: er: st: wk: sp:<id>` và `bt:<số bộ thủ>` trong bảng flags. Logic `data/Extras.kt` = `web/src/data/extras.ts`, `data/Radicals.kt` = `radicals.ts`. Kiểm tra: `check_curated.py extras`.
+  - Đi làm (`work.txt`, kind `wk`, 30 bài): cùng khung với Tình huống (`SituationScreens.kt` = `Situations.tsx`), thêm nhóm `g` và 10 từ `w`. Từ của bài học ở màn bài học với cấp số 0 (`WORK_LEVEL`), điểm ở cờ `wv:<id>`, không ghi `lesson_progress`. Từ mới nằm ở `words_w_work.tsv`, xếp cấp 8.
+  - Đóng vai: nghe bằng `tts/Listener.kt` = `web/src/data/listen.ts`, chấm bằng `bestMatch`, đạt từ `TURN_PASS` (60). Không nhận được giọng nói thì phải tự chấm được.
   - Màn hình: `ui/practice/TrapScreens.kt` = `Traps.tsx` (từ dễ nhầm, tìm chỗ sai), `DictationScreen.kt` = `Dictation.tsx`, `SituationScreens.kt` = `Situations.tsx`, `SpeakExamScreen.kt` = `SpeakExam.tsx`, `ui/dict/CharScreens.kt` = `Chars.tsx` (chữ, bộ thủ).
   - Bài trắc nghiệm mới dùng khung chung `ui/practice/Drill.kt` = `screens/Drill.tsx`, không viết lại phần kết quả và bảng đáp án.
   - Ghi âm: `tts/Recorder.kt` = `web/src/data/recorder.ts`. Bản ghi chỉ là tạm, xoá khi rời đề; không có micro thì vẫn phải làm được đề.

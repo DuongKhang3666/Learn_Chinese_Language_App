@@ -9,8 +9,8 @@ import vn.hoctiengtrung.data.content.SentenceRow
 // Chia câu của một cấp HSK thành các bài cố định. Bản web: data/sets.ts (giữ 1:1, chung số liệu thử "sets" trong vectors.json).
 // Điểm từng bài nằm trong bảng flags: "<công cụ>:<cấp>-<cách chia><nhóm>-<số bài>" = phần trăm cao nhất.
 
-/** T = chủ đề, C = từ loại, U = chặng trên lộ trình. */
-enum class SetBy(val label: String) { T("Chủ đề"), U("Chặng"), C("Từ loại") }
+/** T = chủ đề, C = từ loại, U = chặng trên lộ trình, P = cặp thanh (Luyện thanh điệu để mã thanh "24" vào cột pos). */
+enum class SetBy(val label: String) { T("Chủ đề"), U("Chặng"), C("Từ loại"), P("Cặp thanh") }
 
 const val SET_SIZE = 10
 /** Nhóm rất lớn (động từ HSK 7–9) chỉ lấy chừng này bài đầu, là các từ thông dụng hơn. */
@@ -39,13 +39,14 @@ fun groupRefs(refs: List<SentenceRef>, by: SetBy): List<SentenceGroup> {
         SetBy.T -> listOf(r.topic.toString())
         SetBy.U -> listOf(r.unitNo.toString())
         SetBy.C -> r.pos.split(',')
+        SetBy.P -> listOf(r.pos)
     }.forEach { map.getOrPut(it) { ArrayList() } += r.id }
     val keys = if (by == SetBy.C) WORD_CLASSES.map { it.code }.filter { it in map } else map.keys.sortedBy { it.toInt() }
     return keys.map { SentenceGroup(by, it, map.getValue(it)) }.filter { it.ids.size >= MIN_GROUP }
 }
 
 fun setByOptions(refs: List<SentenceRef>): List<SetBy> =
-    if (refs.distinctBy { it.unitNo }.size <= MAX_UNITS) SetBy.entries else listOf(SetBy.T, SetBy.C)
+    if (refs.distinctBy { it.unitNo }.size <= MAX_UNITS) listOf(SetBy.T, SetBy.U, SetBy.C) else listOf(SetBy.T, SetBy.C)
 
 /** Chia đều thành các bài khoảng [SET_SIZE] câu. */
 fun splitSets(ids: List<Int>, max: Int = MAX_SETS): List<List<Int>> {

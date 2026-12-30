@@ -1,7 +1,7 @@
 import type { Extra } from './content'
 
 // Nội dung luyện thêm (bảng extras). Bản Android: data/Extras.kt (giữ 1:1).
-// Khoá tiến độ: "cf:<id>", "er:<id>", "st:<id>", "sp:<id>", nằm trong file sao lưu.
+// Khoá tiến độ: "cf:<id>", "er:<id>", "st:<id>", "wk:<id>" (đóng vai), "wv:<id>" (điểm bài từ), "sp:<id>", nằm trong file sao lưu.
 
 export type Line = [zh: string, pinyin: string, vi: string]
 /** "他 是 学生 。" → "他是学生。" */
@@ -43,8 +43,28 @@ export const isPunct = (t: string) => !/[\u3400-\u9fff0-9]/.test(t)
 // ---------------------------------------------------------------- hội thoại, đề nói
 
 /** l = [ai nói, câu tách từ, pinyin, nghĩa]; k = mẫu câu. Vai B là người học. */
-export interface Situation { icon: string; scene: string; a: string; b: string; l: [string, string, string, string][]; k: Line[] }
+export interface Situation { icon: string; scene: string; a: string; b: string; l: [string, string, string, string][]; k: Line[]; /** Chỉ có ở lộ trình Đi làm: nhóm bài và các từ của bài. */ g?: string; w?: string[] }
 export const situationData = (e: Extra): Situation => JSON.parse(e.data)
+
+/** Một lượt đóng vai: máy nói các câu của A, rồi người học nói câu của B (null khi A nói câu cuối). */
+export interface Turn { a: Situation['l']; b: Situation['l'][number] | null }
+export function turnsOf(lines: Situation['l']): Turn[] {
+  const out: Turn[] = []
+  let a: Situation['l'] = []
+  for (const l of lines) {
+    if (l[0] === 'A') a.push(l)
+    else { out.push({ a, b: l }); a = [] }
+  }
+  if (a.length) out.push({ a, b: null })
+  return out
+}
+
+/** Từ ngần này điểm thì coi như nói được câu, hội thoại đi tiếp. */
+export const TURN_PASS = 60
+
+/** Bài của lộ trình Đi làm dùng chung màn học từ với cấp số 0; điểm bài kiểm tra ở cờ này. */
+export const WORK_LEVEL = 0
+export const workWordsFlag = (id: number) => `wv:${id}`
 
 export type SpeakKind = 'repeat' | 'photo' | 'retell' | 'story' | 'answer'
 export interface SpeakItem { t: SpeakKind; p?: string[]; q?: string; qpy?: string; qvi?: string; zh: string; py: string; vi: string }
